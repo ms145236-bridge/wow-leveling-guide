@@ -1465,7 +1465,7 @@ function UI.Create()
     bar.divs[k] = d
   end
   bar.l3 = text(bar, 13, GOLD)
-  wrapLines(bar.l3, 2) -- 段落標題（例如西南環線：甲 → 乙 → 丙）太長就換第二行
+  wrapLines(bar.l3, 5) -- 提醒、段落標題這類長句要整句看得到；最多五行，下面各行跟著實際高度往下
   bar.flash = bar:CreateTexture(nil, "ARTWORK")
   bar.flash:SetAllPoints(); bar.flash:SetColorTexture(GREEN[1], GREEN[2], GREEN[3], 0.28); bar.flash:SetAlpha(0)
 
@@ -2384,7 +2384,7 @@ function UI.Render(S)
     end
   end
   if #shown > 0 then y = y - math.ceil(#shown / cols) * lh end
-  -- 第三行（最多兩行）：和其他行一樣先定寬再放字、量高
+  -- 第三行（最多五行）：和其他行一樣先定寬再放字、量高
   bar.l3:SetShown(l3 ~= nil)
   if l3 then
     bar.l3:ClearAllPoints(); bar.l3:SetPoint("TOPLEFT", x0, y)
