@@ -13997,7 +13997,8 @@
 06-路線外任務.md:1150｜說明｜經過「魔化艾薩拉水晶武器」的接交地點時一併做，不必專程折返。｜Faites « Armes Fel en Azsharite enchantée » en passant par son lieu d'obtention ou de remise ; inutile de faire un détour exprès.
 06-路線外任務.md:1174｜說明｜經過「爪牙的天譴石」的接交地點時一併做，不必專程折返。｜Faites « Pierres du Fléau des serviteurs » en passant par son lieu d'obtention ou de remise ; inutile de faire un détour exprès.
 06-路線外任務.md:1185｜說明｜經過「遊蕩者目錄」的接交地點時一併做，不必專程折返。｜Faites « Guide de l'Indocile » en passant par son lieu d'obtention ou de remise ; inutile de faire un détour exprès.
-06-路線外任務.md:1190｜說明｜經過「亡靈萊斯·霜語」的接交地點時一併做，不必專程折返。｜Faites « Le moribond, Ras Murmegivre » en passant par son lieu d'obtention ou de remise ; inutile de faire un détour exprès.
+06-路線外任務.md:1190｜說明｜接之前要先裝上鬼靈精華（傳令官基爾圖諾斯的獎勵），才看得到凱爾達隆的馬杜克鎮長。經過「亡靈萊斯·霜語」的接交地點時一併做，不必專程折返。｜Équipez l'Essence spectrale (récompense de Kirtonos le Héraut) avant de prendre la quête, sinon le Magistrat Marduke reste invisible à Caer Darrow. Faites « Le moribond, Ras Murmegivre » en passant par son lieu d'obtention ou de remise ; inutile de faire un détour exprès.
+08-保留物品.md:241｜保留物品用途｜萊斯·霜語（5461），裝上才看得到西瘟疫之地凱爾達隆的馬杜克鎮長｜L'humain, Ras Murmegivre (5461) – à équiper pour voir le Magistrat Marduke à Caer Darrow, Maleterres de l'Ouest.
 06-路線外任務.md:1191｜說明｜經過「米奈希爾的禮物」的接交地點時一併做，不必專程折返。｜Faites « Le cadeau de Menethil » en passant par son lieu d'obtention ou de remise ; inutile de faire un détour exprès.
 06-路線外任務.md:1192｜說明｜經過「巫妖萊斯·霜語」的接交地點時一併做，不必專程折返。｜Faites « La Liche, Ras Murmegivre » en passant par son lieu d'obtention ou de remise ; inutile de faire un détour exprès.
 06-路線外任務.md:1195｜說明｜經過「血色幻象」的接交地點時一併做，不必專程折返。｜Faites « Le subterfuge écarlate » en passant par son lieu d'obtention ou de remise ; inutile de faire un détour exprès.

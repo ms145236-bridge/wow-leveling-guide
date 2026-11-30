@@ -13884,7 +13884,8 @@
 06-路線外任務.md:1150｜說明｜經過「魔化艾薩拉水晶武器」的接交地點時一併做，不必專程折返。｜Erledige „Verzauberte Azsharit-Teufelswaffe“, wenn du an der Annahme- oder Abgabestelle vorbeikommst; ein extra Umweg lohnt sich nicht.
 06-路線外任務.md:1174｜說明｜經過「爪牙的天譴石」的接交地點時一併做，不必專程折返。｜Erledige „Geißelsteine des Dieners“, wenn du an der Annahme- oder Abgabestelle vorbeikommst; ein extra Umweg lohnt sich nicht.
 06-路線外任務.md:1185｜說明｜經過「遊蕩者目錄」的接交地點時一併做，不必專程折返。｜Erledige „Verzeichnis der Abtrünnigen“, wenn du an der Annahme- oder Abgabestelle vorbeikommst; ein extra Umweg lohnt sich nicht.
-06-路線外任務.md:1190｜說明｜經過「亡靈萊斯·霜語」的接交地點時一併做，不必專程折返。｜Erledige „Der Sterbende Ras Frostraunen“, wenn du an der Annahme- oder Abgabestelle vorbeikommst; ein extra Umweg lohnt sich nicht.
+06-路線外任務.md:1190｜說明｜接之前要先裝上鬼靈精華（傳令官基爾圖諾斯的獎勵），才看得到凱爾達隆的馬杜克鎮長。經過「亡靈萊斯·霜語」的接交地點時一併做，不必專程折返。｜Leg vor der Annahme die Spektrale Essenz an (Belohnung aus „Kirtonos der Herold“), sonst siehst du Magistrat Marduke in Caer Darrow nicht. Erledige „Der Sterbende Ras Frostraunen“, wenn du an der Annahme- oder Abgabestelle vorbeikommst; ein extra Umweg lohnt sich nicht.
+08-保留物品.md:241｜保留物品用途｜萊斯·霜語（5461），裝上才看得到西瘟疫之地凱爾達隆的馬杜克鎮長｜Der Mensch Ras Frostraunen (5461) – anlegen, um Magistrat Marduke in Caer Darrow (Westliche Pestländer) zu sehen.
 06-路線外任務.md:1191｜說明｜經過「米奈希爾的禮物」的接交地點時一併做，不必專程折返。｜Erledige „Menethils Geschenk“, wenn du an der Annahme- oder Abgabestelle vorbeikommst; ein extra Umweg lohnt sich nicht.
 06-路線外任務.md:1192｜說明｜經過「巫妖萊斯·霜語」的接交地點時一併做，不必專程折返。｜Erledige „Der Lich Ras Frostraunen“, wenn du an der Annahme- oder Abgabestelle vorbeikommst; ein extra Umweg lohnt sich nicht.
 06-路線外任務.md:1195｜說明｜經過「血色幻象」的接交地點時一併做，不必專程折返。｜Erledige „Scharlachrote Täuschung“, wenn du an der Annahme- oder Abgabestelle vorbeikommst; ein extra Umweg lohnt sich nicht.
