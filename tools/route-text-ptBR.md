@@ -14107,7 +14107,8 @@
 06-路線外任務.md:1150｜說明｜經過「魔化艾薩拉水晶武器」的接交地點時一併做，不必專程折返。｜Faça “Armamento vil de aszharita encantada” ao passar pelo local de aceitação ou entrega; não é preciso voltar só para isso.
 06-路線外任務.md:1174｜說明｜經過「爪牙的天譴石」的接交地點時一併做，不必專程折返。｜Faça “Pedra do Flagelo do Lacaio” ao passar pelo local de aceitação ou entrega; não é preciso voltar só para isso.
 06-路線外任務.md:1185｜說明｜經過「遊蕩者目錄」的接交地點時一併做，不必專程折返。｜Faça “Catálogo do Imprevisível” ao passar pelo local de aceitação ou entrega; não é preciso voltar só para isso.
-06-路線外任務.md:1190｜說明｜經過「亡靈萊斯·霜語」的接交地點時一併做，不必專程折返。｜Faça “Ras Friomúrmuro, o moribundo” ao passar pelo local de aceitação ou entrega; não é preciso voltar só para isso.
+06-路線外任務.md:1190｜說明｜接之前要先裝上鬼靈精華（傳令官基爾圖諾斯的獎勵），才看得到凱爾達隆的馬杜克鎮長。經過「亡靈萊斯·霜語」的接交地點時一併做，不必專程折返。｜Equipe a Essência Espectral (recompensa de “Kirtonos, o Arauto”) antes de aceitar; sem ela, o Magistrado Marduque em Castro das Flechas não aparece. Faça “Ras Friomúrmuro, o moribundo” ao passar pelo local de aceitação ou entrega; não é preciso voltar só para isso.
+08-保留物品.md:241｜保留物品用途｜萊斯·霜語（5461），裝上才看得到西瘟疫之地凱爾達隆的馬杜克鎮長｜Ras Friomúrmuro, o humano (5461) – equipe para ver o Magistrado Marduque em Castro das Flechas, Terras Pestilentas Ocidentais.
 06-路線外任務.md:1191｜說明｜經過「米奈希爾的禮物」的接交地點時一併做，不必專程折返。｜Faça “Dádiva de Menethil” ao passar pelo local de aceitação ou entrega; não é preciso voltar só para isso.
 06-路線外任務.md:1192｜說明｜經過「巫妖萊斯·霜語」的接交地點時一併做，不必專程折返。｜Faça “Ras Friomúrmuro, o lich” ao passar pelo local de aceitação ou entrega; não é preciso voltar só para isso.
 06-路線外任務.md:1195｜說明｜經過「血色幻象」的接交地點時一併做，不必專程折返。｜Faça “Subterfúgio Escarlate” ao passar pelo local de aceitação ou entrega; não é preciso voltar só para isso.

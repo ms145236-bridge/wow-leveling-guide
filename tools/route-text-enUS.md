@@ -13729,7 +13729,8 @@
 06-路線外任務.md:1150｜說明｜經過「魔化艾薩拉水晶武器」的接交地點時一併做，不必專程折返。｜Do “Enchanted Azsharite Fel Weaponry” when you pass its quest giver or turn-in point; no need to backtrack for it.
 06-路線外任務.md:1174｜說明｜經過「爪牙的天譴石」的接交地點時一併做，不必專程折返。｜Do “Minion's Scourgestones” when you pass its quest giver or turn-in point; no need to backtrack for it.
 06-路線外任務.md:1185｜說明｜經過「遊蕩者目錄」的接交地點時一併做，不必專程折返。｜Do “Catalogue of the Wayward” when you pass its quest giver or turn-in point; no need to backtrack for it.
-06-路線外任務.md:1190｜說明｜經過「亡靈萊斯·霜語」的接交地點時一併做，不必專程折返。｜Do “The Dying, Ras Frostwhisper” when you pass its quest giver or turn-in point; no need to backtrack for it.
+06-路線外任務.md:1190｜說明｜接之前要先裝上鬼靈精華（傳令官基爾圖諾斯的獎勵），才看得到凱爾達隆的馬杜克鎮長。經過「亡靈萊斯·霜語」的接交地點時一併做，不必專程折返。｜Equip the Spectral Essence (reward from Kirtonos the Herald) before picking it up, or you cannot see Magistrate Marduke in Caer Darrow. Do “The Dying, Ras Frostwhisper” when you pass its quest giver or turn-in point; no need to backtrack for it.
+08-保留物品.md:241｜保留物品用途｜萊斯·霜語（5461），裝上才看得到西瘟疫之地凱爾達隆的馬杜克鎮長｜The Human, Ras Frostwhisper (5461) — equip it to see Magistrate Marduke in Caer Darrow, Western Plaguelands.
 06-路線外任務.md:1191｜說明｜經過「米奈希爾的禮物」的接交地點時一併做，不必專程折返。｜Do “Menethil's Gift” when you pass its quest giver or turn-in point; no need to backtrack for it.
 06-路線外任務.md:1192｜說明｜經過「巫妖萊斯·霜語」的接交地點時一併做，不必專程折返。｜Do “The Lich, Ras Frostwhisper” when you pass its quest giver or turn-in point; no need to backtrack for it.
 06-路線外任務.md:1195｜說明｜經過「血色幻象」的接交地點時一併做，不必專程折返。｜Do “Scarlet Subterfuge” when you pass its quest giver or turn-in point; no need to backtrack for it.

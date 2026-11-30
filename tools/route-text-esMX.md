@@ -14271,7 +14271,8 @@
 06-路線外任務.md:1150｜說明｜經過「魔化艾薩拉水晶武器」的接交地點時一併做，不必專程折返。｜Haz «Armas Fel en Azsharita encantada» cuando pases por donde se acepta o se entrega; no hace falta volver expresamente.
 06-路線外任務.md:1174｜說明｜經過「爪牙的天譴石」的接交地點時一併做，不必專程折返。｜Haz «Piedras de la Plaga del esbirro» cuando pases por donde se acepta o se entrega; no hace falta volver expresamente.
 06-路線外任務.md:1185｜說明｜經過「遊蕩者目錄」的接交地點時一併做，不必專程折返。｜Haz «Catálogo del Díscolo» cuando pases por donde se acepta o se entrega; no hace falta volver expresamente.
-06-路線外任務.md:1190｜說明｜經過「亡靈萊斯·霜語」的接交地點時一併做，不必專程折返。｜Haz «El moribundo, Ras Murmuhielo» cuando pases por donde se acepta o se entrega; no hace falta volver expresamente.
+06-路線外任務.md:1190｜說明｜接之前要先裝上鬼靈精華（傳令官基爾圖諾斯的獎勵），才看得到凱爾達隆的馬杜克鎮長。經過「亡靈萊斯·霜語」的接交地點時一併做，不必專程折返。｜Equípate la Esencia espectral (recompensa de «Kirtonos el Heraldo») antes de aceptarla; si no, no verás al Magistrado Marduke en Castel Darrow. Haz «El moribundo, Ras Murmuhielo» cuando pases por donde se acepta o se entrega; no hace falta volver expresamente.
+08-保留物品.md:241｜保留物品用途｜萊斯·霜語（5461），裝上才看得到西瘟疫之地凱爾達隆的馬杜克鎮長｜El humano, Ras Murmuhielo (5461): equípala para ver al Magistrado Marduke en Castel Darrow, Tierras de la Peste del Oeste.
 06-路線外任務.md:1191｜說明｜經過「米奈希爾的禮物」的接交地點時一併做，不必專程折返。｜Haz «El Obsequio de Menethil» cuando pases por donde se acepta o se entrega; no hace falta volver expresamente.
 06-路線外任務.md:1192｜說明｜經過「巫妖萊斯·霜語」的接交地點時一併做，不必專程折返。｜Haz «El exánime, Ras Murmuhielo» cuando pases por donde se acepta o se entrega; no hace falta volver expresamente.
 06-路線外任務.md:1195｜說明｜經過「血色幻象」的接交地點時一併做，不必專程折返。｜Haz «El subterfugio Escarlata» cuando pases por donde se acepta o se entrega; no hace falta volver expresamente.
