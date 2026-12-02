@@ -550,7 +550,10 @@ local function onEvent(_, event, ...)
     return
   end
   if event == "ADDON_LOADED" then
-    if ... ~= ADDON then return end
+    if ... ~= ADDON then
+      if MG.db then MG.try("任務日誌提示", UI.HookQuestLog) end -- 任務日誌（世界地圖）比本插件晚載入
+      return
+    end
     MetroGuideCharDB = MetroGuideCharDB or {}
     for k, v in pairs(DEFAULTS) do
       if MetroGuideCharDB[k] == nil then MetroGuideCharDB[k] = type(v) == "table" and {} or v end
