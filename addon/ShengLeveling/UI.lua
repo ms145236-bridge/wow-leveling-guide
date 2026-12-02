@@ -1816,20 +1816,28 @@ function UI.Create()
 
   MG.try("小地圖按鈕", UI.CreateMinimap)
   -- 任務日誌（L）滑鼠提示：路線位置或路線外判定
-  if QuestMapLogTitleButton_OnEnter and hooksecurefunc then
-    hooksecurefunc("QuestMapLogTitleButton_OnEnter", function(self)
-      MG.try("任務日誌提示", function()
-        local q = self.questID
-        if not q or q == 0 then return end
-        local where, v, why = E.QuestNote(q)
-        addLine(where, GOLD[1], GOLD[2], GOLD[3])
-        if v then
-          local col = v == "值得做" and GREEN or (v == "可放掉" and DIM or AMBER)
-          addLine(L[v] .. (why and (L["："] .. why) or ""), col[1], col[2], col[3], true)
-        end
-        GameTooltip:Show()
-      end)
+  local function questTip(self)
+    MG.try("任務日誌提示", function()
+      local q = self.questID
+      if not q or q == 0 or GameTooltip:GetOwner() ~= self then return end
+      local where, v, why = E.QuestNote(q)
+      addLine(where, GOLD[1], GOLD[2], GOLD[3])
+      if v then
+        local col = v == "值得做" and GREEN or (v == "可放掉" and DIM or AMBER)
+        addLine(L[v] .. (why and (L["："] .. why) or ""), col[1], col[2], col[3], true)
+      end
+      GameTooltip:Show()
     end)
+  end
+  if QuestScrollFrame and QuestScrollFrame.titleFramePool and QuestLogQuests_Update and hooksecurefunc then
+    -- 新版任務日誌：標題按鈕從 pool 取用，不再呼叫 QuestMapLogTitleButton_OnEnter；每個按鈕掛一次 OnEnter
+    hooksecurefunc("QuestLogQuests_Update", function()
+      for button in QuestScrollFrame.titleFramePool:EnumerateActive() do
+        if not button.shengTip then button.shengTip = true; button:HookScript("OnEnter", questTip) end
+      end
+    end)
+  elseif QuestMapLogTitleButton_OnEnter and hooksecurefunc then
+    hooksecurefunc("QuestMapLogTitleButton_OnEnter", questTip)
   end
   MG.try("設定頁", UI.CreateOptions)
   UI.Holder()
