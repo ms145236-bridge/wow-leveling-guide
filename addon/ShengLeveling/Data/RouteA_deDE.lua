@@ -1587,7 +1587,7 @@ MG.RouteL.deDE = function() return {
     [94885] = {n="Logbuch des Feldmarschalls", d="Bringt das Logbuch des Feldmarschalls zu Demar Brant in der Burg Farholde.", tgo={{"Twilight-Schattenbeschwörer", "Twilight-Neophyt", "Twilight-Räuber", "Twilight-Anstifter", "Twilight-Unterwerferin"}}},
     [94886] = {n="Die westliche Front", d="Findet Sergeant Riftan in der Nähe des Twilight-Schleiers im Westen."},
     [94887] = {n="Der Soldat Marschall Ryan", d="Findet Marschall Ryan innerhalb des Twilight-Schleiers."},
-    [94888] = {n="Kein Soldat bleibt zurück", d="Rettet für Sergeant Riftan 5 Späher von Farholde im Twilight-Schleier."},
+    [94888] = {n="Kein Soldat bleibt zurück", d="Rettet für Sergeant Riftan 5 Späher von Farholde im Twilight-Schleier.", tgo={{"Späher von Farholde"}}},
     [94889] = {n="Einen Weg ebnen", d="Besiegt 8 Twilight-Fanatiker, 8 Twilight-Verderber und 8 Twilight-Champions im Twilight-Schleier für Sergeant Riftan.", tgo={{"Twilight-Fanatiker"}, {"Zwielichtverderber"}, {"Twilight-Champion"}}},
     [94890] = {n="Bringt mir seinen Kopf", d="Besiegt Oberanführer Kilgar im Twilight-Schleier und bringt Sergeant Riftan seinen Kopf.", tgo={{"Oberanführer Kilgar"}}},
     [94891] = {n="Neuigkeiten für Farholde", d="Kehrt zu Ashe Amberhall in Farholde zurück."},

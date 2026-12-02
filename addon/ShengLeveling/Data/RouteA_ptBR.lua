@@ -1587,7 +1587,7 @@ MG.RouteL.ptBR = function() return {
     [94885] = {n="Registro do Marechal-de-campo", d="Entregue o Registro do Marechal-de-campo para Demar Brant na Bastilha de Ermoforte.", tgo={{"Sombramante do Crepúsculo", "Neófito do Crepúsculo", "Saqueador do Crepúsculo", "Instigadora do Crepúsculo", "Subjugante do Crepúsculo"}}},
     [94886] = {n="O front ocidental", d="Encontre o Sargento Riftan nos arredores da Mortalha do Crepúsculo, a oeste."},
     [94887] = {n="O resgate do Marechal Ryan", d="Encontre o Marechal Ryan na Mortalha do Crepúsculo."},
-    [94888] = {n="Nenhum soldado fica para trás", d="Resgate 5 Batedores de Ermoforte da Mortalha do Crepúsculo para o Sargento Riftan."},
+    [94888] = {n="Nenhum soldado fica para trás", d="Resgate 5 Batedores de Ermoforte da Mortalha do Crepúsculo para o Sargento Riftan.", tgo={{"Batedor de Ermoforte"}}},
     [94889] = {n="Abrindo caminho", d="Derrote 8 Fanáticos do Crepúsculo, 8 Corruptores do Crepúsculo e 8 Campeões do Crepúsculo na Mortalha do Crepúsculo para o Sargento Riftan.", tgo={{"Fanático do Crepúsculo"}, {"Corruptor do Crepúsculo"}, {"Campeão do Crepúsculo"}}},
     [94890] = {n="Traga a cabeça dele", d="Derrote o Suserano Kilgar na Mortalha do Caos e leve a cabeça dele para o Sargento Riftan.", tgo={{"Suserano Kilgar"}}},
     [94891] = {n="Notícias para Ermoforte", d="Fale novamente com Ashe Larambar na Bastilha de Ermoforte."},

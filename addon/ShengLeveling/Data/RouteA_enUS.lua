@@ -1587,7 +1587,7 @@ MG.RouteL.enUS = function() return {
     [94885] = {n="Field Marshal's Log", d="Deliver the Field Marshal's Log to Demar Brant in Farholde Keep.", tgo={{"Twilight Shadowmancer", "Twilight Neophyte", "Twilight Raider", "Twilight Instigator", "Twilight Subjugator"}}},
     [94886] = {n="The Western Front", d="Find Sergeant Riftan near the Twilight's Shroud to the west."},
     [94887] = {n="Saving Marshal Ryan", d="Find Marshal Ryan within the Twilight's Shroud."},
-    [94888] = {n="No Soldier Left Behind", d="Rescue 5 Farholde Scouts within the Twilight's Shroud for Sergeant Riftan."},
+    [94888] = {n="No Soldier Left Behind", d="Rescue 5 Farholde Scouts within the Twilight's Shroud for Sergeant Riftan.", tgo={{"Farholde Scout"}}},
     [94889] = {n="Carving a Path", d="Defeat 8 Twilight Fanatics, 8 Twilight Corrupters, and 8 Twilight Champions within the Twilight's Shroud for Sergeant Riftan.", tgo={{"Twilight Fanatic"}, {"Twilight Corrupter"}, {"Twilight Champion"}}},
     [94890] = {n="Bring Me His Head", d="Defeat Overlord Kilgar within the Twilight's Shroud and bring his head to Sergeant Riftan.", tgo={{"Overlord Kilgar"}}},
     [94891] = {n="News to Farholde", d="Return to Ashe Amberhall in Farholde Keep."},

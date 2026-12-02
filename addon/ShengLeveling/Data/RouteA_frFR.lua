@@ -1587,7 +1587,7 @@ MG.RouteL.frFR = function() return {
     [94885] = {n="Registre du grand maréchal", d="Livrez le registre du grand maréchal à Demar Brant, au donjon de Fort-Lointain.", tgo={{"Ténébromancien du Crépuscule", "Néophyte du Crépuscule", "Ecumeur du Crépuscule", "Instigatrice du Crépuscule", "Subjugatrice du Crépuscule"}}},
     [94886] = {n="Le front ouest", d="Trouvez le sergent Faillan près du Suaire du Crépuscule, à l'ouest."},
     [94887] = {n="Il faut sauver le maréchal Ryan", d="Trouvez le maréchal Ryan au Suaire du Crépuscule."},
-    [94888] = {n="On n'abandonne personne", d="Secourez 5 éclaireurs de Fort-Lointain au Suaire du Crépuscule pour le sergent Faillan."},
+    [94888] = {n="On n'abandonne personne", d="Secourez 5 éclaireurs de Fort-Lointain au Suaire du Crépuscule pour le sergent Faillan.", tgo={{"Eclaireur de Fort-Lointain"}}},
     [94889] = {n="Tracer un chemin", d="Éliminez 8 fanatiques du Crépuscule, 8 corrupteurs du crépuscule et 8 champions du Crépuscule au Suaire du Crépuscule pour le sergent Faillan.", tgo={{"Fanatique du Crépuscule"}, {"Corrupteur du Crépuscule"}, {"Champion du Crépuscule"}}},
     [94890] = {n="Ramenez-moi sa tête", d="Terrassez le suzerain Kilgar dans le Suaire du Crépuscule et rapportez sa tête au sergent Faillan.", tgo={{"Suzerain Kilgar"}}},
     [94891] = {n="Des nouvelles pour Fort-Lointain", d="Retournez voir Ashe Ambrehall au donjon de Fort-Lointain."},

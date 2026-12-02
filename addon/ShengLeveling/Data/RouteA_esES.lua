@@ -1587,7 +1587,7 @@ MG.RouteL.esES = function() return {
     [94885] = {n="El registro de Mariscal de campo", d="Entrega el registro de Mariscal de campo a Demar Brant en el Castillo de Farholde.", tgo={{"Sombramántica Crepuscular", "Neófita Crepuscular", "Asaltante Crepuscular", "Instigador Crepuscular", "Subyugador Crepuscular"}}},
     [94886] = {n="El frente occidental", d="Busca al sargento Riftan en las proximidades del Sudario Crepuscular, al oeste."},
     [94887] = {n="Salvar al mariscal Ryan", d="Encuentra al mariscal Ryan en el Sudario Crepuscular."},
-    [94888] = {n="Ningún soldado se queda atrás", d="Rescata a 5 exploradores de Farholde dentro del Sudario Crepuscular para el sargento Riftan."},
+    [94888] = {n="Ningún soldado se queda atrás", d="Rescata a 5 exploradores de Farholde dentro del Sudario Crepuscular para el sargento Riftan.", tgo={{"Explorador de Farholde"}}},
     [94889] = {n="Labrarse un camino", d="Derrota a 8 fanáticos Crepusculares, 8 corruptores Crepusculares y 8 campeones Crepusculares dentro del Sudario Crepuscular para el sargento Riftan.", tgo={{"Fanático Crepuscular"}, {"Corruptor Crepuscular"}, {"Campeón Crepuscular"}}},
     [94890] = {n="Traedme su cabeza", d="Derrota al señor supremo Kilgar en el Sudario Crepuscular y llévale su cabeza al sargento Riftan.", tgo={{"Señor supremo Kilgar"}}},
     [94891] = {n="Noticias para Farholde", d="Vuelve con Ashe Salámbar en el Castillo de Farholde."},
