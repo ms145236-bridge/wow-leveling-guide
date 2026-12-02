@@ -1815,30 +1815,7 @@ function UI.Create()
   root:HookScript("OnHide", function() menu:Hide() end)
 
   MG.try("小地圖按鈕", UI.CreateMinimap)
-  -- 任務日誌（L）滑鼠提示：路線位置或路線外判定
-  local function questTip(self)
-    MG.try("任務日誌提示", function()
-      local q = self.questID
-      if not q or q == 0 or GameTooltip:GetOwner() ~= self then return end
-      local where, v, why = E.QuestNote(q)
-      addLine(where, GOLD[1], GOLD[2], GOLD[3])
-      if v then
-        local col = v == "值得做" and GREEN or (v == "可放掉" and DIM or AMBER)
-        addLine(L[v] .. (why and (L["："] .. why) or ""), col[1], col[2], col[3], true)
-      end
-      GameTooltip:Show()
-    end)
-  end
-  if QuestScrollFrame and QuestScrollFrame.titleFramePool and QuestLogQuests_Update and hooksecurefunc then
-    -- 新版任務日誌：標題按鈕從 pool 取用，不再呼叫 QuestMapLogTitleButton_OnEnter；每個按鈕掛一次 OnEnter
-    hooksecurefunc("QuestLogQuests_Update", function()
-      for button in QuestScrollFrame.titleFramePool:EnumerateActive() do
-        if not button.shengTip then button.shengTip = true; button:HookScript("OnEnter", questTip) end
-      end
-    end)
-  elseif QuestMapLogTitleButton_OnEnter and hooksecurefunc then
-    hooksecurefunc("QuestMapLogTitleButton_OnEnter", questTip)
-  end
+  UI.HookQuestLog()
   MG.try("設定頁", UI.CreateOptions)
   UI.Holder()
   MG.try("目標按鈕", MG.T.Create, holder)
@@ -1850,6 +1827,69 @@ function UI.Create()
   end)
   root:HookScript("OnShow", function() UI.holderTries = 0; UI.PlaceHolder() end)
   UI.ApplySettings()
+end
+
+-- 任務日誌在世界地圖（Blizzard_WorldMap）裡，插件載入時常常還沒載入：UI.Create 先試一次，之後每載入一個插件再試，掛上就不再重複
+-- 任務日誌（L）滑鼠提示：路線位置或路線外判定
+local function questTip(owner, q)
+  MG.try("任務日誌提示", function()
+    if not q or q == 0 then return end
+    local where, v, why = E.QuestNote(q)
+    addLine(where, GOLD[1], GOLD[2], GOLD[3])
+    if v then
+      local col = v == "值得做" and GREEN or (v == "可放掉" and DIM or AMBER)
+      addLine(L[v] .. (why and (L["："] .. why) or ""), col[1], col[2], col[3], true)
+    end
+    GameTooltip:Show()
+  end)
+end
+local oldDone, newHooked, oldHooked, cardHooked, lastShown -- 各掛一次；oldDone：舊方法這次已經替哪個按鈕加過（新舊兩條都掛時不重複加）
+local function owns(btn) return pcall(function() assert(GameTooltip:IsShown() and GameTooltip:GetOwner() == btn) end) end
+function UI.HookQuestLog()
+  -- 新版任務日誌：標題按鈕從 pool 取用；沒換膚時提示還是 GameTooltip
+  if not newHooked and QuestScrollFrame and QuestScrollFrame.titleFramePool and QuestLogQuests_Update and hooksecurefunc then
+    newHooked = true
+    local function onEnter(btn)
+      local q = btn.questID
+      if not q or q == 0 then return end
+      if oldDone == btn then oldDone = nil; return end
+      if owns(btn) then questTip(btn, q) end
+    end
+    local function hookButtons()
+      for button in QuestScrollFrame.titleFramePool:EnumerateActive() do
+        if not button.shengTip then button.shengTip = true; button:HookScript("OnEnter", onEnter) end
+      end
+    end
+    hooksecurefunc("QuestLogQuests_Update", hookButtons)
+    hookButtons() -- 掛上之前日誌已經畫過的按鈕
+  end
+  -- 舊版任務日誌：新版也會呼叫這個函式，GameTooltip 不屬於這個按鈕就不加
+  if not oldHooked and QuestMapLogTitleButton_OnEnter and hooksecurefunc then
+    oldHooked = true
+    hooksecurefunc("QuestMapLogTitleButton_OnEnter", function(self)
+      if not owns(self) then return end
+      oldDone = self; questTip(self, self.questID)
+    end)
+  end
+  -- EllesmereUI：任務日誌和它的追蹤器滑鼠移上去時關掉 GameTooltip，改顯示自己畫的任務卡片（不能加行）；
+  -- 卡片出現時把 GameTooltip 接在卡片正下方，卡片收起時一起收
+  local ns = EllesmereUI and EllesmereUI._ModuleNS and EllesmereUI._ModuleNS.EllesmereUIQuestTracker
+  local eqt = ns and ns.EQT
+  if not cardHooked and eqt and eqt.ShowQuestCard and eqt.HideQuestCard and EllesmereUI.ShowTooltipFrame and hooksecurefunc then
+    cardHooked = true
+    hooksecurefunc(EllesmereUI, "ShowTooltipFrame", function(f) lastShown = f end)
+    hooksecurefunc(eqt, "ShowQuestCard", function(_, id)
+      local card = lastShown
+      if not (id and card and eqt.QuestCardOwner and eqt.QuestCardOwner()) then return end
+      GameTooltip:SetOwner(card, "ANCHOR_NONE")
+      GameTooltip:ClearAllPoints()
+      GameTooltip:SetPoint("TOPLEFT", card, "BOTTOMLEFT", 0, -2)
+      questTip(card, id)
+    end)
+    hooksecurefunc(eqt, "HideQuestCard", function()
+      if lastShown and GameTooltip:GetOwner() == lastShown then GameTooltip:Hide() end
+    end)
+  end
 end
 
 -- ── 小地圖按鈕 ──────────────────────────────────────────────────────────────
