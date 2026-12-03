@@ -1613,3 +1613,4 @@
 04-45到60級.md:160｜說明｜遇伏後日誌顯示完成，再撿原地燒焦的信件交。｜Après l'embuscade, une fois la quête terminée dans le journal, ramasse sur place la lettre calcinée et rends-la.
 03-30到45級.md:949｜說明｜送貨任務，下一站到遠境堡交給戴瑪‧布蘭特。｜Quête de livraison ; rends-la à Dyma Brant au donjon de Guetlointain à l'étape suivante.
 04-45到60級.md:464｜說明｜穿過木喉要塞到冬泉谷時交給薩爾法。｜Rends-la à Salfa en traversant le repaire des Grumegueules vers Berceau-de-l'Hiver.
+03-30到45級.md:821｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜Les Panthères Ombregueule sont camouflées ; marchez près de leurs points d'apparition pour les faire apparaître.

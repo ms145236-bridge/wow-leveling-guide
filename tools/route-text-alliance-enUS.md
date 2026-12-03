@@ -1613,3 +1613,4 @@
 04-45到60級.md:160｜說明｜遇伏後日誌顯示完成，再撿原地燒焦的信件交。｜After the ambush, once your quest log shows it complete, pick up the charred letter on the spot and turn it in.
 03-30到45級.md:949｜說明｜送貨任務，下一站到遠境堡交給戴瑪‧布蘭特。｜A delivery quest; turn it in to Dyma Brant at Farwatch Keep at the next stop.
 04-45到60級.md:464｜說明｜穿過木喉要塞到冬泉谷時交給薩爾法。｜Turn it in to Salfa when you come through Timbermaw Hold into Winterspring.
+03-30到45級.md:821｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜Shadowmaw Panthers are stealthed; walk close to their spawn points to make them appear.

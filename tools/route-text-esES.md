@@ -14809,3 +14809,4 @@
 06-路線外任務.md:19｜路線外理由｜限人類，40 級才接得到；之後經過南海鎮時再接。｜Solo humanos, desde nivel 40. Recógela la próxima vez que pases por Costasur.
 04-45到60級.md:121｜說明｜日誌裡有「塔貝薩的任務」時哈杜肯不給這件，先放棄它再接。｜Hadoken no la ofrece mientras tengas La tarea de Tabetha en el registro; abandónala primero.
 06-路線外任務.md:907｜說明｜「深淵皇冠」不用它也接得到；日誌有它時接不到「毒刺鞭笞者」。｜La Tiara de las profundidades está disponible sin ella; mientras la tengas en el registro no podrás obtener Azotaguijón.
+03-30到45級.md:439｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜Las Panteras Faucesombría van en sigilo; camina cerca de sus puntos de aparición para que se dejen ver.

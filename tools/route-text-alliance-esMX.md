@@ -1613,3 +1613,4 @@
 04-45到60級.md:160｜說明｜遇伏後日誌顯示完成，再撿原地燒焦的信件交。｜Tras la emboscada, cuando el registro la marque como completada, recoge allí mismo la carta chamuscada y entrégala.
 03-30到45級.md:949｜說明｜送貨任務，下一站到遠境堡交給戴瑪‧布蘭特。｜Misión de entrega; entrégasela a Dyma Brant en el Bastión Vigía Lejana en la siguiente parada.
 04-45到60級.md:464｜說明｜穿過木喉要塞到冬泉谷時交給薩爾法。｜Entrégasela a Salfa al cruzar el Bastión Fauces de Madera hacia Cuna del Invierno.
+03-30到45級.md:821｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜Las Panteras Faucesombría están en sigilo; camina cerca de sus puntos de aparición para que se muestren.

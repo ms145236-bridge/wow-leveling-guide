@@ -14644,3 +14644,4 @@
 06-路線外任務.md:19｜路線外理由｜限人類，40 級才接得到；之後經過南海鎮時再接。｜Só humanos, a partir do nível 40. Pegue na próxima vez que passar por Costa Sul.
 04-45到60級.md:121｜說明｜日誌裡有「塔貝薩的任務」時哈杜肯不給這件，先放棄它再接。｜Hadoken não oferece esta enquanto A Tarefa de Tabetha estiver no registro; abandone-a primeiro.
 06-路線外任務.md:907｜說明｜「深淵皇冠」不用它也接得到；日誌有它時接不到「毒刺鞭笞者」。｜A Tiara das Profundezas sai sem ela; enquanto estiver no registro, você não consegue pegar Ferroada.
+03-30到45級.md:439｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜As Panteras Umbragorja ficam furtivas; ande perto dos pontos de surgimento para que apareçam.
