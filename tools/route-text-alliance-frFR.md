@@ -1614,3 +1614,6 @@
 03-30到45級.md:949｜說明｜送貨任務，下一站到遠境堡交給戴瑪‧布蘭特。｜Quête de livraison ; rends-la à Dyma Brant au donjon de Guetlointain à l'étape suivante.
 04-45到60級.md:464｜說明｜穿過木喉要塞到冬泉谷時交給薩爾法。｜Rends-la à Salfa en traversant le repaire des Grumegueules vers Berceau-de-l'Hiver.
 03-30到45級.md:821｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜Les Panthères Ombregueule sont camouflées ; marchez près de leurs points d'apparition pour les faire apparaître.
+05-副本.md:583｜說明｜接任務會拿到達拉然下水道鑰匙；到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜En l'acceptant, vous recevez la clé des égouts de Dalaran; À l'entrée des égouts, celui qui a la clé actionne le levier près de la grille pour l'ouvrir.
+05-副本.md:583｜說明｜到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜À l'entrée des égouts, celui qui a la clé actionne le levier près de la grille pour l'ouvrir.
+04-45到60級.md:350｜說明｜踩上暴掠龍蛋堆才會引出拉克維的配偶。｜Montez sur le tas d'œufs de ravasaure pour attirer Compagne de Lar'korwi.

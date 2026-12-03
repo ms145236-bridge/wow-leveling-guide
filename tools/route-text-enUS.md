@@ -14266,3 +14266,11 @@
 04-45到60級.md:121｜說明｜日誌裡有「塔貝薩的任務」時哈杜肯不給這件，先放棄它再接。｜Hadoken won't offer this while Tabetha's Task is in your quest log; abandon it first.
 06-路線外任務.md:907｜說明｜「深淵皇冠」不用它也接得到；日誌有它時接不到「毒刺鞭笞者」。｜Tiara of the Deep is available without it; while it's in your log you can't get Stinglasher.
 03-30到45級.md:439｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜Shadowmaw Panthers are stealthed; walk close to their spawn points to make them appear.
+05-副本.md:509｜說明｜接任務會拿到達拉然下水道鑰匙；污穢鑰匙只是前置。到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜Accepting it gives you the Dalaran Sewer Key; the Filthy Key is only a prerequisite. At the sewer entrance, whoever holds the key pulls the lever beside the grate to open it.
+05-副本.md:509｜說明｜污穢鑰匙只是前置。到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜The Filthy Key is only a prerequisite. At the sewer entrance, whoever holds the key pulls the lever beside the grate to open it.
+03-30到45級.md:1408｜說明｜45 級起；交完 78307 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。｜From level 45; after turning in 78307 and the earlier quests, check your mailbox in a capital city, then go to the manor and get it from Fahrad; no need to wait for level 50.
+03-30到45級.md:1408｜說明｜45 級起｜From level 45
+03-30到45級.md:1408｜說明｜交完 78307 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。｜After turning in 78307 and the earlier quests, check your mailbox in a capital city, then go to the manor and get it from Fahrad; no need to wait for level 50.
+04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮；外圈被清空就往 54,31 一帶的洞裡找。｜Follow the main road west and circle to Rage Scar Hold at 55.73,33.05 for ten hides; if the outer ring is cleared, search the cave around 54,31.
+04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮｜Follow the main road west and circle to Rage Scar Hold at 55.73,33.05 for ten hides
+04-45到60級.md:209｜說明｜外圈被清空就往 54,31 一帶的洞裡找。｜If the outer ring is cleared, search the cave around 54,31.

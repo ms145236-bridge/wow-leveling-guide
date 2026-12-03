@@ -1614,3 +1614,6 @@
 03-30到45級.md:949｜說明｜送貨任務，下一站到遠境堡交給戴瑪‧布蘭特。｜Misión de entrega; entrégasela a Dyma Brant en el Bastión Vigía Lejana en la siguiente parada.
 04-45到60級.md:464｜說明｜穿過木喉要塞到冬泉谷時交給薩爾法。｜Entrégasela a Salfa al cruzar el Bastión Fauces de Madera hacia Cuna del Invierno.
 03-30到45級.md:821｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜Las Panteras Faucesombría van en sigilo; camina cerca de sus puntos de aparición para que se dejen ver.
+05-副本.md:583｜說明｜接任務會拿到達拉然下水道鑰匙；到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜Al aceptarla recibes la llave de las cloacas de Dalaran; En la entrada de las cloacas, quien lleve la llave tira de la palanca junto a la reja para abrirla.
+05-副本.md:583｜說明｜到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜En la entrada de las cloacas, quien lleve la llave tira de la palanca junto a la reja para abrirla.
+04-45到60級.md:350｜說明｜踩上暴掠龍蛋堆才會引出拉克維的配偶。｜Pisa el montón de huevos de ravasaurio para atraer a Amigo de Lar'korwi.

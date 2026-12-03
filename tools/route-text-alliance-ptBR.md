@@ -1614,3 +1614,6 @@
 03-30到45級.md:949｜說明｜送貨任務，下一站到遠境堡交給戴瑪‧布蘭特。｜Missão de entrega; entregue para Dyma Brant no Forte Vigia Distante na próxima parada.
 04-45到60級.md:464｜說明｜穿過木喉要塞到冬泉谷時交給薩爾法。｜Entregue para Salfa ao atravessar o Forte Presamadeira até Hibérnia.
 03-30到45級.md:821｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜As Panteras Umbragorja ficam furtivas; ande perto dos pontos de surgimento para que apareçam.
+05-副本.md:583｜說明｜接任務會拿到達拉然下水道鑰匙；到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜Ao aceitar, você recebe a Chave do Esgoto de Dalaran; Na entrada do esgoto, quem tem a chave puxa a alavanca ao lado da grade para abri-la.
+05-副本.md:583｜說明｜到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜Na entrada do esgoto, quem tem a chave puxa a alavanca ao lado da grade para abri-la.
+04-45到60級.md:350｜說明｜踩上暴掠龍蛋堆才會引出拉克維的配偶。｜Pise na pilha de ovos de ravassauro para atrair a Lar'korwi Fêmea.

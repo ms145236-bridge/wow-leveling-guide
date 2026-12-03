@@ -14535,3 +14535,11 @@
 04-45到60級.md:121｜說明｜日誌裡有「塔貝薩的任務」時哈杜肯不給這件，先放棄它再接。｜Hadoken ne la propose pas tant que La tâche de Tabetha est dans ton journal ; abandonne-la d'abord.
 06-路線外任務.md:907｜說明｜「深淵皇冠」不用它也接得到；日誌有它時接不到「毒刺鞭笞者」。｜La Tiare des profondeurs s'obtient sans elle ; tant qu'elle est dans ton journal, tu ne peux pas obtenir Fouette-dard.
 03-30到45級.md:439｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜Les Panthères Ombregueule sont camouflées ; marchez près de leurs points d'apparition pour les faire apparaître.
+05-副本.md:509｜說明｜接任務會拿到達拉然下水道鑰匙；污穢鑰匙只是前置。到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜En l'acceptant, vous recevez la clé des égouts de Dalaran; la clé crasseuse n'est qu'un prérequis. À l'entrée des égouts, celui qui a la clé actionne le levier près de la grille pour l'ouvrir.
+05-副本.md:509｜說明｜污穢鑰匙只是前置。到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜La clé crasseuse n'est qu'un prérequis. À l'entrée des égouts, celui qui a la clé actionne le levier près de la grille pour l'ouvrir.
+03-30到45級.md:1408｜說明｜45 級起；交完 78307 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。｜À partir du niveau 45; après avoir rendu 78307 et les quêtes précédentes, relevez votre courrier dans une capitale, puis allez la prendre auprès de Fahrad au manoir ; inutile d'attendre le niveau 50.
+03-30到45級.md:1408｜說明｜45 級起｜À partir du niveau 45
+03-30到45級.md:1408｜說明｜交完 78307 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。｜Après avoir rendu 78307 et les quêtes précédentes, relevez votre courrier dans une capitale, puis allez la prendre auprès de Fahrad au manoir ; inutile d'attendre le niveau 50.
+04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮；外圈被清空就往 54,31 一帶的洞裡找。｜Suivez la route principale vers l'ouest et contournez jusqu'au Repaire des Griffes féroces en 55.73,33.05 pour dix peaux; si l'anneau extérieur est vidé, cherchez dans la grotte vers 54,31.
+04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮｜Suivez la route principale vers l'ouest et contournez jusqu'au Repaire des Griffes féroces en 55.73,33.05 pour dix peaux
+04-45到60級.md:209｜說明｜外圈被清空就往 54,31 一帶的洞裡找。｜Si l'anneau extérieur est vidé, cherchez dans la grotte vers 54,31.

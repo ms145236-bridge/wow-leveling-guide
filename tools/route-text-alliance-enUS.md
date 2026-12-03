@@ -1614,3 +1614,6 @@
 03-30到45級.md:949｜說明｜送貨任務，下一站到遠境堡交給戴瑪‧布蘭特。｜A delivery quest; turn it in to Dyma Brant at Farwatch Keep at the next stop.
 04-45到60級.md:464｜說明｜穿過木喉要塞到冬泉谷時交給薩爾法。｜Turn it in to Salfa when you come through Timbermaw Hold into Winterspring.
 03-30到45級.md:821｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜Shadowmaw Panthers are stealthed; walk close to their spawn points to make them appear.
+05-副本.md:583｜說明｜接任務會拿到達拉然下水道鑰匙；到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜Accepting it gives you the Dalaran Sewer Key; At the sewer entrance, whoever holds the key pulls the lever beside the grate to open it.
+05-副本.md:583｜說明｜到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜At the sewer entrance, whoever holds the key pulls the lever beside the grate to open it.
+04-45到60級.md:350｜說明｜踩上暴掠龍蛋堆才會引出拉克維的配偶。｜Step onto the ravasaur egg pile to lure out Lar'korwi Mate.

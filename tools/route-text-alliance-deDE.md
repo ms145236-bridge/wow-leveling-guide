@@ -1614,3 +1614,6 @@
 03-30到45級.md:949｜說明｜送貨任務，下一站到遠境堡交給戴瑪‧布蘭特。｜Lieferquest; gib sie beim nächsten Halt in der Fernwacht bei Dyma Brant ab.
 04-45到60級.md:464｜說明｜穿過木喉要塞到冬泉谷時交給薩爾法。｜Gib sie bei Salfa ab, wenn du durch die Holzschlundfeste nach Winterquell kommst.
 03-30到45級.md:821｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜Schattentatzenpanther sind getarnt; geh nah an ihre Spawnpunkte heran, damit sie auftauchen.
+05-副本.md:583｜說明｜接任務會拿到達拉然下水道鑰匙；到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜Beim Annehmen erhältst du den Kanalisationsschlüssel von Dalaran; Am Kanalisationseingang zieht die Person mit dem Schlüssel den Hebel neben dem Gitter, um es zu öffnen.
+05-副本.md:583｜說明｜到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜Am Kanalisationseingang zieht die Person mit dem Schlüssel den Hebel neben dem Gitter, um es zu öffnen.
+04-45到60級.md:350｜說明｜踩上暴掠龍蛋堆才會引出拉克維的配偶。｜Stell dich auf den Ravasaurier-Eierhaufen, um das Lar'korwi-Weibchen hervorzulocken.
