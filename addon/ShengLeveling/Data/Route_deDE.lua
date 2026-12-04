@@ -807,7 +807,7 @@ MG.RouteL.deDE = function() return {
     [3505] = {n="Verraten", d="Tötet 6 Blutelfenwiederbeschaffer und 6 Blutelfenfeldmesser, bevor Ihr Euch aufmacht, Rimtoris Quelle der Macht zu finden.", tgo={{"Blutelfenwiederbeschafferin"}, {"Blutelfenfeldmesser"}}},
     [3517] = {n="Wissen stehlen", d="Sucht die Schrifttafel von Beth'Amara, die Schrifttafel von Jin'yael, die Schrifttafel von Markri und die Schrifttafel von Sael'hai für Jediga in Valormok.", objs={"Schrifttafel von Beth'Amara", "Schrifttafel von Jin'yael", "Schrifttafel von Markri", "Schrifttafel von Sael'hai"}},
     [3518] = {n="Lieferung an Magatha Grimmtotem", d="Bringt die Schrifttafel von Beth'Amara zu Magatha Grimmtotem in Thunder Bluff."},
-    [3520] = {n="Kreischergeister", d="Fangt die Geister von 3 Kreischern in Feralas ein und kehrt dann zu Yeh'kinya in Steamwheedle zurück.", tgo={{"Kreischergeist"}}},
+    [3520] = {n="Kreischergeister", d="Fangt die Geister von 3 Kreischern in Feralas ein und kehrt dann zu Yeh'kinya in Steamwheedle zurück.", tgo={{"Talkreischer", "Wilder Talkreischer"}}},
     [3523] = {n="Geißel der Niederungen", d="Wenn Ihr Belnistrasz helfen wollt, sprecht noch einmal mit ihm und übergebt ihm den Schwurstein, den er Euch gab."},
     [3525] = {n="Ausschalten des Götzen", d="Begleitet Belnistrasz zum Götzen der Stacheleber in den Hügeln von Razorfen.\nBeschützt Belnistrasz, während er das Ritual durchführt, um den Götzen auszuschalten."},
     [3527] = {n="Die Prophezeiung von Mosh'aru", d="Bringt die erste und die zweite Mosh'aru-Schrifttafel zu Yeh'kinya nach Tanaris.", tgo={{"Theka der Märtyrer", "Theka der Märtyrer Gestaltwandlung"}, {"Wasserbeschwörerin Velratha"}}},

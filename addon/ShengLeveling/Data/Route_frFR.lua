@@ -807,7 +807,7 @@ MG.RouteL.frFR = function() return {
     [3505] = {n="Trahison", d="Tuez 6 vengeurs elfes de sang et 6 géomètres elfes de sang avant de chercher la source du pouvoir de Rimtori.", tgo={{"Vengeur elfe de sang"}, {"Géomètre elfe de sang"}}},
     [3517] = {n="L'art du vol", d="Trouvez la tablette de Beth'Amara, la tablette de Jin'yael, la tablette de Markri et la tablette de Sael'hai puis retournez voir Jediga à Valormok.", objs={"Tablette de Beth'Amara", "Tablette de Jin'yael", "Tablette de Markri", "Tablette de Sael'hai"}},
     [3518] = {n="Une livraison pour Magatha Totem-Sinistre", d="Apportez la tablette de Beth'Amara à Magatha Totem-Sinistre aux Pitons-du-Tonnerre."},
-    [3520] = {n="Esprits de Hurleurs", d="Capturer l'Esprit de 3 Hurleurs en Feralas, puis retourner voir Yeh'kinya à Port Gentepression.", tgo={{"Esprit d'Hurleur"}}},
+    [3520] = {n="Esprits de Hurleurs", d="Capturer l'Esprit de 3 Hurleurs en Feralas, puis retourner voir Yeh'kinya à Port Gentepression.", tgo={{"Hurleur des vallées", "Hurleur des vallées insoumis"}}},
     [3523] = {n="Le Fléau des Souilles", d="Pour aider Belnistrasz, lui parler de nouveau et lui rendre la Pierre de voeu qu'il vous avait donnée."},
     [3525] = {n="L'extinction de l'idole", d="Escorter Belnistrasz jusqu'à l'Idole des hurans dans les Souilles de Tranchebauge.\nProtéger Belnistrasz tandis qu'il exécute le rituel pour arrêter l'idole."},
     [3527] = {n="La prophétie de Mosh'aru", d="Apporter les Première et Deuxième tablettes Mosh'Aru à Yeh'kinya, à Tanaris.", tgo={{"Theka le Martyr", "Theka le Martyr changeforme"}, {"Hydromancienne Velratha"}}},

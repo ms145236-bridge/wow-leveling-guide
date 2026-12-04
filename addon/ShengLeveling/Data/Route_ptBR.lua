@@ -807,7 +807,7 @@ MG.RouteL.ptBR = function() return {
     [3505] = {n="Traição", d="Mate 10 Recuperadores Sanguinélficos e 10 Topógrafos Sanguinélficos antes de procurar o acampamento da Maga Rimtori. Quando localizá-lo, procure algo que possa ser importante para ela e possa ser usado para forçá-la a lutar.", tgo={{"Recuperador Sanguinélfico"}, {"Topógrafo Sanguinélfico"}}},
     [3517] = {n="Roubando conhecimento", d="Encontre a Tabuleta de Beth'Amara, a Tabuleta de Jin'yael, a Tabuleta de Markri e a Tabuleta de Sael'hai. Depois volte a falar com Jediga, em Azshara.", objs={"Tabuleta de Beth'Amara", "Tabuleta de Jin'yael", "Tabuleta de Markri", "Tabuleta de Sael'hai"}},
     [3518] = {n="Entrega para Magatha", d="Leve a Tabuleta de Beth'Amara para Magatha no Penhasco do Trovão."},
-    [3520] = {n="Espíritos guinchadores", d="Capture os espíritos de 3 guinchadores em Feralas, e depois fale novamente com Yeh'kinya no Porto de Bondebico.", tgo={{"Espírito Guinchador"}}},
+    [3520] = {n="Espíritos guinchadores", d="Capture os espíritos de 3 guinchadores em Feralas, e depois fale novamente com Yeh'kinya no Porto de Bondebico.", tgo={{"Guinchador do Vale", "Guinchador Errante do Vale"}}},
     [3523] = {n="O Flagelo do Urzal", d="Se você concordar em ajudar Belnistrasz, fale novamente com ele e devolva a pedra de juramento que ele lhe deu."},
     [3525] = {n="O ídolo nefando", d="Escolte Belnistrasz até o ídolo dos javatuscos no Urzal dos Mortos.\nProteja Belnistrasz enquanto ele realiza o ritual para desativar o ídolo."},
     [3527] = {n="A profecia de Mosh'aru", d="Leve a Primeira e a Segunda Tabuleta Mosh'Aru para Yeh'kinya, em Tanaris.", tgo={{"Theka, o Mártir", "Theka, o Mártir Metamórfico"}, {"Hidromante Velratha"}}},
