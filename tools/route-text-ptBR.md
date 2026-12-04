@@ -14644,3 +14644,15 @@
 06-路線外任務.md:19｜路線外理由｜限人類，40 級才接得到；之後經過南海鎮時再接。｜Só humanos, a partir do nível 40. Pegue na próxima vez que passar por Costa Sul.
 04-45到60級.md:121｜說明｜日誌裡有「塔貝薩的任務」時哈杜肯不給這件，先放棄它再接。｜Hadoken não oferece esta enquanto A Tarefa de Tabetha estiver no registro; abandone-a primeiro.
 06-路線外任務.md:907｜說明｜「深淵皇冠」不用它也接得到；日誌有它時接不到「毒刺鞭笞者」。｜A Tiara das Profundezas sai sem ela; enquanto estiver no registro, você não consegue pegar Ferroada.
+03-30到45級.md:439｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜As Panteras Umbragorja ficam furtivas; ande perto dos pontos de surgimento para que apareçam.
+05-副本.md:509｜說明｜接任務會拿到達拉然下水道鑰匙；污穢鑰匙只是前置。到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜Ao aceitar, você recebe a Chave do Esgoto de Dalaran; a chave imunda é só um pré-requisito. Na entrada do esgoto, quem tem a chave puxa a alavanca ao lado da grade para abri-la.
+05-副本.md:509｜說明｜污穢鑰匙只是前置。到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜A chave imunda é só um pré-requisito. Na entrada do esgoto, quem tem a chave puxa a alavanca ao lado da grade para abri-la.
+03-30到45級.md:1408｜說明｜45 級起；交完 78307 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。｜A partir do nível 45; depois de entregar 78307 e as missões anteriores, confira a caixa de correio numa capital e então vá à mansão pegá-la com Fahrad; não precisa esperar o nível 50.
+03-30到45級.md:1408｜說明｜45 級起｜A partir do nível 45
+03-30到45級.md:1408｜說明｜交完 78307 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。｜Depois de entregar 78307 e as missões anteriores, confira a caixa de correio numa capital e então vá à mansão pegá-la com Fahrad; não precisa esperar o nível 50.
+04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮；外圈被清空就往 54,31 一帶的洞裡找。｜Siga a estrada principal para oeste e contorne até o Bastilha Cortifúria em 55.73,33.05 para dez peles; se o anel externo estiver limpo, procure na caverna perto de 54,31.
+04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮｜Siga a estrada principal para oeste e contorne até o Bastilha Cortifúria em 55.73,33.05 para dez peles
+04-45到60級.md:209｜說明｜外圈被清空就往 54,31 一帶的洞裡找。｜Se o anel externo estiver limpo, procure na caverna perto de 54,31.
+05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間；接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜Ao concluir, Aurius vai para a sala do chefe final; a missão ainda é aceita na pequena capela ao lado da entrada da área dos mortos-vivos. Quando o barão morre, o portão externo se abre, então dá para sair a pé pelo portão lateral; se continuar fechado, use a pedra de regresso.
+05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間｜Ao concluir, Aurius vai para a sala do chefe final
+05-副本.md:1531｜說明｜接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜A missão ainda é aceita na pequena capela ao lado da entrada da área dos mortos-vivos. Quando o barão morre, o portão externo se abre, então dá para sair a pé pelo portão lateral; se continuar fechado, use a pedra de regresso.

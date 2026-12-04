@@ -14808,3 +14808,15 @@
 06-路線外任務.md:19｜路線外理由｜限人類，40 級才接得到；之後經過南海鎮時再接。｜Solo humanos, desde nivel 40. Recógela la próxima vez que pases por Costasur.
 04-45到60級.md:121｜說明｜日誌裡有「塔貝薩的任務」時哈杜肯不給這件，先放棄它再接。｜Hadoken no la ofrece mientras tengas La tarea de Tabetha en el registro; abandónala primero.
 06-路線外任務.md:907｜說明｜「深淵皇冠」不用它也接得到；日誌有它時接不到「毒刺鞭笞者」。｜La Tiara de las profundidades está disponible sin ella; mientras la tengas en el registro no podrás obtener Azotaguijón.
+03-30到45級.md:439｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜Las Panteras Faucesombría están en sigilo; camina cerca de sus puntos de aparición para que se muestren.
+05-副本.md:509｜說明｜接任務會拿到達拉然下水道鑰匙；污穢鑰匙只是前置。到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜Al aceptarla recibes la llave de las alcantarillas de Dalaran; la llave mugrienta solo es un requisito previo. En la entrada de las alcantarillas, quien tenga la llave jala la palanca junto a la reja para abrirla.
+05-副本.md:509｜說明｜污穢鑰匙只是前置。到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜La llave mugrienta solo es un requisito previo. En la entrada de las alcantarillas, quien tenga la llave jala la palanca junto a la reja para abrirla.
+03-30到45級.md:1408｜說明｜45 級起；交完 78307 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。｜Desde el nivel 45; después de entregar 78307 y las misiones anteriores, revisa el buzón en una capital y luego ve a la mansión por ella con Fahrad; no hace falta esperar al nivel 50.
+03-30到45級.md:1408｜說明｜45 級起｜Desde el nivel 45
+03-30到45級.md:1408｜說明｜交完 78307 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。｜Después de entregar 78307 y las misiones anteriores, revisa el buzón en una capital y luego ve a la mansión por ella con Fahrad; no hace falta esperar al nivel 50.
+04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮；外圈被清空就往 54,31 一帶的洞裡找。｜Sigue el camino principal al oeste y rodea hasta el Dominios de los Cicatriz de Rabia en 55.73,33.05 por diez pieles; si el anillo exterior está despejado, busca en la cueva cerca de 54,31.
+04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮｜Sigue el camino principal al oeste y rodea hasta el Dominios de los Cicatriz de Rabia en 55.73,33.05 por diez pieles
+04-45到60級.md:209｜說明｜外圈被清空就往 54,31 一帶的洞裡找。｜Si el anillo exterior está despejado, busca en la cueva cerca de 54,31.
+05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間；接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜Al completarla, Aurius se traslada a la sala del jefe final; la misión se sigue aceptando en la pequeña capilla junto a la entrada de la zona de los no-muertos. Al morir el barón se abre la puerta exterior, así que puedes salir caminando por la puerta lateral; si sigue cerrada, usa la piedra de hogar.
+05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間｜Al completarla, Aurius se traslada a la sala del jefe final
+05-副本.md:1531｜說明｜接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜La misión se sigue aceptando en la pequeña capilla junto a la entrada de la zona de los no-muertos. Al morir el barón se abre la puerta exterior, así que puedes salir caminando por la puerta lateral; si sigue cerrada, usa la piedra de hogar.
