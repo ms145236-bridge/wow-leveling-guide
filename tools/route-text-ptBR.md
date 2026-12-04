@@ -14653,3 +14653,6 @@
 04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮；外圈被清空就往 54,31 一帶的洞裡找。｜Siga a estrada principal para oeste e contorne até o Bastilha Cortifúria em 55.73,33.05 para dez peles; se o anel externo estiver limpo, procure na caverna perto de 54,31.
 04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮｜Siga a estrada principal para oeste e contorne até o Bastilha Cortifúria em 55.73,33.05 para dez peles
 04-45到60級.md:209｜說明｜外圈被清空就往 54,31 一帶的洞裡找。｜Se o anel externo estiver limpo, procure na caverna perto de 54,31.
+05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間；接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜Ao concluir, Aurius vai para a sala do chefe final; a missão ainda é aceita na pequena capela ao lado da entrada da área dos mortos-vivos. Quando o barão morre, o portão externo se abre, então dá para sair a pé pelo portão lateral; se continuar fechado, use a pedra de regresso.
+05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間｜Ao concluir, Aurius vai para a sala do chefe final
+05-副本.md:1531｜說明｜接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜A missão ainda é aceita na pequena capela ao lado da entrada da área dos mortos-vivos. Quando o barão morre, o portão externo se abre, então dá para sair a pé pelo portão lateral; se continuar fechado, use a pedra de regresso.

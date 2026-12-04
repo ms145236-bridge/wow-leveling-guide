@@ -14274,3 +14274,6 @@
 04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮；外圈被清空就往 54,31 一帶的洞裡找。｜Follow the main road west and circle to Rage Scar Hold at 55.73,33.05 for ten hides; if the outer ring is cleared, search the cave around 54,31.
 04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮｜Follow the main road west and circle to Rage Scar Hold at 55.73,33.05 for ten hides
 04-45到60級.md:209｜說明｜外圈被清空就往 54,31 一帶的洞裡找。｜If the outer ring is cleared, search the cave around 54,31.
+05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間；接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜When the quest is complete, Aurius moves to the final boss's room; you still pick it up at the small chapel beside the Undead side entrance. After the Baron dies the outer gate opens, so you can walk back out the side gate; if it stays shut, use your Hearthstone.
+05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間｜When the quest is complete, Aurius moves to the final boss's room
+05-副本.md:1531｜說明｜接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜You still pick it up at the small chapel beside the Undead side entrance. After the Baron dies the outer gate opens, so you can walk back out the side gate; if it stays shut, use your Hearthstone.

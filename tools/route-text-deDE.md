@@ -14430,3 +14430,6 @@
 04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮；外圈被清空就往 54,31 一帶的洞裡找。｜Folge der Hauptstraße nach Westen und geh zur Wutschrammfeste bei 55.73,33.05 für zehn Felle; ist der äußere Ring leer, such in der Höhle um 54,31.
 04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮｜Folge der Hauptstraße nach Westen und geh zur Wutschrammfeste bei 55.73,33.05 für zehn Felle
 04-45到60級.md:209｜說明｜外圈被清空就往 54,31 一帶的洞裡找。｜Ist der äußere Ring leer, such in der Höhle um 54,31.
+05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間；接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜Nach Abschluss wechselt Aurius in den Raum des letzten Bosses; angenommen wird die Quest weiterhin in der kleinen Kapelle neben dem Eingang zum Untoten-Bereich. Nach dem Tod des Barons öffnet sich das äußere Tor, du kannst also durch das Seitentor hinausgehen; bleibt es zu, nimm den Ruhestein.
+05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間｜Nach Abschluss wechselt Aurius in den Raum des letzten Bosses
+05-副本.md:1531｜說明｜接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜Angenommen wird die Quest weiterhin in der kleinen Kapelle neben dem Eingang zum Untoten-Bereich. Nach dem Tod des Barons öffnet sich das äußere Tor, du kannst also durch das Seitentor hinausgehen; bleibt es zu, nimm den Ruhestein.

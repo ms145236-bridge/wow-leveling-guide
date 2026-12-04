@@ -1617,3 +1617,4 @@
 05-副本.md:583｜說明｜接任務會拿到達拉然下水道鑰匙；到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜Al aceptarla recibes la llave de las cloacas de Dalaran; En la entrada de las cloacas, quien lleve la llave tira de la palanca junto a la reja para abrirla.
 05-副本.md:583｜說明｜到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜En la entrada de las cloacas, quien lleve la llave tira de la palanca junto a la reja para abrirla.
 04-45到60級.md:350｜說明｜踩上暴掠龍蛋堆才會引出拉克維的配偶。｜Pisa el montón de huevos de ravasaurio para atraer a Amigo de Lar'korwi.
+05-副本.md:487｜說明｜男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜Al morir el barón se abre la puerta exterior, así que puedes salir a pie por la puerta lateral; si sigue cerrada, usa la piedra de hogar.

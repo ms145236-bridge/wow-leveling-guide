@@ -14818,3 +14818,6 @@
 04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮；外圈被清空就往 54,31 一帶的洞裡找。｜Sigue el camino principal hacia el oeste y rodea hasta el Dominios de los Cicatriz de Rabia en 55.73,33.05 a por diez pieles; si el anillo exterior está despejado, busca en la cueva alrededor de 54,31.
 04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮｜Sigue el camino principal hacia el oeste y rodea hasta el Dominios de los Cicatriz de Rabia en 55.73,33.05 a por diez pieles
 04-45到60級.md:209｜說明｜外圈被清空就往 54,31 一帶的洞裡找。｜Si el anillo exterior está despejado, busca en la cueva alrededor de 54,31.
+05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間；接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜Al completarla, Aurius se traslada a la sala del jefe final; la misión se sigue aceptando en la pequeña capilla junto a la entrada de la zona de los no-muertos. Al morir el barón se abre la puerta exterior, así que puedes salir a pie por la puerta lateral; si sigue cerrada, usa la piedra de hogar.
+05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間｜Al completarla, Aurius se traslada a la sala del jefe final
+05-副本.md:1531｜說明｜接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜La misión se sigue aceptando en la pequeña capilla junto a la entrada de la zona de los no-muertos. Al morir el barón se abre la puerta exterior, así que puedes salir a pie por la puerta lateral; si sigue cerrada, usa la piedra de hogar.

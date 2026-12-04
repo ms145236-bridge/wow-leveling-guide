@@ -5415,7 +5415,7 @@ MG.Route = {
         {wing="scarlet", t="do", q=5251, ph="in", opt=true, spot="先擊敗加爾福特。請隊友確認，需要「愛與家庭」的人都已拿到雙月畫後面的畫，再燒檔案。沒人需要取畫就可直接燒。", tag="可跳過 有隊伍再做", hint="在斯坦索姆城中找到血色十字軍的檔案管理員加爾福特，殺掉他，然後燒毀血色十字軍檔案。", when={onQuestAny={5251}}},
         {manualAccept=true, outsideObjective=true, t="accept", q=5262, ph="in", pickLv=55, opt=true, desc="交過檔案管理員後，右鍵自己從巴納札爾拾取的頭顱接任。", tag="可跳過 有隊伍再做", npc="物品 巴納札爾的頭顱", when={bag={item=13250, count=1}, instanceID=329, turnedQuest=5251, canStart=5262}},
         {wing="undead", t="do", q=5213, ph="in", opt=true, spot="亡靈區三座通靈塔逐座搜，找到資料小箱後自己拾取。", tag="可跳過 有隊伍再做", hint="亡靈區三座通靈塔逐座搜，找到資料小箱後自己拾取。", when={onQuestAny={5213}}},
-        {wing="undead", t="do", q=5263, ph="in", opt=true, spot="亡靈區經屠宰場，擊敗瑞文戴爾男爵後自己拾取頭顱。", tag="可跳過 有隊伍再做", hint="亡靈區經屠宰場，擊敗瑞文戴爾男爵後自己拾取頭顱。", when={onQuestAny={5263}}},
+        {wing="undead", t="do", q=5263, ph="in", opt=true, desc="男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。", spot="亡靈區經屠宰場，擊敗瑞文戴爾男爵後自己拾取頭顱。", tag="可跳過 有隊伍再做", hint="亡靈區經屠宰場，擊敗瑞文戴爾男爵後自己拾取頭顱。", when={onQuestAny={5263}}},
         {wing="either", t="do", q=5282, ph="in", opt=true, spot="沿斯坦索姆街道找幽靈居民，先用伊根的爆破槍，再對現身的靈魂用一次，共釋放十五個。", tag="可跳過 有隊伍再做", hint="沿斯坦索姆街道找幽靈居民，先用伊根的爆破槍，再對現身的靈魂用一次，共釋放十五個。", when={onQuestAny={5282}}, native=true},
         {exitPriority=true, t="turnin", q=5848, ph="post", desc="提里奧·弗丁在東瘟疫之地西邊河岸旁的小屋。", npc="提里奧·弗丁", tgt="提里奧·弗丁", map=1423, x=5.16, y=35.57, when={onQuestAny={5848}, readyQuest=5848, bag={item=14679, count=1}}},
         {t="travel", ph="post", text="回聖光之願禮拜堂。若帶著「愛與家庭」的畫，先交給東瘟疫之地西側河岸的提里奧，再回禮拜堂。"},

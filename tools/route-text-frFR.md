@@ -14543,3 +14543,6 @@
 04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮；外圈被清空就往 54,31 一帶的洞裡找。｜Suivez la route principale vers l'ouest et contournez jusqu'au Repaire des Griffes féroces en 55.73,33.05 pour dix peaux; si l'anneau extérieur est vidé, cherchez dans la grotte vers 54,31.
 04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮｜Suivez la route principale vers l'ouest et contournez jusqu'au Repaire des Griffes féroces en 55.73,33.05 pour dix peaux
 04-45到60級.md:209｜說明｜外圈被清空就往 54,31 一帶的洞裡找。｜Si l'anneau extérieur est vidé, cherchez dans la grotte vers 54,31.
+05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間；接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜Une fois la quête terminée, Aurius se déplace dans la salle du boss final ; la quête s'accepte toujours à la petite chapelle près de l'entrée de la zone des morts-vivants. À la mort du baron, la porte extérieure s'ouvre : vous pouvez ressortir à pied par la porte latérale ; si elle reste fermée, utilisez votre pierre de foyer.
+05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間｜Une fois la quête terminée, Aurius se déplace dans la salle du boss final
+05-副本.md:1531｜說明｜接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜La quête s'accepte toujours à la petite chapelle près de l'entrée de la zone des morts-vivants. À la mort du baron, la porte extérieure s'ouvre : vous pouvez ressortir à pied par la porte latérale ; si elle reste fermée, utilisez votre pierre de foyer.

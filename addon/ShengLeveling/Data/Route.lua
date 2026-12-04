@@ -5125,7 +5125,7 @@ MG.Route = {
         {t="turnin", q=5122, ph="in", spot="亡靈區入口旁的燃燒小教堂", npc="奧里克斯", tgt="奧里克斯"},
         {t="accept", q=5125, ph="in", pickLv=55, recLv=58, share=1, preText="信仰獎章", desc="先給獎章並接任務，再去打瑞文戴爾男爵。", npc="奧里克斯", tgt="奧里克斯"},
         {t="do", q=5125, ph="in", desc="清通靈塔後過屠宰場，擊敗瑞文戴爾後，在同一房間找奧里克斯交談。", hint="擊殺瑞文戴爾男爵後，和奧里克斯交談。"},
-        {t="turnin", q=5125, ph="in", desc="完成時奧里克斯會移到尾王房間；接取仍在亡靈區入口旁的小教堂。", spot="瑞文戴爾房，奧里克斯會移到房內", npc="奧里克斯", tgt="奧里克斯"},
+        {t="turnin", q=5125, ph="in", desc="完成時奧里克斯會移到尾王房間；接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。", spot="瑞文戴爾房，奧里克斯會移到房內", npc="奧里克斯", tgt="奧里克斯"},
         {t="turnin", q=5212, ph="post", npc="貝蒂娜·比格辛克", tgt="貝蒂娜·比格辛克", map=1423, x=71.66, y=49.94, when={onQuestAny={5212}, readyQuest=5212, bag={item=13174, count=20}}},
         {t="turnin", q=5213, ph="post", npc="貝蒂娜·比格辛克", tgt="貝蒂娜·比格辛克", map=1423, x=71.66, y=49.94},
         {t="turnin", q=5243, ph="post", npc="萊尼德·巴薩羅梅", tgt="萊尼德·巴薩羅梅", map=1423, x=71.89, y=48.29, when={onQuestAny={5243}, readyQuest=5243, bag={item=13180, count=5}}},
