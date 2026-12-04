@@ -919,7 +919,7 @@ MG.RouteL.frFR = function() return {
     [3463] = {n="Allumer le feu !", d="Mettre le feu aux Tours de garde nord, sud, est, et ouest en utilisant la Torche de vindicte à l'intérieur de chaque tour.", objs={"Brasero de sentinelle"}},
     [3481] = {n="Bibelots...", d="Ouvrir le coffre."},
     [3519] = {n="Un ami dans le besoin", d="Parler à Dirania Silvershine, à Sombrevallon."},
-    [3520] = {n="Esprits de Hurleurs", d="Capturer l'Esprit de 3 Hurleurs en Feralas, puis retourner voir Yeh'kinya à Port Gentepression.", tgo={{"Esprit d'Hurleur"}}},
+    [3520] = {n="Esprits de Hurleurs", d="Capturer l'Esprit de 3 Hurleurs en Feralas, puis retourner voir Yeh'kinya à Port Gentepression.", tgo={{"Hurleur des vallées", "Hurleur des vallées insoumis"}}},
     [3521] = {n="Antidote d'Iverron", d="Trouver 7 Champignons jacinthe, 4 Lys pétales de lune et 1 Ichor d'araignée Tissebois pour Dirania Silveshine dans Sombrevallon.", tgo={{"Grell", "Grellide"}, {}, {"Araignée Tissebois"}}, objs={"Lys pétale de lune"}},
     [3522] = {n="Antidote d'Iverron", d="Apporter l'Antidote d'Iverron à Iverron avant que la limite de temps ne soit atteinte. Iverron se trouve près de la grotte, au nord."},
     [3523] = {n="Le Fléau des Souilles", d="Pour aider Belnistrasz, lui parler de nouveau et lui rendre la Pierre de voeu qu'il vous avait donnée."},

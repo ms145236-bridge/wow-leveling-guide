@@ -807,7 +807,7 @@ MG.RouteL.esES = function() return {
     [3505] = {n="Traición", d="Mata a 6 reivindicadores elfos de sangre y 6 peritos elfos de sangre. Luego, busca la fuente del poder de Rimtori.", tgo={{"Reivindicador elfo de sangre"}, {"Perito elfo de sangre"}}},
     [3517] = {n="El robo de conocimientos", d="Encuentra la tablilla de Beth'Amara, la tablilla de Jin'yael, la tablilla de Markri y la tablilla de Sael'hai para Jediga, en Valormok.", objs={"Tablilla de Beth'Amara", "Tablilla de Jin'yael", "Tablilla de Markri", "Tablilla de Sael'hai"}},
     [3518] = {n="Un envío para Magatha Tótem Siniestro", d="Llévale la tablilla de Beth'Amara a Magatha Tótem Siniestro en Cima del Trueno."},
-    [3520] = {n="Los espíritus de los estriadores", d="Captura el espíritu de 3 estridadores en Feralas y después ve a ver a Yeh'kinya al Puerto Bonvapor.", tgo={{"Espíritu estridador"}}},
+    [3520] = {n="Los espíritus de los estriadores", d="Captura el espíritu de 3 estridadores en Feralas y después ve a ver a Yeh'kinya al Puerto Bonvapor.", tgo={{"Estridador del valle", "Pícaro estridador del valle"}}},
     [3523] = {n="La plaga de la Zahúrda", d="Si decides ayudar a Belnistrasz, habla con él otra vez y devuélvele la piedra de juramento."},
     [3525] = {n="Extinguir el ídolo", d="Acompaña a Belnistrasz al ídolo jabaespín en Zahúrda Rajacieno.\nProtégelo mientras realiza el ritual para inutilizar el ídolo."},
     [3527] = {n="La profecía de Mosh'aru", d="Llévale la primera y segunda tablillas de Mosh'aru a Yeh'kinya, que está en Tanaris.", tgo={{"Theka el Mártir", "Theka el Mártir Cambiaforma"}, {"Hidromántica Velratha"}}},

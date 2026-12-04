@@ -919,7 +919,7 @@ MG.RouteL.deDE = function() return {
     [3463] = {n="Setzt sie in Brand!", d="Steckt die Wachpostentürme im Norden, Süden, Osten und Westen in Brand, indem Ihr die Fackel der Vergeltung innerhalb der einzelnen Gebäude benutzt.", objs={"Wachposten-Kohlenpfanne"}},
     [3481] = {n="Plunder...", d="Öffnet die Truhe."},
     [3519] = {n="Ein Freund in Not", d="Sprecht mit Dirania Silvershine in Shadowglen."},
-    [3520] = {n="Kreischergeister", d="Fangt die Geister von 3 Kreischern in Feralas ein und kehrt dann zu Yeh'kinya in Steamwheedle zurück.", tgo={{"Kreischergeist"}}},
+    [3520] = {n="Kreischergeister", d="Fangt die Geister von 3 Kreischern in Feralas ein und kehrt dann zu Yeh'kinya in Steamwheedle zurück.", tgo={{"Talkreischer", "Wilder Talkreischer"}}},
     [3521] = {n="Iverrons Gegengift", d="Sammelt 7 Hyazinth-Pilze, 4 Mondblütenlilien und 1 Waldwebersekret für Dirania Silvershine in Shadowglen.", tgo={{"Grell", "Grellkin"}, {}, {"Waldweberspinne"}}, objs={"Mondblütenlilie"}},
     [3522] = {n="Iverrons Gegengift", d="Bringt Iverrons Gegengift zu Iverron, bevor die Zeit um ist. Ihr findet Iverron bei der Höhle im Norden."},
     [3523] = {n="Geißel der Niederungen", d="Wenn Ihr Belnistrasz helfen wollt, sprecht noch einmal mit ihm und übergebt ihm den Schwurstein, den er Euch gab."},

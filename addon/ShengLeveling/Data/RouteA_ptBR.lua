@@ -919,7 +919,7 @@ MG.RouteL.ptBR = function() return {
     [3463] = {n="Taca fogo neles!", d="Incendeie as Torres de Sentinela Norte, Sul, Leste e Oeste usando a Tocha da Retribuição dentro de cada prédio.", objs={"Braseiro Sentinela"}},
     [3481] = {n="Berloques...", d="Abra o baú."},
     [3519] = {n="Um amigo em apuros", d="Fale com Dirânia Pratafulge em Umbravale."},
-    [3520] = {n="Espíritos guinchadores", d="Capture os espíritos de 3 guinchadores em Feralas, e depois fale novamente com Yeh'kinya no Porto de Bondebico.", tgo={{"Espírito Guinchador"}}},
+    [3520] = {n="Espíritos guinchadores", d="Capture os espíritos de 3 guinchadores em Feralas, e depois fale novamente com Yeh'kinya no Porto de Bondebico.", tgo={{"Guinchador do Vale", "Guinchador Errante do Vale"}}},
     [3521] = {n="O antídoto de Iverron", d="Colete 7 Cogumelos Jacinto, 4 Lírios Lunapétala e 1 Linfa de Lenhateia para Dirânia Pratafulge em Umbravale.", tgo={{"Capeta", "Tinhoso"}, {}, {"Aranha Lenhateia"}}, objs={"Lírio Lunapétala"}},
     [3522] = {n="O antídoto de Iverron", d="Leve o Antídoto de Iverron para Iverron antes que o tempo se esgote. Iverron está na caverna ao norte."},
     [3523] = {n="O Flagelo do Urzal", d="Se você concordar em ajudar Belnistrasz, fale novamente com ele e devolva a pedra de juramento que ele lhe deu."},

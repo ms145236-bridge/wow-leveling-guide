@@ -919,7 +919,7 @@ MG.RouteL.esMX = function() return {
     [3463] = {n="¡Préndeles fuego!", d="Entra en las 4 torres del centinela e incéndialas con la antorcha de reprensión.|n", objs={"Blandón de avizor"}},
     [3481] = {n="Abalorios...", d="Abre el cofre."},
     [3519] = {n="Un amigo en apuros", d="Habla con Dirania Brillargente en Cañada Umbría."},
-    [3520] = {n="Los espíritus de los estridadores", d="Captura el espíritu de 3 estridadores en Feralas y después ve a ver a Yeh'kinya al Puerto Bonvapor.", tgo={{"Espíritu estridador"}}},
+    [3520] = {n="Los espíritus de los estridadores", d="Captura el espíritu de 3 estridadores en Feralas y después ve a ver a Yeh'kinya al Puerto Bonvapor.", tgo={{"Estridador del valle", "Estridador del valle huido"}}},
     [3521] = {n="El antídoto de Iverron", d="Recoge 7 champiñones jacintos, 4 lirios alunados y 1 icor tejemadera para Dirania Brillargente en Cañada Umbría.", tgo={{"Grell", "Grellín"}, {}, {"Araña Tejemadera"}}, objs={"Lirio alunado"}},
     [3522] = {n="El antídoto de Iverron", d="Llévale el antídoto de Iverron a Iverron antes de que se acabe el tiempo. Lo encontrarás junto a la cueva situada al norte."},
     [3523] = {n="La plaga de la Zahúrda", d="Si decides ayudar a Belnistrasz, habla con él otra vez y devuélvele la piedra de juramento."},
