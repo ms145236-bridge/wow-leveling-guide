@@ -444,4 +444,6 @@ MG.Locales.esMX = {
   ["價格用 Auctionator 掃描"] = "Precios del escaneo de Auctionator",
   ["價格用內建參考價"] = "Precios de referencia integrados",
   ["附近有敵方據點，小心被打"] = "Ciudad enemiga cerca, cuidado con los jugadores",
+  ["%d–%d 級"] = "Nv. %d–%d",
+  ["%s：掉率 %s%%，每小時約 %s"] = "%s: %s%% de botín, unos %s por hora",
 }

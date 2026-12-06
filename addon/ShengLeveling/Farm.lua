@@ -42,36 +42,55 @@ function F.Price(id, ref, vendor)
 end
 
 local function names(loc) return MG.farmNames[loc] or MG.farmNames.enUS end
+function F.ItemName(id) return (MG.farmItems[MG.uiLoc] or MG.farmItems.enUS)[id] or (itemInfo and itemInfo(id)) or ("#" .. id) end
 
 -- 一個點的數字：每隻經驗取點內怪物等級的中間值
 function F.Calc(s, lv)
   local lo, hi = 99, 0
   for _, m in ipairs(s.mobs) do lo, hi = math.min(lo, m.lv[1]), math.max(hi, m.lv[2]) end
   local stable, all, ah = s.coin, s.coin, false
+  local worth = {} -- 每隻的期望價值，由高到低：列出值錢的掉落
   for _, d in ipairs(s.drops) do
     local price, from = F.Price(d[1], d[4], d[5])
     local v = d[2] / 100 * (d[3] or 1) * price
     all = all + v
     if d[2] >= RARE then stable = stable + v end
     if from == "ah" then ah = true end
+    if v > 0 then worth[#worth + 1] = { id = d[1], rate = d[2], v = v } end
   end
+  table.sort(worth, function(a, b) return a.v > b.v end)
   local ui, game = names(MG.uiLoc), names(MG.gameLoc)
   local first = s.mobs[1].id
   return {
     s = s, lo = lo, hi = hi,
     xph = s.kph * F.KillXP((lo + hi) / 2, lv),
-    gph = s.kph * stable, gphAll = s.kph * all, ah = ah,
+    gph = s.kph * stable, gphAll = s.kph * all, ah = ah, worth = worth,
     -- 給 UI.GoGrind：箭頭指到最密集的點、巨集目標換成這種怪
     g = { mob = ui[first], mobG = game[first], lv = { s.lv[1], s.lv[2] }, map = s.map, x = s.x, y = s.y },
   }
 end
 
--- 目前等級能打的點：等級範圍包含自己、不會灰；排序 mix＝金幣和經驗各自除以清單最大值再相加
-function F.Spots(lv)
+-- 等級區間：每 3 級一段（1–3 … 58–60）；沒選過就是目前等級那段
+function F.Band()
+  local lo = F.band or math.min(58, math.floor(((UnitLevel("player") or 1) - 1) / 3) * 3 + 1)
+  return lo, lo + 2
+end
+function F.ShiftBand(step)
+  if step == 0 then F.band = nil; return end
+  local lo = F.Band()
+  F.band = math.max(1, math.min(58, lo + step * 3))
+end
+
+-- 選的區間能打的點：等級範圍和區間重疊；經驗用自己的等級算（不在區間內就用區間中間那級）
+-- 排序 mix＝金幣和經驗各自除以清單最大值再相加
+function F.Spots()
+  local lo, hi = F.Band()
+  local lv = UnitLevel("player") or 1
+  if lv < lo or lv > hi then lv = lo + 1 end
   local list, maxG, maxX = {}, 1, 1
   local faction = UnitFactionGroup("player")
   for _, s in ipairs(MG.farm or {}) do
-    if lv >= s.lv[1] and lv <= s.lv[2] and s.map and (not s.only or s.only == faction) then
+    if s.lv[1] <= hi and s.lv[2] >= lo and s.map and (not s.only or s.only == faction) then
       local c = F.Calc(s, lv)
       c.danger = s.danger == faction
       list[#list + 1] = c
@@ -85,6 +104,16 @@ function F.Spots(lv)
   end
   table.sort(list, function(a, b) return score(a) > score(b) end)
   return list
+end
+-- 金額字串（金、銀、銅圖示）：永恆版沒有 GetCoinTextureString，自己組
+local COIN = { "|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t", "|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t", "|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t" }
+function F.Coin(copper)
+  copper = math.floor(copper)
+  local parts = {}
+  for i, v in ipairs({ math.floor(copper / 10000), math.floor(copper / 100) % 100, copper % 100 }) do
+    if v > 0 or (i == 3 and #parts == 0) then parts[#parts + 1] = v .. COIN[i] end
+  end
+  return table.concat(parts, " ")
 end
 function F.Sort() return MG.db.farmSort or "mix" end
 function F.NextSort()

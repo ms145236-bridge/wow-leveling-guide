@@ -444,4 +444,6 @@ MG.Locales.frFR = {
   ["價格用 Auctionator 掃描"] = "Prix du scan Auctionator",
   ["價格用內建參考價"] = "Prix de référence intégrés",
   ["附近有敵方據點，小心被打"] = "Ville ennemie proche, attention aux joueurs",
+  ["%d–%d 級"] = "Niv. %d–%d",
+  ["%s：掉率 %s%%，每小時約 %s"] = "%s : %s%% de butin, environ %s par heure",
 }

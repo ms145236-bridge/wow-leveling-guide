@@ -444,4 +444,6 @@ MG.Locales.enUS = {
   ["價格用 Auctionator 掃描"] = "Prices from Auctionator scan",
   ["價格用內建參考價"] = "Prices from built-in reference",
   ["附近有敵方據點，小心被打"] = "Enemy town nearby, watch for players",
+  ["%d–%d 級"] = "Lv %d–%d",
+  ["%s：掉率 %s%%，每小時約 %s"] = "%s: %s%% drop, about %s per hour",
 }

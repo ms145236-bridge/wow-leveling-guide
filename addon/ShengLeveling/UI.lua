@@ -803,7 +803,7 @@ local function buildItems()
       end
     end
   elseif tab == "farm" then
-    local list = MG.F.Spots(UnitLevel("player") or 1)
+    local list = MG.F.Spots()
     items[#items + 1] = { kind = "fsort" }
     for _, c in ipairs(list) do items[#items + 1] = { kind = "farm", c = c } end
     if #list == 0 then items[#items + 1] = { kind = "dtext", text = L["這個等級還沒有刷怪點"] } end
@@ -1128,7 +1128,10 @@ local function fillRow(row, it)
     row.name:SetText(it.label); paint(row.name, it.warn and RED or TEXT)
     row.prog:SetText(string.format("%.1f, %.1f", it.p.x, it.p.y))
   elseif it.kind == "fsort" then
-    row.name:SetText(L[({ mix = "排序：經驗加金幣", gold = "排序：金幣", xp = "排序：經驗" })[MG.F.Sort()]]); paint(row.name, DIM)
+    -- 左邊：◀ 區間 ▶（點左半往低、右半往高，右鍵回到目前等級）；右邊：排序（點一下換）
+    local lo, hi = MG.F.Band()
+    row.name:SetText("◀  " .. L["%d–%d 級"]:format(lo, hi) .. "  ▶"); paint(row.name, MG.F.band and GOLD or TEXT)
+    row.prog:SetText(L[({ mix = "排序：經驗加金幣", gold = "排序：金幣", xp = "排序：經驗" })[MG.F.Sort()]])
   elseif it.kind == "farm" then
     local c = it.c
     local active = MG.grindActive and MG.grindActive.farm == c.s
@@ -1137,7 +1140,9 @@ local function fillRow(row, it)
     row.name:SetText(table.concat(MG.F.MobNames(c.s), L["、"]) .. " " .. c.lo .. "-" .. c.hi); paint(row.name, active and GOLD or TEXT)
     local xp = c.xph >= 1000 and string.format("%.1fk", c.xph / 1000) or tostring(math.floor(c.xph))
     row.prog:SetText(L["%s金 %s經驗"]:format(string.format("%.1f", c.gph / 10000), xp))
-    row.sub:SetText((C.MapName(c.s.map) or "") .. (c.danger and ("  " .. L["敵方據點附近"]) or ""))
+    local top = {}
+    for k = 1, math.min(2, #c.worth) do top[k] = MG.F.ItemName(c.worth[k].id) end
+    row.sub:SetText((C.MapName(c.s.map) or "") .. (#top > 0 and ("  " .. table.concat(top, L["、"])) or "") .. (c.danger and ("  " .. L["敵方據點附近"]) or ""))
     paint(row.sub, c.danger and RED or DIM); row.sub:Show()
     row:SetHeight(43)
   elseif it.kind == "grind" then
@@ -1406,7 +1411,12 @@ local function onRowClick(row, button)
   elseif it.kind == "grind" then
     UI.GoGrind(it.g)
   elseif it.kind == "fsort" then
-    MG.F.NextSort()
+    -- 點在右邊的排序字上：換排序；點在區間字左半／右半：往低／往高；右鍵：回到目前等級
+    local x = GetCursorPosition() / row:GetEffectiveScale() - row:GetLeft()
+    if button == "RightButton" then MG.F.ShiftBand(0)
+    elseif x >= row.prog:GetLeft() - row:GetLeft() - 6 then MG.F.NextSort()
+    else MG.F.ShiftBand(x < row.name:GetLeft() - row:GetLeft() + row.name:GetStringWidth() / 2 and -1 or 1) end
+    scroll = 0
   elseif it.kind == "farm" then
     it.c.g.farm = it.c.s
     UI.GoGrind(it.c.g)
@@ -1817,8 +1827,12 @@ function UI.Create()
         local c = it.c
         tipOpen(self, table.concat(MG.F.MobNames(c.s), L["、"]))
         tipLine(L["每小時 %s 經驗"]:format(math.floor(c.xph)), TEXT)
-        tipLine(L["每小時 %s"]:format(GetCoinTextureString(math.floor(c.gph))), TEXT)
-        if c.gphAll > c.gph * 1.05 then tipLine(L["含稀有掉落 %s"]:format(GetCoinTextureString(math.floor(c.gphAll))), DIM) end
+        tipLine(L["每小時 %s"]:format(MG.F.Coin(c.gph)), TEXT)
+        if c.gphAll > c.gph * 1.05 then tipLine(L["含稀有掉落 %s"]:format(MG.F.Coin(c.gphAll)), DIM) end
+        for k = 1, math.min(4, #c.worth) do
+          local w = c.worth[k]
+          tipLine(L["%s：掉率 %s%%，每小時約 %s"]:format(MG.F.ItemName(w.id), w.rate, MG.F.Coin(w.v * c.s.kph)), TEXT)
+        end
         tipLine(c.ah and L["價格用 Auctionator 掃描"] or L["價格用內建參考價"], DIM)
         if c.danger then tipLine(L["附近有敵方據點，小心被打"], RED, true) end
         if MG.uiZh and c.s.note then tipLine(c.s.note, TEXT, true) end

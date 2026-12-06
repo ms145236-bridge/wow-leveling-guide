@@ -68,9 +68,18 @@ for (const loc of LOCALES) {
   }
 }
 
+// 物品名稱（列出值錢的掉落用）：QuestieDB 各語系 ＞ 英文
+const itemIds = new Set(spots.flatMap((s) => s.drops.map((d) => d[0])));
+const items = {};
+for (const loc of ["zhTW", ...LOCALES]) {
+  items[loc] = {};
+  for (const id of itemIds) items[loc][id] = (loc !== "enUS" && db.l10nName("Item", id, loc)) || db.field("Item", id, 1) || undefined;
+}
+
 let out = "-- 由 tools/farm.mjs 產生，不要手改；改 tools/farm-spots.md 後重跑\nlocal _, MG = ...\n";
 out += "MG.farm = {\n" + spots.map((s) => "  " + lua(s) + ",\n").join("") + "}\n";
 out += "MG.farmNames = {\n" + Object.entries(names).map(([loc, t]) => `  ${loc}=${lua(t)},\n`).join("") + "}\n";
+out += "MG.farmItems = {\n" + Object.entries(items).map(([loc, t]) => `  ${loc}=${lua(t)},\n`).join("") + "}\n";
 writeFileSync(join(ROOT, "addon", "ShengLeveling", "Data", "Farm.lua"), out);
 console.log(`刷怪點 ${spots.length} 個、怪物 ${mobIds.size} 種`);
 if (problems.length) { console.log("需要處理：\n- " + problems.join("\n- ")); process.exitCode = 1; }
