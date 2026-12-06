@@ -24,20 +24,21 @@ function F.KillXP(mob, lv)
   return base * (1 - (lv - mob) / zeroDiff(lv))
 end
 
--- 單價（銅）：灰色物品用商人收購價；其他先用 Auctionator 掃描價（扣 5% 手續費），沒有就用內建參考價，再沒有用收購價
+-- 單價（銅）：拍賣價 × 95%（有 Auctionator 掃描就用掃描價，沒有用內建台服參考價）和商人收購價，取高的
+-- 永恆版的全域 GetItemInfo 可能是 nil，優先用 C_Item.GetItemInfo；物品資料還沒載入時用內建的收購價
 local function auctionator(id)
   local api = Auctionator and Auctionator.API and Auctionator.API.v1
   if not (api and api.GetAuctionPriceByItemID) then return nil end
   local p = MG.try("Auctionator", api.GetAuctionPriceByItemID, "ShengLeveling", id)
   return type(p) == "number" and p > 0 and p or nil
 end
-function F.Price(id, ref)
-  local _, _, quality, _, _, _, _, _, _, _, sell = GetItemInfo(id)
-  if quality == 0 then return sell or 0, "vendor" end
-  local ah = auctionator(id)
-  if ah then return ah * 0.95, "ah" end
-  if ref and ref > 0 then return ref, "ref" end
-  return sell or 0, "vendor"
+local itemInfo = C_Item and C_Item.GetItemInfo or GetItemInfo
+function F.Price(id, ref, vendor)
+  local sell = itemInfo and select(11, itemInfo(id)) or vendor or 0
+  local scan = auctionator(id)
+  local ah = (scan or ref or 0) * 0.95
+  if sell >= ah then return sell, "vendor" end
+  return ah, scan and "ah" or "ref"
 end
 
 local function names(loc) return MG.farmNames[loc] or MG.farmNames.enUS end
@@ -48,8 +49,8 @@ function F.Calc(s, lv)
   for _, m in ipairs(s.mobs) do lo, hi = math.min(lo, m.lv[1]), math.max(hi, m.lv[2]) end
   local stable, all, ah = s.coin, s.coin, false
   for _, d in ipairs(s.drops) do
-    local price, from = F.Price(d[1], d[3])
-    local v = d[2] / 100 * price
+    local price, from = F.Price(d[1], d[4], d[5])
+    local v = d[2] / 100 * (d[3] or 1) * price
     all = all + v
     if d[2] >= RARE then stable = stable + v end
     if from == "ah" then ah = true end
@@ -70,7 +71,7 @@ function F.Spots(lv)
   local list, maxG, maxX = {}, 1, 1
   local faction = UnitFactionGroup("player")
   for _, s in ipairs(MG.farm or {}) do
-    if lv >= s.lv[1] and lv <= s.lv[2] and s.map then
+    if lv >= s.lv[1] and lv <= s.lv[2] and s.map and (not s.only or s.only == faction) then
       local c = F.Calc(s, lv)
       c.danger = s.danger == faction
       list[#list + 1] = c

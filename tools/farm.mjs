@@ -23,7 +23,7 @@ const lua = (v) => {
 
 const problems = [];
 const mobIds = new Set();
-const spots = rows.map(([lv, ids, map, kph, coin, drops, danger, note], i) => {
+const spots = rows.map(([lv, ids, map, kph, coin, drops, only, danger, note], i) => {
   const where = `farm-spots.md 第 ${i + 1} 列`;
   const [a, b] = lv.split("-").map(Number);
   const mobs = ids.split(/[,，]/).map((x) => +x.trim()).filter(Boolean).map((id) => {
@@ -36,14 +36,15 @@ const spots = rows.map(([lv, ids, map, kph, coin, drops, danger, note], i) => {
   const pts = mobs.flatMap((m) => m.spawns).filter((p) => !map || p.map === +map);
   const c = clusterCenter(pts);
   if (!c) problems.push(`${where}：算不出座標（沒有出生點${map ? "或地圖填錯" : ""}）`);
-  const side = { 部落: "Horde", 聯盟: "Alliance" }[danger];
-  if (danger && !side) problems.push(`${where}：危險欄只能寫 部落、聯盟 或留空`);
+  const SIDE = { 部落: "Horde", 聯盟: "Alliance" };
+  for (const [col, v] of [["陣營", only], ["危險", danger]]) if (v && !SIDE[v]) problems.push(`${where}：${col}欄只能寫 部落、聯盟 或留空`);
   return {
     lv: [a, b], map: c?.map, x: c?.x, y: c?.y,
     mobs: mobs.map((m) => ({ id: m.id, lv: m.lv })),
     kph: +kph, coin: +coin || 0,
-    drops: drops ? drops.split(/[;；]/).map((d) => d.trim()).filter(Boolean).map((d) => { const [id, rate, ref] = d.split(":").map(Number); return [id, rate, ref || 0]; }) : [],
-    danger: side, note,
+    // 掉落：{ 物品ID, 掉率%, 平均件數, 拍賣參考價, 商人收購價 }
+    drops: drops ? drops.split(/[;；]/).map((d) => d.trim()).filter(Boolean).map((d) => d.split(":").map(Number)) : [],
+    only: SIDE[only], danger: SIDE[danger], note,
   };
 });
 
