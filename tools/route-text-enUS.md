@@ -14277,3 +14277,4 @@
 05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間；接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜When the quest is complete, Aurius moves to the final boss's room; you still pick it up at the small chapel beside the Undead side entrance. After the Baron dies the outer gate opens, so you can walk back out the side gate; if it stays shut, use your Hearthstone.
 05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間｜When the quest is complete, Aurius moves to the final boss's room
 05-副本.md:1531｜說明｜接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜You still pick it up at the small chapel beside the Undead side entrance. After the Baron dies the outer gate opens, so you can walk back out the side gate; if it stays shut, use your Hearthstone.
+05-副本.md:1811｜說明｜血鬃長老的淨化已不會驅散玩家增益（12/04 熱修），開打前可以先上增益。｜Elder Shaman Bloodmane's Purge no longer removes player buffs (12/04 hotfix), so you can buff up before the pull.

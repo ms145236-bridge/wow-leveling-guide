@@ -1618,3 +1618,4 @@
 05-副本.md:583｜說明｜到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜Am Kanalisationseingang zieht die Person mit dem Schlüssel den Hebel neben dem Gitter, um es zu öffnen.
 04-45到60級.md:350｜說明｜踩上暴掠龍蛋堆才會引出拉克維的配偶。｜Stell dich auf den Ravasaurier-Eierhaufen, um das Lar'korwi-Weibchen hervorzulocken.
 05-副本.md:487｜說明｜男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜Nach dem Tod des Barons öffnet sich das äußere Tor, du kannst also durch das Seitentor hinausgehen; bleibt es zu, nimm den Ruhestein.
+05-副本.md:1184｜說明｜血鬃長老的淨化已不會驅散玩家增益（12/04 熱修），開打前可以先上增益。｜Die Reinigung von Schamanenältester Bloodmane entfernt keine Spielerstärkungen mehr (Hotfix 04.12.), ihr könnt also vor dem Pull buffen.

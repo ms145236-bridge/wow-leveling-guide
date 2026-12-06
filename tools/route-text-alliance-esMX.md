@@ -1618,3 +1618,4 @@
 05-副本.md:583｜說明｜到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜En la entrada de las alcantarillas, quien tenga la llave jala la palanca junto a la reja para abrirla.
 04-45到60級.md:350｜說明｜踩上暴掠龍蛋堆才會引出拉克維的配偶。｜Pisa el montón de huevos de ravasaurio para atraer a Compañera de Lar'korwi.
 05-副本.md:487｜說明｜男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜Al morir el barón se abre la puerta exterior, así que puedes salir caminando por la puerta lateral; si sigue cerrada, usa la piedra de hogar.
+05-副本.md:1184｜說明｜血鬃長老的淨化已不會驅散玩家增益（12/04 熱修），開打前可以先上增益。｜La Purga del Anciano chamán Sangremelena ya no quita los beneficios de los jugadores (corrección del 04/12), así que pueden ponerse beneficios antes del combate.
