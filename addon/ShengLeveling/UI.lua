@@ -1828,7 +1828,6 @@ function UI.Create()
           local w = c.worth[k]
           tipLine(L["%s：掉率 %s%%，每小時約 %s"]:format(MG.F.ItemName(w.id), w.rate, MG.F.Coin(w.v * c.s.kph)), TEXT)
         end
-        tipLine(c.ah and L["價格用 Auctionator 掃描"] or L["價格用內建參考價"], DIM)
         if c.danger then tipLine(L["附近有敵方據點，小心被打"], RED, true) end
         if MG.uiZh and c.s.note then tipLine(c.s.note, TEXT, true) end
         GameTooltip:Show()
