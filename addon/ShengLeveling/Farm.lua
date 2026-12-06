@@ -94,6 +94,6 @@ function F.NextSort()
 end
 function F.MobNames(s)
   local ui, out = names(MG.uiLoc), {}
-  for _, m in ipairs(s.mobs) do out[#out + 1] = ui[m.id] end
+  for _, m in ipairs(s.mobs) do if not tContains(out, ui[m.id]) then out[#out + 1] = ui[m.id] end end -- 兩種怪同名（例如兩種灼熱熔岩蜘蛛）只寫一次
   return out
 end
