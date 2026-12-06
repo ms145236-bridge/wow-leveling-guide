@@ -3928,7 +3928,7 @@ MG.Route = {
         {t="accept", q=7724, opt=true, tag="可跳過", npc="漢瑟爾·重拳", tgt="漢瑟爾·重拳", map=1427, x=38.58, y=27.81},
         {reserveOnVisit=true, t="accept", q=7727, npc="漢瑟爾·重拳", tgt="漢瑟爾·重拳", map=1427, x=38.58, y=27.81},
         {reserveOnVisit=true, t="accept", q=7722, npc="大鐵匠博恩奈特", tgt="大鐵匠博恩奈特", map=1427, x=38.8, y=28.51},
-        {t="hearth", bind="塞爾薩瑪", hm=1432},
+        {t="fly", to="塞爾薩瑪", when={onQuestAny={3181}}},
         {t="turnin", q=3181, opt=true, tag="可跳過", npc="巡山人貝波蒂", tgt="巡山人貝波蒂", map=1432, x=18.18, y=84.01},
         {t="accept", q=3182, npc="巡山人貝波蒂", tgt="巡山人貝波蒂", map=1432, x=18.18, y=84.01},
         {t="fly", to="鐵爐堡"},
