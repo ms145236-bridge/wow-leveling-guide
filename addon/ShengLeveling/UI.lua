@@ -1128,9 +1128,9 @@ local function fillRow(row, it)
     row.name:SetText(it.label); paint(row.name, it.warn and RED or TEXT)
     row.prog:SetText(string.format("%.1f, %.1f", it.p.x, it.p.y))
   elseif it.kind == "fsort" then
-    -- 左邊：◀ 區間 ▶（點左半往低、右半往高，右鍵回到目前等級）；右邊：排序（點一下換）
+    -- 左邊：< 區間 >（點左半往低、右半往高，右鍵回到目前等級）；右邊：排序（點一下換）
     local lo, hi = MG.F.Band()
-    row.name:SetText("◀  " .. L["%d–%d 級"]:format(lo, hi) .. "  ▶"); paint(row.name, MG.F.band and GOLD or TEXT)
+    row.name:SetText("<  " .. L["%d–%d 級"]:format(lo, hi) .. "  >") -- 遊戲字型沒有 ◀▶; paint(row.name, MG.F.band and GOLD or TEXT)
     row.prog:SetText(L[({ mix = "排序：經驗加金幣", gold = "排序：金幣", xp = "排序：經驗" })[MG.F.Sort()]])
   elseif it.kind == "farm" then
     local c = it.c
@@ -1817,15 +1817,10 @@ function UI.Create()
         local extra = {}
         for _, m in ipairs(E.MissingPre(it.st)) do extra[#extra + 1] = L["少了前置：%s（在 %s 接）→ 這裡的 %s 不能做"]:format(E.Title({ t = "accept", q = m.p }), m.pst.name, E.Title({ t = "accept", q = m.q })) end
         if #extra > 0 or truncated(self.name) or it.st.short then stationTip(self, it.st, extra) end
-      elseif it and (truncated(self.name) or truncated(self.prog) or (self.sub:IsShown() and truncated(self.sub))) then
-        -- 被截的列：名稱、右欄、副行都放進提示
-        tipOpen(self, self.name:GetText() or "")
-        if (self.prog:GetText() or "") ~= "" then tipLine(self.prog:GetText(), DIM, true) end
-        if self.sub:IsShown() and (self.sub:GetText() or "") ~= "" then tipLine(self.sub:GetText(), DIM, true) end
-        GameTooltip:Show()
       elseif it and it.kind == "farm" then
         local c = it.c
-        tipOpen(self, table.concat(MG.F.MobNames(c.s), L["、"]))
+        tipOpen(self, table.concat(MG.F.MobNames(c.s), L["、"]) .. " " .. c.lo .. "-" .. c.hi)
+        tipLine(C.MapName(c.s.map) or "", DIM)
         tipLine(L["每小時 %s 經驗"]:format(math.floor(c.xph)), TEXT)
         tipLine(L["每小時 %s"]:format(MG.F.Coin(c.gph)), TEXT)
         if c.gphAll > c.gph * 1.05 then tipLine(L["含稀有掉落 %s"]:format(MG.F.Coin(c.gphAll)), DIM) end
@@ -1836,6 +1831,12 @@ function UI.Create()
         tipLine(c.ah and L["價格用 Auctionator 掃描"] or L["價格用內建參考價"], DIM)
         if c.danger then tipLine(L["附近有敵方據點，小心被打"], RED, true) end
         if MG.uiZh and c.s.note then tipLine(c.s.note, TEXT, true) end
+        GameTooltip:Show()
+      elseif it and (truncated(self.name) or truncated(self.prog) or (self.sub:IsShown() and truncated(self.sub))) then
+        -- 被截的列：名稱、右欄、副行都放進提示
+        tipOpen(self, self.name:GetText() or "")
+        if (self.prog:GetText() or "") ~= "" then tipLine(self.prog:GetText(), DIM, true) end
+        if self.sub:IsShown() and (self.sub:GetText() or "") ~= "" then tipLine(self.sub:GetText(), DIM, true) end
         GameTooltip:Show()
       elseif it and it.kind == "grind" and it.g.note then
         tipOpen(self, it.g.mob); tipLine(it.g.note, TEXT, true); GameTooltip:Show() end
