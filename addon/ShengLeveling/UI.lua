@@ -1352,8 +1352,16 @@ function UI.GoGrind(g)
     done = function() return (UnitLevel("player") or 1) > g.lv[2] end })
 end
 -- 副本分頁設的點：換回步驟／路線分頁、收起這本副本、出副本、走到了都收回
+-- 有任務的點：目標巨集也換成這一步的 NPC／怪（step）；走到了不收，接到（接）、目標完成（做）、交掉（交）才收
 function UI.WaypointStep(s)
-  if s and s.x then UI.SetOverride({ map = s.map, x = s.x, y = s.y, name = MG.Clean(E.Title(s, true)), tab = "dg" }) end
+  if not (s and s.x) then return end
+  local q = s.q
+  local done = q and function()
+    if s.t == "accept" then return C.IsOnQuest(q) or E.Turned(q) end
+    if s.t == "do" then return C.IsReady(q) or E.Turned(q) end
+    return E.Turned(q)
+  end
+  UI.SetOverride({ map = s.map, x = s.x, y = s.y, name = MG.Clean(E.Title(s, true)), tab = "dg", step = q and s, keep = q and true, done = done })
 end
 function UI.WaypointEntrance(d)
   local ent = UI.Entrance(d)
