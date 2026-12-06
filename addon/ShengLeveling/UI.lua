@@ -1142,7 +1142,8 @@ local function fillRow(row, it)
     row.prog:SetText(MG.F.Max() and L["%s金"]:format(string.format("%.1f", c.gph / 10000)) or L["%s金 %s經驗"]:format(string.format("%.1f", c.gph / 10000), xp))
     local top = {}
     for k = 1, math.min(2, #c.worth) do top[k] = MG.F.ItemName(c.worth[k].id) end
-    row.sub:SetText((C.MapName(c.s.map) or "") .. (#top > 0 and ("  " .. table.concat(top, L["、"])) or "") .. (c.danger and ("  " .. L["敵方據點附近"]) or ""))
+    local style = c.s.style and ("  " .. L[c.s.style == "cast" and "施法怪" or "遠程怪"]) or ""
+    row.sub:SetText((C.MapName(c.s.map) or "") .. style .. (#top > 0 and ("  " .. table.concat(top, L["、"])) or "") .. (c.danger and ("  " .. L["敵方據點附近"]) or ""))
     paint(row.sub, c.danger and RED or DIM); row.sub:Show()
     row:SetHeight(43)
   elseif it.kind == "grind" then
@@ -1830,6 +1831,12 @@ function UI.Create()
         for k = 1, math.min(4, #c.worth) do
           local w = c.worth[k]
           tipLine(L["%s：掉率 %s%%，每小時約 %s"]:format(MG.F.ItemName(w.id), w.rate, MG.F.Coin(w.v * c.s.kph)), TEXT)
+        end
+        if c.s.style then tipLine(L[c.s.style == "cast" and "施法怪：會站在原地讀條，不好群拉 AOE" or "遠程怪：會站在遠處射擊，不好群拉 AOE"], GOLD, true) end
+        if c.s.trouble then
+          local words = {}
+          for k, w in ipairs(c.s.trouble) do words[k] = L[w] end
+          tipLine(L["會%s"]:format(table.concat(words, L["、"])), GOLD, true)
         end
         if c.danger then tipLine(L["附近有敵方據點，小心被打"], RED, true) end
         if MG.uiZh and c.s.note then tipLine(c.s.note, TEXT, true) end

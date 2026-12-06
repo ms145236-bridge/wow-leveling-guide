@@ -23,7 +23,9 @@ const lua = (v) => {
 
 const problems = [];
 const mobIds = new Set();
-const spots = rows.map(([lv, ids, map, kph, coin, junk, boe, drops, only, danger, note], i) => {
+const STYLE = { 近戰: undefined, 施法: "cast", 遠程: "ranged" };
+const TROUBLE = ["恐懼", "逃跑", "叫人", "隱身", "召喚", "緩速", "昏迷", "沉默", "治療"];
+const spots = rows.map(([lv, ids, map, kph, coin, junk, boe, drops, only, danger, style, trouble, note], i) => {
   const where = `farm-spots.md 第 ${i + 1} 列`;
   const [a, b] = lv.split("-").map(Number);
   const mobs = ids.split(/[,，]/).map((x) => +x.trim()).filter(Boolean).map((id) => {
@@ -38,6 +40,9 @@ const spots = rows.map(([lv, ids, map, kph, coin, junk, boe, drops, only, danger
   if (!c) problems.push(`${where}：算不出座標（沒有出生點${map ? "或地圖填錯" : ""}）`);
   const SIDE = { 部落: "Horde", 聯盟: "Alliance" };
   for (const [col, v] of [["陣營", only], ["危險", danger]]) if (v && !SIDE[v]) problems.push(`${where}：${col}欄只能寫 部落、聯盟 或留空`);
+  if (style && !(style in STYLE)) problems.push(`${where}：打法欄只能寫 近戰、施法、遠程 或留空`);
+  const troubles = trouble ? trouble.split(/[、,，]/).map((x) => x.trim()).filter(Boolean) : [];
+  for (const t of troubles) if (!TROUBLE.includes(t)) problems.push(`${where}：麻煩欄不認得「${t}」（只能用 ${TROUBLE.join("、")}）`);
   return {
     lv: [a, b], map: c?.map, x: c?.x, y: c?.y,
     mobs: mobs.map((m) => ({ id: m.id, lv: m.lv })),
@@ -45,6 +50,8 @@ const spots = rows.map(([lv, ids, map, kph, coin, junk, boe, drops, only, danger
     // 掉落：{ 物品ID, 掉率%, 平均件數, 拍賣參考價, 商人收購價 }
     drops: drops ? drops.split(/[;；]/).map((d) => d.trim()).filter(Boolean).map((d) => d.split(":").map(Number)) : [],
     only: SIDE[only], danger: SIDE[danger], note,
+    // 打法：施法／遠程怪不好群拉 AOE，UI 標出來；麻煩＝會讓群拉變難的技能
+    style: STYLE[style], trouble: troubles.length ? troubles : undefined,
   };
 });
 
