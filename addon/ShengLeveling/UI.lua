@@ -1824,6 +1824,9 @@ function UI.Create()
         if not MG.F.Max() then tipLine(L["每小時 %s 經驗"]:format(math.floor(c.xph)), TEXT) end
         tipLine(L["每小時 %s"]:format(MG.F.Coin(c.gph)), TEXT)
         if c.gphAll > c.gph * 1.05 then tipLine(L["含稀有掉落 %s"]:format(MG.F.Coin(c.gphAll)), DIM) end
+        if c.s.coin > 0 then tipLine(L["掉錢：每小時約 %s"]:format(MG.F.Coin(c.s.coin * c.s.kph)), TEXT) end
+        if c.s.junk then tipLine(L["灰色雜物賣店：每小時約 %s"]:format(MG.F.Coin(c.s.junk * c.s.kph)), TEXT) end
+        if c.s.boe then tipLine(L["裝綁綠藍裝：每小時約 %s（價格浮動大）"]:format(MG.F.Coin(c.s.boe * c.s.kph)), TEXT) end
         for k = 1, math.min(4, #c.worth) do
           local w = c.worth[k]
           tipLine(L["%s：掉率 %s%%，每小時約 %s"]:format(MG.F.ItemName(w.id), w.rate, MG.F.Coin(w.v * c.s.kph)), TEXT)

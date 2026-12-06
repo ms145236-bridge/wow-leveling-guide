@@ -23,7 +23,7 @@ const lua = (v) => {
 
 const problems = [];
 const mobIds = new Set();
-const spots = rows.map(([lv, ids, map, kph, coin, drops, only, danger, note], i) => {
+const spots = rows.map(([lv, ids, map, kph, coin, junk, boe, drops, only, danger, note], i) => {
   const where = `farm-spots.md 第 ${i + 1} 列`;
   const [a, b] = lv.split("-").map(Number);
   const mobs = ids.split(/[,，]/).map((x) => +x.trim()).filter(Boolean).map((id) => {
@@ -41,7 +41,7 @@ const spots = rows.map(([lv, ids, map, kph, coin, drops, only, danger, note], i)
   return {
     lv: [a, b], map: c?.map, x: c?.x, y: c?.y,
     mobs: mobs.map((m) => ({ id: m.id, lv: m.lv })),
-    kph: +kph, coin: +coin || 0,
+    kph: +kph, coin: +coin || 0, junk: +junk || undefined, boe: +boe || undefined,
     // 掉落：{ 物品ID, 掉率%, 平均件數, 拍賣參考價, 商人收購價 }
     drops: drops ? drops.split(/[;；]/).map((d) => d.trim()).filter(Boolean).map((d) => d.split(":").map(Number)) : [],
     only: SIDE[only], danger: SIDE[danger], note,

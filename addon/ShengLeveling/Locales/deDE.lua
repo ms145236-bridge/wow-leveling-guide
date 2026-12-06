@@ -445,4 +445,7 @@ MG.Locales.deDE = {
   ["%d–%d 級"] = "Stufe %d–%d",
   ["%s：掉率 %s%%，每小時約 %s"] = "%s: %s%% Drop, etwa %s pro Stunde",
   ["%s金"] = "%sg",
+  ["掉錢：每小時約 %s"] = "Geld: etwa %s pro Stunde",
+  ["灰色雜物賣店：每小時約 %s"] = "Graue Gegenstände beim Händler: etwa %s pro Stunde",
+  ["裝綁綠藍裝：每小時約 %s（價格浮動大）"] = "BoE grün/blau: etwa %s pro Stunde (Preise schwanken)",
 }

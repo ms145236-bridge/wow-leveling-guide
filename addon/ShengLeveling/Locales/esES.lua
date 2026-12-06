@@ -445,4 +445,7 @@ MG.Locales.esES = {
   ["%d–%d 級"] = "Nv. %d–%d",
   ["%s：掉率 %s%%，每小時約 %s"] = "%s: %s%% de botín, unos %s por hora",
   ["%s金"] = "%s o",
+  ["掉錢：每小時約 %s"] = "Dinero: unos %s por hora",
+  ["灰色雜物賣店：每小時約 %s"] = "Objetos grises al vendedor: unos %s por hora",
+  ["裝綁綠藍裝：每小時約 %s（價格浮動大）"] = "Verdes/azules LaE: unos %s por hora (precios variables)",
 }

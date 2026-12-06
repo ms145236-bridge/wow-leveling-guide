@@ -445,4 +445,7 @@ MG.Locales.ptBR = {
   ["%d–%d 級"] = "Nv. %d–%d",
   ["%s：掉率 %s%%，每小時約 %s"] = "%s: %s%% de saque, cerca de %s por hora",
   ["%s金"] = "%s o",
+  ["掉錢：每小時約 %s"] = "Dinheiro: cerca de %s por hora",
+  ["灰色雜物賣店：每小時約 %s"] = "Itens cinza no vendedor: cerca de %s por hora",
+  ["裝綁綠藍裝：每小時約 %s（價格浮動大）"] = "Verdes/azuis VaE: cerca de %s por hora (preços variam)",
 }
