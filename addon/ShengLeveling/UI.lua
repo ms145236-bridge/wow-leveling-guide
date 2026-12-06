@@ -1142,7 +1142,8 @@ local function fillRow(row, it)
     row.prog:SetText(MG.F.Max() and L["%s金"]:format(string.format("%.1f", c.gph / 10000)) or L["%s金 %s經驗"]:format(string.format("%.1f", c.gph / 10000), xp))
     local top = {}
     for k = 1, math.min(2, #c.worth) do top[k] = MG.F.ItemName(c.worth[k].id) end
-    row.sub:SetText((C.MapName(c.s.map) or "") .. (#top > 0 and ("  " .. table.concat(top, L["、"])) or "") .. (c.danger and ("  " .. L["敵方據點附近"]) or ""))
+    local style = c.s.style and ("  " .. L[c.s.style == "cast" and "施法怪" or "遠程怪"]) or ""
+    row.sub:SetText((C.MapName(c.s.map) or "") .. style .. (#top > 0 and ("  " .. table.concat(top, L["、"])) or "") .. (c.danger and ("  " .. L["敵方據點附近"]) or ""))
     paint(row.sub, c.danger and RED or DIM); row.sub:Show()
     row:SetHeight(43)
   elseif it.kind == "grind" then
@@ -1351,8 +1352,16 @@ function UI.GoGrind(g)
     done = function() return (UnitLevel("player") or 1) > g.lv[2] end })
 end
 -- 副本分頁設的點：換回步驟／路線分頁、收起這本副本、出副本、走到了都收回
+-- 有任務的點：目標巨集也換成這一步的 NPC／怪（step）；走到了不收，接到（接）、目標完成（做）、交掉（交）才收
 function UI.WaypointStep(s)
-  if s and s.x then UI.SetOverride({ map = s.map, x = s.x, y = s.y, name = MG.Clean(E.Title(s, true)), tab = "dg" }) end
+  if not (s and s.x) then return end
+  local q = s.q
+  local done = q and function()
+    if s.t == "accept" then return C.IsOnQuest(q) or E.Turned(q) end
+    if s.t == "do" then return C.IsReady(q) or E.Turned(q) end
+    return E.Turned(q)
+  end
+  UI.SetOverride({ map = s.map, x = s.x, y = s.y, name = MG.Clean(E.Title(s, true)), tab = "dg", step = q and s, keep = q and true, done = done })
 end
 function UI.WaypointEntrance(d)
   local ent = UI.Entrance(d)
@@ -1824,9 +1833,18 @@ function UI.Create()
         if not MG.F.Max() then tipLine(L["每小時 %s 經驗"]:format(math.floor(c.xph)), TEXT) end
         tipLine(L["每小時 %s"]:format(MG.F.Coin(c.gph)), TEXT)
         if c.gphAll > c.gph * 1.05 then tipLine(L["含稀有掉落 %s"]:format(MG.F.Coin(c.gphAll)), DIM) end
+        if c.s.coin > 0 then tipLine(L["掉錢：每小時約 %s"]:format(MG.F.Coin(c.s.coin * c.s.kph)), TEXT) end
+        if c.s.junk then tipLine(L["灰色雜物賣店：每小時約 %s"]:format(MG.F.Coin(c.s.junk * c.s.kph)), TEXT) end
+        if c.s.boe then tipLine(L["裝綁綠藍裝：每小時約 %s（價格浮動大）"]:format(MG.F.Coin(c.s.boe * c.s.kph)), TEXT) end
         for k = 1, math.min(4, #c.worth) do
           local w = c.worth[k]
           tipLine(L["%s：掉率 %s%%，每小時約 %s"]:format(MG.F.ItemName(w.id), w.rate, MG.F.Coin(w.v * c.s.kph)), TEXT)
+        end
+        if c.s.style then tipLine(L[c.s.style == "cast" and "施法怪：會站在原地讀條，不好群拉 AOE" or "遠程怪：會站在遠處射擊，不好群拉 AOE"], GOLD, true) end
+        if c.s.trouble then
+          local words = {}
+          for k, w in ipairs(c.s.trouble) do words[k] = L[w] end
+          tipLine(L["會%s"]:format(table.concat(words, L["、"])), GOLD, true)
         end
         if c.danger then tipLine(L["附近有敵方據點，小心被打"], RED, true) end
         if MG.uiZh and c.s.note then tipLine(c.s.note, TEXT, true) end

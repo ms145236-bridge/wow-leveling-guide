@@ -62,8 +62,10 @@ local function workTargets(s, out, seen)
 end
 function T.Targets(state)
   local step = state and state.cur and state.steps[state.cur]
-  if not step then return {} end
-  local s = step.s
+  -- 副本分頁點了某個任務（臨時航點帶著那一步）：巨集跟著箭頭換成那一步的目標，不看目前步驟和同組
+  local pinned = MG.wpOverride and MG.wpOverride.step
+  if not (step or pinned) then return {} end
+  local s = pinned or step.s
   if s.missingWeapon or s.farmDone or (s.riftPhase and s.riftPhase ~= "capture") then T.objNote = nil; return {} end
   local out, seen = {}, {}
   local gm = MG.grindActive and (MG.grindActive.mobG or MG.grindActive.mob) -- 客戶端語言的怪名
@@ -80,7 +82,7 @@ function T.Targets(state)
     if not seen[n] then out[#out + 1] = n; seen[n] = true end
   end
   -- 同組（附近一起做）的「做」步驟的怪也算進來
-  for _, i in ipairs(state.group or {}) do
+  for _, i in ipairs(not pinned and state.group or {}) do
     local g = state.steps[i].s
     if g.t == "do" and g.q and not g.missingWeapon and not g.farmDone then workTargets(g, out, seen) end
   end
@@ -245,7 +247,8 @@ function T.Update(state)
   if not btn then return end
   local list = T.Targets(state)
   local step = state and state.cur and state.steps[state.cur]
-  local sk = step and step.key or ""
+  local pinned = MG.wpOverride and MG.wpOverride.step
+  local sk = pinned and ("pin" .. tostring(pinned.q) .. pinned.t) or step and step.key or ""
   T.visible = MG.UI.Get("showTarget") and #list > 0
   local k = sk .. "|" .. table.concat(list, "|") .. "|" .. (T.objNote or "") .. tostring(T.visible) .. tostring(MetroGuideFrame and MetroGuideFrame:IsShown()) .. tostring(MG.UI.Get("markOn")) .. MG.UI.Get("markIcon")
   if k == key and not pending then return end

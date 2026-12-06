@@ -47,7 +47,9 @@ function F.ItemName(id) return (MG.farmItems[MG.uiLoc] or MG.farmItems.enUS)[id]
 function F.Calc(s, lv)
   local lo, hi = 99, 0
   for _, m in ipairs(s.mobs) do lo, hi = math.min(lo, m.lv[1]), math.max(hi, m.lv[2]) end
-  local stable, all = s.coin, s.coin
+  -- 掉錢、灰色雜物賣店、裝綁綠藍裝都算進穩定收入（每隻的期望值）
+  local base = s.coin + (s.junk or 0) + (s.boe or 0)
+  local stable, all = base, base
   local worth = {} -- 每隻的期望價值，由高到低：列出值錢的掉落
   for _, d in ipairs(s.drops) do
     local price = F.Price(d[1], d[4], d[5])
