@@ -444,4 +444,5 @@ MG.Locales.ptBR = {
   ["附近有敵方據點，小心被打"] = "Cidade inimiga perto, cuidado com jogadores",
   ["%d–%d 級"] = "Nv. %d–%d",
   ["%s：掉率 %s%%，每小時約 %s"] = "%s: %s%% de saque, cerca de %s por hora",
+  ["%s金"] = "%s o",
 }

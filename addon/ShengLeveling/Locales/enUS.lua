@@ -444,4 +444,5 @@ MG.Locales.enUS = {
   ["附近有敵方據點，小心被打"] = "Enemy town nearby, watch for players",
   ["%d–%d 級"] = "Lv %d–%d",
   ["%s：掉率 %s%%，每小時約 %s"] = "%s: %s%% drop, about %s per hour",
+  ["%s金"] = "%sg",
 }

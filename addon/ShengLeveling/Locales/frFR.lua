@@ -444,4 +444,5 @@ MG.Locales.frFR = {
   ["附近有敵方據點，小心被打"] = "Ville ennemie proche, attention aux joueurs",
   ["%d–%d 級"] = "Niv. %d–%d",
   ["%s：掉率 %s%%，每小時約 %s"] = "%s : %s%% de butin, environ %s par heure",
+  ["%s金"] = "%s po",
 }

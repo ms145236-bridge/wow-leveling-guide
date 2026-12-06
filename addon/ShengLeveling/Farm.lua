@@ -68,15 +68,23 @@ function F.Calc(s, lv)
   }
 end
 
--- 等級區間：每 3 級一段（1–3 … 58–60）；沒選過就是目前等級那段
-function F.Band()
-  local lo = F.band or math.min(58, math.floor(((UnitLevel("player") or 1) - 1) / 3) * 3 + 1)
-  return lo, lo + 2
+-- 等級區間：1–3 … 55–57 每 3 級一段，再來 58–59 和 60（60 級只看金幣）；F.band 是選的那段，沒選過就是目前等級那段
+local BANDS = {}
+for lo = 1, 55, 3 do BANDS[#BANDS + 1] = { lo, lo + 2 } end
+BANDS[#BANDS + 1] = { 58, 59 }
+BANDS[#BANDS + 1] = { 60, 60 }
+local function bandOf(lv)
+  for i, b in ipairs(BANDS) do if lv <= b[2] then return i end end
+  return #BANDS
 end
+function F.Band()
+  local b = BANDS[F.band or bandOf(UnitLevel("player") or 1)]
+  return b[1], b[2]
+end
+function F.Max() return (F.Band()) == 60 end
 function F.ShiftBand(step)
   if step == 0 then F.band = nil; return end
-  local lo = F.Band()
-  F.band = math.max(1, math.min(58, lo + step * 3))
+  F.band = math.max(1, math.min(#BANDS, (F.band or bandOf(UnitLevel("player") or 1)) + step))
 end
 
 -- 選的區間能打的點：等級範圍和區間重疊；經驗用自己的等級算（不在區間內就用區間中間那級）
@@ -84,7 +92,7 @@ end
 function F.Spots()
   local lo, hi = F.Band()
   local lv = UnitLevel("player") or 1
-  if lv < lo or lv > hi then lv = lo + 1 end
+  if lv < lo or lv > hi then lv = math.min(lo + 1, hi) end
   local list, maxG, maxX = {}, 1, 1
   local faction = UnitFactionGroup("player")
   for _, s in ipairs(MG.farm or {}) do
@@ -95,7 +103,7 @@ function F.Spots()
       maxG, maxX = math.max(maxG, c.gph), math.max(maxX, c.xph)
     end
   end
-  local mode = MG.db.farmSort or "mix"
+  local mode = F.Max() and "gold" or MG.db.farmSort or "mix"
   local function score(c)
     if mode == "gold" then return c.gph elseif mode == "xp" then return c.xph end
     return c.gph / maxG + c.xph / maxX
