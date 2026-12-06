@@ -37,8 +37,7 @@ function F.Price(id, ref, vendor)
   local sell = itemInfo and select(11, itemInfo(id)) or vendor or 0
   local scan = auctionator(id)
   local ah = (scan or ref or 0) * 0.95
-  if sell >= ah then return sell, "vendor" end
-  return ah, scan and "ah" or "ref"
+  return math.max(sell, ah)
 end
 
 local function names(loc) return MG.farmNames[loc] or MG.farmNames.enUS end
@@ -48,14 +47,13 @@ function F.ItemName(id) return (MG.farmItems[MG.uiLoc] or MG.farmItems.enUS)[id]
 function F.Calc(s, lv)
   local lo, hi = 99, 0
   for _, m in ipairs(s.mobs) do lo, hi = math.min(lo, m.lv[1]), math.max(hi, m.lv[2]) end
-  local stable, all, ah = s.coin, s.coin, false
+  local stable, all = s.coin, s.coin
   local worth = {} -- 每隻的期望價值，由高到低：列出值錢的掉落
   for _, d in ipairs(s.drops) do
-    local price, from = F.Price(d[1], d[4], d[5])
+    local price = F.Price(d[1], d[4], d[5])
     local v = d[2] / 100 * (d[3] or 1) * price
     all = all + v
     if d[2] >= RARE then stable = stable + v end
-    if from == "ah" then ah = true end
     if v > 0 then worth[#worth + 1] = { id = d[1], rate = d[2], v = v } end
   end
   table.sort(worth, function(a, b) return a.v > b.v end)
@@ -64,7 +62,7 @@ function F.Calc(s, lv)
   return {
     s = s, lo = lo, hi = hi,
     xph = s.kph * F.KillXP((lo + hi) / 2, lv),
-    gph = s.kph * stable, gphAll = s.kph * all, ah = ah, worth = worth,
+    gph = s.kph * stable, gphAll = s.kph * all, worth = worth,
     -- 給 UI.GoGrind：箭頭指到最密集的點、巨集目標換成這種怪
     g = { mob = ui[first], mobG = game[first], lv = { s.lv[1], s.lv[2] }, map = s.map, x = s.x, y = s.y },
   }
