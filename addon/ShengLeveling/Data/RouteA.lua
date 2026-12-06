@@ -5166,7 +5166,7 @@ MG.Route = {
         {t="do", q=97327, ph="in", desc="位置：沿路的熊怪營地。", spot="沿路的熊怪營地。", hint="打敵對黑喉熊怪，拾 5 個黑喉袋子。", when={onQuestAny={97327}}},
         {t="do", q=92066, ph="in", opt=true, desc="位置：進本後查看兩側岔路的圖騰。", spot="進本後查看兩側岔路的圖騰。", tag="可跳過", hint="各取一個厄索克圖騰和厄索爾圖騰。", when={onQuestAny={92066}}},
         {t="do", q=92069, ph="in", desc="位置：兩條岔路各打一隻。", spot="兩條岔路各打一隻。", hint="擊殺枯萎喉和不屈的骨鼻，拾巨熊利爪與不屈者的獠牙。", when={onQuestAny={92069}}},
-        {t="do", q=97173, ph="in", opt=true, desc="位置：熊怪區的薩滿長老。", spot="熊怪區的薩滿長老。", tag="可跳過", hint="從薩滿長老血鬃身上拾黑喉儀式圖騰。", when={onQuestAny={97173}}},
+        {t="do", q=97173, ph="in", opt=true, desc="血鬃長老的淨化已不會驅散玩家增益（12/04 熱修），開打前可以先上增益。位置：熊怪區的薩滿長老。", spot="熊怪區的薩滿長老。", tag="可跳過", hint="從薩滿長老血鬃身上拾黑喉儀式圖騰。", when={onQuestAny={97173}}},
         {t="accept", instancePickup=true, q=92070, ph="in", pickLv=47, share=0, opt=true, desc="拾到項鍊再右鍵接。", tag="可跳過", npc="物品 羽飾符咒項鍊", when={bag={item=249698, count=1}, instanceID=2974}},
         {t="do", q=92065, ph="in", opt=true, desc="位置：尾王平台。", spot="尾王平台。", tag="可跳過", hint="擊殺瓦洛仕‧荒蹄，拾他的首級。", when={onQuestAny={92065}}},
         {t="turnin", q=92069, ph="post", npc="奧汀克", tgt="奧汀克", map=1447, x=42.4, y=42.62},

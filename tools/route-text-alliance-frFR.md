@@ -1618,3 +1618,4 @@
 05-副本.md:583｜說明｜到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜À l'entrée des égouts, celui qui a la clé actionne le levier près de la grille pour l'ouvrir.
 04-45到60級.md:350｜說明｜踩上暴掠龍蛋堆才會引出拉克維的配偶。｜Montez sur le tas d'œufs de ravasaure pour attirer Compagne de Lar'korwi.
 05-副本.md:487｜說明｜男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜À la mort du baron, la porte extérieure s'ouvre : vous pouvez ressortir à pied par la porte latérale ; si elle reste fermée, utilisez votre pierre de foyer.
+05-副本.md:1184｜說明｜血鬃長老的淨化已不會驅散玩家增益（12/04 熱修），開打前可以先上增益。｜La Purge de l'Ancien chaman crin-de-sang ne dissipe plus les améliorations des joueurs (correctif du 04/12) : vous pouvez vous buffer avant le pull.
