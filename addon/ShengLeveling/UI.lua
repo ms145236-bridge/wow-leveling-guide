@@ -802,6 +802,11 @@ local function buildItems()
         end
       end
     end
+  elseif tab == "farm" then
+    local list = MG.F.Spots(UnitLevel("player") or 1)
+    items[#items + 1] = { kind = "fsort" }
+    for _, c in ipairs(list) do items[#items + 1] = { kind = "farm", c = c } end
+    if #list == 0 then items[#items + 1] = { kind = "dtext", text = L["這個等級還沒有刷怪點"] } end
   else
     local key = E.StartKey()
     for _, s in ipairs(E.Starts()) do items[#items + 1] = { kind = "start", s = s, on = s.key == key } end
@@ -810,9 +815,9 @@ local function buildItems()
 end
 
 -- 右欄最小寬（對齊用）；有字才佔位，實際寬在 fillRow 最後照字量
-local PROG_W = { shead = 1, danhead = 1, spot = 70, prehead = 1, pre = 1, imphead = 1, imp = 120, step = 1, miss = 120, misshead = 1, station = 44, start = 1, ghead = 1, grind = 70, dg = 62, dtext = 1, dhead = 1, dnext = 84, dphase = 1, dq = 96, dch = 90, dqi = 50, dent = 70, dact = 1, dpast = 1 }
+local PROG_W = { shead = 1, danhead = 1, spot = 70, prehead = 1, pre = 1, imphead = 1, imp = 120, step = 1, miss = 120, misshead = 1, station = 44, start = 1, ghead = 1, grind = 70, dg = 62, dtext = 1, dhead = 1, dnext = 84, dphase = 1, dq = 96, dch = 90, dqi = 50, dent = 70, dact = 1, dpast = 1, farm = 96, fsort = 1 }
 -- 沒有動詞欄的列：名稱從 28 開始
-local NAME_X = { dtext = 28, dhead = 28, dg = 26, dq = 28, dent = 28, dphase = 28, dact = 28, prehead = 28, imphead = 28, misshead = 28, shead = 28, danhead = 28, ghead = 28, dpast = 28, pre = 28, imp = 28, miss = 28, spot = 28, station = 28, start = 28 }
+local NAME_X = { dtext = 28, dhead = 28, dg = 26, dq = 28, dent = 28, dphase = 28, dact = 28, prehead = 28, imphead = 28, misshead = 28, shead = 28, danhead = 28, ghead = 28, dpast = 28, fsort = 28, pre = 28, imp = 28, miss = 28, spot = 28, station = 28, start = 28 }
 -- 收合標題：文字、是否展開、顏色
 local function headOf(kind)
   if kind == "prehead" then return L["少了前置"], preOpen, AMBER
@@ -843,7 +848,7 @@ local function fillRow(row, it)
   for _, b in ipairs(row.acts) do b:Hide() end
   row.mini:Hide()
   row.name:SetFont(FONT, 13, "")
-  local top = it.kind == "dnext"
+  local top = it.kind == "dnext" or it.kind == "farm"
   local function at(f, x, w)
     f:ClearAllPoints()
     if top then f:SetPoint("TOPLEFT", x, -6) else f:SetPoint("LEFT", x, 0) end
@@ -1122,6 +1127,19 @@ local function fillRow(row, it)
   elseif it.kind == "spot" then
     row.name:SetText(it.label); paint(row.name, it.warn and RED or TEXT)
     row.prog:SetText(string.format("%.1f, %.1f", it.p.x, it.p.y))
+  elseif it.kind == "fsort" then
+    row.name:SetText(L[({ mix = "排序：經驗加金幣", gold = "排序：金幣", xp = "排序：經驗" })[MG.F.Sort()]]); paint(row.name, DIM)
+  elseif it.kind == "farm" then
+    local c = it.c
+    local active = MG.grindActive and MG.grindActive.farm == c.s
+    row.verb:SetText(L["打"]); paint(row.verb, active and GOLD or DIM)
+    row.name:SetFont(FONT, 14, "")
+    row.name:SetText(table.concat(MG.F.MobNames(c.s), L["、"]) .. " " .. c.lo .. "-" .. c.hi); paint(row.name, active and GOLD or TEXT)
+    local xp = c.xph >= 1000 and string.format("%.1fk", c.xph / 1000) or tostring(math.floor(c.xph))
+    row.prog:SetText(L["%s金 %s經驗"]:format(string.format("%.1f", c.gph / 10000), xp))
+    row.sub:SetText((C.MapName(c.s.map) or "") .. (c.danger and ("  " .. L["敵方據點附近"]) or ""))
+    paint(row.sub, c.danger and RED or DIM); row.sub:Show()
+    row:SetHeight(43)
   elseif it.kind == "grind" then
     local g = it.g
     local active = MG.grindActive == g
@@ -1163,7 +1181,7 @@ local function drawList()
   -- 捲動上限＝最後一列剛好貼底：從最後一列往回量，量到放不下為止（副本分頁幾種列高度不一，要實際填過才知道）
   local full = UI.Rows() * ROW_H
   local maxScroll, fit = #items, 0
-  local TALL = { dnext = true, dphase = true, dact = true, dtext = true }
+  local TALL = { farm = true, dnext = true, dphase = true, dact = true, dtext = true }
   while maxScroll > 0 do
     local h = ROW_H
     if TALL[items[maxScroll].kind] then fillRow(rows[1], items[maxScroll]); h = rows[1]:GetHeight() or ROW_H end
@@ -1209,6 +1227,8 @@ local function drawList()
   panel.tabMap.under:SetShown(tab == "map")
   panel.tabDg.label:SetTextColor(unpack(tab == "dg" and TEXT or DIM))
   panel.tabDg.under:SetShown(tab == "dg")
+  panel.tabFarm.label:SetTextColor(unpack(tab == "farm" and TEXT or DIM))
+  panel.tabFarm.under:SetShown(tab == "farm")
   -- 右上角：文字可截（有滑鼠提示）；站的等級範圍獨立一欄（不會被截）
   local st = state and state.st
   local full, short, lvText = "", nil, ""
@@ -1221,6 +1241,8 @@ local function drawList()
       if kind ~= "past" and kind ~= "low" and lv >= d.lv[1] - 2 and not MG.db.dNo[d.id] then n = n + 1 end
     end
     full, short = L["%d 級可去 %d 本"]:format(lv, n), L["%d 級：%d 本"]:format(lv, n)
+  elseif tab == "farm" then
+    full = L["%d 級"]:format(UnitLevel("player") or 1)
   elseif st then
     full, lvText = UI.StName(st), st.lv[1] .. "-" .. st.lv[2]
   end
@@ -1383,6 +1405,11 @@ local function onRowClick(row, button)
     UI.dPastOpen = not UI.dPastOpen
   elseif it.kind == "grind" then
     UI.GoGrind(it.g)
+  elseif it.kind == "fsort" then
+    MG.F.NextSort()
+  elseif it.kind == "farm" then
+    it.c.g.farm = it.c.s
+    UI.GoGrind(it.c.g)
   elseif it.kind == "dg" then
     local d = it.d
     if UI.dOpen == d.id then UI.dOpen = nil; UI.dPhase[d.id] = nil; clearTabOverride() else UI.dOpen = d.id end
@@ -1622,9 +1649,10 @@ function UI.Create()
   panel.tabSteps = tabButton("步驟", nil, "steps")
   panel.tabMap = tabButton("路線", panel.tabSteps, "map")
   panel.tabDg = tabButton("副本", panel.tabMap, "dg")
+  panel.tabFarm = tabButton("刷怪", panel.tabDg, "farm")
   local st = CreateFrame("Button", nil, panel)
   st:SetHeight(30)
-  st:SetPoint("TOPLEFT", panel.tabDg, "TOPRIGHT", 6, 0)
+  st:SetPoint("TOPLEFT", panel.tabFarm, "TOPRIGHT", 6, 0)
   st:SetPoint("TOPRIGHT", -8, 0)
   panel.stationLv = text(st, 12, DIM, "RIGHT")
   panel.stationLv:SetPoint("TOPRIGHT"); panel.stationLv:SetPoint("BOTTOMRIGHT")
@@ -1784,6 +1812,16 @@ function UI.Create()
         tipOpen(self, self.name:GetText() or "")
         if (self.prog:GetText() or "") ~= "" then tipLine(self.prog:GetText(), DIM, true) end
         if self.sub:IsShown() and (self.sub:GetText() or "") ~= "" then tipLine(self.sub:GetText(), DIM, true) end
+        GameTooltip:Show()
+      elseif it and it.kind == "farm" then
+        local c = it.c
+        tipOpen(self, table.concat(MG.F.MobNames(c.s), L["、"]))
+        tipLine(L["每小時 %s 經驗"]:format(math.floor(c.xph)), TEXT)
+        tipLine(L["每小時 %s"]:format(GetCoinTextureString(math.floor(c.gph))), TEXT)
+        if c.gphAll > c.gph * 1.05 then tipLine(L["含稀有掉落 %s"]:format(GetCoinTextureString(math.floor(c.gphAll))), DIM) end
+        tipLine(c.ah and L["價格用 Auctionator 掃描"] or L["價格用內建參考價"], DIM)
+        if c.danger then tipLine(L["附近有敵方據點，小心被打"], RED, true) end
+        if MG.uiZh and c.s.note then tipLine(c.s.note, TEXT, true) end
         GameTooltip:Show()
       elseif it and it.kind == "grind" and it.g.note then
         tipOpen(self, it.g.mob); tipLine(it.g.note, TEXT, true); GameTooltip:Show() end

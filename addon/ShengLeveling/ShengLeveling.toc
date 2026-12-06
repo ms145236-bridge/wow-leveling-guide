@@ -44,8 +44,10 @@ Data\RouteA_ruRU.lua
 Data\RouteA_koKR.lua
 Data\RouteA_ptBR.lua
 Data\Wings.lua
+Data\Farm.lua
 Engine.lua
 Nav.lua
+Farm.lua
 UI.lua
 Target.lua
 Item.lua

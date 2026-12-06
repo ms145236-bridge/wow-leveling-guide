@@ -1,0 +1,98 @@
+-- 刷怪分頁：依目前等級列出打怪點，算每小時經驗和金幣（資料在 Data\Farm.lua）
+local _, MG = ...
+local F = {}
+MG.F = F
+local SORTS = { "mix", "gold", "xp" }
+local RARE = 3 -- 掉率低於 3% 的算稀有，「穩定」收入不算它
+
+-- 經典版經驗公式：灰怪 0；比自己高最多算 4 級（每級 +5%）；比自己低照零差距表遞減
+local function zeroDiff(lv)
+  if lv < 8 then return 5 elseif lv < 10 then return 6 elseif lv < 12 then return 7 elseif lv < 16 then return 8
+  elseif lv < 20 then return 9 elseif lv < 30 then return 11 elseif lv < 40 then return 12 elseif lv < 45 then return 13
+  elseif lv < 50 then return 14 elseif lv < 55 then return 15 elseif lv < 60 then return 16 end
+  return 17
+end
+local function grayLevel(lv)
+  if lv <= 5 then return 0 elseif lv < 40 then return lv - math.floor(lv / 10) - 5 elseif lv < 60 then return lv - math.floor(lv / 5) - 1 end
+  return 48
+end
+function F.KillXP(mob, lv)
+  if lv >= 60 then return 0 end
+  local base = lv * 5 + 45
+  if mob >= lv then return base * (1 + 0.05 * math.min(mob - lv, 4)) end
+  if mob <= grayLevel(lv) then return 0 end
+  return base * (1 - (lv - mob) / zeroDiff(lv))
+end
+
+-- 單價（銅）：灰色物品用商人收購價；其他先用 Auctionator 掃描價（扣 5% 手續費），沒有就用內建參考價，再沒有用收購價
+local function auctionator(id)
+  local api = Auctionator and Auctionator.API and Auctionator.API.v1
+  if not (api and api.GetAuctionPriceByItemID) then return nil end
+  local p = MG.try("Auctionator", api.GetAuctionPriceByItemID, "ShengLeveling", id)
+  return type(p) == "number" and p > 0 and p or nil
+end
+function F.Price(id, ref)
+  local _, _, quality, _, _, _, _, _, _, _, sell = GetItemInfo(id)
+  if quality == 0 then return sell or 0, "vendor" end
+  local ah = auctionator(id)
+  if ah then return ah * 0.95, "ah" end
+  if ref and ref > 0 then return ref, "ref" end
+  return sell or 0, "vendor"
+end
+
+local function names(loc) return MG.farmNames[loc] or MG.farmNames.enUS end
+
+-- 一個點的數字：每隻經驗取點內怪物等級的中間值
+function F.Calc(s, lv)
+  local lo, hi = 99, 0
+  for _, m in ipairs(s.mobs) do lo, hi = math.min(lo, m.lv[1]), math.max(hi, m.lv[2]) end
+  local stable, all, ah = s.coin, s.coin, false
+  for _, d in ipairs(s.drops) do
+    local price, from = F.Price(d[1], d[3])
+    local v = d[2] / 100 * price
+    all = all + v
+    if d[2] >= RARE then stable = stable + v end
+    if from == "ah" then ah = true end
+  end
+  local ui, game = names(MG.uiLoc), names(MG.gameLoc)
+  local first = s.mobs[1].id
+  return {
+    s = s, lo = lo, hi = hi,
+    xph = s.kph * F.KillXP((lo + hi) / 2, lv),
+    gph = s.kph * stable, gphAll = s.kph * all, ah = ah,
+    -- 給 UI.GoGrind：箭頭指到最密集的點、巨集目標換成這種怪
+    g = { mob = ui[first], mobG = game[first], lv = { s.lv[1], s.lv[2] }, map = s.map, x = s.x, y = s.y },
+  }
+end
+
+-- 目前等級能打的點：等級範圍包含自己、不會灰；排序 mix＝金幣和經驗各自除以清單最大值再相加
+function F.Spots(lv)
+  local list, maxG, maxX = {}, 1, 1
+  local faction = UnitFactionGroup("player")
+  for _, s in ipairs(MG.farm or {}) do
+    if lv >= s.lv[1] and lv <= s.lv[2] and s.map then
+      local c = F.Calc(s, lv)
+      c.danger = s.danger == faction
+      list[#list + 1] = c
+      maxG, maxX = math.max(maxG, c.gph), math.max(maxX, c.xph)
+    end
+  end
+  local mode = MG.db.farmSort or "mix"
+  local function score(c)
+    if mode == "gold" then return c.gph elseif mode == "xp" then return c.xph end
+    return c.gph / maxG + c.xph / maxX
+  end
+  table.sort(list, function(a, b) return score(a) > score(b) end)
+  return list
+end
+function F.Sort() return MG.db.farmSort or "mix" end
+function F.NextSort()
+  local cur = F.Sort()
+  for i, k in ipairs(SORTS) do if k == cur then MG.db.farmSort = SORTS[i % #SORTS + 1]; return end end
+  MG.db.farmSort = "mix"
+end
+function F.MobNames(s)
+  local ui, out = names(MG.uiLoc), {}
+  for _, m in ipairs(s.mobs) do out[#out + 1] = ui[m.id] end
+  return out
+end
