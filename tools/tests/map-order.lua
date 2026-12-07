@@ -243,9 +243,13 @@ assert(find(feralas, "turnin", 2879) == find(feralas, "do", 2879) + 1)
 local zephras = alliance["01-7"]
 local lorian = find(zephras, "accept", 92464)
 local leylines = find(zephras, "accept", 92597)
-for _, q in ipairs({92481, 92485, 92532, 92482, 92483, 92484}) do
+for _, q in ipairs({92481, 92485, 92532, 92482, 92483}) do
   local idx, profession = find(zephras, "accept", q)
   assert(idx > lorian and idx < leylines and profession.when.class)
+end
+-- QuestieDB 12/06: the Haranir shaman chain is Horde-only, so the Alliance island has none of it.
+for _, q in ipairs({92484, 92466, 92467, 92468}) do
+  for _, t in ipairs({"accept", "do", "turnin"}) do assert(not find(zephras, t, q)) end
 end
 for _, port in ipairs({alliance["03-37"], horde["03-28"]}) do
   local dockmaster = find(port, "turnin", 95119)

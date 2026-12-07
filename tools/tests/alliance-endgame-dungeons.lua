@@ -44,7 +44,7 @@ end
 for card, expected in pairs({
   ["黑石塔下層"] = {[5081] = "給麥克斯韋爾的消息"},
   ["黑石塔上層"] = {[5127] = "羅拉克斯的故事", [6502] = "巨龍之眼"},
-  ["黑喉要塞"] = {[92065] = "Blackmaw Counter-Offensive"},
+  ["黑喉要塞"] = {[92065] = "黑喉反擊"}, -- 86814 的繁中名（QuestieDB 12/06 起有）
 }) do
   for _, row in ipairs(cards[card].list) do
     local s = row.s
