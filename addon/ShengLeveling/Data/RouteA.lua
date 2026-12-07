@@ -2,7 +2,7 @@ if UnitFactionGroup("player") ~= "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route-alliance/*.md
 local _, MG = ...
 MG.Route = {
-  built = "17c1cf7d",
+  built = "689601f1",
   stations = {
     { id="01-1", start="Human", name="北郡山谷", short=nil, visit=nil, map=1429, lv={1, 6}, video=nil, test=nil, alt=nil, when={race={"Human"}}, tips={{k="交通", text="人類出生地。別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長。", s={{"人類出生地", {race={"Human"}}}, {"別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長"}}}}, dungeon=nil, grind=nil, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="丹尼爾修士", map=1429, x=47.5, y=41.6}}, danger=nil,
       steps = {
@@ -5800,7 +5800,7 @@ MG.Route = {
     [463] = {xp=830, d="找到綠色守衛者。", n="綠色守衛者", lvl=21, min=20, fol={276}},
     [464] = {xp=2300, mob={{28.9, 1, 2, 0}}, tgo={{"龍喉襲擊者", "龍喉沼澤行者", "龍喉百夫長", "龍喉軍官", "龍喉暗影守衛", "龍喉白骨守衛", "納克羅什酋長", "龍喉滲透者"}}, d="給斯托菲隊長帶回8面龍喉戰旗。", n="龍喉戰旗", lvl=28, min=23, fol={465}},
     [465] = {xp=1900, items={3339}, d="摧毀所有的龍喉投石車。", n="納克羅什的優勢", lvl=31, min=23, pg={464, 98221}, fol={474}},
-    [469] = {xp=830, items={3347}, d="將這捆鱷魚皮帶給米奈希爾港的皮匠詹姆士·哈洛倫。", n="日常供貨", lvl=21, min=18, fol={484}},
+    [469] = {xp=830, items={3347}, d="將這捆鱷魚皮帶給米奈希爾港的皮匠詹姆士·哈洛倫。", n="日常供貨", lvl=21, min=18},
     [470] = {xp=2400, mob={{24.5, 1, 2, 0}}, tgo={{"紅色軟泥怪", "黑色軟泥怪", "殘忍的軟泥怪"}}, d="鐵鬚之墓中的某隻軟泥怪身上有塞達的背包，奪回背包，把它送還給米奈希望港的塞達。", n="搜尋軟泥怪", lvl=24, min=19},
     [471] = {xp=2100, mob={{25.5, 6, 2, 0}}, tgo={{"巨型濕地鱷魚"}}, d="為米奈希爾港的詹姆士·哈洛倫帶回6張巨型鱷魚的皮。", n="學徒的職責", lvl=26, min=18, ps={484}, fol={98072}},
     [472] = {xp=1200, d="在丹莫德鎮附近尋找布萊德·長鬚的蹤跡。", n="丹莫德的陷落", lvl=30, min=25, fol={304}},
