@@ -59,16 +59,25 @@ for _, id in ipairs({92065, 92066}) do
   ready[id] = true
   assert(not action(hold, id), "Outdoor return listed inside Blackmaw Hold")
 end
+-- QuestieDB 12/06 lists the repeatable pouch turn-in 96246 for both factions;
+-- once it is in the log it is an in-dungeon objective like 97327.
 journal[96246] = true
-assert(not action(hold, 96246))
--- No quest acquisition or travel is advertised from these journal-only additions.
+assert(action(hold, 96246))
+-- 7938 stays journal-only. 92065/92066 are picked up and handed in at the
+-- Timbermaw camp (Timbermaw neutral), never inside the instance.
+local outside = {}
 for _, dungeon in ipairs({mines, hold}) do
   for _, step in ipairs(dungeon.list) do
     local s = step.s
-    if s.q == 7938 or s.q == 92065 or s.q == 92066 then
-      assert(s.ph == "in" and s.t ~= "accept")
+    if s.q == 7938 then assert(s.ph == "in" and s.t ~= "accept") end
+    if (s.q == 92065 or s.q == 92066) and s.t ~= "do" then
+      assert(s.ph ~= "in" and s.map == 1447)
+      outside[s.q .. s.t] = true
     end
   end
+end
+for _, k in ipairs({"92065accept", "92065turnin", "92066accept", "92066turnin"}) do
+  assert(outside[k], "Missing Blackmaw camp step " .. k)
 end
 print("Horde Deadmines fortune and Blackmaw journal objectives passed")
 
