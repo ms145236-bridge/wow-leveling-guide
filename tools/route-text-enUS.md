@@ -14202,7 +14202,7 @@
 05-副本.md:289｜說明｜帶著占卜籤，穿過傳送門後找箱子。｜Keep the fortune with you and look for the chest after entering the instance portal.
 05-副本.md:1470｜說明｜正門進市場，開煙草店的箱子後擊敗艾茲拉‧格里姆。｜From the main gate, head into the market. Open the smoke shop crate and defeat Ezra Grimm.
 01-第一段-1到12級.md:1107｜說明｜亞麻布需 10 塊。可打低等人形怪收集，也能向玩家交易或在拍賣場購買。｜You need 10 Linen Cloth. Collect it from low-level humanoids, trade with other players, or check the auction house.
-02-12到30級.md:1062｜說明｜月銀刃在背包時先裝備到主手。若主手和背包都沒有，先找回武器，再去挑戰老火眼。｜If the Moonsilver Blade is in your bags, equip it in your main hand. If it is missing from both, recover it before facing Old Fire-Eye.
+02-12到30級.md:1062｜說明｜月銀刃在背包時先裝備到主手。若主手和背包都沒有，到希爾斯布萊德丘陵塔倫米爾找奧特（1424 60.43, 26.18）買替換的月銀刃，再去挑戰老火眼。｜If the Moonsilver Blade is in your bags, equip it in your main hand. If it is missing from both, buy a replacement from Ott in Tarren Mill, Hillsbrad Foothills (60.43, 26.18) before facing Old Fire-Eye.
 05-副本.md:285｜說明｜接後與崔凡談話拿武器筆記。進死亡礦坑打木匠時把筆記帶在背包。｜Speak with Trevan for his notes. Carry them in your bags when you fight the woodcarvers in the Deadmines.
 02-12到30級.md:1451｜步驟目標｜在安伯米爾西側打達拉然學徒或達拉然保衛者，收集達拉然法力寶石 ×6。｜On the west side of Ambermill, hunt Dalaran Apprentices or Dalaran Protectors for 6 Dalaran Mana Gems.
 02-12到30級.md:1447｜步驟目標｜到幽暗城鍊金房的奧格諾恩鍊金店，用卷軸顯形。打到裂隙怒靈昏迷，再用封靈箱，拾取地上的裝滿的箱子；共需三個。｜At Algernon’s shop in the Apothecarium in Undercity, use the cantation. Weaken a Rift Spawn until stunned, use the chest, then loot the coffer on the ground. Collect three.

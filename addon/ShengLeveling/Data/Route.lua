@@ -2,7 +2,7 @@ if UnitFactionGroup("player") == "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route/*.md
 local _, MG = ...
 MG.Route = {
-  built = "5a50cc29",
+  built = "a1d1bd9d",
   stations = {
     { id="01-1", start="Orc/Troll", name="試煉谷", short=nil, visit=nil, map=1411, lv={1, 6}, video="03:16", test=nil, alt=nil, when={race={"Orc", "Troll"}}, tips={{k="交通", text="跨族起點由杜洛塔大道南行，從試煉谷東口進谷找卡爾圖克。", s={{"跨族起點由杜洛塔大道南行，從試煉谷東口進谷找卡爾圖克"}}}, {k="取捨", text="失而復得的武器（Wayward Weapons）、懶惰的苦工（Lazy Peons）和火刃洞穴兩件可以併成兩趟。", s={{"失而復得的武器（Wayward Weapons）、懶惰的苦工（Lazy Peons）和火刃洞穴兩件可以併成兩趟"}}}, {k="取捨", text="先完成邪靈劣魔的小鬼任務，再找同一位祖雷薩接燃刃勳章（Burning Blade Medallion）。", s={{"先完成邪靈劣魔的小鬼任務，再找同一位祖雷薩接燃刃勳章（Burning Blade Medallion）", {class={"WARLOCK"}}}}}, {k="提醒", text="不足 6 級就沿路打雜斑野豬、工蠍或邪靈劣魔，再前往森金村。", s={{"不足 6 級就沿路打雜斑野豬、工蠍或邪靈劣魔，再前往森金村"}}}}, dungeon=nil, grind={{mob="雜斑野豬", lv={1, 2}, map=1411, x=44.49, y=65.1, note="密集／一般怪／多為中立，可逐隻開怪／試煉谷北側空地，1-2 級接續小試身手"}, {mob="工蠍", lv={3, 3}, map=1411, x=41.37, y=63.37, note="密集／一般怪／多為中立，可逐隻開怪／大獸穴西北方，做工蠍的尾巴時順打"}, {mob="邪靈劣魔", lv={3, 4}, map=1411, x=44.24, y=55.26, note="密集／一般怪／洞口易多拉，先打外圍／火刃洞穴一帶，離谷前補到 6 級"}}, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="拉克", map=1411, x=40.48, y=67.82}, {k="食物飲料", npc="茲拉克", map=1411, x=42.64, y=67.19}, {k="彈藥", npc="多克納", map=1411, x=42.59, y=67.34, c={"WARRIOR", "HUNTER", "ROGUE"}}}, danger={{text="火刃洞穴轉角會疊到劣魔刷新點。拿鎬前先清入口，留出退路。", map=1411, x=44.24, y=55.26}},
       steps = {
@@ -2385,7 +2385,7 @@ MG.Route = {
         {t="do", q=95126, opt=true, desc="交後取得月銀刃。", tag="可跳過", hint="帶著奧特的傑作回銀松森林瑟伯切爾找崔凡。", map=1421, x=43.4, y=41.1, when={lvMin=20, class={"PALADIN"}, race={"Scourge"}}},
         {star={"月銀刃", {"PALADIN"}}, t="turnin", q=95126, opt=true, desc="交後取得月銀刃。", tag="可跳過", npc="崔凡‧羅爾", tgt="崔凡‧羅爾", map=1421, x=43.4, y=41.1, when={lvMin=20, class={"PALADIN"}, race={"Scourge"}}},
         {star={"禍狼", {"PALADIN"}}, t="accept", q=95140, opt=true, desc="約 25 級的巡邏精英，可組隊。須會雙手劍；若未學，到幽暗城軍事區找武器大師阿基巴德（57.31, 32.77），再練到能命中。交任務取得禍狼（Wolfsbane）。", tag="有隊伍再做 可跳過 可跳過", npc="露蜜娜‧風詠", tgt="露蜜娜‧風詠", map=1421, x=43.4, y=40.99, when={lvMin=20, class={"PALADIN"}, race={"Scourge"}}},
-        {t="note", text="月銀刃在背包時先裝備到主手。若主手和背包都沒有，先找回武器，再去挑戰老火眼。", when={lvMin=20, class={"PALADIN"}, race={"Scourge"}}},
+        {t="note", text="月銀刃在背包時先裝備到主手。若主手和背包都沒有，到希爾斯布萊德丘陵塔倫米爾找奧特（60.43, 26.18）買替換的月銀刃，再去挑戰老火眼。", when={lvMin=20, class={"PALADIN"}, race={"Scourge"}}},
         {t="do", q=95140, opt=true, desc="約 25 級的巡邏精英，可組隊。須會雙手劍；若未學，到幽暗城軍事區找武器大師阿基巴德（57.31, 32.77），再練到能命中。交任務取得禍狼（Wolfsbane）。", tag="有隊伍再做 可跳過 可跳過", hint="裝備月銀刃，在葛雷邁恩之牆附近用普攻命中老火眼解除護盾，再擊殺 ×1。", map=1421, x=46.08, y=81.93, when={lvMin=20, class={"PALADIN"}, race={"Scourge"}}},
         {star={"禍狼", {"PALADIN"}}, t="turnin", q=95140, opt=true, desc="約 25 級的巡邏精英，可組隊。須會雙手劍；若未學，到幽暗城軍事區找武器大師阿基巴德（57.31, 32.77），再練到能命中。交任務取得禍狼（Wolfsbane）。", tag="有隊伍再做 可跳過 可跳過", npc="露蜜娜‧風詠", tgt="露蜜娜‧風詠", map=1421, x=43.4, y=40.99, when={lvMin=20, class={"PALADIN"}, race={"Scourge"}, onQuestAny={95140}, readyQuest=95140, bagOrWorn=268484}},
         {t="do", q=1838, opt=true, desc="缺剃刀沼澤燃素或採礦材料時，先略過裝備支線。", tag="可跳過", hint="集齊煙霧鐵錠 ×15、藍銅粉 ×10、鐵錠 ×10、燃素 ×1，再回索恩格瑞姆。", map=1442, x=71.76, y=60.29, more={{1424, 28.9, 57.45}}, when={lvMin=20, class={"WARRIOR"}}},

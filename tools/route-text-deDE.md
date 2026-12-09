@@ -14358,7 +14358,7 @@
 05-副本.md:289｜說明｜帶著占卜籤，穿過傳送門後找箱子。｜Nimm den Wahrsagespruch mit und suche die Truhe hinter dem Instanzportal.
 05-副本.md:1470｜說明｜正門進市場，開煙草店的箱子後擊敗艾茲拉‧格里姆。｜Geht vom Haupttor zum Markt. Öffnet die Kiste am Tabakladen und besiegt Ezra Grimm.
 01-第一段-1到12級.md:1107｜說明｜亞麻布需 10 塊。可打低等人形怪收集，也能向玩家交易或在拍賣場購買。｜Ihr braucht 10 Leinenstoff. Sammelt ihn bei niedrigstufigen Humanoiden, handelt mit anderen Spielern oder schaut im Auktionshaus nach.
-02-12到30級.md:1062｜說明｜月銀刃在背包時先裝備到主手。若主手和背包都沒有，先找回武器，再去挑戰老火眼。｜Ist die Klinge im Gepäck, legt sie in der Waffenhand an. Fehlt sie auch dort, besorgt sie euch wieder, bevor ihr den Gegner herausfordert.
+02-12到30級.md:1062｜說明｜月銀刃在背包時先裝備到主手。若主手和背包都沒有，到希爾斯布萊德丘陵塔倫米爾找奧特（1424 60.43, 26.18）買替換的月銀刃，再去挑戰老火眼。｜Ist die Klinge im Gepäck, legt sie in der Waffenhand an. Fehlt sie auch dort, kauft bei Ott in Tarrens Mühle im Vorgebirge des Hügellands (60.43, 26.18) einen Ersatz, bevor ihr den Gegner herausfordert.
 05-副本.md:285｜說明｜接後與崔凡談話拿武器筆記。進死亡礦坑打木匠時把筆記帶在背包。｜Sprecht mit Trevan, um seine Notizen zu erhalten. Tragt sie in der Tasche, wenn Ihr die Holzschnitzer in den Todesminen bekämpft.
 02-12到30級.md:1451｜步驟目標｜在安伯米爾西側打達拉然學徒或達拉然保衛者，收集達拉然法力寶石 ×6。｜Sammelt an den markierten Stellen im Silberwald 6 Manaedelsteine aus Dalaran bei Lehrlingen oder Beschützern von Dalaran.
 02-12到30級.md:1447｜步驟目標｜到幽暗城鍊金房的奧格諾恩鍊金店，用卷軸顯形。打到裂隙怒靈昏迷，再用封靈箱，拾取地上的裝滿的箱子；共需三個。｜Benutzt die Formel in Algernons Laden im Apothekerviertel von Unterstadt. Schwächt eine Risskreatur, bis sie betäubt ist, benutzt die Truhe und plündert den Behälter am Boden. Sammelt drei.
