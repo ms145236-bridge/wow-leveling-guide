@@ -14581,7 +14581,7 @@
 05-副本.md:289｜說明｜帶著占卜籤，穿過傳送門後找箱子。｜Leve a sorte com você e procure o baú depois de passar pelo portal da masmorra.
 05-副本.md:1470｜說明｜正門進市場，開煙草店的箱子後擊敗艾茲拉‧格里姆。｜Do portão principal, vá ao mercado. Abra o caixote da tabacaria e derrote Ezra Carranca.
 01-第一段-1到12級.md:1107｜說明｜亞麻布需 10 塊。可打低等人形怪收集，也能向玩家交易或在拍賣場購買。｜Você precisa de 10 Linhos. Consiga-os com humanoides de nível baixo, negocie com outros jogadores ou procure na casa de leilões.
-02-12到30級.md:1062｜說明｜月銀刃在背包時先裝備到主手。若主手和背包都沒有，先找回武器，再去挑戰老火眼。｜Se a lâmina estiver nas bolsas, equipe-a na mão principal. Se não estiver nem equipada nem nas bolsas, recupere-a antes de enfrentar o inimigo.
+02-12到30級.md:1062｜說明｜月銀刃在背包時先裝備到主手。若主手和背包都沒有，到希爾斯布萊德丘陵塔倫米爾找奧特（1424 60.43, 26.18）買替換的月銀刃，再去挑戰老火眼。｜Se a lâmina estiver nas bolsas, equipe-a na mão principal. Se não estiver nem equipada nem nas bolsas, compre uma substituta com Ott em Serraria Tarren, Contraforte de Eira dos Montes (60.43, 26.18), antes de enfrentar o inimigo.
 05-副本.md:285｜說明｜接後與崔凡談話拿武器筆記。進死亡礦坑打木匠時把筆記帶在背包。｜Fale com Trevan para obter as anotações. Leve-as nas bolsas ao enfrentar os entalhadores nas Minas Mortas.
 02-12到30級.md:1451｜步驟目標｜在安伯米爾西側打達拉然學徒或達拉然保衛者，收集達拉然法力寶石 ×6。｜Recolha 6 gemas de mana de Dalaran dos aprendizes ou protetores de Dalaran no lado oeste de Lenhâmbar.
 02-12到30級.md:1447｜步驟目標｜到幽暗城鍊金房的奧格諾恩鍊金店，用卷軸顯形。打到裂隙怒靈昏迷，再用封靈箱，拾取地上的裝滿的箱子；共需三個。｜Use o encantamento na loja de Algernon, no bairro dos boticários da Cidade Baixa. Enfraqueça a criatura da fenda até atordoá-la, use o baú e saqueie o cofre no chão. Recolha três.

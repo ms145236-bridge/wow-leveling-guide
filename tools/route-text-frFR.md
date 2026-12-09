@@ -14471,7 +14471,7 @@
 05-副本.md:289｜說明｜帶著占卜籤，穿過傳送門後找箱子。｜Gardez la prédiction sur vous et cherchez le coffre après avoir franchi le portail de l’instance.
 05-副本.md:1470｜說明｜正門進市場，開煙草店的箱子後擊敗艾茲拉‧格里姆。｜Depuis la porte principale, gagnez le marché. Ouvrez la caisse du bureau de tabac et battez Ezra Grimm.
 01-第一段-1到12級.md:1107｜說明｜亞麻布需 10 塊。可打低等人形怪收集，也能向玩家交易或在拍賣場購買。｜Il vous faut 10 étoffes de lin. Récupérez-les sur des humanoïdes de bas niveau, échangez-les avec des joueurs ou achetez-les à l’hôtel des ventes.
-02-12到30級.md:1062｜說明｜月銀刃在背包時先裝備到主手。若主手和背包都沒有，先找回武器，再去挑戰老火眼。｜Si la lame est dans vos sacs, équipez-la en main droite. Si elle manque aussi à cet emplacement, retrouvez-la avant de défier votre adversaire.
+02-12到30級.md:1062｜說明｜月銀刃在背包時先裝備到主手。若主手和背包都沒有，到希爾斯布萊德丘陵塔倫米爾找奧特（1424 60.43, 26.18）買替換的月銀刃，再去挑戰老火眼。｜Si la lame est dans vos sacs, équipez-la en main droite. Si elle manque aussi à cet emplacement, achetez-en une de remplacement à Ott, au Moulin-de-Tarren dans les contreforts de Hautebrande (60.43, 26.18), avant de défier votre adversaire.
 05-副本.md:285｜說明｜接後與崔凡談話拿武器筆記。進死亡礦坑打木匠時把筆記帶在背包。｜Parlez à Trevan pour obtenir ses notes. Gardez-les dans vos sacs pour combattre les bûcherons des Mortemines.
 02-12到30級.md:1451｜步驟目標｜在安伯米爾西側打達拉然學徒或達拉然保衛者，收集達拉然法力寶石 ×6。｜À l’ouest du Moulin-de-l’Ambre, récoltez 6 gemmes de mana de Dalaran sur les apprentis ou les protecteurs de Dalaran.
 02-12到30級.md:1447｜步驟目標｜到幽暗城鍊金房的奧格諾恩鍊金店，用卷軸顯形。打到裂隙怒靈昏迷，再用封靈箱，拾取地上的裝滿的箱子；共需三個。｜Dans la boutique d’Algernon, à l’Apothicarium de Fossoyeuse, utilisez la formule. Affaiblissez une créature de la faille jusqu’à l’étourdir, utilisez le coffre puis ramassez le coffret au sol. Il en faut trois.

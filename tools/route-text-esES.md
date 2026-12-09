@@ -14746,7 +14746,7 @@
 05-副本.md:289｜說明｜帶著占卜籤，穿過傳送門後找箱子。｜Lleva la fortuna contigo y busca el cofre tras cruzar el portal de la mazmorra.
 05-副本.md:1470｜說明｜正門進市場，開煙草店的箱子後擊敗艾茲拉‧格里姆。｜Desde la puerta principal, ve al mercado. Abre el cajón de la tabaquería y derrota a Ezra Grimm.
 01-第一段-1到12級.md:1107｜說明｜亞麻布需 10 塊。可打低等人形怪收集，也能向玩家交易或在拍賣場購買。｜Necesitas 10 trozos de paño de lino. Puedes conseguirlos de humanoides de nivel bajo, comerciar con otros jugadores o comprarlos en la casa de subastas.
-02-12到30級.md:1062｜說明｜月銀刃在背包時先裝備到主手。若主手和背包都沒有，先找回武器，再去挑戰老火眼。｜Si tienes la espada en las bolsas, equípala en la mano derecha. Si tampoco la llevas equipada, recupérala antes de enfrentarte al enemigo.
+02-12到30級.md:1062｜說明｜月銀刃在背包時先裝備到主手。若主手和背包都沒有，到希爾斯布萊德丘陵塔倫米爾找奧特（1424 60.43, 26.18）買替換的月銀刃，再去挑戰老火眼。｜Si tienes la espada en las bolsas, equípala en la mano derecha. Si tampoco la llevas equipada, compra una de repuesto a Ott en Molino Tarren, Laderas de Trabalomas (60.43, 26.18), antes de enfrentarte al enemigo.
 05-副本.md:285｜說明｜接後與崔凡談話拿武器筆記。進死亡礦坑打木匠時把筆記帶在背包。｜Habla con Trevan para conseguir sus notas. Llévalas en las bolsas al luchar contra los talladores de las Minas de la Muerte.
 02-12到30級.md:1451｜步驟目標｜在安伯米爾西側打達拉然學徒或達拉然保衛者，收集達拉然法力寶石 ×6。｜Consigue 6 gemas de maná Dalaran de los aprendices o protectores de Dalaran, al oeste de Molino Ámbar.
 02-12到30級.md:1447｜步驟目標｜到幽暗城鍊金房的奧格諾恩鍊金店，用卷軸顯形。打到裂隙怒靈昏迷，再用封靈箱，拾取地上的裝滿的箱子；共需三個。｜Usa la fórmula en la tienda de Algernon, en el Apothecarium de Entrañas. Debilita a una criatura de la falla hasta que quede aturdida, usa el cofre y recoge el arca del suelo. Necesitas tres.
