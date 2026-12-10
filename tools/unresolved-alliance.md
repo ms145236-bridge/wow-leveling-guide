@@ -1,4 +1,4 @@
-# 建置報告（資料版本 689601f1）
+# 建置報告（資料版本 f4789e95）
 
 來源：01-第一段-1到12級.md、02-12到30級.md、03-30到45級.md、04-45到60級.md、05-副本.md、06-路線外任務.md、07-訓練師.md、08-保留物品.md、xp-table.md
 站數：90　任務數：1795
@@ -334,8 +334,8 @@
 - 05-副本.md:808 交｜：路線寫「Sully McCleary」，QuestieDB／遊戲名是「蘇利‧麥拉利」
 - 05-副本.md:809 接｜秘密監獄：路線寫「Sully McCleary」，QuestieDB／遊戲名是「蘇利‧麥拉利」
 - 05-副本.md:810 接｜：路線寫「Sully McCleary」，QuestieDB／遊戲名是「蘇利‧麥拉利」
-- 05-副本.md:819 接｜被鐵鍊束縛的男人：QuestieDB 沒有繁中名（Mason Connery），用「Mason Connery」
-- 05-副本.md:821 交｜被鐵鍊束縛的男人：QuestieDB 沒有繁中名（Mason Connery），用「Mason Connery」
+- 05-副本.md:819 接｜被鐵鍊束縛的男人：QuestieDB 沒有繁中名（Mason Connery），用「石匠康納利」
+- 05-副本.md:821 交｜被鐵鍊束縛的男人：QuestieDB 沒有繁中名（Mason Connery），用「石匠康納利」
 - 05-副本.md:825 交｜：路線寫「Sully McCleary」，QuestieDB／遊戲名是「蘇利‧麥拉利」
 - 05-副本.md:826 交｜噩耗：路線寫「Sully McCleary」，QuestieDB／遊戲名是「蘇利‧麥拉利」
 - 05-副本.md:827 接｜：路線寫「Sully McCleary」，QuestieDB／遊戲名是「蘇利‧麥拉利」

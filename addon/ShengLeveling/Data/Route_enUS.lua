@@ -1578,7 +1578,7 @@ MG.RouteL.enUS = function() return {
     [95803] = {n="A Token of Good Faith", d="Bring the head of Rudolph Gelhardt to Sylvanas Windrunner in the Undercity."},
     [95805] = {n="Grace of An'she and Mu'sha", d="Carry the Smoldering Incense to the shrine of An'she and Mu'sha in the southeastern hills before the incense burns to ash in ten minutes!", star={"Scorched Leather Pouch"}},
     [95882] = {n="WANTED: Scoutmaster Vargas", d="Bring the Scoutmaster's Eye to Neza Bloodsnout in Rog'mar.", tgo={{"Scoutmaster Vargas"}}},
-    [95926] = {n="The Dark Crystal", d="Gather a colorless Drained Crystal Fragment near the Achromatic Crystal in the Shaper's Terrace."},
+    [95926] = {n="The Dark Crystal", d="Gather a colorless Drained Crystal Fragment near the Achromatic Crystal in the Shaper's Terrace.", objs={"Drained Crystal Fragment"}},
     [95928] = {n="Crystalline Elements", d="Bring Mayena Earthseeker a Moist Crystal, a Charged Crystal, a Noxious Crystal and a Fiery Crystal from Shaper's Terrace.", objs={"Fiery Crystal Fragment", "Charged Crystal Fragment", "Noxious Crystal Fragment", "Moist Crystal Fragment"}},
     [95951] = {n="Fetch 'n' Fletch", d="Collect Wood Bundles from Peasant Woodpiles in Turner's Logging Camp then fletch them into 20 Makeshift Stickin' Spears."},
     [95955] = {n="Stick 'Em", d="Impale 10 Freshwater Crocolisks then return to Tran'jani in Rog'mar.", tgo={{"Freshwater Crocolisk"}}},
