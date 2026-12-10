@@ -1619,3 +1619,5 @@
 04-45到60級.md:350｜說明｜踩上暴掠龍蛋堆才會引出拉克維的配偶。｜Pise na pilha de ovos de ravassauro para atrair a Lar'korwi Fêmea.
 05-副本.md:487｜說明｜男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜Quando o barão morre, o portão externo se abre, então dá para sair a pé pelo portão lateral; se continuar fechado, use a pedra de regresso.
 05-副本.md:1184｜說明｜血鬃長老的淨化已不會驅散玩家增益（12/04 熱修），開打前可以先上增益。｜O Expurgo do Xamã Ancião Jubassangue não remove mais os bônus dos jogadores (hotfix de 04/12), então dá para aplicar bônus antes do combate.
+05-副本.md:821｜說明｜尾王旁上鐐銬的囚犯，或監獄入口｜Ao lado do chefe final, o prisioneiro acorrentado, ou na entrada da prisão
+06-路線外任務.md:2487｜說明｜職業任務，到接取點附近或回主城訓練時順手處理。起始物品弄丟可到塞拉摩旅店向酒保買。｜Missão de classe. Faça quando estiver perto de quem dá a missão ou voltar a uma capital para treinar. Se perder o item inicial, compre outro com o barman da estalagem de Theramore.

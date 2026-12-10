@@ -1619,3 +1619,5 @@
 04-45到60級.md:350｜說明｜踩上暴掠龍蛋堆才會引出拉克維的配偶。｜Step onto the ravasaur egg pile to lure out Lar'korwi Mate.
 05-副本.md:487｜說明｜男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜After the Baron dies the outer gate opens, so you can walk back out the side gate; if it stays shut, use your Hearthstone.
 05-副本.md:1184｜說明｜血鬃長老的淨化已不會驅散玩家增益（12/04 熱修），開打前可以先上增益。｜Elder Shaman Bloodmane's Purge no longer removes player buffs (12/04 hotfix), so you can buff up before the pull.
+05-副本.md:821｜說明｜尾王旁上鐐銬的囚犯，或監獄入口｜Next to the last boss, the shackled prisoner, or at the prison entrance
+06-路線外任務.md:2487｜說明｜職業任務，到接取點附近或回主城訓練時順手處理。起始物品弄丟可到塞拉摩旅店向酒保買。｜Class quest. Handle it when you're near the quest giver or back in a capital for training. If you lose the starting item, buy another from the bartender at the Theramore inn.
