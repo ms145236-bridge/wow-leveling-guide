@@ -1621,3 +1621,6 @@
 05-副本.md:1184｜說明｜血鬃長老的淨化已不會驅散玩家增益（12/04 熱修），開打前可以先上增益。｜Die Reinigung von Schamanenältester Bloodmane entfernt keine Spielerstärkungen mehr (Hotfix 04.12.), ihr könnt also vor dem Pull buffen.
 05-副本.md:821｜說明｜尾王旁上鐐銬的囚犯，或監獄入口｜Neben dem Endboss der gefesselte Gefangene, oder am Gefängniseingang
 06-路線外任務.md:2487｜說明｜職業任務，到接取點附近或回主城訓練時順手處理。起始物品弄丟可到塞拉摩旅店向酒保買。｜Klassenquest. Erledige sie, wenn du beim Questgeber bist oder zum Training in einer Hauptstadt. Startgegenstand verloren? Beim Barkeeper im Gasthaus von Theramore neu kaufen.
+04-45到60級.md:490｜說明｜先買誘餌，藥劑要等撿到靈根草再回來換。｜Kaufe zuerst den Köder. Das Elixier holst du erst, wenn du das Kraut aufgesammelt hast.
+04-45到60級.md:492｜說明｜往北到米布隆·亂齒腳旁（44.62, 10.52）放下誘餌，趁他離開時進後面的遺跡撿靈根草。｜Geh nach Norden zum Wächter (44.62, 10.52), leg den Köder neben ihn und sammle, während er weg ist, das Kraut in den Ruinen dahinter.
+04-45到60級.md:500｜說明｜本趟只取藥，別喝，留給冬泉谷的多諾瓦交。｜Hol diesmal nur das Elixier. Nicht trinken; es ist für Donova in Winterquell.

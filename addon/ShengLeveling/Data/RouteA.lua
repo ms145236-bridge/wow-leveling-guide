@@ -2,7 +2,7 @@ if UnitFactionGroup("player") ~= "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route-alliance/*.md
 local _, MG = ...
 MG.Route = {
-  built = "f4789e95",
+  built = "652bac81",
   stations = {
     { id="01-1", start="Human", name="北郡山谷", short=nil, visit=nil, map=1429, lv={1, 6}, video=nil, test=nil, alt=nil, when={race={"Human"}}, tips={{k="交通", text="人類出生地。別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長。", s={{"人類出生地", {race={"Human"}}}, {"別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長"}}}}, dungeon=nil, grind=nil, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="丹尼爾修士", map=1429, x=47.5, y=41.6}}, danger=nil,
       steps = {
@@ -4349,8 +4349,9 @@ MG.Route = {
         {t="turnin", q=2943, npc="特洛亞斯·月風", tgt="特洛亞斯·月風", map=1444, x=31.78, y=45.5},
         {t="accept", q=2879, npc="特洛亞斯·月風", tgt="特洛亞斯·月風", map=1444, x=31.78, y=45.5},
         {t="turnin", q=4142, npc="格雷甘·山酒", tgt="格雷甘·山酒", map=1444, x=45.12, y=25.57},
-        {t="do", q=3909, desc="格雷甘給誘餌，拿去引開米布隆、撿艾沃根，回來換視靈藥劑。", hint="去菲拉斯找格雷甘·山酒。從他那裡問到獲取視靈藥劑的方法，然後向冬泉谷的多諾瓦·雪山復命。", map=1444, x=45.1, y=25.6},
+        {t="buy", desc="先買誘餌，藥劑要等撿到靈根草再回來換。", tag="已接視靈藥劑才買", npc="格雷甘·山酒", text="誘餌", item=11141, n=1, fq=3909, map=1444, x=45.12, y=25.57},
         {t="accept", q=2844, npc="羅克比特", tgt="羅克比特", map=1444, x=42.39, y=22},
+        {t="buy", desc="往北到米布隆·亂齒腳旁（44.62, 10.52）放下誘餌，趁他離開時進後面的遺跡撿靈根草。", text="靈根草", item=11242, n=1, fq=3909, pick=true, map=1444, x=44.6, y=10.18, when={onQuestAny={3909}}},
         {t="do", q=2879, desc="後面可以跳上去抄捷徑。", hint="給特洛亞斯的法杖註入能量，並找到艾奎尼克斯石碑。", map=1444, x=38.8, y=13.2},
         {t="turnin", q=2879, desc="使用背包裡的法杖。", npc="物件 艾奎尼克斯石碑", map=1444, x=38.83, y=13.17},
         {t="accept", q=2942, npc="物件 艾奎尼克斯石碑", map=1444, x=38.83, y=13.17},
@@ -4358,6 +4359,7 @@ MG.Route = {
         {t="accept", q=2845, tag="護送", npc="沙恩·飄葉", tgt="沙恩·飄葉", map=1444, x=38.22, y=10.3},
         {strictReady=true, t="do", q=2845, tag="護送", hint="從旁邊的箱子拿沙恩的鈴鐺，護送她回羅克比特的營地；她走散就搖鈴叫回來。", map=1444, x=38.25, y=10.29, when={onQuestAny={2845}}},
         {t="turnin", q=2845, npc="羅克比特", tgt="羅克比特", map=1444, x=42.39, y=22, when={readyQuest=2845}},
+        {t="do", q=3909, desc="本趟只取藥，別喝，留給冬泉谷的多諾瓦交。", hint="回格雷甘·山酒，用靈根草換視靈藥劑。", map=1444, x=45.12, y=25.57},
         {t="do", q=7733, hint="把10塊怒痕雪人的毛皮交給菲拉斯羽月要塞的普拉特·馬克格魯比。", map=1444, x=53.9, y=32.1},
         {t="accept", q=7735, opt=true, desc="打雪人時有掉原始雪人毛皮就右鍵接。", tag="可跳過", npc="物品 原始雪人毛皮", map=1444, x=53.9, y=32.1},
         {t="turnin", q=7733, npc="普拉特·馬克格魯比", tgt="普拉特·馬克格魯比", map=1444, x=30.63, y=42.71},

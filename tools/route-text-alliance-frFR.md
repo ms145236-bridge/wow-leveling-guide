@@ -1621,3 +1621,6 @@
 05-副本.md:1184｜說明｜血鬃長老的淨化已不會驅散玩家增益（12/04 熱修），開打前可以先上增益。｜La Purge de l'Ancien chaman crin-de-sang ne dissipe plus les améliorations des joueurs (correctif du 04/12) : vous pouvez vous buffer avant le pull.
 05-副本.md:821｜說明｜尾王旁上鐐銬的囚犯，或監獄入口｜À côté du boss final, le prisonnier enchaîné, ou à l'entrée de la prison
 06-路線外任務.md:2487｜說明｜職業任務，到接取點附近或回主城訓練時順手處理。起始物品弄丟可到塞拉摩旅店向酒保買。｜Quête de classe. Fais-la quand tu passes près du donneur de quête ou en ville pour t'entraîner. Si tu perds l'objet de départ, rachète-le au barman de l'auberge de Theramore.
+04-45到60級.md:490｜說明｜先買誘餌，藥劑要等撿到靈根草再回來換。｜Achète d'abord l'appât. Reviens chercher l'élixir une fois l'herbe ramassée.
+04-45到60級.md:492｜說明｜往北到米布隆·亂齒腳旁（44.62, 10.52）放下誘餌，趁他離開時進後面的遺跡撿靈根草。｜Va au nord jusqu'au gardien (44.62, 10.52), pose l'appât à côté de lui et, pendant qu'il s'éloigne, entre dans les ruines derrière pour ramasser l'herbe.
+04-45到60級.md:500｜說明｜本趟只取藥，別喝，留給冬泉谷的多諾瓦交。｜Ne récupère que l'élixir pour cette fois. Ne le bois pas ; garde-le pour Donova à Berceau-de-l'Hiver.

@@ -1621,3 +1621,6 @@
 05-副本.md:1184｜說明｜血鬃長老的淨化已不會驅散玩家增益（12/04 熱修），開打前可以先上增益。｜Elder Shaman Bloodmane's Purge no longer removes player buffs (12/04 hotfix), so you can buff up before the pull.
 05-副本.md:821｜說明｜尾王旁上鐐銬的囚犯，或監獄入口｜Next to the last boss, the shackled prisoner, or at the prison entrance
 06-路線外任務.md:2487｜說明｜職業任務，到接取點附近或回主城訓練時順手處理。起始物品弄丟可到塞拉摩旅店向酒保買。｜Class quest. Handle it when you're near the quest giver or back in a capital for training. If you lose the starting item, buy another from the bartender at the Theramore inn.
+04-45到60級.md:490｜說明｜先買誘餌，藥劑要等撿到靈根草再回來換。｜Buy the bait first. Come back for the elixir after you've picked up the herb.
+04-45到60級.md:492｜說明｜往北到米布隆·亂齒腳旁（44.62, 10.52）放下誘餌，趁他離開時進後面的遺跡撿靈根草。｜Go north to Miblon Snarltooth (44.62, 10.52), drop the bait at his feet, and while he's away, enter the ruins behind him to pick up the herb.
+04-45到60級.md:500｜說明｜本趟只取藥，別喝，留給冬泉谷的多諾瓦交。｜Only get the elixir this trip. Don't drink it; save it for Donova in Winterspring.

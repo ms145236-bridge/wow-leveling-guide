@@ -1621,3 +1621,6 @@
 05-副本.md:1184｜說明｜血鬃長老的淨化已不會驅散玩家增益（12/04 熱修），開打前可以先上增益。｜La Purga del Anciano chamán Melenasangre ya no elimina los beneficios de los jugadores (corrección del 04/12), así que podéis poner beneficios antes del combate.
 05-副本.md:821｜說明｜尾王旁上鐐銬的囚犯，或監獄入口｜Junto al jefe final, el prisionero encadenado, o en la entrada de la prisión
 06-路線外任務.md:2487｜說明｜職業任務，到接取點附近或回主城訓練時順手處理。起始物品弄丟可到塞拉摩旅店向酒保買。｜Misión de clase. Hazla cuando pases cerca de quien la da o vuelvas a una capital a entrenar. Si pierdes el objeto inicial, cómpralo de nuevo al camarero de la posada de Theramore.
+04-45到60級.md:490｜說明｜先買誘餌，藥劑要等撿到靈根草再回來換。｜Compra primero el cebo. Vuelve a por el elixir cuando hayas recogido la hierba.
+04-45到60級.md:492｜說明｜往北到米布隆·亂齒腳旁（44.62, 10.52）放下誘餌，趁他離開時進後面的遺跡撿靈根草。｜Ve al norte hasta el guardián (44.62, 10.52), deja el cebo a su lado y, mientras se aleja, entra en las ruinas de detrás a recoger la hierba.
+04-45到60級.md:500｜說明｜本趟只取藥，別喝，留給冬泉谷的多諾瓦交。｜En este viaje solo consigue el elixir. No lo bebas; guárdalo para Donova en Cuna del Invierno.
