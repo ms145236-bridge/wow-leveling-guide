@@ -2401,6 +2401,9 @@ function UI.Render(S)
       l3 = s.desc
     elseif not (s.missingWeapon or s.farmDone) and step.note and E.Applies(step.note.when) and not E.OptOut(step.note) then
       l3 = step.note.text
+    elseif s.t == "do" and info and info.items and (s.desc or s.hint) and not (s.missingWeapon or s.farmDone)
+      and not (s.tag and (s.tag:find("隊伍", 1, true) or s.tag:find("組隊", 1, true) or s.tag:find("精英", 1, true))) then
+      l3 = s.desc or s.hint -- 要先備物品的任務（誘餌、鑰匙、靈契…）：遊戲目標看不出怎麼做，說明比「可跳過」與等級提示重要；組隊／精英標籤照舊優先
     elseif s.tag and (MG.uiZh or s.tagL) then
       l3 = MG.uiZh and s.tag or s.tagL -- tag 是中文判斷用；其他語言顯示 tagL
     elseif step.carry then

@@ -1624,3 +1624,6 @@
 04-45到60級.md:490｜說明｜先買誘餌，藥劑要等撿到靈根草再回來換。｜Buy the bait first. Come back for the elixir after you've picked up the herb.
 04-45到60級.md:492｜說明｜往北到米布隆·亂齒腳旁（44.62, 10.52）放下誘餌，趁他離開時進後面的遺跡撿靈根草。｜Go north to Miblon Snarltooth (44.62, 10.52), drop the bait at his feet, and while he's away, enter the ruins behind him to pick up the herb.
 04-45到60級.md:500｜說明｜本趟只取藥，別喝，留給冬泉谷的多諾瓦交。｜Only get the elixir this trip. Don't drink it; save it for Donova in Winterspring.
+04-45到60級.md:356｜說明｜到東側水晶塔旁的平坦石頭，打開托爾瓦的麻袋，先放肉塊，再用費洛蒙引出拉克維。這件較難，可留到回安戈洛時再做。｜Go to the flat rock beside the crystal tower on the east side, open Torwa's Pouch, put the meat chunks down first, then use the pheromones to draw out Lar'korwi. This one is harder. You can save it for when you return to Un'Goro.
+04-45到60級.md:493｜說明｜先到萊哈薩、伊姆貝爾、薩姆哈、拜爾坦四團火焰各點一次讓法杖充能，再找艾奎尼克斯石碑；後面可以跳上去抄捷徑。｜First click each of the four flames (Lahassa, Imbel, Samha, Byltan) to charge the stave, then find the Equinex Monolith. Further on, you can jump up to take a shortcut.
+04-45到60級.md:493｜說明｜先到萊哈薩、伊姆貝爾、薩姆哈、拜爾坦四團火焰各點一次讓法杖充能，再找艾奎尼克斯石碑｜First click each of the four flames (Lahassa, Imbel, Samha, Byltan) to charge the stave, then find the Equinex Monolith

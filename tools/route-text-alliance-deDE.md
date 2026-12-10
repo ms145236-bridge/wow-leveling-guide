@@ -1624,3 +1624,6 @@
 04-45到60級.md:490｜說明｜先買誘餌，藥劑要等撿到靈根草再回來換。｜Kaufe zuerst den Köder. Das Elixier holst du erst, wenn du das Kraut aufgesammelt hast.
 04-45到60級.md:492｜說明｜往北到米布隆·亂齒腳旁（44.62, 10.52）放下誘餌，趁他離開時進後面的遺跡撿靈根草。｜Geh nach Norden zum Wächter (44.62, 10.52), leg den Köder neben ihn und sammle, während er weg ist, das Kraut in den Ruinen dahinter.
 04-45到60級.md:500｜說明｜本趟只取藥，別喝，留給冬泉谷的多諾瓦交。｜Hol diesmal nur das Elixier. Nicht trinken; es ist für Donova in Winterquell.
+04-45到60級.md:356｜說明｜到東側水晶塔旁的平坦石頭，打開托爾瓦的麻袋，先放肉塊，再用費洛蒙引出拉克維。這件較難，可留到回安戈洛時再做。｜Geh zum flachen Stein neben dem Kristallturm im Osten, öffne Torwas Beutel, leg zuerst die Fleischbrocken ab und lock dann mit den Pheromonen Lar'korwi hervor. Diese ist schwerer. Du kannst sie für die Rückkehr nach Un'Goro aufheben.
+04-45到60級.md:493｜說明｜先到萊哈薩、伊姆貝爾、薩姆哈、拜爾坦四團火焰各點一次讓法杖充能，再找艾奎尼克斯石碑；後面可以跳上去抄捷徑。｜Klicke zuerst die vier Flammen (Lahassa, Imbel, Samha, Byltan) an, um den Stab aufzuladen, und such dann den Equinex-Monolithen. Weiter hinten kannst du hochspringen und abkürzen.
+04-45到60級.md:493｜說明｜先到萊哈薩、伊姆貝爾、薩姆哈、拜爾坦四團火焰各點一次讓法杖充能，再找艾奎尼克斯石碑｜Klicke zuerst die vier Flammen (Lahassa, Imbel, Samha, Byltan) an, um den Stab aufzuladen, und such dann den Equinex-Monolithen

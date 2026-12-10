@@ -1624,3 +1624,6 @@
 04-45到60級.md:490｜說明｜先買誘餌，藥劑要等撿到靈根草再回來換。｜Compra primero el cebo. Regresa por el elixir cuando hayas recogido la hierba.
 04-45到60級.md:492｜說明｜往北到米布隆·亂齒腳旁（44.62, 10.52）放下誘餌，趁他離開時進後面的遺跡撿靈根草。｜Ve al norte hasta el guardián (44.62, 10.52), deja el cebo a su lado y, mientras se aleja, entra a las ruinas de atrás a recoger la hierba.
 04-45到60級.md:500｜說明｜本趟只取藥，別喝，留給冬泉谷的多諾瓦交。｜En este viaje solo consigue el elixir. No lo bebas; guárdalo para Donova en Cuna del Invierno.
+04-45到60級.md:356｜說明｜到東側水晶塔旁的平坦石頭，打開托爾瓦的麻袋，先放肉塊，再用費洛蒙引出拉克維。這件較難，可留到回安戈洛時再做。｜Ve a la roca plana junto a la torre de cristal del lado este, abre la Faltriquera de Torwa, deja primero los trozos de carne y luego usa las feromonas para atraer a Lar'korwi. Esta es más difícil. Puedes dejarla para cuando vuelvas a Un'Goro.
+04-45到60級.md:493｜說明｜先到萊哈薩、伊姆貝爾、薩姆哈、拜爾坦四團火焰各點一次讓法杖充能，再找艾奎尼克斯石碑；後面可以跳上去抄捷徑。｜Primero haz clic en las cuatro llamas (Lahassa, Imbel, Samha, Byltan) para cargar el bastón y luego busca el monolito de Equinex. Más adelante puedes saltar hacia arriba para atajar.
+04-45到60級.md:493｜說明｜先到萊哈薩、伊姆貝爾、薩姆哈、拜爾坦四團火焰各點一次讓法杖充能，再找艾奎尼克斯石碑｜Primero haz clic en las cuatro llamas (Lahassa, Imbel, Samha, Byltan) para cargar el bastón y luego busca el monolito de Equinex
