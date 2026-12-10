@@ -1624,3 +1624,6 @@
 04-45到60級.md:490｜說明｜先買誘餌，藥劑要等撿到靈根草再回來換。｜Achète d'abord l'appât. Reviens chercher l'élixir une fois l'herbe ramassée.
 04-45到60級.md:492｜說明｜往北到米布隆·亂齒腳旁（44.62, 10.52）放下誘餌，趁他離開時進後面的遺跡撿靈根草。｜Va au nord jusqu'au gardien (44.62, 10.52), pose l'appât à côté de lui et, pendant qu'il s'éloigne, entre dans les ruines derrière pour ramasser l'herbe.
 04-45到60級.md:500｜說明｜本趟只取藥，別喝，留給冬泉谷的多諾瓦交。｜Ne récupère que l'élixir pour cette fois. Ne le bois pas ; garde-le pour Donova à Berceau-de-l'Hiver.
+04-45到60級.md:356｜說明｜到東側水晶塔旁的平坦石頭，打開托爾瓦的麻袋，先放肉塊，再用費洛蒙引出拉克維。這件較難，可留到回安戈洛時再做。｜Va jusqu'au rocher plat près de la tour de cristal à l'est, ouvre la Sacoche de Torwa, dépose d'abord les morceaux de viande, puis utilise les phéromones pour faire sortir Lar'korwi. Celle-ci est plus difficile. Tu peux la garder pour ton retour à Un'Goro.
+04-45到60級.md:493｜說明｜先到萊哈薩、伊姆貝爾、薩姆哈、拜爾坦四團火焰各點一次讓法杖充能，再找艾奎尼克斯石碑；後面可以跳上去抄捷徑。｜Clique d'abord sur les quatre flammes (Lahassa, Imbel, Samha, Byltan) pour charger le bâton, puis trouve le monolithe d'Equinex. Plus loin, tu peux sauter pour prendre un raccourci.
+04-45到60級.md:493｜說明｜先到萊哈薩、伊姆貝爾、薩姆哈、拜爾坦四團火焰各點一次讓法杖充能，再找艾奎尼克斯石碑｜Clique d'abord sur les quatre flammes (Lahassa, Imbel, Samha, Byltan) pour charger le bâton, puis trouve le monolithe d'Equinex

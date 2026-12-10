@@ -2,7 +2,7 @@ if UnitFactionGroup("player") ~= "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route-alliance/*.md
 local _, MG = ...
 MG.Route = {
-  built = "652bac81",
+  built = "1d7d935f",
   stations = {
     { id="01-1", start="Human", name="北郡山谷", short=nil, visit=nil, map=1429, lv={1, 6}, video=nil, test=nil, alt=nil, when={race={"Human"}}, tips={{k="交通", text="人類出生地。別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長。", s={{"人類出生地", {race={"Human"}}}, {"別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長"}}}}, dungeon=nil, grind=nil, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="丹尼爾修士", map=1429, x=47.5, y=41.6}}, danger=nil,
       steps = {
@@ -4118,7 +4118,7 @@ MG.Route = {
         {t="note", text="先用背包裡的水晶灌注鱗片接微晶污染，再向托爾瓦交這兩件任務。", when={bag={item=280459, count=1}, lvMin=45, withTurnin=4291, canStart=87494}},
         {t="turnin", q=4291, npc="托爾瓦·尋路者", tgt="托爾瓦·尋路者", map=1449, x=71.64, y=75.96},
         {t="accept", q=4292, opt=true, tag="可跳過", npc="托爾瓦·尋路者", tgt="托爾瓦·尋路者", map=1449, x=71.64, y=75.96},
-        {t="do", q=4292, opt=true, desc="這件較難，可留到回安戈洛時再做。", tag="有隊伍再做 可跳過", hint="使用托爾瓦的麻袋中的東西召喚拉克維並打敗它。將拉克維的頭顱交給安戈洛環形山入口處的托爾瓦·尋路者。", map=1449, x=79.7, y=49.8},
+        {t="do", q=4292, opt=true, desc="到東側水晶塔旁的平坦石頭，打開托爾瓦的麻袋，先放肉塊，再用費洛蒙引出拉克維。這件較難，可留到回安戈洛時再做。", tag="有隊伍再做 可跳過", hint="使用托爾瓦的麻袋中的東西召喚拉克維並打敗它。將拉克維的頭顱交給安戈洛環形山入口處的托爾瓦·尋路者。", map=1449, x=79.7, y=49.8},
         {t="accept", q=4243, npc="卡爾納·雷塔維", tgt="卡爾納·雷塔維", map=1449, x=46.38, y=13.44},
         {t="turnin", q=3845, npc="林克", tgt="林克", map=1449, x=44.66, y=8.1},
         {t="accept", q=3908, npc="林克", tgt="林克", map=1449, x=44.66, y=8.1},
@@ -4352,7 +4352,7 @@ MG.Route = {
         {t="buy", desc="先買誘餌，藥劑要等撿到靈根草再回來換。", tag="已接視靈藥劑才買", npc="格雷甘·山酒", text="誘餌", item=11141, n=1, fq=3909, map=1444, x=45.12, y=25.57},
         {t="accept", q=2844, npc="羅克比特", tgt="羅克比特", map=1444, x=42.39, y=22},
         {t="buy", desc="往北到米布隆·亂齒腳旁（44.62, 10.52）放下誘餌，趁他離開時進後面的遺跡撿靈根草。", text="靈根草", item=11242, n=1, fq=3909, pick=true, map=1444, x=44.6, y=10.18, when={onQuestAny={3909}}},
-        {t="do", q=2879, desc="後面可以跳上去抄捷徑。", hint="給特洛亞斯的法杖註入能量，並找到艾奎尼克斯石碑。", map=1444, x=38.8, y=13.2},
+        {t="do", q=2879, desc="先到萊哈薩、伊姆貝爾、薩姆哈、拜爾坦四團火焰各點一次讓法杖充能，再找艾奎尼克斯石碑；後面可以跳上去抄捷徑。", hint="給特洛亞斯的法杖註入能量，並找到艾奎尼克斯石碑。", map=1444, x=38.8, y=13.2},
         {t="turnin", q=2879, desc="使用背包裡的法杖。", npc="物件 艾奎尼克斯石碑", map=1444, x=38.83, y=13.17},
         {t="accept", q=2942, npc="物件 艾奎尼克斯石碑", map=1444, x=38.83, y=13.17},
         {t="turnin", q=2844, npc="沙恩·飄葉", tgt="沙恩·飄葉", map=1444, x=38.22, y=10.3},

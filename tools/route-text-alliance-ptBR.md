@@ -1624,3 +1624,6 @@
 04-45到60級.md:490｜說明｜先買誘餌，藥劑要等撿到靈根草再回來換。｜Compre a isca primeiro. Volte para buscar o elixir depois de pegar a erva.
 04-45到60級.md:492｜說明｜往北到米布隆·亂齒腳旁（44.62, 10.52）放下誘餌，趁他離開時進後面的遺跡撿靈根草。｜Vá ao norte até o guardião (44.62, 10.52), deixe a isca ao lado dele e, enquanto ele se afasta, entre nas ruínas atrás para pegar a erva.
 04-45到60級.md:500｜說明｜本趟只取藥，別喝，留給冬泉谷的多諾瓦交。｜Nesta ida, só pegue o elixir. Não beba; guarde para Donova em Hibérnia.
+04-45到60級.md:356｜說明｜到東側水晶塔旁的平坦石頭，打開托爾瓦的麻袋，先放肉塊，再用費洛蒙引出拉克維。這件較難，可留到回安戈洛時再做。｜Vá à pedra plana ao lado da torre de cristal, no lado leste, abra o Bornal do Torwa, coloque primeiro os pedaços de carne e depois use os feromônios para atrair Lar'korwi. Esta é mais difícil. Pode deixar para quando voltar a Un'Goro.
+04-45到60級.md:493｜說明｜先到萊哈薩、伊姆貝爾、薩姆哈、拜爾坦四團火焰各點一次讓法杖充能，再找艾奎尼克斯石碑；後面可以跳上去抄捷徑。｜Primeiro clique nas quatro chamas (Lahassa, Imbel, Samha, Byltan) para carregar o cajado e depois encontre o Monólito de Equinex. Mais à frente, dá para pular para cima e pegar um atalho.
+04-45到60級.md:493｜說明｜先到萊哈薩、伊姆貝爾、薩姆哈、拜爾坦四團火焰各點一次讓法杖充能，再找艾奎尼克斯石碑｜Primeiro clique nas quatro chamas (Lahassa, Imbel, Samha, Byltan) para carregar o cajado e depois encontre o Monólito de Equinex
