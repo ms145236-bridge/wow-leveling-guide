@@ -1621,3 +1621,6 @@
 05-副本.md:1184｜說明｜血鬃長老的淨化已不會驅散玩家增益（12/04 熱修），開打前可以先上增益。｜O Expurgo do Xamã Ancião Jubassangue não remove mais os bônus dos jogadores (hotfix de 04/12), então dá para aplicar bônus antes do combate.
 05-副本.md:821｜說明｜尾王旁上鐐銬的囚犯，或監獄入口｜Ao lado do chefe final, o prisioneiro acorrentado, ou na entrada da prisão
 06-路線外任務.md:2487｜說明｜職業任務，到接取點附近或回主城訓練時順手處理。起始物品弄丟可到塞拉摩旅店向酒保買。｜Missão de classe. Faça quando estiver perto de quem dá a missão ou voltar a uma capital para treinar. Se perder o item inicial, compre outro com o barman da estalagem de Theramore.
+04-45到60級.md:490｜說明｜先買誘餌，藥劑要等撿到靈根草再回來換。｜Compre a isca primeiro. Volte para buscar o elixir depois de pegar a erva.
+04-45到60級.md:492｜說明｜往北到米布隆·亂齒腳旁（44.62, 10.52）放下誘餌，趁他離開時進後面的遺跡撿靈根草。｜Vá ao norte até o guardião (44.62, 10.52), deixe a isca ao lado dele e, enquanto ele se afasta, entre nas ruínas atrás para pegar a erva.
+04-45到60級.md:500｜說明｜本趟只取藥，別喝，留給冬泉谷的多諾瓦交。｜Nesta ida, só pegue o elixir. Não beba; guarde para Donova em Hibérnia.
