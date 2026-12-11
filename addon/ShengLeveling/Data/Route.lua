@@ -2,7 +2,7 @@ if UnitFactionGroup("player") == "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route/*.md
 local _, MG = ...
 MG.Route = {
-  built = "02576709",
+  built = "3b14a140",
   stations = {
     { id="01-1", start="Orc/Troll", name="試煉谷", short=nil, visit=nil, map=1411, lv={1, 6}, video="03:16", test=nil, alt=nil, when={race={"Orc", "Troll"}}, tips={{k="交通", text="跨族起點由杜洛塔大道南行，從試煉谷東口進谷找卡爾圖克。", s={{"跨族起點由杜洛塔大道南行，從試煉谷東口進谷找卡爾圖克"}}}, {k="取捨", text="失而復得的武器（Wayward Weapons）、懶惰的苦工（Lazy Peons）和火刃洞穴兩件可以併成兩趟。", s={{"失而復得的武器（Wayward Weapons）、懶惰的苦工（Lazy Peons）和火刃洞穴兩件可以併成兩趟"}}}, {k="取捨", text="先完成邪靈劣魔的小鬼任務，再找同一位祖雷薩接燃刃勳章（Burning Blade Medallion）。", s={{"先完成邪靈劣魔的小鬼任務，再找同一位祖雷薩接燃刃勳章（Burning Blade Medallion）", {class={"WARLOCK"}}}}}, {k="提醒", text="不足 6 級就沿路打雜斑野豬、工蠍或邪靈劣魔，再前往森金村。", s={{"不足 6 級就沿路打雜斑野豬、工蠍或邪靈劣魔，再前往森金村"}}}}, dungeon=nil, grind={{mob="雜斑野豬", lv={1, 2}, map=1411, x=44.49, y=65.1, note="密集／一般怪／多為中立，可逐隻開怪／試煉谷北側空地，1-2 級接續小試身手"}, {mob="工蠍", lv={3, 3}, map=1411, x=41.37, y=63.37, note="密集／一般怪／多為中立，可逐隻開怪／大獸穴西北方，做工蠍的尾巴時順打"}, {mob="邪靈劣魔", lv={3, 4}, map=1411, x=44.24, y=55.26, note="密集／一般怪／洞口易多拉，先打外圍／火刃洞穴一帶，離谷前補到 6 級"}}, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="拉克", map=1411, x=40.48, y=67.82}, {k="食物飲料", npc="茲拉克", map=1411, x=42.64, y=67.19}, {k="彈藥", npc="多克納", map=1411, x=42.59, y=67.34, c={"WARRIOR", "HUNTER", "ROGUE"}}}, danger={{text="火刃洞穴轉角會疊到劣魔刷新點。拿鎬前先清入口，留出退路。", map=1411, x=44.24, y=55.26}},
       steps = {
@@ -3347,7 +3347,7 @@ MG.Route = {
         {t="turnin", q=97022, desc="40 級回幽暗城時可接，然後到班達利昂要塞。", npc="丹妮莎‧莫爾", tgt="丹妮莎‧莫爾", map=1420, x=22.09, y=44.66, when={lvMin=40, class={"PALADIN"}, race={"Scourge"}}},
         {t="accept", q=94971, desc="交 向丹妮莎報告 後接。若打算騎職業戰馬，先完成這條再決定是否要另外購買坐騎。", npc="丹妮莎‧莫爾", tgt="丹妮莎‧莫爾", map=1420, x=22.09, y=44.66, when={lvMin=40, class={"PALADIN"}, race={"Scourge"}}},
         {t="do", q=94971, desc="交 向丹妮莎報告 後接。若打算騎職業戰馬，先完成這條再決定是否要另外購買坐騎。", hint="與丹妮莎‧莫爾對話，完成召喚戰馬（Summon Warhorse）的職業訓練。", map=1420, x=22.09, y=44.66, when={lvMin=40, class={"PALADIN"}, race={"Scourge"}}},
-        {t="turnin", q=94971, desc="交 向丹妮莎報告 後接。若打算騎職業戰馬，先完成這條再決定是否要另外購買坐騎。", npc="丹妮莎‧莫爾", tgt="丹妮莎‧莫爾", map=1420, x=22.09, y=44.66, when={lvMin=40, class={"PALADIN"}, race={"Scourge"}}},
+        {t="turnin", q=94971, desc="交 向丹妮莎報告 後接。若打算騎職業戰馬，先完成這條再決定是否要另外購買坐騎。交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。", npc="丹妮莎‧莫爾", tgt="丹妮莎‧莫爾", map=1420, x=22.09, y=44.66, when={lvMin=40, class={"PALADIN"}, race={"Scourge"}}},
         {t="travel", text="從班達利昂要塞回布瑞爾南方飛艇塔，搭往奧格瑪的飛艇。", when={lvMin=40, class={"PALADIN"}, race={"Scourge"}}},
         {t="travel", text="從落錘鎮飛幽暗城。", when={lvMin=30, class={"WARLOCK"}}},
         {t="travel", text="出幽暗城到布瑞爾南方飛艇塔，搭往奧格瑪的飛艇。", when={lvMin=30, class={"WARLOCK"}}},
@@ -3360,7 +3360,7 @@ MG.Route = {
         {t="turnin", q=1795, desc="在棘齒城塔旁的法陣用陰謀之書，擊敗地獄獵犬。", npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={lvMin=30, class={"WARLOCK"}}},
         {t="accept", q=4490, desc="先交所在地的導引，再向斯坦哈德接取。", npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={lvMin=40, class={"WARLOCK"}}},
         {t="do", q=4490, desc="先交所在地的導引，再向斯坦哈德接取。", hint="與棘齒城的斯坦哈德·法爾杉談一談，學習召喚地獄戰馬的能力。", map=1413, x=62.63, y=35.5, when={lvMin=40, class={"WARLOCK"}}},
-        {t="turnin", q=4490, desc="先交所在地的導引，再向斯坦哈德接取。", npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={lvMin=40, class={"WARLOCK"}}},
+        {t="turnin", q=4490, desc="先交所在地的導引，再向斯坦哈德接取。交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。", npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={lvMin=40, class={"WARLOCK"}}},
         {t="travel", text="術士地獄獵犬：從棘齒城飛亂風崗，下台地到半人馬洞取破損的手稿。", when={lvMin=30, class={"WARLOCK"}, onQuestAny={1803}, missingBag={item=6997, count=1}}},
         {t="buy", text="破損的手稿", item=6997, n=1, fq=1803, pick=true, map=1441, x=43.44, y=32.69, when={lvMin=30, class={"WARLOCK"}, onQuestAny={1803}}},
         {t="do", q=1803, opt=true, desc="希爾斯布萊德西南岸拾書籍；千針石林南部半人馬洞裡拾手稿。", tag="可跳過", hint="在千針石林的半人馬洞裡撿破損的手稿；發黴的書籍已在希爾斯布萊德撿到。", map=1441, x=43.44, y=32.69, more={{1424, 27.7, 72.8}}, when={lvMin=30, class={"WARLOCK"}, bag={item=6997, count=1}, additionalBags={{item=6931, count=1}}}},
@@ -3549,7 +3549,7 @@ MG.Route = {
         {t="turnin", q=97022, desc="40 級回幽暗城時可接，然後到班達利昂要塞。", npc="丹妮莎‧莫爾", tgt="丹妮莎‧莫爾", map=1420, x=22.09, y=44.66, when={race={"Scourge"}, class={"PALADIN"}, lvMin=40}},
         {t="accept", q=94971, desc="交 向丹妮莎報告 後接。若打算騎職業戰馬，先完成這條再決定是否要另外購買坐騎。", npc="丹妮莎‧莫爾", tgt="丹妮莎‧莫爾", map=1420, x=22.09, y=44.66, when={race={"Scourge"}, class={"PALADIN"}, lvMin=40}},
         {t="do", q=94971, desc="交 向丹妮莎報告 後接。若打算騎職業戰馬，先完成這條再決定是否要另外購買坐騎。", hint="與丹妮莎‧莫爾對話，完成召喚戰馬（Summon Warhorse）的職業訓練。", map=1420, x=22.09, y=44.66, when={race={"Scourge"}, class={"PALADIN"}, lvMin=40}},
-        {t="turnin", q=94971, desc="交 向丹妮莎報告 後接。若打算騎職業戰馬，先完成這條再決定是否要另外購買坐騎。", npc="丹妮莎‧莫爾", tgt="丹妮莎‧莫爾", map=1420, x=22.09, y=44.66, when={race={"Scourge"}, class={"PALADIN"}, lvMin=40}},
+        {t="turnin", q=94971, desc="交 向丹妮莎報告 後接。若打算騎職業戰馬，先完成這條再決定是否要另外購買坐騎。交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。", npc="丹妮莎‧莫爾", tgt="丹妮莎‧莫爾", map=1420, x=22.09, y=44.66, when={race={"Scourge"}, class={"PALADIN"}, lvMin=40}},
         {t="buy", desc="術士地獄獵犬：書還沒撿到的，先從卡加斯飛塔倫米爾，往西南到希爾斯布萊德西南岸撿書，再照下一步飛幽暗城。", text="發黴的書籍", item=6931, n=1, fq=1803, pick=true, map=1424, x=27.78, y=72.79, when={lvMin=30, class={"WARLOCK"}, onQuestAny={1803}}},
         {t="travel", text="術士地獄獵犬：書和手稿都齊了，飛幽暗城交陰謀之書（從卡加斯或塔倫米爾起飛）。", when={lvMin=30, class={"WARLOCK"}, onQuestAny={1803}, readyQuest=1803}},
         {t="turnin", q=1803, opt=true, desc="希爾斯布萊德西南岸拾書籍；千針石林南部半人馬洞裡拾手稿。", tag="可跳過", npc="約拉·安尼森", tgt="約拉·安尼森", map=1458, x=75.92, y=37.89, when={lvMin=30, class={"WARLOCK"}, readyQuest=1803}},
@@ -3827,7 +3827,7 @@ MG.Route = {
         {t="accept", q=95296, desc="交件在熱砂港碼頭，搭船下船就交。另一條去藏寶海灣的不接。", npc="佛利茲‧焦炫", tgt="佛利茲‧焦炫", map=2548, x=77.1, y=52.9},
         {t="accept", q=95267, npc="阿古‧鹽哨", tgt="阿古‧鹽哨", map=2548, x=79.95, y=52.49},
         {t="do", q=95118, tag="目標：魚人戰士／魚人神諭者", hint="到 Eastwind Shore 殺魚人神諭者 ×8、戰士 ×8。", map=2548, x=76.46, y=59.46, more={{2548, 77.8, 71.3}}},
-        {t="do", q=95121, tag="目標：魚人神諭者／魚人奪潮者／Murloc Raider／沙行蟹／Shore Crawler", hint="收集鹹水魚人眼睛 ×12、沙行蟹肉 ×6。", map=2548, x=73.75, y=67.4},
+        {t="do", q=95121, desc="魚人奪潮者會喝藥補血，留打斷給它。", tag="目標：魚人神諭者／魚人奪潮者／Murloc Raider／沙行蟹／Shore Crawler", hint="收集鹹水魚人眼睛 ×12、沙行蟹肉 ×6。", map=2548, x=73.75, y=67.4},
         {t="do", q=95120, opt=true, tag="有隊伍再做 可跳過 目標：老爛餌", hint="打倒老爛餌，拿到證據 ×1。", map=2548, x=75.98, y=73.22},
         {t="do", q=95267, desc="在魚人島的水下沉船旁使用大團魚餌召出海怪，擊殺後再撿頭顱。", tag="目標：Monstrous Threshadon", hint="以大團魚餌引出海怪，取海怪頭顱 ×1。", map=2548, x=75.58, y=68.37},
         {t="turnin", q=95118, npc="碼頭管理員惠茲巴茲", tgt="碼頭管理員惠茲巴茲", map=2548, x=79.45, y=52.71},
@@ -4269,7 +4269,7 @@ MG.Route = {
         {t="turnin", q=3631, npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={class={"WARLOCK"}, lvMin=40}},
         {t="turnin", q=4489, npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={class={"WARLOCK"}, onQuestAny={4489}}},
         {t="accept", q=4490, npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={class={"WARLOCK"}, lvMin=40}},
-        {t="turnin", q=4490, npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={class={"WARLOCK"}, lvMin=40}},
+        {t="turnin", q=4490, desc="交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。", npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={class={"WARLOCK"}, lvMin=40}},
         {t="turnin", q=1805, desc="在濕地擊殺龍喉骸骨守衛或龍喉暗影守衛，拿導能魔棒 ×3。書和魔棒帶回棘齒城。", npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={lvMin=30, class={"WARLOCK"}, readyQuest=1805}},
         {t="accept", q=1795, desc="在棘齒城塔旁的法陣用陰謀之書，擊敗地獄獵犬。", npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={lvMin=30, class={"WARLOCK"}}},
         {t="do", q=1795, desc="在棘齒城塔旁的法陣用陰謀之書，擊敗地獄獵犬。", hint="召喚地獄獵犬並打敗它，然後把陰謀之書交給棘齒城的斯坦哈德·法爾杉。", map=1413, x=62.6, y=35.31, when={lvMin=30, class={"WARLOCK"}}},

@@ -2,7 +2,7 @@ if UnitFactionGroup("player") ~= "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route-alliance/*.md
 local _, MG = ...
 MG.Route = {
-  built = "63832b93",
+  built = "5c411251",
   stations = {
     { id="01-1", start="Human", name="北郡山谷", short=nil, visit=nil, map=1429, lv={1, 6}, video=nil, test=nil, alt=nil, when={race={"Human"}}, tips={{k="交通", text="人類出生地。別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長。", s={{"人類出生地", {race={"Human"}}}, {"別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長"}}}}, dungeon=nil, grind=nil, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="丹尼爾修士", map=1429, x=47.5, y=41.6}}, danger=nil,
       steps = {
@@ -3388,7 +3388,7 @@ MG.Route = {
         {t="turnin", q=95261, npc="阿古‧鹽哨", tgt="阿古‧鹽哨", map=2548, x=79.95, y=52.49},
         {t="accept", q=95267, npc="阿古‧鹽哨", tgt="阿古‧鹽哨", map=2548, x=79.95, y=52.49},
         {t="do", q=95118, hint="在東風水濱沿岸擊殺8個魚人神諭者和8個魚人戰士。", map=2548, x=73.25, y=69.15},
-        {t="do", q=95121, hint="為芬博‧油蜜收集12個魚人的眼球和6份沙行蟹肉。", map=2548, x=73.4, y=68.17},
+        {t="do", q=95121, desc="魚人奪潮者會喝藥補血，留打斷給它。", hint="為芬博‧油蜜收集12個魚人的眼球和6份沙行蟹肉。", map=2548, x=73.4, y=68.17},
         {t="do", q=95120, opt=true, tag="有隊伍再做 可跳過", hint="將殺死老爛餌的證據交給碼頭管理員惠茲巴茲。", map=2548, x=75.98, y=73.22},
         {t="do", q=95267, desc="在魚人島的水下沉船旁使用誘餌召出海怪，打倒後撿頭顱。和南岸的魚人、螃蟹同一趟做。", hint="使用大球誘餌引出海怪。之後，把牠的頭部帶去給阿古‧鹽哨。", map=2548, x=75.58, y=68.37},
         {t="turnin", q=95121, npc="芬博‧油蜜", tgt="芬博‧油蜜", map=2548, x=79.02, y=54.2},
@@ -3561,7 +3561,7 @@ MG.Route = {
         {t="turnin", q=4975, opt=true, desc="選地獄火碎片的做這條。", tag="可跳過", npc="梅納拉·沃倫德", tgt="梅納拉·沃倫德", map=1413, x=62.51, y=35.45, when={lvMin=35, class={"WARLOCK"}}},
         {t="turnin", q=4487, npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={lvMin=40, class={"WARLOCK"}}},
         {t="accept", q=4490, desc="交任務學召喚地獄戰馬。", npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={lvMin=40, class={"WARLOCK"}}},
-        {t="turnin", q=4490, desc="交任務學召喚地獄戰馬。", npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={lvMin=40, class={"WARLOCK"}}},
+        {t="turnin", q=4490, desc="交任務學召喚地獄戰馬。交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。", npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={lvMin=40, class={"WARLOCK"}}},
         {t="fly", to="塞拉摩"},
         {t="turnin", q=623, npc="海盜格羅伊", tgt="海盜格羅伊", map=1445, x=68.84, y=53.22},
         {t="turnin", q=1953, npc="塔貝薩", tgt="塔貝薩", map=1445, x=46.06, y=57.09, when={lvMin=35, class={"MAGE"}}},
@@ -3918,9 +3918,9 @@ MG.Route = {
         {t="accept", q=4450, opt=true, desc="交件要四樣：廁所旁的賬本、晶網蜘蛛腿 ×20、塵泥沼澤的逾期包裹、悲傷沼澤加奎亞的劍。缺的不用專程去。", tag="可跳過", npc="物件 木製廁所", map=1427, x=65.59, y=62.17},
         {t="do", q=4450, tag="材料齊才做", hint="把古德斯迪爾的帳本和上面所列的物品交給塔納利斯的克林科·古德斯迪爾。", map=1427, x=65.5, y=62.2, more={{1427, 65.8, 50}}, hold=true},
         {t="accept", q=3367, npc="杜里奧斯·裂石", tgt="杜里奧斯·裂石", map=1427, x=63.92, y=60.99},
-        {strictReady=true, t="do", q=3367, desc="跟著杜里奧斯往北走；遇伏後日誌顯示完成，再撿原地燒焦的信件交。", tag="護送", hint="護送杜里奧斯·裂石往北。", map=1427, x=63.92, y=60.99, when={onQuestAny={3367}}},
+        {strictReady=true, t="do", q=3367, desc="跟著杜里奧斯往北走；遇伏後日誌顯示完成，再撿原地燒焦的信件交。護送過一次的角色，可直接到遇伏處撿信。", tag="護送", hint="護送杜里奧斯·裂石往北。", map=1427, x=63.92, y=60.99, when={onQuestAny={3367}}},
         {t="turnin", q=3367, npc="物件 燒焦的信件", map=1427, x=74.45, y=19.29, when={readyQuest=3367}},
-        {t="accept", q=3368, npc="物件 燒焦的信件", map=1427, x=74.45, y=19.29},
+        {t="accept", q=3368, desc="燒焦的信件別刪，刪了任務會一起放棄。", npc="物件 燒焦的信件", map=1427, x=74.45, y=19.29},
         {t="accept", q=3441, npc="維拉若克‧溫布雷", tgt="維拉若克‧溫布雷", map=1427, x=39.06, y=38.99},
         {t="turnin", q=3441, npc="維拉若克‧溫布雷", tgt="維拉若克‧溫布雷", map=1427, x=39.06, y=38.99},
         {t="accept", q=3442, npc="維拉若克‧溫布雷", tgt="維拉若克‧溫布雷", map=1427, x=39.06, y=38.99},

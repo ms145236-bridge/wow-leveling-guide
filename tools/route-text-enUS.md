@@ -14279,3 +14279,8 @@
 05-副本.md:1531｜說明｜接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜You still pick it up at the small chapel beside the Undead side entrance. After the Baron dies the outer gate opens, so you can walk back out the side gate; if it stays shut, use your Hearthstone.
 05-副本.md:1811｜說明｜血鬃長老的淨化已不會驅散玩家增益（12/04 熱修），開打前可以先上增益。｜Elder Shaman Bloodmane's Purge no longer removes player buffs (12/04 hotfix), so you can buff up before the pull.
 05-副本.md:1398｜說明｜已走武器鍛造、想專精斧類再接。｜Take this only if you are a Weaponsmith going for Axesmithing.
+03-30到45級.md:1001｜說明｜交 97022 後接。若打算騎職業戰馬，先完成這條再決定是否要另外購買坐騎。交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。｜Pick up after 97022. Finish this chain before buying a mount if you want the Warhorse. After turning in, mount your class mount once and check your spellbook for Apprentice Riding before buying a racial mount.
+03-30到45級.md:1356｜說明｜交 97022 後接。若打算騎職業戰馬，先完成這條再決定是否要另外購買坐騎。交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。｜Pick up after 97022. Finish this chain before buying a mount if you want the Warhorse. After turning in, mount your class mount once and check your spellbook for Apprentice Riding before buying a racial mount.
+03-30到45級.md:1587｜說明｜先交所在地的導引，再向斯坦哈德接取。交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。｜Turn in the local lead-in, then pick up from Strahad. After turning in, mount your class mount once and check your spellbook for Apprentice Riding before buying a racial mount.
+04-45到60級.md:343｜說明｜交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。｜After turning in, mount your class mount once and check your spellbook for Apprentice Riding before buying a racial mount.
+03-30到45級.md:1311｜說明｜魚人奪潮者會喝藥補血，留打斷給它。｜Murloc Tideskimmers drink healing potions; save an interrupt for them.
