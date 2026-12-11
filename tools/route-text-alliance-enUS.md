@@ -1627,3 +1627,8 @@
 04-45到60級.md:356｜說明｜到東側水晶塔旁的平坦石頭，打開托爾瓦的麻袋，先放肉塊，再用費洛蒙引出拉克維。這件較難，可留到回安戈洛時再做。｜Go to the flat rock beside the crystal tower on the east side, open Torwa's Pouch, put the meat chunks down first, then use the pheromones to draw out Lar'korwi. This one is harder. You can save it for when you return to Un'Goro.
 04-45到60級.md:493｜說明｜先到萊哈薩、伊姆貝爾、薩姆哈、拜爾坦四團火焰各點一次讓法杖充能，再找艾奎尼克斯石碑；後面可以跳上去抄捷徑。｜First click each of the four flames (Lahassa, Imbel, Samha, Byltan) to charge the stave, then find the Equinex Monolith. Further on, you can jump up to take a shortcut.
 04-45到60級.md:493｜說明｜先到萊哈薩、伊姆貝爾、薩姆哈、拜爾坦四團火焰各點一次讓法杖充能，再找艾奎尼克斯石碑｜First click each of the four flames (Lahassa, Imbel, Samha, Byltan) to charge the stave, then find the Equinex Monolith
+03-30到45級.md:1039｜說明｜魚人奪潮者會喝藥補血，留打斷給它。｜Murloc Tideskimmers drink healing potions; save an interrupt for them.
+03-30到45級.md:1392｜說明｜交任務學召喚地獄戰馬。交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。｜Turn in to learn Summon Felsteed. After turning in, mount your class mount once and check your spellbook for Apprentice Riding before buying a racial mount.
+04-45到60級.md:160｜說明｜跟著杜里奧斯往北走；遇伏後日誌顯示完成，再撿原地燒焦的信件交。護送過一次的角色，可直接到遇伏處撿信。｜Follow Dorius north; after the ambush, once your quest log shows it complete, pick up the charred letter on the spot and turn it in. If you have escorted him before, you can go straight to the ambush spot and pick up the letter.
+04-45到60級.md:160｜說明｜遇伏後日誌顯示完成，再撿原地燒焦的信件交。護送過一次的角色，可直接到遇伏處撿信。｜After the ambush, once your quest log shows it complete, pick up the charred letter on the spot and turn it in. If you have escorted him before, you can go straight to the ambush spot and pick up the letter.
+04-45到60級.md:162｜說明｜燒焦的信件別刪，刪了任務會一起放棄。｜Don't delete the charred letter; deleting it abandons the quest too.
