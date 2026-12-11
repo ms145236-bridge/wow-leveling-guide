@@ -939,7 +939,7 @@ MG.RouteL.esMX = function() return {
     [3801] = {n="El legado de los Hierro Negro", d="Habla con Franclorn Forjador si quieres obtener una llave de la ciudad."},
     [3802] = {n="El legado de los Hierro Negro", d="Mata a Finoso Virunegro y recupera el gran martillo, Ferrovil. Lleva a Ferrovil al Santuario de Thaurissan y coloca el martillo en la estatua de Franclorn Forjador.|n", tgo={{"Finoso Virunegro"}}},
     [3823] = {n="El exterminio de los Pirontraña", d="Mata a 15 ogros magos Pirontraña, 7 ogros Pirontraña y 7 brutos ogros Pirontraña, y vuelve con Oralius cuando hayas terminado.", tgo={{"Ogro mago Pirontraña"}, {"Ogro Pirontraña"}, {"Tosco Pirontraña"}}},
-    [3824] = {n="Gor'tesh, el Señor de los toscos", d="Busca a Gor'tesh en alguna parte al oeste de Roca Machacamiedo. Mata a Gor'tesh y lleva la cabeza cortada de Gor'tesh a Oralius en las Estepas Ardientes.", tgo={{"Gor'tesh", "Grubbub"}}},
+    [3824] = {n="Gor'tesh, el Señor de los toscos", d="Busca a Gor'tesh en alguna parte al oeste de Roca Machacamiedo. Mata a Gor'tesh y lleva la cabeza cortada de Gor'tesh a Oralius en las Estepas Ardientes.", tgo={{"Gor'tesh"}}},
     [3825] = {n="Una cabeza ogro empalada = FIESTA", d="Coge la cabeza cortada de Gor'tesh y colócala en lo alto de la Roca Machacamiedo. Busca un montículo de tierra blanda para clavar la pica.", objs={"Montículo de tierra blanda"}},
     [3844] = {n="Un secreto bien guardado", d="Busca alrededor del estanque alguna pista sobre a quién perteneció la balsa destrozada."},
     [3845] = {n="Un secreto bien guardado", d="Examina los objetos de la talega y devuélveselos a su propietario."},

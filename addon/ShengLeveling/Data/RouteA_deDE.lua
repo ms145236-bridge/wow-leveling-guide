@@ -939,7 +939,7 @@ MG.RouteL.deDE = function() return {
     [3801] = {n="Dunkeleisenerbe", d="Sprecht mit Franclorn Forgewright, wenn Ihr daran interessiert seid, einen Schlüssel für die Hauptstadt zu erhalten."},
     [3802] = {n="Dunkeleisenerbe", d="Erschlagt Fineous Darkvire und bergt den großen Hammer Ironfel. Bringt Ironfel zum Schrein von Thaurissan und legt ihn auf die Statue von Franclorn Forgewright.", tgo={{"Fineous Darkvire"}}},
     [3823] = {n="Die Feuermagenoger auslöschen", d="Tötet 15 Ogermagier der Feuermägen, 7 Oger der Feuermägen sowie 7 Schläger der Feuermägen und kehrt zu Oralius zurück, wenn Ihr fertig seid.", tgo={{"Ogermagier der Feuermägen"}, {"Oger der Feuermägen"}, {"Schläger der Feuermägen"}}},
-    [3824] = {n="Gor'tesh der Schläger-Lord", d="Sucht Gor'tesh irgendwo im Westen des Schreckensfelsens. Tötet Gor'tesh und bringt dann seinen abgehackten Kopf zu Oralius in der brennenden Steppe zurück.", tgo={{"Gor'tesh", "Grubbub"}}},
+    [3824] = {n="Gor'tesh der Schläger-Lord", d="Sucht Gor'tesh irgendwo im Westen des Schreckensfelsens. Tötet Gor'tesh und bringt dann seinen abgehackten Kopf zu Oralius in der brennenden Steppe zurück.", tgo={{"Gor'tesh"}}},
     [3825] = {n="Ogerkopf auf einem Pfahl = Party", d="Nehmt Gor'teshs abgehackten Kopf und platziert ihn auf dem Gipfel des Schreckensfelsens. Sucht nach einem weichen Erdhügel, um den Pfahl aufzustellen.", objs={"Weicher Erdhaufen"}},
     [3844] = {n="Es ist für jeden ein Geheimnis", d="Sucht in dem Tümpel nach einem Hinweis darauf, wem dieses havarierte Floß gehören könnte."},
     [3845] = {n="Es ist für jeden ein Geheimnis", d="Untersucht die Gegenstände in dem Bündel und bringt sie zu ihrem Besitzer."},

@@ -939,7 +939,7 @@ MG.RouteL.frFR = function() return {
     [3801] = {n="Héritage Sombrefer", d="Parler à Franclorn Forgewright si obtenir une clé de la Cité majeure vous intéresse."},
     [3802] = {n="Héritage Sombrefer", d="Tuer Fineous Darkvire et récupérer le grand marteau, Souillefer. Apporter Souillefer au sanctuaire de Thaurissan et le placer sur la statue de Franclorn Forgewright.", tgo={{"Fineous Darkvire"}}},
     [3823] = {n="Exterminer les Brûlentrailles", d="Tuer 15 Ogres-mages Brûlentrailles, 7 Ogres Brûlentrailles et 7 Brutes Brûlentrailles, puis retourner voir Oralius.", tgo={{"Ogre-mage Brûlentrailles"}, {"Ogre Brûlentrailles"}, {"Brute Brûlentrailles"}}},
-    [3824] = {n="Le seigneur-brute Gor'tesh", d="Trouver Gor'tesh, quelque part à l'ouest du rocher des Cognepeurs. Le tuer et rapporter la Tête coupée de Gor'tesh à Oralius, dans les Steppes ardentes.", tgo={{"Gor'tesh", "Boustibouff"}}},
+    [3824] = {n="Le seigneur-brute Gor'tesh", d="Trouver Gor'tesh, quelque part à l'ouest du rocher des Cognepeurs. Le tuer et rapporter la Tête coupée de Gor'tesh à Oralius, dans les Steppes ardentes.", tgo={{"Gor'tesh"}}},
     [3825] = {n="Une tête d'ogre au bout d'une pique = une fête", d="Prendre la Tête coupée de Gor'tesh et la placer au sommet du Rocher des Cognepeurs. Chercher un monticule de terre meuble pour planter la pique.", objs={"Monticule de terre"}},
     [3844] = {n="C'est un Secret pour tout le monde", d="Rechercher dans l'étang un indice sur l'identité du propriétaire du radeau brisé."},
     [3845] = {n="C'est un secret pour tout le monde", d="Examiner les objets du paquet et les apporter à leur propriétaire."},
