@@ -939,7 +939,7 @@ MG.RouteL.ptBR = function() return {
     [3801] = {n="Legado dos Ferro Negro", d="Fale com Franclorn Forjífice se tiver interesse em obter uma chave para a parte principal da cidade."},
     [3802] = {n="Legado dos Ferro Negro", d="Mate Fineous Forçanegra e recupere o grande martelo Ferrovil. Leve-o para o Santuário de Thaurissan e coloque-o na estátua de Franclorn Forjífice.", tgo={{"Fineous Forçanegra"}}},
     [3823] = {n="Extinção dos Pirobuchos", d="Mate 15 Ogros-magos Pirobucho, 7 Ogros Pirobucho e 7 Brutamontes Ogros Pirobucho e fale novamente com Oralius quando terminar.", tgo={{"Ogro-mago Pirobucho"}, {"Ogro Pirobucho"}, {"Brutamontes Pirobucho"}}},
-    [3824] = {n="Gor'tesh, o lorde dos brutamontes", d="Encontre Gor'tesh em algum lugar a oeste do Rochedo Malhorrendo. Mate Gor'tesh e depois leve a Cabeça Decepada do Gor'tesh de volta a Oralius nas Estepes Ardentes.", tgo={{"Gor'tesh", "Grubbub"}}},
+    [3824] = {n="Gor'tesh, o lorde dos brutamontes", d="Encontre Gor'tesh em algum lugar a oeste do Rochedo Malhorrendo. Mate Gor'tesh e depois leve a Cabeça Decepada do Gor'tesh de volta a Oralius nas Estepes Ardentes.", tgo={{"Gor'tesh"}}},
     [3825] = {n="A festa da cabeça cortada", d="Pegue a Cabeça Decepada do Gor'Tesh e coloque no topo do Rochedo Malhorrendo. Procure um montinho de terra macia para espetar a estaca.", objs={"Monturo de Terra Macia"}},
     [3844] = {n="É segredo para todo mundo", d="Olhe em volta da lagoa para descobrir uma pista sobre quem pode ser o dono do bote destruído."},
     [3845] = {n="É segredo para todo mundo", d="Examine os itens dentro da bolsa e leve até o dono."},

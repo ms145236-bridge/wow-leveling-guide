@@ -14547,3 +14547,4 @@
 05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間｜Une fois la quête terminée, Aurius se déplace dans la salle du boss final
 05-副本.md:1531｜說明｜接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜La quête s'accepte toujours à la petite chapelle près de l'entrée de la zone des morts-vivants. À la mort du baron, la porte extérieure s'ouvre : vous pouvez ressortir à pied par la porte latérale ; si elle reste fermée, utilisez votre pierre de foyer.
 05-副本.md:1811｜說明｜血鬃長老的淨化已不會驅散玩家增益（12/04 熱修），開打前可以先上增益。｜La Purge de l'Ancien chaman crin-de-sang ne dissipe plus les améliorations des joueurs (correctif du 04/12) : vous pouvez vous buffer avant le pull.
+05-副本.md:1398｜說明｜已走武器鍛造、想專精斧類再接。｜Prends-la si tu es déjà fabricant d’armes et veux te spécialiser dans les haches.

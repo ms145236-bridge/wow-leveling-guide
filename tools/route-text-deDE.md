@@ -14434,3 +14434,4 @@
 05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間｜Nach Abschluss wechselt Aurius in den Raum des letzten Bosses
 05-副本.md:1531｜說明｜接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜Angenommen wird die Quest weiterhin in der kleinen Kapelle neben dem Eingang zum Untoten-Bereich. Nach dem Tod des Barons öffnet sich das äußere Tor, du kannst also durch das Seitentor hinausgehen; bleibt es zu, nimm den Ruhestein.
 05-副本.md:1811｜說明｜血鬃長老的淨化已不會驅散玩家增益（12/04 熱修），開打前可以先上增益。｜Die Reinigung von Schamanenältester Bloodmane entfernt keine Spielerstärkungen mehr (Hotfix 04.12.), ihr könnt also vor dem Pull buffen.
+05-副本.md:1398｜說明｜已走武器鍛造、想專精斧類再接。｜Nimm sie als Waffenschmied an, wenn du dich auf Äxte spezialisieren willst.

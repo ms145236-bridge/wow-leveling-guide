@@ -939,7 +939,7 @@ MG.RouteL.enUS = function() return {
     [3801] = {n="Dark Iron Legacy", d="Speak with Franclorn Forgewright if you are interested in obtaining a key to the city major."},
     [3802] = {n="Dark Iron Legacy", d="Slay Fineous Darkvire and recover the great hammer, Ironfel. Take Ironfel to the Shrine of Thaurissan and place it on the statue of Franclorn Forgewright.", tgo={{"Fineous Darkvire"}}},
     [3823] = {n="Extinguish the Firegut", d="Slay 15 Firegut Ogre-Mages, 7 Firegut Ogres, and 7 Firegut Ogre Brutes, and return to Oralius when you are finished.", tgo={{"Firegut Ogre Mage"}, {"Firegut Ogre"}, {"Firegut Brute"}}},
-    [3824] = {n="Gor'tesh the Brute Lord", d="Find Gor'tesh, somewhere to the west of Dreadmaul Rock. Kill Gor'tesh and then take Gor'tesh's Lopped Off Head back to Oralius in Burning Steppes.", tgo={{"Gor'tesh", "Grubbub"}}},
+    [3824] = {n="Gor'tesh the Brute Lord", d="Find Gor'tesh, somewhere to the west of Dreadmaul Rock. Kill Gor'tesh and then take Gor'tesh's Lopped Off Head back to Oralius in Burning Steppes.", tgo={{"Gor'tesh"}}},
     [3825] = {n="Ogre Head On A Stick = Party", d="Take Gor'tesh's Lopped Off Head and place it at the top of Dreadmaul Rock. Look for a soft dirt mound to plant the pike.", objs={"Soft Dirt Mound"}},
     [3844] = {n="It's a Secret to Everybody", d="Look around in the pond for a clue about who this wrecked raft may belong to."},
     [3845] = {n="It's a Secret to Everybody", d="Examine the items inside the pack and bring them to their owner."},

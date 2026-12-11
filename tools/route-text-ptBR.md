@@ -14657,3 +14657,4 @@
 05-副本.md:1531｜說明｜完成時奧里克斯會移到尾王房間｜Ao concluir, Aurius vai para a sala do chefe final
 05-副本.md:1531｜說明｜接取仍在亡靈區入口旁的小教堂。男爵死後外閘會開，可沿原路從側門走出去，閘門沒開就用爐石。｜A missão ainda é aceita na pequena capela ao lado da entrada da área dos mortos-vivos. Quando o barão morre, o portão externo se abre, então dá para sair a pé pelo portão lateral; se continuar fechado, use a pedra de regresso.
 05-副本.md:1811｜說明｜血鬃長老的淨化已不會驅散玩家增益（12/04 熱修），開打前可以先上增益。｜O Expurgo do Xamã Ancião Jubassangue não remove mais os bônus dos jogadores (hotfix de 04/12), então dá para aplicar bônus antes do combate.
+05-副本.md:1398｜說明｜已走武器鍛造、想專精斧類再接。｜Aceite se já for armeiro e quiser se especializar em machados.
