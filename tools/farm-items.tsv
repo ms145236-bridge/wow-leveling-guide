@@ -1,0 +1,167 @@
+# 由 tools/farm-items.mjs 產生。綁定：0 不綁、1 拾取、2 裝備、4 任務；品質：0 灰、1 白、2 綠、3 藍、4 紫；類別：2 武器、4 護甲
+# 物品ID	名稱	商人收購價（銅）	綁定	品質	類別	來源
+117	Tough Jerky	1	0	1	0	1.60.1.71346
+723	Goretusk Liver	15	0	1	7	1.60.1.71346
+730	Murloc Eye	16	0	1	7	1.60.1.71346
+769	Chunk of Boar Meat	3	0	1	7	1.60.1.71346
+818	Tigerseye	100	0	2	7	1.60.1.71346
+1015	Lean Wolf Flank	24	0	1	7	1.60.1.71346
+1080	Tough Condor Meat	78	0	1	7	1.60.1.71346
+1081	Crisp Spider Meat	50	0	1	7	1.60.1.71346
+1288	Large Venom Sac	185	0	1	7	1.60.1.71346
+1468	Murloc Fin	28	0	1	7	1.60.1.71346
+1475	Small Venom Sac	82	0	1	7	1.60.1.71346
+2251	Gooey Spider Leg	12	0	1	7	1.60.1.71346
+2291	Kang the Decapitator	44580	2	4	2	wowhead.com/forever/item=2291
+2447	Peacebloom	10	0	1	7	1.60.1.71346
+2589	Linen Cloth	13	0	1	7	1.60.1.71346
+2592	Wool Cloth	33	0	1	7	1.60.1.71346
+2672	Stringy Wolf Meat	4	0	1	7	1.60.1.71346
+2673	Coyote Meat	10	0	1	7	1.60.1.71346
+2770	Copper Ore	5	0	1	7	1.60.1.71346
+2835	Rough Stone	2	0	1	7	1.60.1.71346
+2838	Heavy Stone	60	0	1	7	1.60.1.71346
+3174	Spider Ichor	16	0	1	7	1.60.1.71346
+3182	Spider's Silk	387	0	1	7	1.60.1.71346
+3404	Buzzard Wing	181	0	1	7	1.60.1.71346
+3667	Tender Crocolisk Meat	25	0	1	7	1.60.1.71346
+3685	Raptor Egg	71	0	1	7	1.60.1.71346
+3712	Turtle Meat	87	0	1	7	1.60.1.71346
+3731	Lion Meat	55	0	1	7	1.60.1.71346
+3857	Coal	125	0	1	7	1.60.1.71346
+4306	Silk Cloth	150	0	1	7	1.60.1.71346
+4337	Thick Spider's Silk	750	0	1	7	1.60.1.71346
+4338	Mageweave Cloth	250	0	1	7	1.60.1.71346
+4402	Small Flame Sac	250	0	1	7	1.60.1.71346
+4461	Raptor Hide	208	0	1	7	1.60.1.71346
+4479	Burning Charm	178	0	1	0	1.60.1.71346
+4480	Thundering Charm	185	0	1	0	1.60.1.71346
+4481	Cresting Charm	176	0	1	0	1.60.1.71346
+4582	Soft Bushy Tail	745	0	1	12	1.60.1.71346
+4603	Raw Spotted Yellowtail	4	0	1	7	1.60.1.71346
+4791	Enchanted Water	133	0	1	0	1.60.1.71346
+5117	Vibrant Plume	825	0	1	12	1.60.1.71346
+5465	Small Spider Leg	3	0	1	7	1.60.1.71346
+5466	Scorpid Stinger	8	0	1	7	1.60.1.71346
+5469	Strider Meat	9	0	1	7	1.60.1.71346
+5470	Thunder Lizard Tail	28	0	1	7	1.60.1.71346
+5523	Small Barnacled Clam	15	0	1	7	1.60.1.71346
+5524	Thick-shelled Clam	21	0	1	7	1.60.1.71346
+5571	Small Black Pouch	250	0	1	1	1.60.1.71346
+5572	Small Green Pouch	250	0	1	1	1.60.1.71346
+5635	Sharp Claw	45	0	1	7	1.60.1.71346
+5637	Large Fang	75	0	1	7	1.60.1.71346
+5784	Slimy Murloc Scale	75	0	1	7	1.60.1.71346
+5785	Thick Murloc Scale	500	0	1	7	1.60.1.71346
+6362	Raw Rockscale Cod	4	0	1	7	1.60.1.71346
+6530	Nightcrawlers	25	0	1	0	1.60.1.71346
+6889	Small Egg	4	0	1	7	1.60.1.71346
+7067	Elemental Earth	400	0	1	7	1.60.1.71346
+7068	Elemental Fire	400	0	1	7	1.60.1.71346
+7069	Elemental Air	400	0	1	7	1.60.1.71346
+7070	Elemental Water	400	0	1	7	1.60.1.71346
+7072	Naga Scale	150	0	1	7	1.60.1.71346
+7075	Core of Earth	400	0	1	7	1.60.1.71346
+7076	Essence of Earth	400	0	2	7	1.60.1.71346
+7077	Heart of Fire	400	0	1	7	1.60.1.71346
+7078	Essence of Fire	400	0	2	7	1.60.1.71346
+7079	Globe of Water	400	0	1	7	1.60.1.71346
+7080	Essence of Water	400	0	2	7	1.60.1.71346
+7081	Breath of Wind	400	0	1	7	1.60.1.71346
+7082	Essence of Air	400	0	2	7	1.60.1.71346
+7909	Aquamarine	1000	0	2	7	1.60.1.71346
+7912	Solid Stone	100	0	1	7	1.60.1.71346
+7972	Ichor of Undeath	400	0	1	7	1.60.1.71346
+7973	Big-mouth Clam	46	0	1	7	1.60.1.71346
+8146	Wicked Claw	500	0	1	7	1.60.1.71346
+8150	Deeprock Salt	250	0	1	7	1.60.1.71346
+8168	Jet Black Feather	100	0	1	7	1.60.1.71346
+8392	Blasted Boar Lung	0	0	1	12	1.60.1.71346
+8393	Scorpok Pincer	0	0	1	12	1.60.1.71346
+8394	Basilisk Brain	0	0	1	12	1.60.1.71346
+8499	Tiny Crimson Whelpling	2500	0	1	15	1.60.1.71346
+8766	Morning Glory Dew	200	0	1	0	1.60.1.71346
+8932	Alterac Swiss	200	0	1	0	1.60.1.71346
+8948	Dried King Bolete	200	0	1	0	1.60.1.71346
+8952	Roasted Quail	200	0	1	0	1.60.1.71346
+8953	Deep Fried Plantains	200	0	1	0	1.60.1.71346
+10285	Shadow Silk	1000	0	1	7	1.60.1.71346
+10286	Heart of the Wild	400	0	1	7	1.60.1.71346
+10593	Imperfect Draenethyst Fragment	0	0	2	12	1.60.1.71346
+11018	Un'Goro Soil	146	0	1	12	1.60.1.71346
+11116	A Mangled Journal	0	1	2	15	1.60.1.71346
+11152	Formula: Enchant Gloves - Fishing	750	0	2	9	1.60.1.71346
+11205	Formula: Enchant Gloves - Advanced Herbalism	1250	0	2	9	1.60.1.71346
+11404	Evil Bat Eye	2080	0	1	12	1.60.1.71346
+11503	Blood Amber	0	4	1	12	1.60.1.71346
+11515	Corrupted Soul Shard	1	1	1	12	1.60.1.71346
+11674	Jadefire Felbind	0	4	1	12	1.60.1.71346
+11829	Un'Goro Ash	0	4	1	12	1.60.1.71346
+11834	Super Sticky Tar	0	4	1	12	1.60.1.71346
+12037	Mystery Meat	87	0	1	7	1.60.1.71346
+12184	Raptor Flesh	87	0	1	7	1.60.1.71346
+12202	Tiger Meat	87	0	1	7	1.60.1.71346
+12203	Red Wolf Meat	87	0	1	7	1.60.1.71346
+12205	White Spider Meat	112	0	1	7	1.60.1.71346
+12207	Giant Egg	150	0	1	7	1.60.1.71346
+12208	Tender Wolf Meat	150	0	1	7	1.60.1.71346
+12223	Meaty Bat Wing	4	0	1	7	1.60.1.71346
+12436	Frostmaul E'ko	0	0	1	12	1.60.1.71346
+12662	Demonic Rune	600	1	2	7	1.60.1.71346
+12771	Empty Firewater Flask	0	1	1	12	1.60.1.71346
+12803	Living Essence	500	0	2	7	1.60.1.71346
+12804	Powerful Mojo	2000	0	1	7	1.60.1.71346
+12809	Guardian Stone	10000	0	2	7	1.60.1.71346
+12820	Winterfall Firewater	0	0	1	0	1.60.1.71346
+12841	Invader's Scourgestone	0	1	1	12	1.60.1.71346
+13443	Superior Mana Potion	400	0	1	0	1.60.1.71346
+13444	Major Mana Potion	1500	0	1	0	1.60.1.71346
+13446	Major Healing Potion	1000	0	1	0	1.60.1.71346
+13463	Dreamfoil	100	0	1	7	1.60.1.71346
+13490	Recipe: Greater Stoneshield Potion	4000	0	2	9	1.60.1.71346
+13491	Recipe: Elixir of the Mongoose	4000	0	2	9	1.60.1.71346
+13495	Recipe: Greater Frost Protection Potion	6000	0	2	9	1.60.1.71346
+13496	Recipe: Greater Nature Protection Potion	6000	0	2	9	1.60.1.71346
+13499	Recipe: Greater Shadow Protection Potion	6000	0	2	9	1.60.1.71346
+14047	Runecloth	400	0	1	7	1.60.1.71346
+14227	Ironweb Spider Silk	2500	0	1	7	1.60.1.71346
+14256	Felcloth	2000	0	1	7	1.60.1.71346
+15417	Devilsaur Leather	500	0	1	7	1.60.1.71346
+15420	Ironfeather	100	0	1	7	1.60.1.71346
+15728	Pattern: Wicked Leather Bracers	3000	0	2	9	1.60.1.71346
+15744	Pattern: Wicked Leather Headband	5000	0	2	9	1.60.1.71346
+15747	Pattern: Frostsaber Leggings	5000	0	2	9	1.60.1.71346
+15758	Pattern: Devilsaur Gauntlets	5500	0	1	9	1.60.1.71346
+15761	Pattern: Frostsaber Gloves	6250	0	2	9	1.60.1.71346
+16219	Formula: Enchant Gloves - Greater Agility	3500	0	2	9	1.60.1.71346
+16223	Formula: Enchant Weapon - Icy Chill	5000	0	2	9	1.60.1.71346
+16251	Formula: Enchant Bracer - Superior Stamina	7500	0	2	9	1.60.1.71346
+16252	Formula: Enchant Weapon - Crusader	7500	0	2	9	1.60.1.71346
+17056	Light Feather	7	0	1	15	1.60.1.71346
+17057	Shiny Fish Scales	7	0	1	15	1.60.1.71346
+17058	Fish Oil	7	0	1	15	1.60.1.71346
+19441	Huge Venom Sac	1500	0	1	7	1.60.1.71346
+19933	Glowing Scorpid Blood	1180	0	1	15	1.60.1.71346
+20376	Sand Skitterer Fang	0	4	1	12	1.60.1.71346
+20404	Encrypted Twilight Text	0	0	1	12	1.60.1.71346
+20610	Bloodshot Spider Eye	0	4	1	15	1.60.1.71346
+20611	Thick Black Claw	0	4	1	15	1.60.1.71346
+20742	Winterfall Ritual Totem	0	1	1	15	1.60.1.71346
+21383	Winterfall Spirit Beads	200	1	1	12	1.60.1.71346
+21935	Stable Ectoplasm	0	4	1	12	1.60.1.71346
+21936	Frozen Ectoplasm	0	4	1	12	1.60.1.71346
+22381	Silithus Venom Sample	0	4	1	12	1.60.1.71346
+235256	Severed Legashi Horn	200	1	1	12	1.60.1.71346
+235645	Legashi Firewater Recipe	0	4	1	12	1.60.1.71346
+250175	Recipe: Bat Hachee	0	1	1	9	1.60.1.71346
+251442	Plans: Blessed Plate Bracers	4000	1	2	9	1.60.1.71346
+251444	Plans: Blessed Plate Belt	4000	1	2	9	1.60.1.71346
+252879	Pattern: Wicked Leather Boots	5000	0	2	9	1.60.1.71346
+252882	Pattern: Tooled Leather Crown	5500	0	2	9	1.60.1.71346
+252890	Pattern: Blue Suede Hat	7500	0	2	9	1.60.1.71346
+254076	Pattern: Earthenweave Gloves	3000	0	2	9	1.60.1.71346
+254122	Pattern: Earthenweave Vest	6250	0	2	9	1.60.1.71346
+254130	Pattern: Ghostweave Boots	7500	0	2	9	1.60.1.71346
+264227	Schematic: EZ-Thro Dark Bomb	6000	0	1	9	1.60.1.71346
+280181	Redstone Basilisk Scale	0	4	1	12	1.60.1.71346
+281242	Winterspring Owl Feather	0	4	1	12	1.60.1.71346
