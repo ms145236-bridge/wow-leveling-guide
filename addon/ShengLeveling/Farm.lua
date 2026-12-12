@@ -26,6 +26,7 @@ end
 
 -- 單價（銅）：拍賣價 × 95%（有 Auctionator 掃描就用掃描價，沒有用內建台服參考價）和商人收購價，取高的
 -- 永恆版的全域 GetItemInfo 可能是 nil，優先用 C_Item.GetItemInfo；物品資料還沒載入時用內建的收購價
+-- 綁定物品（拾取綁定、任務物品）不能上拍賣場，只看收購價
 local function auctionator(id)
   local api = Auctionator and Auctionator.API and Auctionator.API.v1
   if not (api and api.GetAuctionPriceByItemID) then return nil end
@@ -33,8 +34,9 @@ local function auctionator(id)
   return type(p) == "number" and p > 0 and p or nil
 end
 local itemInfo = C_Item and C_Item.GetItemInfo or GetItemInfo
-function F.Price(id, ref, vendor)
+function F.Price(id, ref, vendor, bound)
   local sell = itemInfo and select(11, itemInfo(id)) or vendor or 0
+  if bound then return sell end
   local scan = auctionator(id)
   local ah = (scan or ref or 0) * 0.95
   return math.max(sell, ah)
@@ -52,7 +54,7 @@ function F.Calc(s, lv)
   local stable, all = base, base
   local worth = {} -- 每隻的期望價值，由高到低：列出值錢的掉落
   for _, d in ipairs(s.drops) do
-    local price = F.Price(d[1], d[4], d[5])
+    local price = F.Price(d[1], d[4], d[5], d[6])
     local v = d[2] / 100 * (d[3] or 1) * price
     all = all + v
     if d[2] >= RARE then stable = stable + v end
