@@ -46,7 +46,12 @@ for i,row in ipairs(st.list) do
 end
 local ids=alliance and {4182,4183,4184,4185,4186,4223,4224,4241,4242,4264,4282,4322,6402,6403,99435,6501,6502}
  or {98325,4903,4941,4974,6566,6567,6568,6569,6570,6582,6583,6584,6585,6601,6602}
+local keep = ns.Route.keep
+assert(keep[16309] and not keep[16309].q,"Drakefire Amulet remains useful after completion")
+assert(keep[16663].q==(alliance and 6502 or 6602),"faction-specific blood handoff")
+assert(keep[alliance and 11446 or 12563].q==(alliance and 4264 or 4903),"item starters")
 for _,q in ipairs(ids) do
+  assert(not ns.Route.offroute[q],"obsolete off-route guidance "..q)
   assert(accept[q] and turn[q] and accept[q]<turn[q],q)
   if work[q] then assert(accept[q]<work[q] and work[q]<turn[q],q) end
 end
