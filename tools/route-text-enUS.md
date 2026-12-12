@@ -14284,3 +14284,4 @@
 03-30到45級.md:1587｜說明｜先交所在地的導引，再向斯坦哈德接取。交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。｜Turn in the local lead-in, then pick up from Strahad. After turning in, mount your class mount once and check your spellbook for Apprentice Riding before buying a racial mount.
 04-45到60級.md:343｜說明｜交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。｜After turning in, mount your class mount once and check your spellbook for Apprentice Riding before buying a racial mount.
 03-30到45級.md:1311｜說明｜魚人奪潮者會喝藥補血，留打斷給它。｜Murloc Tideskimmers drink healing potions; save an interrupt for them.
+06-路線外任務.md:1098｜說明｜限法師，交件學變形術：豬，到艾薩拉時順手做。｜Mage only. Turn in to learn Polymorph: Pig. Do it while you're in Azshara.

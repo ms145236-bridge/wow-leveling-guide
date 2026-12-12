@@ -14553,3 +14553,4 @@
 03-30到45級.md:1587｜說明｜先交所在地的導引，再向斯坦哈德接取。交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。｜Rends la quête d'introduction locale, puis prends la suite auprès de Strahad. Après l’avoir rendue, monte une fois ta monture de classe et vérifie dans ton grimoire que tu as Apprenti cavalier avant d’acheter une monture de race.
 04-45到60級.md:343｜說明｜交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。｜Après l’avoir rendue, monte une fois ta monture de classe et vérifie dans ton grimoire que tu as Apprenti cavalier avant d’acheter une monture de race.
 03-30到45級.md:1311｜說明｜魚人奪潮者會喝藥補血，留打斷給它。｜Certains murlocs boivent des potions de soins : garde une interruption pour eux.
+06-路線外任務.md:1098｜說明｜限法師，交件學變形術：豬，到艾薩拉時順手做。｜Mages uniquement. La rendre apprend Métamorphose : cochon. Fais-la quand tu es en Azshara.

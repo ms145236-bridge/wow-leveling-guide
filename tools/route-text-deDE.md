@@ -14440,3 +14440,4 @@
 03-30到45級.md:1587｜說明｜先交所在地的導引，再向斯坦哈德接取。交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。｜Gib erst die lokale Einführungsquest ab und nimm dann die Folgequest bei Strahad an. Steig nach der Abgabe einmal auf dein Klassenreittier und prüf im Zauberbuch, ob du Lehrling-Reiten hast, bevor du ein Volksreittier kaufst.
 04-45到60級.md:343｜說明｜交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。｜Steig nach der Abgabe einmal auf dein Klassenreittier und prüf im Zauberbuch, ob du Lehrling-Reiten hast, bevor du ein Volksreittier kaufst.
 03-30到45級.md:1311｜說明｜魚人奪潮者會喝藥補血，留打斷給它。｜Manche Murlocs trinken Heiltränke – heb dir eine Unterbrechung dafür auf.
+06-路線外任務.md:1098｜說明｜限法師，交件學變形術：豬，到艾薩拉時順手做。｜Nur Magier. Bei Abgabe lernst du Verwandlung: Schwein. Erledige es, wenn du in Azshara bist.
