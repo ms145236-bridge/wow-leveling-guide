@@ -1632,3 +1632,70 @@
 04-45到60級.md:160｜說明｜跟著杜里奧斯往北走；遇伏後日誌顯示完成，再撿原地燒焦的信件交。護送過一次的角色，可直接到遇伏處撿信。｜Sigue a Dorius hacia el norte; tras la emboscada, cuando el registro la marque como completada, recoge allí mismo la carta chamuscada y entrégala. Si ya lo escoltaste antes, puedes ir directamente al lugar de la emboscada y recoger la carta.
 04-45到60級.md:160｜說明｜遇伏後日誌顯示完成，再撿原地燒焦的信件交。護送過一次的角色，可直接到遇伏處撿信。｜Tras la emboscada, cuando el registro la marque como completada, recoge allí mismo la carta chamuscada y entrégala. Si ya lo escoltaste antes, puedes ir directamente al lugar de la emboscada y recoger la carta.
 04-45到60級.md:162｜說明｜燒焦的信件別刪，刪了任務會一起放棄。｜No borres la carta chamuscada: si la borras, también abandonas la misión.
+01-第一段-1到12級.md:55｜說明｜沿路往北走回北郡修道院。｜Norte Abadía de Villanorte
+01-第一段-1到12級.md:183｜說明｜沿大路往西走回閃金鎮。｜Oeste Villadorada
+01-第一段-1到12級.md:250｜說明｜沿路走回安威瑪。｜A pie Yunquemar
+01-第一段-1到12級.md:330｜說明｜沿大路走回卡拉諾斯。｜A pie Kharanos
+01-第一段-1到12級.md:369｜說明｜往南走回奧達希爾。｜Sur Aldrassil
+01-第一段-1到12級.md:498｜說明｜沿路走回多蘭納爾。｜A pie Dolanaar
+01-第一段-1到12級.md:578｜說明｜到魯瑟蘭村碼頭搭船去奧伯丁。｜Aldea Rut'theran Muelles → Barco Auberdine
+01-第一段-1到12級.md:641｜說明｜走回坦德爾林地的營地找狂風艾希安（42.76, 23.66）。｜A pie Arboleda Thendal (42.76, 23.66)
+01-第一段-1到12級.md:708｜說明｜往西北走回申德村。｜NO Aldea Shen'dar
+01-第一段-1到12級.md:765｜說明｜沿路走回瓦拉納爾。｜A pie Valanaar
+01-第一段-1到12級.md:1110｜說明｜回暴風港搭船去奧伯丁。｜Ciudad de Ventormenta Muelles → Barco Auberdine
+01-第一段-1到12級.md:1110｜說明｜找永夜港的希爾瓦·菲納雯斯（1450 44.15, 45.23）搭德魯伊專用的鳥到魯瑟蘭村，再到碼頭搭船去奧伯丁。｜Amparo de la Noche → Vuelo de druida Aldea Rut'theran (1450 44.15, 45.23) → Barco Auberdine
+01-第一段-1到12級.md:1110｜說明｜回艾爾文森林，沿路進暴風城。｜Bosque de Elwynn → A pie Ciudad de Ventormenta
+01-第一段-1到12級.md:917｜說明｜往西穿過山口回丹莫洛，走到卡拉諾斯。｜Oeste Paso de montaña → Dun Morogh → Kharanos
+01-第一段-1到12級.md:949｜說明｜沿洛克莫丹西側大路走回塞爾薩瑪。｜Loch Modan Oeste → Thelsamar
+01-第一段-1到12級.md:951｜說明｜飛鐵爐堡，搭礦道地鐵到暴風城。｜Vuelo Forjaz → Tranvía Subterráneo Ciudad de Ventormenta
+01-第一段-1到12級.md:954｜說明｜往西穿過山口回丹莫洛，沿大路走進鐵爐堡。｜Oeste Paso de montaña → Dun Morogh → Forjaz
+02-12到30級.md:68｜說明｜在奧伯丁碼頭搭船到暴風城。｜Auberdine Muelles → Barco Ciudad de Ventormenta
+02-12到30級.md:195｜說明｜回鐵爐堡，搭礦道地鐵到暴風城。｜Forjaz → Tranvía Subterráneo Ciudad de Ventormenta
+02-12到30級.md:303｜說明｜沿海岸走回奧伯丁，到碼頭搭船到暴風城。｜Costa → Auberdine Muelles → Barco Ciudad de Ventormenta
+02-12到30級.md:314｜說明｜從暴風城沿艾爾文森林大路往東走到湖畔鎮。｜Ciudad de Ventormenta → Este Bosque de Elwynn → Villa del Lago
+02-12到30級.md:1040｜說明｜在奧伯丁碼頭搭船到魯瑟蘭村。｜Auberdine Muelles → Barco Aldea Rut'theran
+02-12到30級.md:528｜說明｜從米奈希爾港穿越濕地，經洛克莫丹進丹莫洛到鐵爐堡，搭礦道地鐵到暴風城。｜Puerto de Menethil → Los Humedales → Loch Modan → Dun Morogh → Forjaz → Tranvía Subterráneo Ciudad de Ventormenta
+02-12到30級.md:536｜說明｜飛湖畔鎮，沿大路往西到赤脊山西邊的路口，再往南進暮色森林到夜色鎮。｜Vuelo Villa del Lago → Oeste Montañas Crestagrana → Sur Bosque del Ocaso → Villa Oscura
+02-12到30級.md:536｜說明｜出暴風城往南走，從艾爾文森林過河進暮色森林，沿大路往東到夜色鎮。｜Ciudad de Ventormenta → Sur Bosque de Elwynn → Bosque del Ocaso → Este Villa Oscura
+03-30到45級.md:240｜說明｜從南海鎮碼頭搭船到奧伯丁，再轉船到暴風城。｜Costasur Muelles → Barco Auberdine → Barco Ciudad de Ventormenta
+03-30到45級.md:341｜說明｜在棘齒城碼頭搭船到藏寶海灣，再飛暴風城。｜Trinquete Muelles → Barco Bahía del Botín → Vuelo Ciudad de Ventormenta
+03-30到45級.md:425｜說明｜飛阿斯特蘭納，沿梣谷大道往東，從摩爾沙農場往南進貧瘠之地。｜Vuelo Astranaar → Este Vallefresno → La Empalizada de Mor'shan → Sur Los Baldíos
+03-30到45級.md:426｜說明｜沿貧瘠之地主路往南，繞開陶拉祖營地，到大升降梯。｜Sur Los Baldíos → Evita Campamento Taurajo → Gran Elevador
+03-30到45級.md:461｜說明｜從加基森往北走回閃光平原，搭大升降梯上貧瘠之地，繞開陶拉祖營地到棘齒城。｜Gadgetzan → Norte El Desierto de Sal → Gran Elevador → Evita Campamento Taurajo → Trinquete
+03-30到45級.md:463｜說明｜飛阿斯特蘭納，從梣谷南邊的山洞進石爪山脈。｜Vuelo Astranaar → Vallefresno Sur Túnel → Sierra Espolón
+03-30到45級.md:520｜說明｜飛奧伯丁，到碼頭搭船到暴風城。｜Vuelo Auberdine → Barco Ciudad de Ventormenta
+03-30到45級.md:534｜說明｜飛米奈希爾港，沿濕地大路往東北，過薩多爾大橋進阿拉希高地，再沿大路到避難谷地。｜Vuelo Puerto de Menethil → NE Los Humedales → Puente Thandol → Tierras Altas de Arathi → Refugio de la Zaga
+03-30到45級.md:734｜說明｜從棘齒城往西南穿過貧瘠之地，搭大升降梯下千針石林，再往東到閃光平原。｜Trinquete → SO Los Baldíos → Gran Elevador → Las Mil Agujas → Este El Desierto de Sal
+03-30到45級.md:779｜說明｜沿塵泥沼澤大路回塞拉摩。｜Marjal Revolcafango → A pie Isla de Theramore
+03-30到45級.md:844｜說明｜沿荊棘谷南向大路走到藏寶海灣。｜Sur Vega de Tuercespina → Bahía del Botín
+03-30到45級.md:1072｜說明｜從暴風城經閃金鎮、夜色鎮往南，沿荊棘谷大路到藏寶海灣。｜Ciudad de Ventormenta → Villadorada → Villa Oscura → Sur Vega de Tuercespina → Bahía del Botín
+03-30到45級.md:1082｜說明｜飛棘齒城，搭船到藏寶海灣。｜Vuelo Trinquete → Barco Bahía del Botín
+03-30到45級.md:1229｜說明｜到菲拉斯西岸搭船回羽月要塞。｜Feralas Oeste Costa → Barco Bastión Plumaluna
+04-45到60級.md:93｜說明｜飛米奈希爾港，在北邊碼頭搭往奧伯丁的船，到南海鎮下船。｜Vuelo Puerto de Menethil → Norte Muelles → Barco Costasur
+04-45到60級.md:126｜說明｜沿辛特蘭大路往西回鷹巢山。｜Tierras del Interior → Oeste Pico Nidal
+04-45到60級.md:234｜說明｜騎回瑟銀哨塔（1427 37.90, 30.40）找飛行管理員。｜Puesto del Torio → Vuelo (1427 37.90, 30.40)
+04-45到60級.md:242｜說明｜飛夜色鎮，往東過逆風小徑進悲傷沼澤，再往南進詛咒之地到守望堡。｜Vuelo Villa Oscura → Este Paso de la Muerte → Pantano de las Penas → Sur Las Tierras Devastadas → Castillo de Nethergarde
+04-45到60級.md:393｜說明｜牧師可向高階牧師洛漢接「幫助塞納里奧」；法師想接「法師公會」可找丁克。｜Sacerdote Rohan / Mago Dink
+04-45到60級.md:393｜說明｜牧師可向高階牧師洛漢接「幫助塞納里奧」｜Sacerdote Rohan
+04-45到60級.md:393｜說明｜法師想接「法師公會」可找丁克。｜Mago Dink
+04-45到60級.md:393｜說明｜飛塞拉摩，搭船到米奈希爾港，再飛鐵爐堡。｜Vuelo Isla de Theramore → Barco Puerto de Menethil → Vuelo Forjaz
+04-45到60級.md:393｜說明｜從米奈希爾港穿越濕地，經洛克莫丹進丹莫洛到鐵爐堡。｜Puerto de Menethil → Los Humedales → Loch Modan → Dun Morogh → Forjaz
+04-45到60級.md:514｜說明｜搭船回菲拉斯，沿海岸北上至淒涼之地，經石爪山脈進梣谷。｜Barco Feralas → Norte Costa → Desolace → Sierra Espolón → Vallefresno
+04-45到60級.md:604｜說明｜從棘齒城沿貧瘠之地主路往北進梣谷，再往西到阿斯特蘭納。｜Trinquete → Norte Los Baldíos → Vallefresno → Oeste Astranaar
+04-45到60級.md:622｜說明｜沿大路往南走回阿斯特蘭納，飛奧伯丁。｜Sur Astranaar → Vuelo Auberdine
+04-45到60級.md:639｜說明｜飛湖畔鎮，沿大路往北進燃燒平原，摩根的崗哨就在入口旁。｜Vuelo Villa del Lago → Norte Las Estepas Ardientes → Vigilia de Morgan
+04-45到60級.md:679｜說明｜飛鷹巢山，往北走山路進西瘟疫之地東南角，再沿路往西到冰風崗。｜Vuelo Pico Nidal → Norte Paso de montaña → Tierras de la Peste del Oeste → Oeste Campamento del Orvallo
+04-45到60級.md:679｜說明｜飛南海鎮，往北穿過奧特蘭克山脈進西瘟疫之地，到冰風崗。｜Vuelo Costasur → Norte Montañas de Alterac → Tierras de la Peste del Oeste → Campamento del Orvallo
+04-45到60級.md:933｜說明｜德魯伊用傳送：月光林地比較快，傳到後先去飛行點（1450 48.10, 67.34）開點。｜Teletransporte de druida Claro de la Luna → Desbloquea la ruta (1450 48.10, 67.34)
+04-45到60級.md:933｜說明｜從溫泉往北騎到木喉要塞入口（1452 27.70, 34.50），進洞後走往月光林地的出口，到了開飛行點（1450 48.10, 67.34）。木喉熊怪聲望不到中立會打人。｜Norte Bastión Fauces de Madera Túnel (1452 27.70, 34.50) → Claro de la Luna Desbloquea la ruta (1450 48.10, 67.34) → Bastión Fauces de Madera Hostiles antes de Neutral
+04-45到60級.md:1211｜說明｜走傳送門回魯瑟蘭村，飛奧伯丁，搭往米奈希爾港的船，在南海鎮下船。｜Portal Aldea Rut'theran → Vuelo Auberdine → Barco Puerto de Menethil → Costasur
+04-45到60級.md:1212｜說明｜從鷹巢山往北走山路進西瘟疫之地，再往西跑到冰風崗。｜Pico Nidal → Norte Paso de montaña → Tierras de la Peste del Oeste → Oeste Campamento del Orvallo
+04-45到60級.md:1097｜說明｜疫病不再的任務區。｜Zona de la misión 92449.
+04-45到60級.md:1471｜說明｜奧妮克希亞開門｜Acceso a Onyxia
+04-45到60級.md:1493｜說明｜黑石深淵監牢。｜Prisión de las Profundidades de Roca Negra.
+04-45到60級.md:1496｜說明｜交完被遺棄的希望再回黑石深淵，打小怪拿便箋，右鍵接任務。｜Tras entregar la misión, vuelve a las Profundidades. Consigue la nota de los enemigos y haz clic derecho.
+04-45到60級.md:1499｜說明｜黑石深淵｜Profundidades de Roca Negra
+04-45到60級.md:1507｜說明｜找溫德索爾或侍衛洛義接任務，護送元帥進暴風要塞。｜Habla con Windsor o el escudero Rowe y escolta al mariscal al Castillo de Ventormenta.
+04-45到60級.md:1512｜說明｜黑石塔上層｜Cumbre de Roca Negra superior
+04-45到60級.md:1513｜說明｜進奧妮克希亞巢穴時，把龍火護符放在背包即可。｜Lleva el Amuleto Pirodraco en la bolsa para entrar en la Guarida de Onyxia.
+03-30到45級.md:1083｜說明｜從石爪峰飛棘齒城。｜Cima del Espolón → Vuelo Trinquete

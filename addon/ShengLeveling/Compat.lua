@@ -342,6 +342,44 @@ pick("Position",
   end)
 
 pick("Bind", "GetBindLocation", GetBindLocation and function() return GetBindLocation() end)
+-- 還要冷卻幾秒。戰鬥中讀到秘密值就沿用上次讀到的結束時間；從來沒讀到過＝nil（當作不知道）
+local coolEnd = {}
+local function coolLeft(key, start, dur)
+  if not (issecretvalue and (issecretvalue(start) or issecretvalue(dur))) and start and dur then
+    coolEnd[key] = start > 0 and start + dur or 0
+  end
+  return coolEnd[key] and math.max(0, coolEnd[key] - GetTime())
+end
+-- 爐石的冷卻
+function C.HearthLeft()
+  local get = C_Container and C_Container.GetItemCooldown or GetItemCooldown
+  if InCombatLockdown and InCombatLockdown() then return coolLeft("hearth") end
+  local count = C_Item and C_Item.GetItemCount or GetItemCount
+  if count then
+    local n = count(6948)
+    if (issecretvalue and issecretvalue(n)) or not n or n == 0 then coolEnd.hearth = nil; return nil end
+  end
+  if get then return coolLeft("hearth", get(6948)) end
+end
+-- 法術名（客戶端語言）
+function C.SpellName(id)
+  if C_Spell and C_Spell.GetSpellName then return C_Spell.GetSpellName(id) end
+  return GetSpellInfo and (GetSpellInfo(id)) or nil
+end
+-- 薩滿的星界傳送（回同一個綁點，冷卻和爐石分開算）：學會了而且可以用
+function C.RecallReady()
+  if select(2, UnitClass("player")) ~= "SHAMAN" then return false end
+  if InCombatLockdown and InCombatLockdown() then return false end
+  local knows = C_SpellBook and C_SpellBook.IsSpellKnown or IsSpellKnown
+  if not (knows and knows(556)) then return false end
+  local start, dur
+  if C_Spell and C_Spell.GetSpellCooldown then
+    local info = C_Spell.GetSpellCooldown(556)
+    if info then start, dur = info.startTime, info.duration end
+  elseif GetSpellCooldown then start, dur = GetSpellCooldown(556) end
+  local left = coolLeft("recall", start, dur)
+  return left ~= nil and left <= 0
+end
 -- 回 子區域, 區域, 小地圖區域名（爐石回 X：人已經在 X 了沒）
 pick("ZoneTexts", "GetSubZoneText", GetSubZoneText and function() return GetSubZoneText(), GetZoneText and GetZoneText(), GetMinimapZoneText and GetMinimapZoneText() end)
 

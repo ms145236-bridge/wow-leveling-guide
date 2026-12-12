@@ -155,6 +155,8 @@ export function openQuestieDB() {
   // QuestieDB 1.1.3（11/19）退步、用永恆客戶端資料核對過的欄位（證據見 ROUTE-AUDIT.md「QuestieDB 1.1.3 資料變動」）：
   // 前置任一：客戶端 nextQuestId 兩條導引都指向該任務；種族：客戶端 raceMask 0x10（只有不死族）
   const QUEST_FIX = {
+    // 部落天裔日誌有 30、6126–6128（Polestar #1328/#3380/#2395）。兩條鏈保留原前置及職業。
+    ...Object.fromEntries([27,28,30,31,6126,6127,6128,6129,6130].map(id => [id, { races: 32 + 2 ** 33 }])),
     935: { preSingle: [934, 7383] }, 5244: { preSingle: [5249, 5250] }, 6101: { preSingle: [6063, 94013] }, 95809: { preSingle: [95647] },
     91862: { races: 16 }, 94440: { races: 16 }, 96204: { races: 16 },
     96003: { sourceItem: 271879 }, // 永恆客戶端 startItemId：接任時配發無盡影響之眼

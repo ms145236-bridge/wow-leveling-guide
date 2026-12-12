@@ -14828,3 +14828,80 @@
 04-45到60級.md:343｜說明｜交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。｜Tras entregarla, monta una vez tu montura de clase y comprueba en el libro de hechizos que tienes Equitación de aprendiz antes de comprar una montura racial.
 03-30到45級.md:1311｜說明｜魚人奪潮者會喝藥補血，留打斷給它。｜Algunos múrlocs beben pociones de sanación: guarda una interrupción para ellos.
 06-路線外任務.md:1098｜說明｜限法師，交件學變形術：豬，到艾薩拉時順手做。｜Solo magos. Al entregarla aprendes Polimorfia: cerdo. Hazla cuando estés en Azshara.
+01-第一段-1到12級.md:141｜說明｜從提拉加德城堡走回剃刀嶺。｜Fuerte de Tiragarde → A pie Cerrotajo
+01-第一段-1到12級.md:173｜說明｜沿北路走回剃刀嶺。｜Norte Cerrotajo
+01-第一段-1到12級.md:235｜說明｜沿杜洛塔大道往南走回剃刀嶺。｜Durotar → Sur Cerrotajo
+01-第一段-1到12級.md:404｜說明｜往西走回血蹄村。｜Oeste Poblado Pezuña de Sangre
+01-第一段-1到12級.md:697｜說明｜沿杜洛塔大道往南到剃刀嶺，再往西過橋進貧瘠之地，沿大道到十字路口。｜Sur Cerrotajo → Oeste Cruza el puente → Los Baldíos → El Cruce
+01-第一段-1到12級.md:1019｜說明｜沿莫高雷大道走東側山口到陶拉祖營地。｜Mulgore → Este Paso de montaña → Campamento Taurajo
+02-12到30級.md:134｜說明｜藥劑師紮瑪從接取開始計時 45 分鐘。｜Boticaria Zamah: 45 min desde la aceptación
+02-12到30級.md:134｜說明｜從陶拉祖營地沿路進莫高雷，搭雷霆崖電梯上城找塔爾開飛行點（1456 47.00, 49.83）。｜Campamento Taurajo → Mulgore → Cima del Trueno Ascensor → Desbloquea la ruta (1456 47.00, 49.83)
+02-12到30級.md:1290｜說明｜飛陶拉祖營地，往西沿莫高雷大道走到雷霆崖，搭電梯上城找塔爾開飛行點（1456 47.00, 49.83）。｜Vuelo Campamento Taurajo → Oeste Mulgore → Cima del Trueno Ascensor → Desbloquea la ruta (1456 47.00, 49.83)
+02-12到30級.md:1280｜說明｜在永夜港找德魯伊專用的布瑟恩·草風（1450 44.28, 45.87）飛雷霆崖。別用月光林地南邊的一般鳥點法斯托恩，那條線還沒開。｜Amparo de la Noche → Vuelo de druida (1450 44.28, 45.87) → Cima del Trueno
+02-12到30級.md:145｜說明｜從十字路口沿東北大道過怒水河，再沿杜洛塔大道往北進奧格瑪。｜El Cruce → NE Río Furia del Sur → Norte Durotar → Orgrimmar
+02-12到30級.md:179｜說明｜出幽暗城，沿提里斯法林地西南的大路進銀松森林，到瑟伯切爾。｜Entrañas → SO Claros de Tirisfal → Bosque de Argénteos → El Sepulcro
+02-12到30級.md:280｜說明｜做完布瑞爾一帶任務後，沿路往幽暗城交城內任務。｜Rémol → Entrañas Entrega
+02-12到30級.md:339｜說明｜沿東北道路走到布瑞爾，再進幽暗城。｜NE Rémol → Entrañas
+02-12到30級.md:345｜說明｜回幽暗城，出城到布瑞爾南方飛艇塔找薩匹塔（1420 60.74, 58.87），搭往奧格瑪的飛艇。｜Entrañas → Rémol Sur → Zepelín Orgrimmar (1420 60.74, 58.87)
+02-12到30級.md:395｜說明｜沿東側大道走到棘齒城，找布萊格開飛行點（1413 63.08, 37.16）。｜Este Trinquete → Desbloquea la ruta (1413 63.08, 37.16)
+02-12到30級.md:438｜說明｜沿大路往南走回十字路口。｜Sur El Cruce
+02-12到30級.md:648｜說明｜從山口沿路進貧瘠之地，到十字路口飛棘齒城。｜Paso de montaña → Los Baldíos → El Cruce → Vuelo Trinquete
+02-12到30級.md:662｜說明｜出奧格瑪，到杜洛塔飛艇塔找弗雷薩（1411 50.82, 13.54），搭往提里斯法林地的飛艇。｜Orgrimmar → Durotar → Zepelín Claros de Tirisfal (1411 50.82, 13.54)
+02-12到30級.md:690｜說明｜在杜洛塔飛艇塔找弗雷薩（1411 50.82, 13.54），搭往提里斯法林地的飛艇。｜Durotar → Zepelín Claros de Tirisfal (1411 50.82, 13.54)
+02-12到30級.md:690｜說明｜飛瑟伯切爾，沿銀松森林大路往南進希爾斯布萊德，往東到塔倫米爾。｜Vuelo El Sepulcro → Sur Bosque de Argénteos → Laderas de Trabalomas → Este Molino Tarren
+02-12到30級.md:690｜說明｜出幽暗城往西南進銀松森林，沿大路往南進希爾斯布萊德，往東到塔倫米爾。｜Entrañas → SO Bosque de Argénteos → Sur Laderas de Trabalomas → Este Molino Tarren
+02-12到30級.md:708｜說明｜沿大路走回塔倫米爾。｜A pie Molino Tarren
+02-12到30級.md:803｜說明｜在布瑞爾南方飛艇塔找薩匹塔（1420 60.74, 58.87），搭往奧格瑪的飛艇。｜Rémol Sur → Zepelín Orgrimmar (1420 60.74, 58.87)
+02-12到30級.md:900｜說明｜飛十字路口，沿貧瘠之地北路越過摩爾沙農場，沿梣谷東側大道到碎木崗哨。｜Vuelo El Cruce → Norte La Empalizada de Mor'shan → Vallefresno → Puesto del Hachazo
+02-12到30級.md:947｜說明｜沿梣谷大道往西，避開阿斯特蘭納的聯盟守衛，到西岸的左拉姆加前哨站。｜Oeste Vallefresno → Evita Astranaar → Costa Avanzada de Zoram'gar
+02-12到30級.md:948｜說明｜向安德魯克開飛行點。｜Desbloquea la ruta
+02-12到30級.md:984｜說明｜從碎木崗哨沿東側大道往南進貧瘠之地，到摩爾沙農場旁找卡德拉克（1413 48.12, 5.42）。｜Puesto del Hachazo → Sur Los Baldíos → La Empalizada de Mor'shan (1413 48.12, 5.42)
+02-12到30級.md:987｜說明｜飛奧格瑪，出城到杜洛塔飛艇塔找弗雷薩（1411 50.82, 13.54），搭往提里斯法林地的飛艇。｜Vuelo Orgrimmar → Durotar → Zepelín Claros de Tirisfal (1411 50.82, 13.54)
+03-30到45級.md:150｜說明｜飛陶拉祖營地，沿南路搭大升降梯下谷底，往東搭亂風崗升降梯，向奈瑟開飛行點（1441 45.14, 49.11）。｜Vuelo Campamento Taurajo → Sur Gran Elevador → Este Poblado Viento Libre Ascensor → Desbloquea la ruta (1441 45.14, 49.11)
+03-30到45級.md:217｜說明｜飛十字路口，往西經石爪山入口沿山路到烈日石居開飛行點。｜Vuelo El Cruce → Oeste Sierra Espolón → Refugio Roca del Sol Desbloquea la ruta
+03-30到45級.md:281｜說明｜沿路走回葬影村。｜A pie Aldea Cazasombras
+03-30到45級.md:218｜說明｜從烈日石居往西南穿過焦炭谷進淒涼之地。｜Refugio Roca del Sol → SO La Vega Carbonizada → Desolace
+03-30到45級.md:327｜說明｜沿荊棘谷南向大路走到藏寶海灣。｜Sur Vega de Tuercespina → Bahía del Botín
+03-30到45級.md:328｜說明｜向格林戈開飛行點。接完第一輪任務再飛回格羅姆高。｜Desbloquea la ruta → Acepta las primeras misiones → Vuelo Campamento Grom'gol
+03-30到45級.md:583｜說明｜飛烈日石居，往西南穿過焦炭谷進淒涼之地，走到葬影村。｜Vuelo Refugio Roca del Sol → SO La Vega Carbonizada → Desolace → Aldea Cazasombras
+03-30到45級.md:682｜說明｜從辛迪加營地往東過索拉丁之牆，沿主路往東，先接受困的公主再進落錘鎮。｜Este Muralla de Thoradin → Acepta antes la misión de la princesa → Sentencia
+03-30到45級.md:1595｜說明｜飛亂風崗，經閃光平原南坡走進塔納利斯，到加基森開飛行點。｜Vuelo Poblado Viento Libre → El Desierto de Sal → Sur Tanaris → Gadgetzan Desbloquea la ruta
+03-30到45級.md:776｜說明｜飛加基森，到東邊的熱砂港（1446 68.60, 23.00）搭船到火線港，再往西走到羅格瑪。｜Vuelo Gadgetzan → Este Puerto Bonvapor (1446 68.60, 23.00) → Barco Puerto Polvofusil → Oeste Rog'mar
+03-30到45級.md:779｜說明｜在加基森旅店接，到火線港交。｜Acepta Gadgetzan Posada → Entrega Puerto Polvofusil
+03-30到45級.md:780｜說明｜到加基森東邊的熱砂港（1446 68.60, 23.00）搭船，在大河林地火線港碼頭（2548 80.60, 54.60）下船。火線港飛行管理員沒有航線。｜Gadgetzan → Este Puerto Bonvapor (1446 68.60, 23.00) → Barco Puerto Polvofusil (2548 80.60, 54.60) → Sin rutas de vuelo
+03-30到45級.md:782｜說明｜到羅格瑪交克隆羅許。｜Entrega Rog'mar
+03-30到45級.md:783｜說明｜從火線港往西走到羅格瑪。｜Puerto Polvofusil → Oeste Rog'mar
+03-30到45級.md:777｜說明｜從落錘鎮飛幽暗城，到布瑞爾南方飛艇塔（1420 60.74, 58.87）搭往奧格瑪的飛艇。｜Sentencia → Vuelo Entrañas → Rémol Sur → Zepelín Orgrimmar (1420 60.74, 58.87)
+03-30到45級.md:1156｜說明｜飛卡加斯，從荒蕪之地西側山口進大河林地，走到羅格瑪。｜Vuelo Kargath → Oeste Paso de montaña → Clarofluvial → Rog'mar
+03-30到45級.md:1157｜說明｜從羅格瑪沿南側道路經 Terral’s Watch 南下進悲傷沼澤，到斯通納德開飛行點。｜Rog'mar → Sur Terral’s Watch → Pantano de las Penas → Rocal Desbloquea la ruta
+03-30到45級.md:1241｜說明｜從斯通納德往北進大河林地，經 Terral’s Watch 北上羅格瑪開飛行點。｜Rocal → Norte Clarofluvial → Terral’s Watch → Rog'mar Desbloquea la ruta
+04-45到60級.md:16｜說明｜在大河林地火線港（2548 80.60, 54.60）搭熱砂港線，在塔納利斯熱砂港（1446 68.60, 23.00）下船。｜Puerto Polvofusil (2548 80.60, 54.60) → Barco Puerto Bonvapor (1446 68.60, 23.00)
+04-45到60級.md:60｜說明｜走回加基森。｜A pie Gadgetzan
+04-45到60級.md:87｜說明｜飛千針石林亂風崗，搭升降梯下谷底，沿谷底大路往西進菲拉斯，到莫沙徹營地。｜Vuelo Poblado Viento Libre → Ascensor → Oeste Feralas → Campamento Mojache
+04-45到60級.md:87｜說明｜從加基森往北上閃光平原，沿千針石林谷底往西進菲拉斯，到莫沙徹營地。｜Gadgetzan → Norte El Desierto de Sal → Oeste Las Mil Agujas → Feralas → Campamento Mojache
+04-45到60級.md:141｜說明｜走回莫沙徹營地集中交，爐石留給奧格瑪回程。｜A pie Campamento Mojache → Entrega → Reserva la piedra Orgrimmar
+04-45到60級.md:161｜說明｜從貧瘠之地搭大升降梯下千針石林，往西進菲拉斯到莫沙徹營地。｜Los Baldíos → Gran Elevador → Las Mil Agujas → Oeste Feralas → Campamento Mojache
+04-45到60級.md:212｜說明｜沿大路走回莫沙徹營地。｜A pie Campamento Mojache
+04-45到60級.md:382｜說明｜補足經驗或完成火炬｜Gana EXP o termina la misión de la antorcha
+04-45到60級.md:409｜說明｜若未滿 50 級，在大熔爐東側外圈 44.76,38.72 打重型作戰傀儡，或回北坡 41.21,23.33 打普通黑鐵工頭。｜<50 Gólems 44.76,38.72 / Sobrestantes 41.21,23.33
+04-45到60級.md:428｜說明｜飛塔倫米爾，從敦霍爾德城堡北側山口進辛特蘭，沿大道往東，下海岸往南到惡齒村。｜Vuelo Molino Tarren → Castillo de Durnholde Norte Paso de montaña → Este Tierras del Interior → Costa Sur → Poblado Sañadiente
+04-45到60級.md:473｜說明｜走回惡齒村一次交完。｜A pie Poblado Sañadiente → Entrega
+04-45到60級.md:515｜說明｜飛羅格瑪，沿南側道路經 Terral’s Watch 南下進悲傷沼澤，到斯通納德開飛行點。｜Vuelo Rog'mar → Sur Terral’s Watch → Pantano de las Penas → Rocal Desbloquea la ruta
+04-45到60級.md:617｜說明｜飛碎木崗哨，往東進艾薩拉，先到羅哈圖再到瓦羅莫克。｜Vuelo Puesto del Hachazo → Este Azshara → Loh'atu → Valormok
+04-45到60級.md:617｜說明｜飛十字路口，由北路經摩爾沙農場進梣谷東側大道，往東進艾薩拉，先到羅哈圖再到瓦羅莫克。｜Vuelo El Cruce → Norte La Empalizada de Mor'shan → Vallefresno → Este Azshara → Loh'atu → Valormok
+04-45到60級.md:690｜說明｜飛千針石林亂風崗，沿谷底大路往西進菲拉斯，到莫沙徹營地找夏恩開飛行點。｜Vuelo Poblado Viento Libre → Oeste Feralas → Campamento Mojache Desbloquea la ruta
+04-45到60級.md:880｜說明｜飛瑟銀哨塔進黑石山，沿鎖鏈下到底層的磨石場。｜Vuelo Puesto del Torio → Montaña Roca Negra → Baja por las cadenas
+04-45到60級.md:882｜說明｜飛瑟銀哨塔，往南進黑石山，沿山內大路從南口出到燃燒平原，沿北側往東到烈焰峰，不用下鎖鏈。｜Vuelo Puesto del Torio → Sur Montaña Roca Negra → No bajes por las cadenas → Las Estepas Ardientes → Este Peñasco Llamarada
+05-副本.md:1435｜說明｜從卡加斯飛幽暗城，到布瑞爾南方飛艇塔找薩匹塔（1420 60.74, 58.87），搭往奧格瑪的飛艇。｜Kargath → Vuelo Entrañas → Rémol Sur → Zepelín Orgrimmar (1420 60.74, 58.87)
+04-45到60級.md:1563｜說明｜回污化丘陵，沿冬泉谷大路回永望鎮。｜Laderas Máculas → Cuna del Invierno → Vista Eterna
+04-45到60級.md:1565｜說明｜從永望鎮往西騎到木喉要塞入口，走往月光林地的岔口出去，找飛行管理員開飛行點（1450 32.09, 66.61）。木喉熊怪聲望不到中立，路上的熊怪會打人。｜Vista Eterna → Oeste Bastión Fauces de Madera Túnel → Claro de la Luna Desbloquea la ruta (1450 32.09, 66.61) → Bastión Fauces de Madera Hostiles antes de Neutral
+04-45到60級.md:1876｜說明｜在塞納里奧城堡旅店（1451 51.89, 39.16）綁爐石，跑完勇士之墓後用。｜Fuerte Cenarion Posada → Vincula la piedra → Sosiego del Valor (1451 51.89, 39.16)
+04-45到60級.md:1910｜說明｜走回塞納里奧城堡。｜A pie Fuerte Cenarion
+04-45到60級.md:1941｜說明｜由奧格瑪飛梣谷碎木崗哨，沿大路向北進費伍德，先到翡翠聖地。｜Orgrimmar → Vuelo Puesto del Hachazo → Norte Frondavil → Santuario Esmeralda
+04-45到60級.md:2370｜說明｜奧妮克希亞開門｜Acceso a Onyxia
+04-45到60級.md:2377｜說明｜右鍵點背包裡的命令書。｜Haz clic derecho en las órdenes de tu bolsa.
+04-45到60級.md:2378｜說明｜黑石塔下層｜Cumbre de Roca Negra inferior
+04-45到60級.md:2384｜說明｜黑石塔上層｜Cumbre de Roca Negra superior
+04-45到60級.md:2390｜說明｜雷克薩沿淒涼之地南北大路巡邏，座標為北端。｜Rexxar patrulla el camino de norte a sur en Desolace. Marca en el extremo norte.
+04-45到60級.md:2415｜說明｜雷克薩沿淒涼之地南北大路巡邏，座標為北端。；進奧妮克希亞巢穴時，把龍火護符放在背包即可。｜Rexxar patrulla el camino de norte a sur en Desolace. Marca en el extremo norte. Lleva el Amuleto Pirodraco en la bolsa para entrar en la Guarida de Onyxia.
+04-45到60級.md:2415｜說明｜進奧妮克希亞巢穴時，把龍火護符放在背包即可。｜Lleva el Amuleto Pirodraco en la bolsa para entrar en la Guarida de Onyxia.

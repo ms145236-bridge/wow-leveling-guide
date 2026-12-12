@@ -1632,3 +1632,70 @@
 04-45到60級.md:160｜說明｜跟著杜里奧斯往北走；遇伏後日誌顯示完成，再撿原地燒焦的信件交。護送過一次的角色，可直接到遇伏處撿信。｜Follow Dorius north; after the ambush, once your quest log shows it complete, pick up the charred letter on the spot and turn it in. If you have escorted him before, you can go straight to the ambush spot and pick up the letter.
 04-45到60級.md:160｜說明｜遇伏後日誌顯示完成，再撿原地燒焦的信件交。護送過一次的角色，可直接到遇伏處撿信。｜After the ambush, once your quest log shows it complete, pick up the charred letter on the spot and turn it in. If you have escorted him before, you can go straight to the ambush spot and pick up the letter.
 04-45到60級.md:162｜說明｜燒焦的信件別刪，刪了任務會一起放棄。｜Don't delete the charred letter; deleting it abandons the quest too.
+01-第一段-1到12級.md:55｜說明｜沿路往北走回北郡修道院。｜North Northshire Abbey
+01-第一段-1到12級.md:183｜說明｜沿大路往西走回閃金鎮。｜West Goldshire
+01-第一段-1到12級.md:250｜說明｜沿路走回安威瑪。｜Walk Anvilmar
+01-第一段-1到12級.md:330｜說明｜沿大路走回卡拉諾斯。｜Walk Kharanos
+01-第一段-1到12級.md:369｜說明｜往南走回奧達希爾。｜South Aldrassil
+01-第一段-1到12級.md:498｜說明｜沿路走回多蘭納爾。｜Walk Dolanaar
+01-第一段-1到12級.md:578｜說明｜到魯瑟蘭村碼頭搭船去奧伯丁。｜Rut'theran Village Docks → Boat Auberdine
+01-第一段-1到12級.md:641｜說明｜走回坦德爾林地的營地找狂風艾希安（42.76, 23.66）。｜Walk Thendal Grove (42.76, 23.66)
+01-第一段-1到12級.md:708｜說明｜往西北走回申德村。｜NW Shen'dar Village
+01-第一段-1到12級.md:765｜說明｜沿路走回瓦拉納爾。｜Walk Valanaar
+01-第一段-1到12級.md:1110｜說明｜回暴風港搭船去奧伯丁。｜Stormwind City Docks → Boat Auberdine
+01-第一段-1到12級.md:1110｜說明｜找永夜港的希爾瓦·菲納雯斯（1450 44.15, 45.23）搭德魯伊專用的鳥到魯瑟蘭村，再到碼頭搭船去奧伯丁。｜Nighthaven → Druid flight Rut'theran Village (1450 44.15, 45.23) → Boat Auberdine
+01-第一段-1到12級.md:1110｜說明｜回艾爾文森林，沿路進暴風城。｜Elwynn Forest → Walk Stormwind City
+01-第一段-1到12級.md:917｜說明｜往西穿過山口回丹莫洛，走到卡拉諾斯。｜West Mountain pass → Dun Morogh → Kharanos
+01-第一段-1到12級.md:949｜說明｜沿洛克莫丹西側大路走回塞爾薩瑪。｜Loch Modan West → Thelsamar
+01-第一段-1到12級.md:951｜說明｜飛鐵爐堡，搭礦道地鐵到暴風城。｜Fly Ironforge → Deeprun Tram Stormwind City
+01-第一段-1到12級.md:954｜說明｜往西穿過山口回丹莫洛，沿大路走進鐵爐堡。｜West Mountain pass → Dun Morogh → Ironforge
+02-12到30級.md:68｜說明｜在奧伯丁碼頭搭船到暴風城。｜Auberdine Docks → Boat Stormwind City
+02-12到30級.md:195｜說明｜回鐵爐堡，搭礦道地鐵到暴風城。｜Ironforge → Deeprun Tram Stormwind City
+02-12到30級.md:303｜說明｜沿海岸走回奧伯丁，到碼頭搭船到暴風城。｜Coast → Auberdine Docks → Boat Stormwind City
+02-12到30級.md:314｜說明｜從暴風城沿艾爾文森林大路往東走到湖畔鎮。｜Stormwind City → East Elwynn Forest → Lakeshire
+02-12到30級.md:1040｜說明｜在奧伯丁碼頭搭船到魯瑟蘭村。｜Auberdine Docks → Boat Rut'theran Village
+02-12到30級.md:528｜說明｜從米奈希爾港穿越濕地，經洛克莫丹進丹莫洛到鐵爐堡，搭礦道地鐵到暴風城。｜Menethil Harbor → Wetlands → Loch Modan → Dun Morogh → Ironforge → Deeprun Tram Stormwind City
+02-12到30級.md:536｜說明｜飛湖畔鎮，沿大路往西到赤脊山西邊的路口，再往南進暮色森林到夜色鎮。｜Fly Lakeshire → West Redridge Mountains → South Duskwood → Darkshire
+02-12到30級.md:536｜說明｜出暴風城往南走，從艾爾文森林過河進暮色森林，沿大路往東到夜色鎮。｜Stormwind City → South Elwynn Forest → Duskwood → East Darkshire
+03-30到45級.md:240｜說明｜從南海鎮碼頭搭船到奧伯丁，再轉船到暴風城。｜Southshore Docks → Boat Auberdine → Boat Stormwind City
+03-30到45級.md:341｜說明｜在棘齒城碼頭搭船到藏寶海灣，再飛暴風城。｜Ratchet Docks → Boat Booty Bay → Fly Stormwind City
+03-30到45級.md:425｜說明｜飛阿斯特蘭納，沿梣谷大道往東，從摩爾沙農場往南進貧瘠之地。｜Fly Astranaar → East Ashenvale → The Mor'shan Rampart → South The Barrens
+03-30到45級.md:426｜說明｜沿貧瘠之地主路往南，繞開陶拉祖營地，到大升降梯。｜South The Barrens → Avoid Camp Taurajo → Great Lift
+03-30到45級.md:461｜說明｜從加基森往北走回閃光平原，搭大升降梯上貧瘠之地，繞開陶拉祖營地到棘齒城。｜Gadgetzan → North The Shimmering Flats → Great Lift → Avoid Camp Taurajo → Ratchet
+03-30到45級.md:463｜說明｜飛阿斯特蘭納，從梣谷南邊的山洞進石爪山脈。｜Fly Astranaar → Ashenvale South Tunnel → Stonetalon Mountains
+03-30到45級.md:520｜說明｜飛奧伯丁，到碼頭搭船到暴風城。｜Fly Auberdine → Boat Stormwind City
+03-30到45級.md:534｜說明｜飛米奈希爾港，沿濕地大路往東北，過薩多爾大橋進阿拉希高地，再沿大路到避難谷地。｜Fly Menethil Harbor → NE Wetlands → Thandol Span → Arathi Highlands → Refuge Pointe
+03-30到45級.md:734｜說明｜從棘齒城往西南穿過貧瘠之地，搭大升降梯下千針石林，再往東到閃光平原。｜Ratchet → SW The Barrens → Great Lift → Thousand Needles → East The Shimmering Flats
+03-30到45級.md:779｜說明｜沿塵泥沼澤大路回塞拉摩。｜Dustwallow Marsh → Walk Theramore Isle
+03-30到45級.md:844｜說明｜沿荊棘谷南向大路走到藏寶海灣。｜South Stranglethorn Vale → Booty Bay
+03-30到45級.md:1072｜說明｜從暴風城經閃金鎮、夜色鎮往南，沿荊棘谷大路到藏寶海灣。｜Stormwind City → Goldshire → Darkshire → South Stranglethorn Vale → Booty Bay
+03-30到45級.md:1082｜說明｜飛棘齒城，搭船到藏寶海灣。｜Fly Ratchet → Boat Booty Bay
+03-30到45級.md:1229｜說明｜到菲拉斯西岸搭船回羽月要塞。｜Feralas West Coast → Boat Feathermoon Stronghold
+04-45到60級.md:93｜說明｜飛米奈希爾港，在北邊碼頭搭往奧伯丁的船，到南海鎮下船。｜Fly Menethil Harbor → North Docks → Boat Southshore
+04-45到60級.md:126｜說明｜沿辛特蘭大路往西回鷹巢山。｜The Hinterlands → West Aerie Peak
+04-45到60級.md:234｜說明｜騎回瑟銀哨塔（1427 37.90, 30.40）找飛行管理員。｜Thorium Point → Fly (1427 37.90, 30.40)
+04-45到60級.md:242｜說明｜飛夜色鎮，往東過逆風小徑進悲傷沼澤，再往南進詛咒之地到守望堡。｜Fly Darkshire → East Deadwind Pass → Swamp of Sorrows → South Blasted Lands → Nethergarde Keep
+04-45到60級.md:393｜說明｜牧師可向高階牧師洛漢接「幫助塞納里奧」；法師想接「法師公會」可找丁克。｜Priest Rohan / Mage Dink
+04-45到60級.md:393｜說明｜牧師可向高階牧師洛漢接「幫助塞納里奧」｜Priest Rohan
+04-45到60級.md:393｜說明｜法師想接「法師公會」可找丁克。｜Mage Dink
+04-45到60級.md:393｜說明｜飛塞拉摩，搭船到米奈希爾港，再飛鐵爐堡。｜Fly Theramore Isle → Boat Menethil Harbor → Fly Ironforge
+04-45到60級.md:393｜說明｜從米奈希爾港穿越濕地，經洛克莫丹進丹莫洛到鐵爐堡。｜Menethil Harbor → Wetlands → Loch Modan → Dun Morogh → Ironforge
+04-45到60級.md:514｜說明｜搭船回菲拉斯，沿海岸北上至淒涼之地，經石爪山脈進梣谷。｜Boat Feralas → North Coast → Desolace → Stonetalon Mountains → Ashenvale
+04-45到60級.md:604｜說明｜從棘齒城沿貧瘠之地主路往北進梣谷，再往西到阿斯特蘭納。｜Ratchet → North The Barrens → Ashenvale → West Astranaar
+04-45到60級.md:622｜說明｜沿大路往南走回阿斯特蘭納，飛奧伯丁。｜South Astranaar → Fly Auberdine
+04-45到60級.md:639｜說明｜飛湖畔鎮，沿大路往北進燃燒平原，摩根的崗哨就在入口旁。｜Fly Lakeshire → North Burning Steppes → Morgan's Vigil
+04-45到60級.md:679｜說明｜飛鷹巢山，往北走山路進西瘟疫之地東南角，再沿路往西到冰風崗。｜Fly Aerie Peak → North Mountain pass → Western Plaguelands → West Chillwind Camp
+04-45到60級.md:679｜說明｜飛南海鎮，往北穿過奧特蘭克山脈進西瘟疫之地，到冰風崗。｜Fly Southshore → North Alterac Mountains → Western Plaguelands → Chillwind Camp
+04-45到60級.md:933｜說明｜德魯伊用傳送：月光林地比較快，傳到後先去飛行點（1450 48.10, 67.34）開點。｜Druid teleport Moonglade → Unlock flight path (1450 48.10, 67.34)
+04-45到60級.md:933｜說明｜從溫泉往北騎到木喉要塞入口（1452 27.70, 34.50），進洞後走往月光林地的出口，到了開飛行點（1450 48.10, 67.34）。木喉熊怪聲望不到中立會打人。｜North Timbermaw Hold Tunnel (1452 27.70, 34.50) → Moonglade Unlock flight path (1450 48.10, 67.34) → Timbermaw Hold Hostile below Neutral
+04-45到60級.md:1211｜說明｜走傳送門回魯瑟蘭村，飛奧伯丁，搭往米奈希爾港的船，在南海鎮下船。｜Portal Rut'theran Village → Fly Auberdine → Boat Menethil Harbor → Southshore
+04-45到60級.md:1212｜說明｜從鷹巢山往北走山路進西瘟疫之地，再往西跑到冰風崗。｜Aerie Peak → North Mountain pass → Western Plaguelands → West Chillwind Camp
+04-45到60級.md:1097｜說明｜疫病不再的任務區。｜Blight No More quest area.
+04-45到60級.md:1471｜說明｜奧妮克希亞開門｜Onyxia attunement
+04-45到60級.md:1493｜說明｜黑石深淵監牢。｜Blackrock Depths prison.
+04-45到60級.md:1496｜說明｜交完被遺棄的希望再回黑石深淵，打小怪拿便箋，右鍵接任務。｜After turning in Abandoned Hope, return to BRD, loot the note from trash and right-click it.
+04-45到60級.md:1499｜說明｜黑石深淵｜Blackrock Depths
+04-45到60級.md:1507｜說明｜找溫德索爾或侍衛洛義接任務，護送元帥進暴風要塞。｜Talk to Windsor or Squire Rowe and escort the marshal to Stormwind Keep.
+04-45到60級.md:1512｜說明｜黑石塔上層｜Upper Blackrock Spire
+04-45到60級.md:1513｜說明｜進奧妮克希亞巢穴時，把龍火護符放在背包即可。｜Keep the Drakefire Amulet in your bags to enter Onyxia’s Lair.
+03-30到45級.md:1083｜說明｜從石爪峰飛棘齒城。｜Stonetalon Peak → Fly Ratchet
