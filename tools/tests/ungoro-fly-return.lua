@@ -60,5 +60,32 @@ pos[1], pos[2], pos[3] = 1446, 51.5, 28.0
 state = E.Locate(st)
 check(state.done[fly] and state.cur ~= fly, "回加基森：飛這步維持已過")
 
+-- 同一站後段：在棘齒城用爐石回阿斯特蘭納，再去達納蘇斯，最後才「飛 阿斯特蘭納」。
+-- 更後面的「返回鐵爐堡」（2977）早就交過：爐石回到阿斯特蘭納時不能把後面那段飛、船先記成走過（12/12 實測）。
+wipe(db.latch)
+turnedQ[2977] = true
+for _, q in ipairs({ 3914, 3941, 4492, 4491, 4244, 4245, 4284, 974, 4285, 4287, 4288, 4321, 4301, 4504, 4496, 4502 }) do turnedQ[q], active[q] = true, nil end
+for _, q in ipairs({ 978, 4441, 5159, 3942 }) do active[q] = true end
+ready[5159], ready[3942] = true, true
+local function index(t, to, after)
+  for i = after or 1, #state.steps do local s = state.steps[i].s; if s.t == t and s.to == to then return i end end
+end
+pos[1], pos[2], pos[3] = 1440, 36.9, 49.2
+state = E.Locate(st)
+local ast, boat = index("fly", "阿斯特蘭納"), index("boat", "米奈希爾港")
+assert(ast and boat and boat > ast, "找不到後段的飛、船")
+check(not state.done[ast] and not state.done[boat], "爐石在阿斯特蘭納：後段的飛、船都還沒過")
+ready[4441] = true -- 在達納蘇斯裝好水
+pos[1], pos[2], pos[3] = 1457, 35.4, 8.4
+state = E.Locate(st)
+check(not state.done[ast], "人在達納蘇斯：飛 阿斯特蘭納還沒過")
+check(not state.done[boat], "人在達納蘇斯：船 米奈希爾港還沒過")
+check(state.cur and state.cur <= ast, "人在達納蘇斯：不會先叫人去交淨化過的水")
+-- 費伍德交完，人到鐵爐堡（自己改走別條路）：後段交通都算過，不拉回去
+for _, q in ipairs({ 5159, 4441, 3942, 4442, 4084 }) do turnedQ[q], active[q] = true, nil end
+pos[1], pos[2], pos[3] = 1455, 55.5, 47.8
+state = E.Locate(st)
+check(state.done[ast] and state.done[boat], "到了鐵爐堡：前面的飛、船算過了")
+
 if fails > 0 then error(fails .. " failed") end
 print("ungoro-fly-return: all passed")
