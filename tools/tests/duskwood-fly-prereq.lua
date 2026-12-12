@@ -68,8 +68,9 @@ check(state.done[fly] and state.cur > fly, "早接罪與罰、人到夜色鎮：
 pos[1], pos[2], pos[3] = 1436, 41.5, 66.7
 wipe(db.latch)
 
--- 交了下一步的任務（人已經飛過去做事了）：飛這步照舊算過了
+-- 交了下一步的任務（人已經飛過去做事了，在暮色森林但不在鳥點旁）：飛這步照舊算過了
 turnedQ[148], active[148] = true, nil
+pos[1], pos[2], pos[3] = 1431, 70.0, 60.0
 state = E.Locate(st)
 check(state.done[fly] and state.cur > fly, "交了來自夜色鎮的補給：飛這步算過了")
 
