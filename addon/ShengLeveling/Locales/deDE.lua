@@ -4,6 +4,7 @@
 local _, MG = ...
 MG.Locales = MG.Locales or {}
 MG.Locales.deDE = {
+  ["%s前置"] = "Vorquest für %s",
   ["黑龍開門前置"] = "Onyxia-Zugang",
   ["在發任者身後拿顯形卷軸。"] = "Holt die Inkantation der Manifestation hinter dem Questgeber.",
   ["在發任者身後拿一盒封靈箱，捕捉前確認還有使用次數。"] = "Holt die Truhe mit Verwahrungskästen hinter dem Questgeber. Prüft vor dem Einfangen die verbleibenden Aufladungen.",

@@ -168,9 +168,22 @@ function UI.StName(st)
 end
 -- 聯盟練等與開門站共用的前置。保留任務原名、組隊和可跳過提示。
 local onyPre = { [4182]=true, [4183]=true, [4184]=true, [4185]=true, [4186]=true, [4223]=true, [4224]=true }
+local function dungeonLabel(d)
+  -- 黑石深淵分兩趟，前置標副本名即可。
+  return L["%s前置"]:format((d.name:gsub(" 第二趟$", "")))
+end
+local function prereqLabel(q)
+  if onyPre[q] then return L["黑龍開門前置"] end
+  local ds = E.dungeonPrereqs[q]
+  if not ds then return end
+  local label = dungeonLabel(ds[1])
+  for i = 2, #ds do label = label .. " / " .. dungeonLabel(ds[i]) end
+  return label
+end
 function UI.StepTitle(s)
   local title = E.Title(s)
-  if onyPre[s.q] then return title .. " " .. hex(GOLD) .. L["黑龍開門前置"] .. "|r" end
+  local label = prereqLabel(s.q)
+  if label then return title .. " " .. hex(GOLD) .. label .. "|r" end
   return title
 end
 -- 文字被截斷了嗎（被截才需要滑鼠提示）
@@ -607,6 +620,7 @@ function UI.StepTooltip(owner, s, prefix, side)
   tipScale()
   addLine((prefix or "") .. E.VerbTitle(s), GOLD[1], GOLD[2], GOLD[3])
   if onyPre[s.q] then tipLine(L["黑龍開門前置"], GOLD) end
+  for _, d in ipairs(E.dungeonPrereqs[s.q] or {}) do tipLine(dungeonLabel(d), GOLD, true) end
   if s.npc then addLine(s.npc, TEXT[1], TEXT[2], TEXT[3]) end
   if (s.t == "travel" or s.t == "bind" or type(s.way) == "number") and s.text then addLine(s.text, TEXT[1], TEXT[2], TEXT[3], true) end
   if s.q then
@@ -2401,7 +2415,7 @@ function UI.Render(S)
       l3 = s.desc
     elseif s.t == "turnin" and info and info.providedVisit and s.desc then
       l3 = s.desc
-    elseif step.dungeon then
+    elseif step.dungeon and (onyPre[s.q] or not E.dungeonPrereqs[s.q]) then
       l3 = L["副本 "] .. step.dungeon.name
     elseif state.instance and s.spot then
       l3 = s.spot -- 副本內交：交給誰在哪
@@ -2418,7 +2432,7 @@ function UI.Render(S)
     elseif s.t == "do" and info and info.items and (s.desc or s.hint) and not (s.missingWeapon or s.farmDone)
       and not (s.tag and (s.tag:find("隊伍", 1, true) or s.tag:find("組隊", 1, true) or s.tag:find("精英", 1, true))) then
       l3 = s.desc or s.hint -- 要先備物品的任務（誘餌、鑰匙、靈契…）：遊戲目標看不出怎麼做，說明比「可跳過」與等級提示重要；組隊／精英標籤照舊優先
-    elseif s.tag and (MG.uiZh or s.tagL) then
+    elseif s.tag and (MG.uiZh or s.tagL) and not (s.tag == "副本前置鏈" and E.dungeonPrereqs[s.q]) then
       l3 = MG.uiZh and s.tag or s.tagL -- tag 是中文判斷用；其他語言顯示 tagL
     elseif step.carry then
       l3 = L["補做 "] .. UI.StName(step.st)

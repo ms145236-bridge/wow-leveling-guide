@@ -71,6 +71,7 @@ lua5.1 tools/tests/hearth-state.lua
 lua5.1 tools/tests/hearth-cooldown.lua
 lua5.1 tools/tests/onyxia.lua Alliance
 lua5.1 tools/tests/onyxia.lua Horde
+lua5.1 tools/tests/dungeon-labels.lua
 lua5.1 tools/tests/record-timing.lua
 lua5.1 tools/tests/record-checks.lua
 lua5.1 tools/tests/audit-1119.lua

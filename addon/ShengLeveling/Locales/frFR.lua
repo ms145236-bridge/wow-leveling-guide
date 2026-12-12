@@ -4,6 +4,7 @@
 local _, MG = ...
 MG.Locales = MG.Locales or {}
 MG.Locales.frFR = {
+  ["%s前置"] = "Prérequis pour %s",
   ["黑龍開門前置"] = "Accès à Onyxia",
   ["在發任者身後拿顯形卷軸。"] = "Prenez les Chants de manifestation derrière le donneur de quête.",
   ["在發任者身後拿一盒封靈箱，捕捉前確認還有使用次數。"] = "Prenez la Caisse de coffres de stockage derrière le donneur de quête. Vérifiez ses charges avant la prochaine capture.",
