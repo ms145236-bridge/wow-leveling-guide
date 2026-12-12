@@ -1586,22 +1586,30 @@ function E.Locate(st)
   for _, step in ipairs(steps) do if step.s.t == "accept" and not step.carry then here[step.s.q] = true end end
   -- 後面打勾的任務（第 j 步）算不算「已經走過第 i 步」的證據：可能是上次來、或在別站就做掉的，所以人要在那一步的地圖上才算。
   -- 繞一圈回到出發地的站（出發、去別處、再回來交），人還在出發地也不算；i 後面這一段的任務全做完了，就不用再去，直接算過。
+  local legs = {} -- 第 i 步 → { last＝後面第一段任務的最後一步, open＝這一段還有沒做完的, from＝出發地的地圖 }
   local function onSpot(i, j)
     if not map or st.dungeon then return true end
-    local leg, open = nil, false -- leg＝i 後面第一段任務的最後一步
-    for k = i + 1, n do
-      local t = steps[k].s.t
-      if leg and SOFT[t] and t ~= "fp" and t ~= "goto" then break end
-      if not SOFT[t] and not na[k] then leg = k; open = open or not done[k] end
+    local leg = legs[i]
+    if not leg then
+      leg = {}
+      legs[i] = leg
+      for k = i + 1, n do
+        local t = steps[k].s.t
+        if leg.last and SOFT[t] and t ~= "fp" and t ~= "goto" then break end
+        if QUEST[t] and not na[k] then leg.last = k; leg.open = leg.open or not done[k] end
+      end
+      for k = i - 1, 1, -1 do leg.from = leg.from or steps[k].s.map end
+      local before = not leg.from and st.index and E.stations[st.index - 1]
+      for k = before and #before.list or 0, 1, -1 do leg.from = leg.from or before.list[k].s.map end
     end
-    if leg and not open then return true end
+    if leg.last and not leg.open then return true end
     if (steps[j].s.map or st.map) ~= map then return false end
-    if leg and j <= leg then return true end
-    local from
-    for k = i - 1, 1, -1 do from = from or steps[k].s.map end
-    local before = not from and st.index and E.stations[st.index - 1]
-    for k = before and #before.list or 0, 1, -1 do from = from or before.list[k].s.map end
-    return from ~= map
+    if leg.from ~= map then return true end
+    if not leg.last or j > leg.last then return false end
+    for k = i + 1, j do
+      if QUEST[steps[k].s.t] and not na[k] and (steps[k].s.map or map) ~= map then return false end
+    end
+    return true
   end
   local nxt = E.Next(st)
   for i, step in ipairs(steps) do
@@ -1683,7 +1691,7 @@ function E.Locate(st)
           local s2 = steps[j].s
           if s2.q and s2.q ~= steps[i].s.q and not na[j] and not wait[j] and not dunQ[s2.q] then -- 也是副本前置的任務不算（插進來的、主線裡同一件的都一樣）：提前做副本前置時就交掉了，不代表走過這一段
             seen = seen + 1
-            if done[j] then d = d + 1 end
+            if done[j] and (not SOFT[steps[i].s.t] or onSpot(i, j)) then d = d + 1 end -- 交通：早就做掉的任務不代表走過這段路
           end
           j = j + 1
         end

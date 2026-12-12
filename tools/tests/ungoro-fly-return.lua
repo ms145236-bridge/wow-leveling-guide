@@ -81,6 +81,19 @@ state = E.Locate(st)
 check(not state.done[ast], "人在達納蘇斯：飛 阿斯特蘭納還沒過")
 check(not state.done[boat], "人在達納蘇斯：船 米奈希爾港還沒過")
 check(state.cur and state.cur <= ast, "人在達納蘇斯：不會先叫人去交淨化過的水")
+-- 費伍德交完「淨化！」、剩順路的銀爪鐵心：下一步是回奧伯丁搭船，不能因為鐵爐堡那幾件早就交過就跳到索瑞森廢墟（12/12 實測）
+for _, q in ipairs({ 5159, 4441, 3942, 4442 }) do turnedQ[q], active[q] = true, nil end
+turnedQ[2964], active[4084], active[980] = true, true, true; db.boundK = "奧伯丁"
+pos[1], pos[2], pos[3] = 1448, 51.3, 81.5
+state = E.Locate(st)
+local function cur() return state.cur and state.steps[state.cur].s or {} end
+check(state.cur and state.cur > ast and state.cur < boat and cur().t == "travel", "費伍德交完淨化：目前是走回去搭船")
+pos[1], pos[2], pos[3] = 1439, 36.7, 44.9
+state = E.Locate(st)
+check(state.cur == boat, "到奧伯丁：目前是船 米奈希爾港")
+pos[1], pos[2], pos[3] = 1437, 5.0, 60.0
+state = E.Locate(st)
+check(cur().t == "fly" and cur().to == "鐵爐堡", "到米奈希爾港：目前是飛鐵爐堡")
 -- 費伍德交完，人到鐵爐堡（自己改走別條路）：後段交通都算過，不拉回去
 for _, q in ipairs({ 5159, 4441, 3942, 4442, 4084 }) do turnedQ[q], active[q] = true, nil end
 pos[1], pos[2], pos[3] = 1455, 55.5, 47.8
