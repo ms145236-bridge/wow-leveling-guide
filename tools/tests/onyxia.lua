@@ -101,4 +101,62 @@ else
   for q=6582,6584 do assert(accept[q]<work[6582] and turn[q]<accept[6585]) end
   assert(turn[6585]<accept[6601] and turn[6601]<accept[6602])
 end
+-- The route panel must keep its last row through repeated layout passes, even
+-- when scaled frame heights round up slightly after the initial paint.
+do
+  wipe(turnedQ)
+  if alliance then active[4182]=true end
+  setmetatable(ns.L, {__index=function(_,k) return k end})
+  assert(loadfile("addon/ShengLeveling/UI.lua"))("ShengLeveling", ns)
+  local UI=ns.UI
+  UI.Get=function(k) return k=="listWidth" and 320 or false end
+  local function field(fn,key,value)
+    for i=1,60 do
+      local k,v=debug.getupvalue(fn,i)
+      if k==key then
+        if value~=nil then debug.setupvalue(fn,i,value) end
+        return v
+      end
+    end
+    error("missing upvalue "..key)
+  end
+  local draw=field(field(UI.Render,"drawPanel"),"drawList")
+  local delta=0
+  local stub={}
+  setmetatable(stub,{__index=function() return stub end,__call=function() return 0 end})
+  local function frame()
+    return setmetatable({tabs={},acts={},IsShown=function() return true end,
+      Show=function(r) r.visible=true end, Hide=function(r) r.visible=false end,
+      GetHeight=function() return 20+delta end},{__index=function() return stub end})
+  end
+  local rows={}
+  for i=1,30 do rows[i]=frame() end
+  field(draw,"rows",rows)
+  field(draw,"panel",frame())
+  field(draw,"tab","map")
+  local current=alliance and E.byId["04-54"] or E.stations[#E.stations]
+  field(draw,"state",{st=current})
+  for _,n in ipairs({18,8,30}) do
+    UI.Rows=function() return n end
+    field(draw,"scroll",1000)
+    for _,offset in ipairs({0,0.000002,0.000002}) do
+      delta=offset
+      draw()
+      assert(rows[n].visible and rows[n].it.st==st,
+        ("lost Onyxia after redraw: rows=%d height=%.6f previous=%s"):format(n,20+delta,rows[n-1].it.st.name))
+    end
+  end
+  if alliance then
+    for _,q in ipairs({4182,4183,4184,4185,4186,4223,4224}) do
+      for _,i in pairs({accept[q],work[q],turn[q]}) do
+        local step=st.list[i].s
+        local title=UI.StepTitle(step)
+        assert(title:find(E.QName(q),1,true) and title:find("黑龍開門前置",1,true),q)
+      end
+    end
+    local other={t="do",q=4726}
+    assert(UI.StepTitle(other)==E.Title(other),"unrelated quests keep their own titles")
+    assert(UI.StepTitle({t="fly",to="湖畔鎮"})=="湖畔鎮","no marker on travel")
+  end
+end
 print("Onyxia "..side.." ok")

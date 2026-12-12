@@ -4,6 +4,7 @@
 local _, MG = ...
 MG.Locales = MG.Locales or {}
 MG.Locales.deDE = {
+  ["黑龍開門前置"] = "Onyxia-Zugang",
   ["在發任者身後拿顯形卷軸。"] = "Holt die Inkantation der Manifestation hinter dem Questgeber.",
   ["在發任者身後拿一盒封靈箱，捕捉前確認還有使用次數。"] = "Holt die Truhe mit Verwahrungskästen hinter dem Questgeber. Prüft vor dem Einfangen die verbleibenden Aufladungen.",
   ["三個裝滿的箱子與兩件工具已備齊，等任務日誌顯示可交。"] = "Ihr habt drei gefüllte Behälter und beide Werkzeuge. Wartet, bis das Questlog die Abgabe bestätigt.",

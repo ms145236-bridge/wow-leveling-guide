@@ -166,6 +166,13 @@ function UI.Rows() return UI.Get("listRows") end
 function UI.StName(st)
   return (st.short or st.name or "") .. (st.visit and (hex(DIM) .. "(" .. st.visit .. ")|r") or "")
 end
+-- 聯盟練等與開門站共用的前置。保留任務原名、組隊和可跳過提示。
+local onyPre = { [4182]=true, [4183]=true, [4184]=true, [4185]=true, [4186]=true, [4223]=true, [4224]=true }
+function UI.StepTitle(s)
+  local title = E.Title(s)
+  if onyPre[s.q] then return title .. " " .. hex(GOLD) .. L["黑龍開門前置"] .. "|r" end
+  return title
+end
 -- 文字被截斷了嗎（被截才需要滑鼠提示）
 local function truncated(fs)
   if fs.IsTruncated then return fs:IsTruncated() end
@@ -599,6 +606,7 @@ function UI.StepTooltip(owner, s, prefix, side)
   end
   tipScale()
   addLine((prefix or "") .. E.VerbTitle(s), GOLD[1], GOLD[2], GOLD[3])
+  if onyPre[s.q] then tipLine(L["黑龍開門前置"], GOLD) end
   if s.npc then addLine(s.npc, TEXT[1], TEXT[2], TEXT[3]) end
   if (s.t == "travel" or s.t == "bind" or type(s.way) == "number") and s.text then addLine(s.text, TEXT[1], TEXT[2], TEXT[3], true) end
   if s.q then
@@ -843,7 +851,8 @@ local function fillRow(row, it)
   row.strip:SetColorTexture(GOLD[1], GOLD[2], GOLD[3], 1)
   paint(row.name, TEXT); paint(row.verb, GOLD); paint(row.ck, GREEN); paint(row.prog, DIM)
   row.ck:SetText(""); row.verb:SetText(""); row.prog:SetText(""); row.no:SetText("")
-  row.para:Hide(); row:SetHeight(ROW_H)
+  local height = ROW_H
+  row.para:Hide()
   row.bgx:Hide(); row.arrow:Hide(); row.lvt:Hide(); row.sub:Hide(); row.icon:Hide()
   for _, b in ipairs(row.tabs) do b:Hide() end
   for _, b in ipairs(row.acts) do b:Hide() end
@@ -906,7 +915,7 @@ local function fillRow(row, it)
     elseif state.done[i] and not state.na[i] and not (state.passed and state.passed[i]) then row.box:SetState("check", mark and GOLD or GREEN)
     else row.box:SetState(nil) end
     row.verb:SetText(E.Verb(s))
-    row.name:SetText((E.StarFor(s.q, s) and (hex(GOLD) .. "★|r ") or "") .. E.Title(s))
+    row.name:SetText((E.StarFor(s.q, s) and (hex(GOLD) .. "★|r ") or "") .. UI.StepTitle(s))
     -- 狀態一律放右欄（灰）；目前步驟的進度優先
     local status
     if skipped then status = L["略過"]
@@ -958,7 +967,7 @@ local function fillRow(row, it)
     row.bgx:Show()
     if nx.kind == "low" or nx.kind == "wait" then
       row.name:SetText(nx.title); paint(row.name, FAINT)
-      row:SetHeight(26)
+      height = 26
     else
       row.cur:Show(); row.strip:Show()
       local s = nx.step and nx.step.s
@@ -985,7 +994,7 @@ local function fillRow(row, it)
       row.name:SetFont(FONT, 14, ""); row.name:SetText(title); paint(row.name, TEXT)
       row.prog:SetText(right or ""); paint(row.prog, DIM)
       row.sub:SetText(sub or ""); row.sub:Show()
-      row:SetHeight(sub and sub ~= "" and 43 or 26)
+      height = sub and sub ~= "" and 43 or 26
     end
   elseif it.kind == "dphase" then
     local d = it.d
@@ -1021,7 +1030,7 @@ local function fillRow(row, it)
       x = x + bw + 4
       b:Show()
     end
-    row:SetHeight(22 + line * 20)
+    height = 22 + line * 20
   elseif it.kind == "dq" then
     local t = it.t
     local s = t.step.s
@@ -1116,13 +1125,13 @@ local function fillRow(row, it)
     b2:ClearAllPoints(); b2:SetPoint("RIGHT", b3, "LEFT", 2, 0)
     for _, b in ipairs(row.acts) do b.d = d end
     b2:Show(); b3:Show()
-    row:SetHeight(stack and 52 or 26)
+    height = stack and 52 or 26
   elseif it.kind == "dtext" then
     row.name:SetText("")
     row.bgx:Show()
     row.para:SetFont(FONT, 12, "")
     row.para:SetText((it.text:gsub("「(.-)」", hex(GOLD) .. "%1|r"))); paint(row.para, DIM); row.para:Show()
-    row:SetHeight(math.max(ROW_H, (row.para:GetStringHeight() or 14) + 6))
+    height = math.max(ROW_H, math.ceil(row.para:GetStringHeight() or 14) + 6)
   elseif it.kind == "dhead" then
     row.name:SetText(it.text); paint(row.name, GOLD)
   elseif it.kind == "spot" then
@@ -1146,7 +1155,7 @@ local function fillRow(row, it)
     local style = c.s.style and ("  " .. L[c.s.style == "cast" and "施法怪" or "遠程怪"]) or ""
     row.sub:SetText((C.MapName(c.s.map) or "") .. style .. (#top > 0 and ("  " .. table.concat(top, L["、"])) or "") .. (c.danger and ("  " .. L["敵方據點附近"]) or ""))
     paint(row.sub, c.danger and RED or DIM); row.sub:Show()
-    row:SetHeight(43)
+    height = 43
   elseif it.kind == "grind" then
     local g = it.g
     local active = MG.grindActive == g
@@ -1179,7 +1188,10 @@ local function fillRow(row, it)
   local tw = (row.prog:GetText() or "") ~= "" and math.ceil(row.prog:GetStringWidth() or 0) + 2 or 0
   row.prog:SetWidth(tw > 0 and math.min(math.max(PROG_W[it.kind] or 64, tw), math.floor((UI.Get("listWidth") - 2) * 0.45)) or 1)
   if top then row.name:SetWidth(math.max(1, UI.Get("listWidth") - 2 - (52 + vw) - 6 - row.prog:GetWidth() - 12)) end
+  -- 捲動上限與顯示共用同一個高度，避免縮放後讀回的微小誤差把最後一列擠掉。
+  row:SetHeight(height)
   row:Show()
+  return height
 end
 
 local function drawList()
@@ -1191,7 +1203,7 @@ local function drawList()
   local TALL = { farm = true, dnext = true, dphase = true, dact = true, dtext = true }
   while maxScroll > 0 do
     local h = ROW_H
-    if TALL[items[maxScroll].kind] then fillRow(rows[1], items[maxScroll]); h = rows[1]:GetHeight() or ROW_H end
+    if TALL[items[maxScroll].kind] then h = fillRow(rows[1], items[maxScroll]) end
     if fit + h > full then break end
     fit, maxScroll = fit + h, maxScroll - 1
   end
@@ -1206,8 +1218,7 @@ local function drawList()
     local it = items[scroll + r]
     local row = rows[r]
     if it and room > 0 then
-      fillRow(row, it)
-      local h = row:GetHeight() or ROW_H
+      local h = fillRow(row, it)
       if h > room and r > 1 then row:Hide(); room = 0
       else
         row:ClearAllPoints()
@@ -2351,7 +2362,7 @@ function UI.Render(S)
     local s = step.s
     local info = s.q and MG.Route.quests[s.q]
     verb = E.Verb(s)
-    title = E.Title(s)
+    title = UI.StepTitle(s)
     if state.tails and state.tails[state.cur] then title = L["前往下一站："] .. title end
     if E.StarFor(s.q, s) then title = hex(GOLD) .. "★|r " .. title end
     right = UI.Get("showLevel") and info and info.lvl and tostring(info.lvl) or ""
@@ -2539,7 +2550,8 @@ function UI.Render(S)
     end
     y = y - 6
     local v = (s.roam and s.t == "do") and L["順路"] or E.Verb(s)
-    line(v ~= "" and (hex(GOLD) .. v .. "|r " .. E.Title(s)) or E.Title(s), TEXT) -- 動詞金色（和清單、主標題一致）；順路任務寫「順路」
+    local title = UI.StepTitle(s)
+    line(v ~= "" and (hex(GOLD) .. v .. "|r " .. title) or title, TEXT) -- 動詞金色（和清單、主標題一致）；順路任務寫「順路」
     if s.t == "do" and s.q then
       local one, _, lines, num = objectiveLines(s.q)
       if lines then
