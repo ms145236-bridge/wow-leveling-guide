@@ -600,7 +600,7 @@ function UI.StepTooltip(owner, s, prefix, side)
   tipScale()
   addLine((prefix or "") .. E.VerbTitle(s), GOLD[1], GOLD[2], GOLD[3])
   if s.npc then addLine(s.npc, TEXT[1], TEXT[2], TEXT[3]) end
-  if (s.t == "travel" or s.t == "bind") and s.text then addLine(s.text, TEXT[1], TEXT[2], TEXT[3], true) end
+  if (s.t == "travel" or s.t == "bind" or type(s.way) == "number") and s.text then addLine(s.text, TEXT[1], TEXT[2], TEXT[3], true) end
   if s.q then
     local same = MG.sameLang -- 任務日誌的文字是客戶端語言：和介面同語言才用
     local objText = same and questBody[s.q]
@@ -811,6 +811,7 @@ local function buildItems()
     local key = E.StartKey()
     for _, s in ipairs(E.Starts()) do items[#items + 1] = { kind = "start", s = s, on = s.key == key } end
     for _, st in ipairs(E.stations) do items[#items + 1] = { kind = "station", st = st } end
+    if E.byId["04-63"] then items[#items + 1] = { kind = "station", st = E.byId["04-63"] } end
   end
 end
 
@@ -2375,6 +2376,8 @@ function UI.Render(S)
     elseif s.t == "level" then l2 = L["目前 %d 級"]:format(lv)
     elseif s.t == "bind" then l2 = s.text or L["找旅店老闆"]
     elseif s.t == "fp" then l2 = L["找飛行管理員"]
+    elseif s.way == "recall" then l2 = C.SpellName(556)
+    elseif type(s.way) == "number" then l2 = s.text and select(2, E.Clause(s.text))
     elseif s.t == "travel" then l2 = s.text and select(2, E.Clause(s.text)) end
     if s.t == "turnin" and C.IsOnQuest(s.q) and E.Ready(s.q) then titleColor = GREEN end
     if info and info.min and lv < info.min then

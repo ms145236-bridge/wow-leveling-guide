@@ -364,6 +364,7 @@ end
 db.fpNodes["塞拉摩"] = nil
 position = {1446, 51.0, 29.3}
 assert(current().t == "travel" and current().text:find("棘齒城", 1, true))
+assert(current().map == 1413 and current().x == 63 and current().y == 37.2)
 db.fpNodes["塞拉摩"] = true
 position = {1413, 62.5, 35.5}
 assert(current().to == "石爪峰")

@@ -78,6 +78,7 @@ function E.Localize()
         s.npc, s.hint, s.text, s.node, s.preText, s.star = P(d.npc), P(d.hint), P(d.text), P(areas(d.nodeA) or d.node), P(d.preText), d.star
         s.npcObj = d.npcObj
         s.desc, s.spot, s.bind = P(d.desc), P(d.spot), P(areas(d.bindA) or d.bind) -- bind：爐石地點的介面語言名（build 從鳥點／地區名對照來；沒有就 nil，標題改用 hm 地圖名）
+        for k, a in ipairs(s.alts or none) do a.text = P(d.alts and d.alts[k]) end
         s.toL, s.fromL = P(areas(d.toA) or d.to), P(areas(d.fromA) or d.from) -- to／from 留中文（判斷用），顯示用 toL／fromL
         s.tagL = d.tag -- tag 本身是判斷用（怪多、副本前置鏈），顯示用 tagL
       end
@@ -150,6 +151,104 @@ function E.NodeMap(node)
   end
   local s = node and nodeMap[node]
   if s then return s.map, s.x, s.y end
+end
+
+-- 地圖在哪個大陸（飛行只在同一個大陸內）；天裔的島、副本＝nil
+local CONT = { [1411] = "卡林多", [1412] = "卡林多", [1413] = "卡林多", [1414] = "卡林多", [2482] = "卡林多", [2548] = "東部王國" }
+for m = 1438, 1452 do CONT[m] = "卡林多" end
+for m = 1415, 1437 do CONT[m] = "東部王國" end
+for _, m in ipairs({ 1454, 1456, 1457 }) do CONT[m] = "卡林多" end
+for _, m in ipairs({ 1453, 1455, 1458 }) do CONT[m] = "東部王國" end
+function E.Continent(map) return map and CONT[map] end
+
+local function nodeKnown(node) return MG.db.fpNodes ~= nil and MG.db.fpNodes[node] == true end
+-- 這張地圖上開過的飛行點，離人最近的那個（「飛」的箭頭先指飛行管理員）；城外那張地圖沒有就找城裡的
+local CITY_OF = { [1411] = 1454, [1412] = 1456, [1420] = 1458, [1426] = 1455, [1429] = 1453 }
+function E.FlightMaster(map, x, y)
+  E.NodeMap()
+  local best, bd
+  for name, s in pairs(nodeMap) do
+    if s.map == map and s.x and s.y then
+      -- 新角色還沒打開過飛行地圖時，先指同圖最近的管理員。已確認的起飛點優先。
+      local d = (nodeKnown(name) and 0 or 30000) + (x and y and (s.x - x) ^ 2 + (s.y - y) ^ 2 or 0)
+      if not bd or d < bd then best, bd = s, d end
+    end
+  end
+  if not best and CITY_OF[map] then return E.FlightMaster(CITY_OF[map]) end
+  return best
+end
+-- 人就在這個飛行點旁邊
+function E.AtNode(node, map, x, y)
+  local m, nx, ny = E.NodeMap(node)
+  return m ~= nil and m == map and nx and x and y and (nx - x) ^ 2 + (ny - y) ^ 2 <= 9 or false
+end
+
+-- 旅店的綁點名和路線寫的城鎮名不同（GetBindLocation 回的是旅店那一小塊的名字）
+local BIND_ALIAS = { ["鷹巢山"] = "蠻錘城堡", ["塞爾薩瑪"] = "烈酒旅店", ["北郡修道院"] = "北郡山谷" }
+local function sameName(a, b) return a ~= nil and a ~= "" and b ~= nil and b ~= "" and (a == b or a:find(b, 1, true) ~= nil or b:find(a, 1, true) ~= nil) end
+-- 爐石綁在這一步寫的地點嗎：true／false；認不出來＝nil（別名不全、別種語言），依替代走法
+local bindNames
+function E.HearthBound(s)
+  local k, b = s.bindK or s.bind, C.Bind()
+  if not k then return nil end
+  if sameName(b, s.bindG or (MG.gameZh and k) or nil) or (MG.gameZh and sameName(b, BIND_ALIAS[k])) then return true end
+  if MG.db.boundK and (not MG.db.boundRaw or MG.db.boundRaw == b) then return MG.db.boundK == k end
+  if not b or b == "" then return nil end
+  if MG.gameZh and E.NodeMap(b) and b ~= k then return false end
+  if not bindNames then
+    bindNames = {}
+    for _, st in ipairs(R.stations) do
+      for _, o in ipairs(st.steps) do
+        if o.t == "bind" or o.t == "hearth" then
+          local name = o.bindK or o.bind
+          if name then bindNames[name] = o.bindG or (MG.gameZh and name) or false end
+        end
+      end
+    end
+  end
+  for name, shown in pairs(bindNames) do
+    if name ~= k and (sameName(b, shown or nil) or (MG.gameZh and sameName(b, BIND_ALIAS[name]))) then return false end
+  end
+end
+
+-- 「爐」「飛」現在該怎麼走（只顯示適用的那一種）：
+-- nil＝照步驟寫的；"recall"＝用星界傳送；"fly"＝爐石不能用，從目前大陸直接飛過去；數字＝用第幾個 alts：
+-- 【替代】優先（爐石不能用時的走法；「飛」只看寫了條件的，例如人在另一個大陸），【沒開】（walk）是飛行點沒開才用的
+function E.Way(s, map)
+  local here = E.Continent(map)
+  local function alt(walk)
+    for i, a in ipairs(s.alts or {}) do
+      if (a.walk or false) == walk and (not a.fp or nodeKnown(a.fp)) and (not a.cont or a.cont == here) then return i end
+    end
+  end
+  if s.t == "hearth" then
+    local bound, left = E.HearthBound(s), C.HearthLeft and C.HearthLeft()
+    if bound == true then
+      if left == 0 then return nil end
+      if C.RecallReady and C.RecallReady() then return "recall" end
+    end
+    local k = s.bindK or s.bind
+    local goal = k and E.NodeMap(k)
+    return alt(false) or (here and goal and goal ~= map and nodeKnown(k) and here == E.Continent(goal) and "fly") or alt(true)
+  elseif s.t == "fly" then return alt(false) or (not nodeKnown(s.to) and alt(true) or nil) end
+end
+-- 換成現在的走法的步驟（步驟鍵和完成判斷照原本的）
+local function wayStep(step, map)
+  local s = step.s
+  local way = E.Way(s, map)
+  if not way then return step end
+  local copy, row = {}, {}
+  for k, v in pairs(s) do copy[k] = v end
+  for k, v in pairs(step) do row[k] = v end
+  copy.way = way
+  if type(way) == "number" then
+    local a = s.alts[way]
+    if a.redirect then copy.t, copy.original = "travel", s end
+    copy.viaFly = a.viaFly
+    copy.text, copy.map, copy.x, copy.y, copy.desc = a.text, a.map, a.x, a.y, nil
+  end
+  row.s = copy
+  return row
 end
 
 -- 沒座標的交通要比對的步驟：後面已打勾的到達／交通路標，加上第一個還沒完成、適用、有座標的步驟（第二個回傳值，箭頭指它）
@@ -382,8 +481,9 @@ function E.Applies(when, anyLv, keepReady) -- 往後預估不看等級；指定�
   if when.notClass and inList(when.notClass, me.class) then return false end
   if when.lvMin and not anyLv and (UnitLevel("player") or 0) < when.lvMin then return false end
   -- 鳥點開了沒（fp＝開了才適用、noFp＝沒開才適用）：看飛行地圖記下的（Core 的 TAXIMAP_OPENED）；還沒開過飛行地圖當作沒開
-  local node = when.fp or when.noFp
-  if node and ((MG.db.fpNodes ~= nil and MG.db.fpNodes[node] == true) ~= (when.fp ~= nil)) then return false end
+  if when.fp and not nodeKnown(when.fp) or when.noFp and nodeKnown(when.noFp) then return false end
+  -- 【人在卡林多】這類：另一個大陸的人才需要的那段路
+  if when.cont and E.Continent((C.Position())) ~= when.cont then return false end
   return true
 end
 
@@ -536,6 +636,9 @@ function E.Build()
       end
       if st.dungeon then
         E.dungeons[#E.dungeons + 1] = st
+      elseif st.id == "04-63" then
+        -- 手選的門票任務不佔練等主線，不改副本接取錨點或自動接站。
+        st.index = nil
       else
         st.index = #E.stations + 1
         E.stations[st.index] = st
@@ -611,6 +714,8 @@ end
 -- 可跳過的步驟：設定沒開就不算路線，除非該任務已在任務日誌，或經驗不夠時被補回來（fill）
 local fill = {}
 local function optOut(s)
+  -- 手選的開門任務已取得便箋時，必須顯示手動接取才能繼續。
+  if s.manualAccept and s.q == 4264 and s.when and s.when.bag and E.Applies(s.when) then return false end
   return s.opt and not MG.UI.Get("optional") and not (s.q and (C.IsOnQuest(s.q) or fill[s.q])) or false
 end
 E.OptOut = optOut
@@ -639,17 +744,17 @@ end
 local XP_LEVEL = { 400, 900, 1400, 2100, 2800, 3600, 4500, 5400, 6500, 7600, 8800, 10100, 11400, 12900, 14400, 16000, 17700, 19400, 21300, 23200,
   25200, 27300, 29400, 31700, 34000, 36400, 38900, 41400, 44300, 47400, 50800, 54500, 58600, 62800, 67100, 71600, 76100, 80800, 85700, 90700,
   95800, 101000, 106300, 111800, 117500, 123200, 129100, 135100, 141200, 147500, 153900, 160400, 167100, 173900, 180800, 187900, 195000, 202300, 209800 }
--- 任務經驗（等級差衰減：高 6 級 80%、7 級 60%、8 級 40%、9 級 20%、10 級以上 10%）
+-- 任務經驗（等級差衰減：高 6 級 80%、7 級 60%、永恆版 8 級以上約 50%，Polestar 11/13 交件樣本）
 local function questXP(q, lv)
   local info = R.quests[q]
   if not (info and info.xp) then return 0 end
   local d = lv - (info.lvl or lv)
-  local f = d <= 5 and 1 or d == 6 and 0.8 or d == 7 and 0.6 or d == 8 and 0.4 or d == 9 and 0.2 or 0.1
+  local f = d <= 5 and 1 or d == 6 and 0.8 or d == 7 and 0.6 or 0.5
   return info.xp * f * (C.XPBuff() and 1.03 or 1) -- 「充分休息」增益：任務經驗 +3%（Compat 的 C.XP_BUFF_NAME／C.XP_BUFFS）
 end
 E.QuestXP = questXP
 
--- 打怪經驗（經典版公式）：同級 等級×5+45；怪高 每級 +5%（最多 4 級）；怪低 ×(1 − 等級差 ÷ ZD)；精英 ×2
+-- 打怪經驗（永恆版低等怪以怪物等級為基數）：同級 等級×5+45；怪高 每級 +5%（最多 4 級）；怪低 ×(1 − 等級差 ÷ ZD)；精英 ×2
 local DROP_RATE = 0.4 -- 掉落物沒資料時的預設掉率
 local KILL_EXTRA = 0.15 -- 路上順手打的怪：任務怪經驗的 15%
 local function zeroDiff(lv)
@@ -661,7 +766,7 @@ local function mobXP(mlv, lv, elite)
   if not mlv or mlv <= 0 then return 0 end
   local base = lv * 5 + 45
   local d = mlv - lv
-  local x = d >= 0 and base * (1 + 0.05 * math.min(d, 4)) or math.max(0, base * (1 - (-d) / zeroDiff(lv)))
+  local x = d >= 0 and base * (1 + 0.05 * math.min(d, 4)) or math.max(0, (mlv * 5 + 45) * (1 + d / zeroDiff(lv)))
   return elite and x * 2 or x
 end
 -- 任務還要打的怪的經驗：在日誌中用遊戲的剩餘數量，否則用建置時從目標文字抓的數量
@@ -975,9 +1080,10 @@ local function stepDone(step, map, x, y)
     local name = s.bindG or (MG.gameZh and k) or nil
     local function same(z) return name ~= nil and z ~= nil and z ~= "" and (z == name or z:find(name, 1, true) ~= nil or name:find(z, 1, true) ~= nil) end
     if t == "bind" then
+      local aliased = MG.gameZh and k and BIND_ALIAS[k]
       -- 爐石現在就綁在這裡（名稱對得上：沒收到綁定事件、剛裝插件也認得）
       local b = C.Bind()
-      if k and same(b) then
+      if k and (same(b) or (aliased and b == aliased)) then
         MG.db.boundK, MG.db.boundRaw = k, b
         return true
       end
@@ -986,7 +1092,10 @@ local function stepDone(step, map, x, y)
     end
     -- 爐石回 X：人已經在 X（用爐石換區時 Core 記 latch；走到下一步附近、後面任務做了也算過了，見 E.Locate）
     local sub, zone, mini = C.ZoneTexts()
-    return same(sub) or same(zone) or same(mini)
+    if same(sub) or same(zone) or same(mini) then return true end
+    -- 爐石綁的就是這裡：遊戲給的綁點名（旅店那一小塊）也算到了
+    local home = C.Bind()
+    return home ~= nil and home ~= "" and (sub == home or mini == home) and E.HearthBound(s) == true
   elseif t == "boat" then
     -- 人已經在目的地那張地圖（例如下船後才登入、沒收到換區事件）：算搭過了。出發港和目的地同一張地圖時看不出來，照舊
     local dest, dock = E.NodeMap(s.to), s.map or E.NodeMap(s.from)
@@ -1445,6 +1554,18 @@ function E.Locate(st)
     end
   end
   steps = adjusted or steps
+  local map, x, y = C.Position()
+  local ways
+  for i, step in ipairs(steps) do
+    if step.s.t == "hearth" or (step.s.t == "fly" and step.s.alts) then
+      local row = wayStep(step, map)
+      if row ~= step then
+        ways = ways or {unpack(steps)}
+        ways[i] = row
+      end
+    end
+  end
+  steps = ways or steps
   local surveySteps
   for i, step in ipairs(steps) do
     local q = step.s.q
@@ -1456,7 +1577,6 @@ function E.Locate(st)
   end
   steps = surveySteps or steps
   local n = #steps
-  local map, x, y = C.Position()
   local done, na, autoDone, low = {}, {}, {}, {}
   local lv = UnitLevel("player") or 0
   local transfer, classNeedsSpace
@@ -1598,7 +1718,7 @@ function E.Locate(st)
         if leg.last and SOFT[t] and t ~= "fp" and t ~= "goto" then break end
         if QUEST[t] and not na[k] then leg.last = k; leg.open = leg.open or not done[k] end
       end
-      for k = i - 1, 1, -1 do leg.from = leg.from or steps[k].s.map end
+      for k = i - 1, 1, -1 do leg.from = leg.from or (not steps[k].s.way and steps[k].s.map or nil) end
       local before = not leg.from and st.index and E.stations[st.index - 1]
       for k = before and #before.list or 0, 1, -1 do leg.from = leg.from or before.list[k].s.map end
     end
@@ -1628,7 +1748,7 @@ function E.Locate(st)
           end
         end
       end
-      softLater[i] = not (step.s.localTransfer or step.s.classTransfer) and not done[i] and later and (not step.s.x or step.s.t == "boat") and map ~= nil and x ~= nil and y ~= nil -- 沒座標的交通（船的座標是碼頭）：輪到它時才看人到了沒（見下面）
+      softLater[i] = not (step.s.localTransfer or step.s.classTransfer) and not done[i] and later and (not step.s.x or step.s.t == "boat" or step.s.way) and map ~= nil and x ~= nil and y ~= nil -- 沒座標的交通（船的座標是碼頭）：輪到它時才看人到了沒（見下面）
       -- 已經到下一站的地圖：站尾交通算到了；鳥點沒開不打勾，只是不再拉回去（left）。
       -- 鳥點和下一站同一張地圖時，人在這張地圖上不代表已經離開，照樣帶去開點
       local onNext = nxt and map and map == nxt.map
@@ -1657,6 +1777,8 @@ function E.Locate(st)
         if not (s.via and map and x and y and E.SoftNear(s, E.SoftTargets(steps, done, na, i), map, x, y)) then return false end
         db.latch[step.key] = true
       end
+    elseif s.t == "fly" and not (s.localTransfer or s.classTransfer or s.ironReturn or s.ungoroExit) and E.AtNode(s.to, map, x, y) then
+      db.latch[step.key] = true -- 已經在要飛去的飛行點旁邊（用走的到了、剛開點）
     elseif s.t == "boat" and stepDone(step, map, x, y) then
       -- 已在對岸（stepDone 記下了）
     elseif softLater[i] and E.SoftNear(s, E.SoftTargets(steps, done, na, i), map, x, y) then
@@ -1711,6 +1833,13 @@ function E.Locate(st)
     end
     local arrived = auto and arrive(auto)
   until not arrived
+  -- 【人在東部王國】這類路段：已經換了大陸就是走過了，之後再回到原來的大陸也不重來
+  if map and E.Continent(map) and st.id == db.station then
+    for i = 1, (auto or n + 1) - 1 do
+      local s = steps[i].s
+      if SOFT[s.t] and s.when and s.when.cont and s.when.cont ~= E.Continent(map) then db.latch[steps[i].key] = true end
+    end
+  end
   -- 前置的「交」被判成漏掉：等它的後續任務照舊不適用（依序往後，整條鏈一起收）
   local missedAt = {}
   for _, i in ipairs(missedIdx) do missedAt[i] = true end
@@ -1935,7 +2064,7 @@ function E.Next(st)
   if st and st.id == "01-6" and st.start == "NightElf" and MG.db.auberdineChoice == "coast" then
     return E.byId["02-10"]
   end
-  if st and st.dungeon then return nil end
+  if st and (st.dungeon or not st.index) then return nil end
   return st and E.stations[st.index + 1]
 end
 
@@ -2951,6 +3080,9 @@ local IMPERATIVE = { Go = true, Leave = true, Take = true, Fly = true, Ride = tr
   Hearth = true, Travel = true, Follow = true, Swim = true, Walk = true, Cross = true, Board = true, Exit = true, Get = true, Continue = true, Back = true, From = true, At = true, After = true, If = true }
 function E.Verb(s)
   if s.roam and s.t == "do" then return L["順"] end -- 順路任務：路上遇到就打
+  if type(s.way) == "number" then return not MG.uiZh and IMPERATIVE[(E.Title(s) or ""):match("^(%a+)") or ""] and "" or VERB.travel or "" end
+  if s.way == "recall" then return "" end
+  if s.way == "fly" then return VERB.fly or "" end
   if s.pick then return L["撿"] end -- 撿任務物品：和「買」一樣看背包數量完成
   if not MG.uiZh and (s.t == "travel" or s.t == "goto") and IMPERATIVE[(E.Title(s) or ""):match("^(%a+)") or ""] then return "" end
   return VERB[s.t] or ""
@@ -2989,6 +3121,9 @@ function E.Title(s, full)
   if s.any and s.text then return s.text end -- 任一組的接：「紮營入門指南（任選專業）」
   if s.q then return E.QName(s.q) end
   -- 交通／到達沒有文字：只寫地點（動詞框已經是「去」）
+  if s.way == "recall" then return (C.SpellName and C.SpellName(556) or VERB.hearth or "") .. " → " .. (s.bind or "") end
+  if type(s.way) == "number" then return s.text and (E.Clause(s.text)) or (s.map and where(s)) or s.toL or s.to or s.bind or "" end
+  if s.way == "fly" then return (full and L["飛往 "] or "") .. (s.bind or (s.hm and C.MapName(s.hm)) or "") end
   if s.t == "travel" and s.back then return L["回到路線："] .. where(s) end -- 職業任務段落做完：回主線
   if s.t == "travel" then return s.text and (E.Clause(s.text)) or (s.map and where(s)) or L["交通"]
   elseif s.t == "goto" then return s.text or (s.map and where(s)) or L["前往"]

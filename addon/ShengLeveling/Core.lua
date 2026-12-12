@@ -151,6 +151,13 @@ local function refresh()
       s = target or s
     end
   end
+  -- 要飛：這張地圖上有開過的飛行點就先指飛行管理員
+  local move = state and state.cur and state.steps[state.cur].s
+  if move and (move.viaFly or (not move.x and (move.way == "fly" or (move.t == "fly" and not move.way)))) then
+    local map, x, y = C.Position()
+    local goal = move.way and (move.bindK or move.bind) or move.to
+    s = map and (move.viaFly or map ~= E.NodeMap(goal)) and E.FlightMaster(map, x, y) or s
+  end
   local curKey = state and state.cur and state.steps[state.cur].key
   if curKey ~= lastArrowKey then
     if MG.wpOverride then dirty = true end -- 步驟列的「原本 … 返回」要跟著收
@@ -223,7 +230,9 @@ f:SetScript("OnUpdate", function(_, dt)
       end
     end
     local at = lastState and lastState.cur and lastState.steps[lastState.cur].s
-    local soft = at and (not at.x or at.t == "boat") and E.SOFT[at.t] and not lastState.instance and not (lastState.tails and lastState.tails[lastState.cur]) -- 沒座標的交通：走到後面步驟附近算到
+    -- 爐石冷卻好了、換了大陸：走法變了就重畫
+    if at and (at.original or at.t == "hearth" or (at.t == "fly" and at.alts)) and not lastState.instance and E.Way(at.original or at, map) ~= at.way then dirty = true end
+    local soft = at and (not at.x or at.t == "boat" or at.way) and E.SOFT[at.t] and not lastState.instance and not (lastState.tails and lastState.tails[lastState.cur]) -- 沒座標的交通：走到後面步驟附近算到
     local arrive = MG.wpOverride or soft or (at and (at.t == "goto" or (at.t == "travel" and at.x) or at.t == "hearth"))
     local moved = not (lastPos and map == lastPos[1] and x and lastPos[2] and math.abs(x - lastPos[2]) + math.abs(y - lastPos[3]) < (arrive and 0.02 or 0.2))
     if moved then lastPos = { map, x, y } end
@@ -252,7 +261,7 @@ f:SetScript("OnUpdate", function(_, dt)
   end
 end)
 
-local HEARTH_SPELL = { [8690] = true, [556] = true } -- 爐石、星界傳送（薩滿）
+local HEARTH_SPELL = { [8690] = true, [556] = true, [1315212] = true } -- 爐石、星界傳送（薩滿）
 local hearthAt -- 爐石施法成功的時間（等換區）
 -- 目前步驟是某類型時記一筆（到達、開鳥點、下飛行、換區搭船、爐石到了）
 local function latchCurrent(t)
@@ -359,7 +368,7 @@ local function inRoute(id, forAccept)
     if saved and saved.dungeon then saved = MG.db.dungeonFrom and E.byId[MG.db.dungeonFrom] end
     st = saved or st
   end
-  local main = st and not st.dungeon and st
+  local main = st and st.index and st
   local pending, nextSlot, free = 0, nil, nil
   if forAccept or main or authored then
     local used, visible
@@ -377,7 +386,10 @@ local function inRoute(id, forAccept)
       for k, v in pairs(a.when) do when[k] = v end
       when.lvMin = nil
     end
-    if not a.manual and E.Applies(when) and (not a.opt or optional) then
+    if a.at == "04-63" then
+      -- 手選門票不改動一般副本的選做或自動接取規則。
+      if MG.db.station == a.at and not a.manual and E.Applies(when) and (not a.opt or optional) then return true, nextSlot end
+    elseif not a.manual and E.Applies(when) and (not a.opt or optional) then
       if a.d then
         if not MG.db.dNo[a.d] and not tight then return true, nextSlot end
       elseif not tight or not main or (E.byId[a.at] and E.byId[a.at].index <= main.index) then
@@ -571,9 +583,7 @@ local function onEvent(_, event, ...)
   -- 爐石回 X：施法成功後 60 秒內換了區域（傳送到了）才勾目前的「爐」步驟；看得出爐石綁在別的地方（zhTW 的綁點，或其他語言記下的 boundK，和 X 互不包含）就不勾
   if hearthAt and (event == "PLAYER_ENTERING_WORLD" or event == "ZONE_CHANGED_NEW_AREA" or event == "ZONE_CHANGED" or event == "ZONE_CHANGED_INDOORS") then
     local cur = lastState and lastState.cur and lastState.steps[lastState.cur]
-    local k, b = cur and (cur.s.bindK or cur.s.bind), MG.gameZh and C.Bind() or MG.db.boundK
-    local other = k and b and b ~= "" and not (b:find(k, 1, true) or k:find(b, 1, true))
-    if GetTime() - hearthAt <= 60 and not other then latchCurrent("hearth") end
+    if GetTime() - hearthAt <= 60 and cur and cur.s.t == "hearth" and E.HearthBound(cur.s) == true then latchCurrent("hearth") end
     hearthAt = nil
   end
   -- 船／飛艇：目的地對得到鳥點（而且和出發地不同張地圖）→ 人到了那張地圖才勾，走路換到別區不算；對不到 → 照舊，換到別的地圖（離開碼頭那張）就勾
@@ -724,7 +734,7 @@ local function onEvent(_, event, ...)
     end
     -- 目前這步要飛的鳥點不在飛行地圖上（沒開過，或中間的鳥點沒開所以接不過去）：提醒先跑過去開
     local cur = lastState and lastState.cur and lastState.steps[lastState.cur]
-    if #known > 0 and cur and cur.s.t == "fly" and cur.s.to then
+    if #known > 0 and cur and cur.s.t == "fly" and cur.s.to and not cur.s.way then
       local dest
       for _, st in ipairs(E.stations) do
         for _, step in ipairs(st.list) do
@@ -751,7 +761,8 @@ local function onEvent(_, event, ...)
     if onTaxi then
       -- 目的地對得到鳥點時，降落在那個鳥點附近才勾（飛去別張地圖、同張地圖的另一個鳥點都不算）；對不到或讀不到位置照舊勾
       local cur = lastState and lastState.cur and lastState.steps[lastState.cur]
-      local dest, dx, dy = mapOf(cur and cur.s.to)
+      local flew = cur and cur.s.way == "fly"
+      local dest, dx, dy = mapOf(cur and (flew and (cur.s.bindK or cur.s.bind) or cur.s.to))
       local map, x, y = C.Position()
       if cur and cur.s.ironReturn then
         local landing, lx, ly = mapOf(cur.s.to)
@@ -760,8 +771,8 @@ local function onEvent(_, event, ...)
         end
       elseif cur and (cur.s.ungoroExit == "port" or cur.s.localTransfer) then
         if E.AtRutheranFlightMaster(map, x, y) then MG.db.latch[cur.key] = true end
-      elseif not (dest and map) or (dest == map and not (dx and x and (x - dx) ^ 2 + (y - dy) ^ 2 > 100)) then
-        latchCurrent("fly")
+      elseif (flew and E.AtNode(cur.s.bindK or cur.s.bind, map, x, y)) or (not flew and not (cur and cur.s.way) and (not (dest and map) or (dest == map and not (dx and x and (x - dx) ^ 2 + (y - dy) ^ 2 > 100)))) then
+        latchCurrent(flew and "hearth" or "fly")
       end
       -- 下飛行：臨時航點收回，箭頭回到目前步驟
       MG.wpOverride = nil

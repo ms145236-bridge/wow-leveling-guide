@@ -91,7 +91,7 @@ const VERB = { 接: "accept", 做: "do", 交: "turnin", 到: "goto", 鳥: "fp", 
 const COND_TAG = /^(掉落才接|有掉落才做|掉落時才做|掉落觸發|巡邏掉落觸發|有遇到才做|已遇到才做|見到獵物才接|撿到水球才接|材料齊才做|頁數齊才做|看得到才接)$/;
 // 必做任務的可跳過前置，帶這些理由的不升成必做：精英、怪比你高 3 級、要另外繞路、條件入口
 const KEEP_TAG = /^(有隊伍再做|能打高階怪再做|路過才做)$/;
-const HIDDEN_TAG = /^(QuestieDB|補充|所在[：:]|影片|有前置|僅|非|說明|\d+\s*級起|接取等級|建議等級|可共享|不可共享|共享|前置[：:]|★|掉率|位置|副本前置[：:]|副本座標|副本區域[：:]|順序|部落可接|需遊戲實測|已開鳥點|未開鳥點|黑海岸分流|排除起點：|種族或起點：|排除種族與起點：|(?:持有|缺少)材料[：:]|舊鍵[：:]|已接任一[：:]|銀幣至少[：:]|副本內接取|出本優先回報|本外完成|當地補接種族[：:]|本次做完後回報|限用路線座標|共用野外前置|計數擊殺[：:]|收取任務物品[：:]|取得後繼續路線|攜物尋訪[：:]|在地辦理[：:]|人在任務點附近|站點區域[：:]|順訪不追回|前任已交[：:]|限真實副本[：:]|手動物品起任|保留主線日誌|裂隙捕捉|就地採集[：:]|自備材料[：:]|交回物品[：:]|副本材料怪[：:]|本內亦可取得[：:]|出本後才提示交件|戰鬥武器[：:]|持有或裝備[：:]|日誌確認互動|目標完成才交[：:]|任務未?失敗[：:]|原生可交|到[：:]|手動順路補接|徽章偵察[：:]|永恆接取等級|到站再預留|背包物品接取[：:]|怪物[：:]|自行選點補級|原進度文字[：:]|隨同交件[：:]|尚可接取[：:]|同一步座標|護送完成才勾|同圖才預覽下一點|安戈洛離站[：:])/;
+const HIDDEN_TAG = /^(QuestieDB|補充|所在[：:]|影片|有前置|僅|非|說明|\d+\s*級起|接取等級|建議等級|可共享|不可共享|共享|前置[：:]|★|掉率|位置|副本前置[：:]|副本座標|副本區域[：:]|順序|部落可接|需遊戲實測|改道終點|替代|沒開[^：]*：|人在(?:卡林多|東部王國)$|已開鳥點|未開鳥點|黑海岸分流|排除起點：|種族或起點：|排除種族與起點：|(?:持有|缺少)材料[：:]|舊鍵[：:]|已接任一[：:]|銀幣至少[：:]|副本內接取|出本優先回報|本外完成|當地補接種族[：:]|本次做完後回報|限用路線座標|共用野外前置|計數擊殺[：:]|收取任務物品[：:]|取得後繼續路線|攜物尋訪[：:]|在地辦理[：:]|人在任務點附近|站點區域[：:]|順訪不追回|前任已交[：:]|限真實副本[：:]|手動物品起任|保留主線日誌|裂隙捕捉|就地採集[：:]|自備材料[：:]|交回物品[：:]|副本材料怪[：:]|本內亦可取得[：:]|出本後才提示交件|戰鬥武器[：:]|持有或裝備[：:]|日誌確認互動|目標完成才交[：:]|任務未?失敗[：:]|原生可交|到[：:]|手動順路補接|徽章偵察[：:]|永恆接取等級|到站再預留|背包物品接取[：:]|怪物[：:]|自行選點補級|原進度文字[：:]|隨同交件[：:]|尚可接取[：:]|同一步座標|護送完成才勾|同圖才預覽下一點|安戈洛離站[：:])/;
 // 【★獎勵：物品名（職業／職業…）】→ { item, class[] }；「全職業」或沒寫＝不限
 const starOf = (tags) => {
   for (const t of tags) {
@@ -263,6 +263,8 @@ const parseWhen = (tags) => {
     if (dungeonPrep) when.dungeonPrep = dungeonPrep[1];
     const fp = tag.match(/^(已開|未開)鳥點[：:]\s*(.+)$/);
     if (fp) when[fp[1] === "已開" ? "fp" : "noFp"] = fp[2].trim();
+    const cont = tag.match(/^人在(卡林多|東部王國)$/);
+    if (cont) when.cont = cont[1];
     // 【持有材料：2592×60】只計身上可直接交付的數量。
     const handIn = tag.match(/^目標完成才交[：:]\s*(\d+)$/);
     if (handIn) when.readyQuest = +handIn[1];
@@ -318,6 +320,7 @@ for (const file of files.filter((f) => !sideFile(f))) {
     const h = line.match(/^##\s*第(\d+)站｜(.+?)[（(]\s*(\d+)\s*[–\-~－到]\s*(\d+)\s*[）)](?:｜影片\s*([\d:]+))?/);
     if (h) {
       st = { id: `${prefix}-${h[1]}`, name: h[2].trim(), lv: [+h[3], +h[4]], video: h[5], test, steps: [], tips: [], grind: [], file, where };
+      if (st.id === "04-63" && stations.some(other => other.id === st.id)) throw new Error(where + " 重複的開門站號");
       stations.push(st);
       return;
     }
@@ -548,6 +551,18 @@ for (const file of files.filter((f) => !sideFile(f))) {
         step.via = pts.slice(1).filter((p, k) => p.map !== pts[k].map || Math.hypot(p.x - pts[k].x, p.y - pts[k].y) >= 0.5).map((p) => ({ map: p.map, x: p.x, y: p.y }));
       }
       step.pts = pts; // 地圖 ID 檢查（E4）用
+    }
+    // 【替代：走法】：爐石不能用時改顯示這句；【沒開：走法】：要去的飛行點沒開時用的。沒寫【替代】而飛行點開了，引擎自己顯示「飛」。
+    // 可加條件，依序用第一個符合的：【替代在卡林多：】【沒開已開瑟伯切爾：】。「飛」的【替代】一定要有條件（人在另一個大陸）。
+    // 箭頭指文字裡第一個座標；不想寫進文字的放在句尾「＠地圖 x, y」
+    for (const tag of tags.filter((t) => /^(替代|沒開)/.test(t))) {
+      const m = tag.match(/^(替代|沒開)(?:已開([^：在]+))?(?:在(卡林多|東部王國))?：\s*(.+?)(?:＠\s*(.+))?$/);
+      if (!m || !["hearth", "fly"].includes(step.t) || (step.t === "fly" && m[1] === "替代" && !m[2] && !m[3])) throw new Error(where + " 【替代】格式不對，或不是「爐」「飛」：" + tag);
+      const at = parseCoord(m[5] || m[4]);
+      // 改道終點是另一路徑的實際目的地，例如走到棘齒城就接下一班飛行，不用再回暴風城。
+      const redirect = tags.includes("改道終點") && m[1] === "替代";
+      if (redirect && !at?.map) throw new Error(where + " 改道終點需指定地圖座標");
+      (step.alts ||= []).push({ text: m[4], redirect: redirect || undefined, viaFly: /^(飛|從[^，。]+飛|由[^，。]+飛)/.test(m[4]) || undefined, walk: m[1] === "沒開" || undefined, fp: m[2], cont: m[3], map: at && (at.map || st.map), x: at?.x, y: at?.y });
     }
     if (st.dungeon) Object.assign(step, { ph: st.phase }, dungeonTags(tags));
     if (step.t === "turnin" && tags.includes("本次做完後回報")) step.afterWork = true;
@@ -1106,6 +1121,20 @@ for (const st of stations) {
   }
 }
 
+// 先帶到正確的出發點。已經標出碼頭、洞口、路口等中繼座標的保留原指引。
+const travelTargets = new Map();
+for (const kind of ["fp", "bind"]) for (const st of stations) for (const s of st.steps) {
+  if (s.t === kind && s.coord?.x && s.coord.map) travelTargets.set(s.node || s.bind, s.coord);
+}
+for (const st of [...stations, ...dungeons]) for (const s of st.steps) {
+  if (s.t === "hearth" && !s.alts?.some(a => !a.fp && !a.cont)) throw new Error(s.where + " 缺爐石備案");
+  for (const a of s.alts || []) {
+    const c = travelTargets.get(s.bind || s.to);
+    if (!a.x && c && !a.viaFly) Object.assign(a, {map: c.map, x: c.x, y: c.y});
+    if (!a.x && !a.viaFly) throw new Error(s.where + " 缺交通座標 " + a.text);
+  }
+}
+
 // 前置正規化（QuestieDB preQuestGroup 的語意）：負號＝一定要是這個任務；正號＝這個任務或它的互斥替代（exclusiveTo）任一個交了都算。
 // 引擎只有「全部要做」（pg）和一組「任一個」（ps）：負號拿掉；有替代的正號前置併成 ps（只有一組替代、本來沒有 ps 時；否則只報告）
 const exFixed = [];
@@ -1399,7 +1428,7 @@ const stepOut = (s, st) => ({
   outsideObjective: s.ph && s.outsideObjective || undefined,
   star: s.star, t: s.t, any: s.any, instancePickup: s.ph === "in" && s.t === "accept" && s.instancePickup || undefined, q: s.t === "need" || s.t === "accept" || s.t === "do" || s.t === "turnin" ? s.id : undefined, ph: s.ph, pickLv: s.pickLv, recLv: s.recLv, share: s.share, preText: s.preText, opt: s.opt,
   // 說明段用「；」接起來：句號結尾的段後面不再補「；」，完全相同的段只留一次（翻譯照原本的「；」切段，不受影響）
-  desc: s.desc && [...new Set(s.desc.split("；").map((x) => x.trim()).filter(Boolean))].reduce((a, x) => (a ? a + (/[。！？]$/.test(a) ? "" : "；") : "") + x, ""), spot: s.spot, tag: s.tag, npc: s.npc, tgt: s.tgt, hint: s.hint, text: s.text, key0: s.key0, item: s.item, n: s.n, fq: s.fq, pick: s.pick, node: s.node, bind: s.bind, to: s.to, from: s.from, lv: s.lv,
+  desc: s.desc && [...new Set(s.desc.split("；").map((x) => x.trim()).filter(Boolean))].reduce((a, x) => (a ? a + (/[。！？]$/.test(a) ? "" : "；") : "") + x, ""), spot: s.spot, tag: s.tag, npc: s.npc, tgt: s.tgt, hint: s.hint, text: s.text, alts: s.alts, key0: s.key0, item: s.item, n: s.n, fq: s.fq, pick: s.pick, node: s.node, bind: s.bind, to: s.to, from: s.from, lv: s.lv,
   map: s.coord?.map, x: s.coord?.x, y: s.coord?.y, more: s.more?.length ? s.more.map((p) => [p.map, p.x, p.y]) : undefined, via: s.via?.length ? s.via.map((p) => [p.map, p.x, p.y]) : undefined, skey: s.oldKeys?.length ? s.oldKeys.at(-1).at(-1) : undefined, akeys: s.oldKeys?.at(-1)?.length > 1 ? s.oldKeys.at(-1).slice(0, -1) : undefined, vkeys: s.oldKeys?.length > 1 ? s.oldKeys.slice(0, -1) : undefined, r: s.r, back: s.back, hm: s.hm, when: stepWhen(s.when, st.when), video: s.video, roam: s.roam, hold: s.hold, native: s.native,
 });
 // 打怪經驗估算的上限：每個目標最多算 KILL_CAP 隻（掉落目標＝數量 ÷ 掉率，沒寫掉率時和 Engine.lua 的 DROP_RATE 一樣用 0.4）
@@ -1659,7 +1688,7 @@ const emitRoute = (X) => {
   let en = GUARD + `-- 由 tools/build.mjs 產生，勿手改。${LUA_PREFIX}.lua 的${X.title}名稱與說明（站 ID→步驟序號、任務 ID）\n-- 包成函式：只有介面、客戶端用到的語系才建表（Engine.lua E.Localize），其餘載入後就丟掉\nlocal _, MG = ...\nMG.RouteL = MG.RouteL or {}\nMG.RouteL.${loc} = function() return {\n  stations = {\n`;
   for (const s of stations) {
     cov.stations++;
-    const nm = X.station(s);
+    const nm = s.id === "04-63" ? {name: T(s.where, s.name)} : X.station(s);
     const name = nm.name;
     if (name) cov.stName++;
     const steps = {};
@@ -1698,7 +1727,7 @@ const emitRoute = (X) => {
         cov.zhOnly.travelText++;
         const base = X.qName(step.id, quests.get(step.id)?.en || {}).replace(/\s*[:：].*$/, ""), tail = (step.text.match(/（[^（）]*）$/) || [])[0];
         const suffix = tail && T(step.where, tail);
-        e.text = suffix ? base + (/^[（(]/.test(suffix) && /^（/.test(suffix) ? "" : " ") + suffix : undefined;
+        e.text = !tail ? base : suffix ? base + (/^[（(]/.test(suffix) && /^（/.test(suffix) ? "" : " ") + suffix : undefined;
         if (!e.text) { left.travelText++; leftAt.push(step.where + "｜任一｜" + step.text); }
       }
       if (step.t === "buy") { e.text = cleanName(db.l10nName("Item", step.item, loc) || db.itemEn(step.item) || "") || undefined; e.npc = N(npcEn(step.npc)); }
@@ -1737,6 +1766,14 @@ const emitRoute = (X) => {
         }
         if (parts.some((x) => !x)) { left.desc++; leftAt.push(step.where + "｜說明｜" + step.desc); }
         e.desc = parts.some(Boolean) ? parts.filter(Boolean).map(X.endDot).join(F.join) : undefined;
+      }
+      if (step.alts) {
+        e.alts = step.alts.map((a) => {
+          cov.zhOnly.travelText++;
+          const x = T(step.where, a.text);
+          if (!x) left.travelText++;
+          return x || "";
+        });
       }
       if (step.spot) {
         cov.zhOnly.desc++;

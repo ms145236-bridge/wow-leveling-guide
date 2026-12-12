@@ -67,6 +67,10 @@ lua5.1 tools/tests/fp-hide-known.lua
 lua5.1 tools/tests/duskwood-fly-prereq.lua
 lua5.1 tools/tests/ungoro-fly-return.lua
 lua5.1 tools/tests/stale-travel-sweep.lua
+lua5.1 tools/tests/hearth-state.lua
+lua5.1 tools/tests/hearth-cooldown.lua
+lua5.1 tools/tests/onyxia.lua Alliance
+lua5.1 tools/tests/onyxia.lua Horde
 lua5.1 tools/tests/record-timing.lua
 lua5.1 tools/tests/record-checks.lua
 lua5.1 tools/tests/audit-1119.lua
