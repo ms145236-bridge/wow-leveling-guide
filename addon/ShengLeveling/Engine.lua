@@ -1584,6 +1584,25 @@ function E.Locate(st)
   -- passed：被後面任務帶過的軟步驟（當作過了，但清單不打勾）；tails：站尾往下一站的交通（任務都做完才輪到它）
   local tail, tails, passed, here, softLater, left = nil, {}, {}, {}, {}, {}
   for _, step in ipairs(steps) do if step.s.t == "accept" and not step.carry then here[step.s.q] = true end end
+  -- 後面打勾的任務（第 j 步）算不算「已經走過第 i 步」的證據：可能是上次來、或在別站就做掉的，所以人要在那一步的地圖上才算。
+  -- 繞一圈回到出發地的站（出發、去別處、再回來交），人還在出發地也不算；i 後面這一段的任務全做完了，就不用再去，直接算過。
+  local function onSpot(i, j)
+    if not map or st.dungeon then return true end
+    local leg, open = nil, false -- leg＝i 後面第一段任務的最後一步
+    for k = i + 1, n do
+      local t = steps[k].s.t
+      if leg and SOFT[t] and t ~= "fp" and t ~= "goto" then break end
+      if not SOFT[t] and not na[k] then leg = k; open = open or not done[k] end
+    end
+    if leg and not open then return true end
+    if (steps[j].s.map or st.map) ~= map then return false end
+    if leg and j <= leg then return true end
+    local from
+    for k = i - 1, 1, -1 do from = from or steps[k].s.map end
+    local before = not from and st.index and E.stations[st.index - 1]
+    for k = before and #before.list or 0, 1, -1 do from = from or before.list[k].s.map end
+    return from ~= map
+  end
   local nxt = E.Next(st)
   for i, step in ipairs(steps) do
     if not done[i] and SOFT[step.s.t] and not step.s.classTransfer then -- 開鳥點不會被後面的進度帶過：要真的開了（飛行地圖／對話開點）才算
@@ -1595,10 +1614,8 @@ function E.Locate(st)
           later = true
           -- 插在站尾的副本前置常在別處先接好：它打勾不代表人已經走過這段交通
           local prep = (steps[j].dungeon or (steps[j].s.when and steps[j].s.when.dungeonPrep)) and not st.dungeon
-          -- 飛往別圖：人還不在目的地地圖就不算飛過（後面的任務可能是上次來就交了）；在目的地地圖上帶過就記下，之後離開也不再回頭
-          local flyTo = step.s.t == "fly" and map and not db.latch[step.key] and E.NodeMap(step.s.to)
-          if step.s.t ~= "fp" and done[j] and not prep and (steps[j].s.t == "turnin" or here[steps[j].s.q]) and not (flyTo and flyTo ~= map) then
-            if flyTo then db.latch[step.key] = true end
+          if step.s.t ~= "fp" and done[j] and not prep and (steps[j].s.t == "turnin" or here[steps[j].s.q]) and onSpot(i, j) then
+            if map and not st.dungeon and st.id == db.station then db.latch[step.key] = true end
             done[i] = true; passed[i] = true; break
           end
         end
