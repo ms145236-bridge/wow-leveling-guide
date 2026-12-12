@@ -154,7 +154,9 @@ do
         assert(title:find(E.QName(q),1,true) and title:find("黑龍開門前置",1,true),q)
       end
     end
-    local other={t="do",q=4726}
+    local brood={t="do",q=4726}
+    assert(UI.StepTitle(brood)==E.Title(brood).." |cffd9b25f黑石塔上層前置|r","Broodling Essence belongs to UBRS, not Onyxia")
+    local other={t="do",q=386}
     assert(UI.StepTitle(other)==E.Title(other),"unrelated quests keep their own titles")
     assert(UI.StepTitle({t="fly",to="湖畔鎮"})=="湖畔鎮","no marker on travel")
   end

@@ -4,6 +4,7 @@
 local _, MG = ...
 MG.Locales = MG.Locales or {}
 MG.Locales.enUS = {
+  ["%s前置"] = "%s prereq",
   ["黑龍開門前置"] = "Onyxia attunement",
   ["在發任者身後拿顯形卷軸。"] = "Take the Cantation of Manifestation from behind the quest giver.",
   ["在發任者身後拿一盒封靈箱，捕捉前確認還有使用次數。"] = "Get a Chest of Containment Coffers behind the quest giver. Check its charges before trapping another spawn.",

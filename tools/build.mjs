@@ -1912,6 +1912,17 @@ PLACE_WORDS.esMX = PLACE_WORDS.esES;
 const HALF = { "（": " (", "）": ")", "：": ": ", "，": ", ", "、": ", ", "；": "; ", "。": ". ", "／": "/", "｜": " | ", "「": "\"", "」": "\"", "　": " ", "！": "!", "？": "?" };
 const badScript = { zhCN: /[가-힯ᄀ-ᇿ]/, koKR: /[぀-ヿ㐀-鿿＀-￯]/ };
 const NOT_LATIN = /[぀-ヿ㐀-鿿가-힯＀-￯]/;
+// 部分副本只有英文地區名。查不到客戶端地區名時，沿用路線說明的譯名。
+const DUNGEON_FALLBACK = {
+  "Excavation Site: Wetlands": {
+    zhCN: "湿地挖掘场", deDE: "Ausgrabungsstätte im Sumpfland", frFR: "Site de fouilles des Paluns",
+    esES: "Sitio de Excavación de Los Humedales", esMX: "Sitio de Excavación de Los Humedales",
+    koKR: "저습지 발굴지", ptBR: "Escavação do Pantanal", ruRU: "Раскопки в Болотине",
+  },
+  "Blackrock Depths": { frFR: "Profondeurs de Rochenoire" },
+  "Lower Blackrock Spire": { frFR: "Pic Rochenoire inférieur" },
+  "Upper Blackrock Spire": { frFR: "Pic Rochenoire supérieur" },
+};
 const NAME_LOC = { zhCN: "zhCN", deDE: "deDE", frFR: "frFR", esES: "esES", esMX: "esMX", ruRU: "ruRU", koKR: "koKR", ptBR: "ptBR" };
 const locCov = [];
 for (const loc of Object.keys(NAME_LOC)) {
@@ -1975,7 +1986,7 @@ for (const loc of Object.keys(NAME_LOC)) {
     if (!zone) {
       // 永恆新增的副本：Questie 沒有翻譯，用副本的地區 ID 在執行時查名字；查不到就用英文
       const area = [...DUNGEON_AREA].find(([id, d]) => d.name === en && [...(AREA_NAMES.get(id) || [en])].every((x) => x === en))?.[0] ?? AREA_ID.get(en)?.[0].id;
-      if (s.dungeon) out.name = en;
+      if (s.dungeon) out.name = DUNGEON_FALLBACK[en]?.[loc] || en;
       if (s.dungeon && area) out.nameA = `{a:${area}}`; else (c.stMiss ||= []).push(en);
       return out;
     }

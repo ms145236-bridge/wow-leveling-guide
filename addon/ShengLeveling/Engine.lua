@@ -12,8 +12,31 @@ local wingKeys = {
   ["黑石塔下層"] = "05-d25", ["黑石塔上層"] = "05-d34",
   ["厄運之槌 東區"] = "05-d28", ["厄運之槌 西區"] = "05-d29", ["厄運之槌 北區"] = "05-d30",
 }
+-- 只索引進本前要交掉的任務與明列的交件條件。單純在外面接的副本目標不算前置。
+-- 保留站點參照，等 Localize 完成後再用介面語言取名。
+E.dungeonPrereqs = {}
+local function indexPrereq(q, st)
+  if not q then return end
+  local list = E.dungeonPrereqs[q] or {}
+  if list[#list] ~= st then list[#list + 1] = st end
+  E.dungeonPrereqs[q] = list
+end
 for _, st in ipairs(R.stations) do
-  if st.dungeon then st.wingKey = wingKeys[st.name] end
+  if st.dungeon then
+    st.wingKey = wingKeys[st.name]
+    for _, s in ipairs(st.steps) do
+      if s.ph == "pre" then
+        if s.t == "turnin" then indexPrereq(s.q, st) end
+        if s.t == "accept" and s.when then indexPrereq(s.when.turnedQuest, st) end
+      end
+    end
+    -- 丁奇的中立任務兩邊共用，部落練等有這幾步，但副本頁沒列冷凍龍蛋。
+    if st.wingKey == "05-d34" then
+      for _, q in ipairs({4726, 4808, 4809, 4810}) do
+        if R.quests[q] then indexPrereq(q, st) end
+      end
+    end
+  end
 end
 
 -- 路線資料換語言（ADDON_LOADED 時呼叫一次，語言設定讀到之後）。Route.lua 是中文底稿；Data\Route_<locale>.lua 依站 ID＋步驟序號、任務 ID 對上。
@@ -45,12 +68,17 @@ function E.Localize()
   local P = MG.Pad -- /slv lang stress：顯示文字加長（平常原樣）
   if not en and not G then return end
   local none = {}
+  -- 手選其他介面語言時，客戶端地區名仍是遊戲語言，副本改用譯好的站名。
+  local function stationArea(st, ds)
+    if st.dungeon and ds.name and MG.uiLoc ~= MG.gameLoc then return nil end
+    return areas(ds.nameA)
+  end
   -- 說明文字裡的 {s:站ID}（建置時沒有站名的站）：換成遊戲裡顯示的站名
   if D then
     local names = {}
     for _, st in ipairs(R.stations) do
       local ds = D.stations[st.id] or none
-      names[st.id] = areas(ds.nameA) or ds.name or (st.map and C.MapName(st.map))
+      names[st.id] = stationArea(st, ds) or ds.name or (st.map and C.MapName(st.map))
     end
     local function fill(t)
       for k, v in pairs(t) do
@@ -95,7 +123,7 @@ function E.Localize()
       if en then p.npc = P(ds.supply and ds.supply[i] and ds.supply[i].npc) end
     end
     if en then
-      local nameA = areas(ds.nameA)
+      local nameA = stationArea(st, ds)
       st.name = P(nameA or ds.name or (st.map and C.MapName(st.map)) or st.id)
       -- 短站名（建置時產生，清單與站名列用；全名在滑鼠提示）
       st.short, st.tips, st.pickup, st.pickupS, st.alt = P(nameA and areas(ds.shortA) or ds.short), ds.tips or {}, P(ds.pickup), ds.pickupS, nil
