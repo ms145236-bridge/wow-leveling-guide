@@ -207,6 +207,7 @@ function P.Update(st, force)
       if step.s.missingWeapon or step.s.farmDone then parts[#parts + 1] = "noLocation" end
       if step.s.surveyState then parts[#parts + 1] = step.s.surveyState end
       if step.s.pickupState then parts[#parts + 1] = "items:" .. step.s.pickupState end
+      if step.s.mobState then parts[#parts + 1] = "mobs:" .. step.s.mobState end
       if step.s.pickupItem then parts[#parts + 1] = step.s.x and "pickup" or "bag" end
       if step.s.roam and i ~= st.cur then local p = roamPt(step.s); parts[#parts + 1] = p and (p[2] .. ":" .. p[3]) or "-" end -- 走進／走出順路點範圍：重畫
     end
@@ -289,6 +290,8 @@ function P.Update(st, force)
             hit = { map = p[1], x = p[2], y = p[3], has = {} }
             groups[#groups + 1] = hit
           end
+          -- 淡點先加入群組，與目前導航點合併時應採用箭頭和小地圖的座標。
+          if cur then hit.x, hit.y = p[2], p[3] end
           add(hit, entry)
         end
       end

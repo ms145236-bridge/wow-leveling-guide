@@ -119,7 +119,14 @@ const dungeonTags = (tags) => {
 const db = openQuestieDB();
 // 路線明確安排採買的任務物品，不把商人列入擊殺目標。
 const boughtForQuest = new Map();
-const localDrops = new Map();
+// 通用材料的跨區掉落表會截在前八名，先選路線地圖上實際有分布的來源。
+const localDrops = new Map([
+  [317, new Map([[769, [1125, 1126, 1127, 1689]]])], // 丹莫洛峭壁野豬
+  [92553, new Map([[6889, [250927, 251661]], [5469, [251661]]])], // 申德高地，小蛋與肉都能打逐風者
+]);
+for (const items of localDrops.values()) for (const [item, ids] of items) {
+  if (!ids.every(id => db.field("Item", item, 2)?.includes(id))) throw new Error("掉落來源不符 " + item);
+}
 const routeMobs = (id) => db.questMobs(id, boughtForQuest.get(id), localDrops.get(id));
 // 沿用永恆版 TOC 的順序，後載入的永恆實測值覆蓋初始表。
 const XP = new Map();
@@ -255,6 +262,13 @@ const mobsOf = (q) => {
     ? [Math.round(m.lvl * 10) / 10, m.elite ? 0 : (nums.length ? (nums[k] ?? 1) : 1), m.kind === "drop" ? 2 : 1, m.elite ? 1 : 0] // 目標文字沒數字當 1；全是精英的目標數量記 0（單人補經驗不算，在日誌裡時遊戲給的剩餘數量照算）
     : [0, 0, 1, 0]);
 };
+// 多列掉落用當地語系的物品名認日誌，避免登入時尚未快取物品，或日誌順序不同。
+function dropLabels(id, q, name) {
+  if (!q.mob || q.mob.length < 2 || !q.mob.some(m => m[2] === 2)) return;
+  const items = db.objectiveItems(id);
+  if (items.length < 2) return;
+  return [...Array(q.mob.length - items.length).fill(false), ...items.map(item => name(item) || false)];
+}
 const issues = { hard: [], warn: [] };
 const hard = (where, text) => issues.hard.push(`- ${where}：${text}`);
 const warn = (where, text) => issues.warn.push(`- ${where}：${text}`);
@@ -877,6 +891,12 @@ stations = stations.filter((s) => !s.test || !real.some((r) => r.lv[0] < s.lv[1]
 for (const s of stations.filter((s) => !s.steps.length)) warn(`${s.id} ${s.name}`, "沒有步驟，未放進插件");
 stations = stations.filter((s) => s.steps.length);
 
+const clusterOf = (pts) => pts.reduce((gs, p) => {
+  const g = gs.find((g) => g.map === p.map && Math.hypot(g.ox - p.x, g.oy - p.y) < 8);
+  if (g) { g.n++; g.sx += p.x; g.sy += p.y; } else gs.push({ map: p.map, ox: p.x, oy: p.y, n: 1, sx: p.x, sy: p.y });
+  return gs;
+}, []).map((g) => ({ map: g.map, x: g.sx / g.n, y: g.sy / g.n, n: g.n }));
+
 // ── 解析任務 ID 與座標 ───────────────────────────────────────────────────────
 const quests = new Map(); // id → 輸出欄位
 const used = new Set(); // `${t}:${id}`
@@ -940,11 +960,6 @@ for (const st of stations) {
         : handIn ? [] : ents.filter((e) => own.some((h) => h.map === e.map));
       if (pick.length) objAdded++;
       // 分群：每群用第一個點當固定中心比距離（不會越併越歪），群中心取平均；目標點先排序，結果不受輸入順序影響
-      const clusterOf = (pts) => pts.reduce((gs, p) => {
-        const g = gs.find((g) => g.map === p.map && Math.hypot(g.ox - p.x, g.oy - p.y) < 8);
-        if (g) { g.n++; g.sx += p.x; g.sy += p.y; } else gs.push({ map: p.map, ox: p.x, oy: p.y, n: 1, sx: p.x, sy: p.y });
-        return gs;
-      }, []).map((g) => ({ map: g.map, x: g.sx / g.n, y: g.sy / g.n, n: g.n }));
       const mine = clusterOf(own); // 路線寫的點照路線順序（第一個是主座標）
       const listed = pick.flatMap((e) => clusterOf([...e.pts].sort((a, b) => a.x - b.x || a.y - b.y)));
       const objs = [...listed].sort((a, b) => b.n - a.n || a.map - b.map || a.x - b.x || a.y - b.y)
@@ -1471,6 +1486,38 @@ const stepWhen = (w, sw) => {
   for (const k of Object.keys(out)) if (sw && JSON.stringify(out[k]) === JSON.stringify(sw[k]) && k !== "race") delete out[k];
   return Object.keys(out).length ? out : undefined;
 };
+// 依日誌目標分開保留怪群，不能沿用已把不同怪種併成一點的 more。
+// 只在路線已有的地圖上找怪。沿用查核過的 NPC 點，缺少時才查 QuestieDB。
+function mobPoints(s, st) {
+  if (s.t !== "do" || !s.coord || !s.id || (st.dungeon && s.ph !== "pre" && !s.outsideObjective) ||
+      s.pickups || s.authoredPoints || s.sameObjective || s.survey || s.supply || s.farmMaterial || s.requiredItems || s.riftTools) return;
+  const quest = quests.get(s.id);
+  if (!quest?.mob || quest.mob.filter(m => m[0] > 0).length < 2 || quest.requiredLoot || quest.killCount ||
+      quest.tgo?.some(names => names.includes("Credit"))) return;
+  const route = [s.coord, ...(s.more || [])];
+  const distance = p => Math.min(...route.map(h => h.map === p.map ? Math.hypot(h.x - p.x, h.y - p.y) : Infinity));
+  const groups = routeMobs(s.id).map((m, i) => {
+    const ids = m?.objectIds || (quest.mob[i]?.[0] && m?.npcIds);
+    if (!ids) return [];
+    const points = [];
+    for (const id of ids) {
+      const checked = (OBJ.get(s.id) || []).filter(e => e.tid === String(id)).flatMap(e => e.pts);
+      const local = checked.filter(p => distance(p) < Infinity);
+      const source = m.objectIds ? db.object : db.npc;
+      const pts = local.length ? local : (source(id)?.spawns || []).filter(p => distance(p) < Infinity);
+      const clusters = clusterOf(pts.sort((a, b) => a.x - b.x || a.y - b.y));
+      clusters.sort((a, b) => distance(a) - distance(b));
+      for (const g of clusters) {
+        // 路線可能只寫了其中一種怪。其餘目標保留同圖最近的已查核怪群。
+        if (distance(g) > 10 && (g !== clusters[0] || (m.kind === "drop" && !local.length))) continue;
+        if (!points.some(p => p[0] === g.map && Math.hypot(p[1] - g.x, p[2] - g.y) < 2))
+          points.push([g.map, +g.x.toFixed(2), +g.y.toFixed(2)]);
+      }
+    }
+    return points;
+  });
+  if (groups.filter(g => g.length).length >= 2) return groups;
+}
 const stepOut = (s, st) => ({
   manualAccept: s.manualAccept, wing: s.wing,
   pickupItem: s.pickupItem, starter: s.starter, starterMobs: s.starterMobs,
@@ -1483,7 +1530,7 @@ const stepOut = (s, st) => ({
   star: s.star, t: s.t, any: s.any, instancePickup: s.ph === "in" && s.t === "accept" && s.instancePickup || undefined, q: s.t === "need" || s.t === "accept" || s.t === "do" || s.t === "turnin" ? s.id : undefined, ph: s.ph, pickLv: s.pickLv, recLv: s.recLv, share: s.share, preText: s.preText, opt: s.opt,
   // 說明段用「；」接起來：句號結尾的段後面不再補「；」，完全相同的段只留一次（翻譯照原本的「；」切段，不受影響）
   desc: s.desc && [...new Set(s.desc.split("；").map((x) => x.trim()).filter(Boolean))].reduce((a, x) => (a ? a + (/[。！？]$/.test(a) ? "" : "；") : "") + x, ""), spot: s.spot, tag: s.tag, npc: s.npc, tgt: s.tgt, hint: s.hint, text: s.text, alts: s.alts, key0: s.key0, item: s.item, n: s.n, fq: s.fq, pick: s.pick, node: s.node, bind: s.bind, to: s.to, from: s.from, lv: s.lv,
-  pickups: s.pickups,
+  pickups: s.pickups, mobPoints: mobPoints(s, st),
   map: s.coord?.map, x: s.coord?.x, y: s.coord?.y, more: s.more?.length ? s.more.map((p) => [p.map, p.x, p.y]) : undefined, via: s.via?.length ? s.via.map((p) => [p.map, p.x, p.y]) : undefined, skey: s.oldKeys?.length ? s.oldKeys.at(-1).at(-1) : undefined, akeys: s.oldKeys?.at(-1)?.length > 1 ? s.oldKeys.at(-1).slice(0, -1) : undefined, vkeys: s.oldKeys?.length > 1 ? s.oldKeys.slice(0, -1) : undefined, r: s.r, back: s.back, hm: s.hm, when: stepWhen(s.when, st.when), video: s.video, roam: s.roam, hold: s.hold, native: s.native,
 });
 // 打怪經驗估算的上限：每個目標最多算 KILL_CAP 隻（掉落目標＝數量 ÷ 掉率，沒寫掉率時和 Engine.lua 的 DROP_RATE 一樣用 0.4）
@@ -1569,7 +1616,7 @@ out += `  },\n  offroute = ${luaMap(offroute)},\n  feeds = ${luaMap(feeds)},\n  
 out += `  quests = {\n`;
 for (const [id, q] of [...quests.entries()].sort((a, b) => a[0] - b[0])) {
   const { st, next, en, ...rest } = q;
-  out += `    [${id}] = ${lua(rest)},\n`;
+  out += `    [${id}] = ${lua({ ...rest, drops: dropLabels(id, q, item => db.l10nName("Item", item, "zhTW") || db.itemEn(item)) })},\n`;
 }
 out += `  },\n}\n`;
 // 台服用詞（tools/用詞.md）：只改說明文字欄位與句子陣列，任務名／NPC／怪名保持和遊戲一致
@@ -1883,7 +1930,7 @@ const emitRoute = (X) => {
     let star;
     if (q.star) { const n = X.item(db.enByZh("Item", q.star[0])) || T("", q.star[0]); star = n ? [n, ...q.star.slice(1)] : undefined; }
     const tgo = e.tgo?.map(group => group.map(name => (q.farmMaterial && farmNames[name]?.[loc]) || N(name)));
-    en += `    [${id}] = ${plain({ n: X.qName(id, e), d: X.qd(id, e), tgo, objs: e.objs && e.objs.map(N), star })},\n`;
+    en += `    [${id}] = ${plain({ n: X.qName(id, e), d: X.qd(id, e), tgo, drops: dropLabels(id, q, X.itemId), objs: e.objs && e.objs.map(N), star })},\n`;
   }
   en += `  },\n`;
   const keepEn = (id, k) => { if (k.q) return undefined; const x = T(keepAt.get(id), k.use); if (!x) left.keepUse++; return x || F.later; };

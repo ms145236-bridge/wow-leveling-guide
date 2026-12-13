@@ -1,5 +1,5 @@
 -- 選取任務目標：步驟列的準星按鈕（可綁快捷鍵）和動作條巨集「任務目標」用同一段巨集文字：
---   /cleartarget、每個名字 /targetexact [noexists]（塞不下時同開頭的一群改成 /tar [noexists] 共同開頭）、/tm 標記選到的那隻、/run MGTP()（記錄按下）
+--   /cleartarget、每個名字 /targetexact [noexists]（塞不下時輪替）、/tm 標記選到的那隻、/run MGTP()（記錄按下）
 -- 這個客戶端的限制：SetRaidTarget 是受保護函式；目標相關 API（GetRaidTargetIndex 等）回傳「秘密值」，插件不能比較。
 -- 所以插件只寫巨集文字，不讀目標狀態：標記、選取都由遊戲執行巨集完成。
 -- 巨集文字只能在戰鬥外更新（按鈕屬性與 EditMacro 都是），戰鬥中有變動就等脫離戰鬥。
@@ -22,20 +22,9 @@ T.stats = { presses = 0, targetChanged = 0, lastPress = 0, lastTarget = -1 }
 local function mobsOf(q, out, seen)
   local info = MG.Route.quests[q] or {}
   if info.requiredLoot and MG.E.ItemCount(info.requiredLoot) >= (info.lootCount or 1) then return end
-  local per = info.tgo or {}
-  -- A journal row can still say 1/1 after the trophy leaves the bag.
-  local obj = not info.requiredLoot and not info.killCount and C.IsOnQuest(q) and C.Objectives(q)
-  for k, list in ipairs(per) do
-    -- 遊戲任務日誌的目標順序可能和資料不同：先用目標文字裡的怪名對，對不到才照位置
-    local o
-    if obj then
-      for _, x in ipairs(obj) do
-        for _, n in ipairs(list) do if x.text and x.text:find(n, 1, true) then o = x; break end end
-        if o then break end
-      end
-      if not o and #obj == #per then o = obj[k] end
-    end
-    if not (o and o.done) then
+  local done = MG.E.MobDone(q)
+  for k, list in ipairs(info.tgo or {}) do
+    if not done[k] then
       for _, n in ipairs(list) do if not seen[n] then seen[n] = true; out[#out + 1] = n end end
     end
   end
@@ -127,7 +116,7 @@ local function markLine()
   return "/tm [@target,exists,nodead,nogroup] " .. MG.UI.Get("markIcon")
 end
 
--- 巨集文字（255 字元內）：先全部完整名稱，再部分比對當備援；超過時先丟備援、再丟後面的名字。標記與記錄那兩行一定保留。
+-- 優先保留標記、清屍體和輪替指令。
 local LIMIT = 240 -- 遊戲上限 255 位元組，中文一字 3 位元組；留一點餘裕
 local PRESS_LINE = "/run MGTP()"
 local function macro()
@@ -146,60 +135,14 @@ local function macro()
   -- 選到屍體就清掉：/targetexact 挑最近的同名怪，可能是剛打死的屍體
   local DEAD = "/cleartarget [dead]"
   size = size + 1 + #DEAD
-  -- 同開頭的一群怪（黑鰭魚人、黑鰭戰士…）：完整名稱塞不下時用共同開頭一行涵蓋
-  local fallbacks, groupOf = {}, {}
-  local function chars(str) local t = {}; for ch in str:gmatch("[%z\1-\127\194-\244][\128-\191]*") do t[#t + 1] = ch end; return t end
-  for _, name in ipairs(order) do
-    local c = chars(name)
-    local cjk = #(c[1] or "") > 1
-    local k = cjk and table.concat(c, "", 1, math.min(2, #c)) or name:sub(1, 4)
-    local g = groupOf[k]
-    if not g then g = { names = {} }; groupOf[k] = g; fallbacks[#fallbacks + 1] = g end
-    g.names[#g.names + 1] = name
-  end
-  for _, g in ipairs(fallbacks) do
-    local line = g.names[1]
-    if #g.names > 1 then
-      local p = chars(g.names[1])
-      local n = #p
-      for i = 2, #g.names do
-        local c = chars(g.names[i])
-        local m = 0
-        while m < n and m < #c and c[m + 1] == p[m + 1] do m = m + 1 end
-        n = m
-      end
-      local prefix = strtrim(table.concat(p, "", 1, n))
-      if (#p[1] > 1 and n >= 2) or #prefix >= 4 then line = prefix end
-    end
-    g.line = "/tar [noexists] " .. line
-  end
-  -- 準確優先：全部用完整名稱塞得下就都用完整名稱（部分比對會選到目標已完成的同開頭怪）；
-  -- 塞不下才把最省位子的一群改成共同開頭那一行，一群一群收，收到塞得下為止
-  local function exactLen(g) local t = 0; for _, nm in ipairs(g.names) do t = t + 1 + #("/targetexact [noexists] " .. nm) end; return t end
-  local total = size
-  for _, g in ipairs(fallbacks) do
-    g.grouped = false
-    g.canGroup = #g.names > 1 and g.line ~= "/tar [noexists] " .. g.names[1]
-    total = total + exactLen(g)
-  end
-  while total > LIMIT do
-    local best, save = nil, 0
-    for _, g in ipairs(fallbacks) do
-      if g.canGroup and not g.grouped then
-        local s = exactLen(g) - (1 + #g.line)
-        if s > save then best, save = g, s end
-      end
-    end
-    if not best then break end
-    best.grouped = true
-    best.first = best.line
-    total = total - save
-  end
-  local full = false
-  for _, g in ipairs(fallbacks) do
-    if g.grouped then full = not add(g.first)
-    else for _, n in ipairs(g.names) do full = not add("/targetexact [noexists] " .. n); if full then break end end end
-    if full then break end
+  -- 只選完整名字。超出預算時靠 MGTP 輪替，避免共同前綴選回已打滿的怪。
+  -- 清除目標後的第一行可以省去 [noexists]，讓雪人和剩下兩種冬泉熊怪同時放得下。
+  local exact = "/targetexact [noexists] "
+  local fullSize = size
+  for _, name in ipairs(order) do fullSize = fullSize + 1 + #exact + #name end
+  for i, name in ipairs(order) do
+    local cmd = i == 1 and fullSize > LIMIT and "/targetexact " or exact
+    if not add(cmd .. name) then break end
   end
   lines[#lines + 1] = DEAD
   if mark then lines[#lines + 1] = mark end
