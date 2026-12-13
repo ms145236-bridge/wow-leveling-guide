@@ -62,38 +62,58 @@ local function tryAccept(q, state)
   return #accepted > count
 end
 
+fillLog(31)
+assert(tryAccept(search, E.Locate(st)), "nine free slots must allow an eligible dungeon pickup")
+now = now + 4
+
 for _, held in ipairs({0, 35, 37, 38, 39, 40}) do
   fillLog(held)
   local state = E.Locate(st)
   local step, index = row(state, search, "accept")
-  assert((not state.na[index]) == E.PreRoom(st))
-  assert((step.defer == true) == (not E.PreRoom(st)))
-  assert(tryAccept(search, state) == E.PreRoom(st))
+  assert(not state.na[index] and not state.wait[index] and not state.done[index] and step.defer == nil,
+    "a full log must leave the prep step on the route")
+  assert(tryAccept(search, state) == (held < 40))
+  if held == 39 then
+    assert(not tryAccept(otherPrep, state), "the last free slot is still pending")
+  end
   now = now + 4
 end
-fillLog(38)
+fillLog(40)
+do
+  local state = E.Locate(st)
+  local _, index = row(state, search, "accept")
+  for i = 1, index - 1 do ns.db.mark[state.steps[i].key] = true end
+  state = E.Locate(st)
+  assert(state.auto == index and state.cur == index, "a full log must not advance past the next pickup")
+  local current = state.steps[index]
+  debug.setupvalue(handlers.OnUpdate, lastState, state)
+  UnitName=function() return current.s.npcG or current.s.npc end
+  C_GossipInfo={GetAvailableQuests=function() return {} end}
+  handlers.OnEvent(nil,"GOSSIP_SHOW")
+  assert(not ns.db.notNow[current.key], "an empty offer list at capacity must not mark the pickup unavailable")
+  fillLog(39)
+  assert(E.Locate(st).cur==index, "opening a slot must preserve the pickup")
+  fillLog(40)
+  UnitName, C_GossipInfo = nil, nil
+  now=now+4
+  wipe(ns.db.mark)
+end
 assert(not tryAccept(search, nil), "a pending refresh must not bypass the actual log limit")
-fillLog(0)
+fillLog(39)
 assert(tryAccept(search, nil))
 now = now + 4
 
-local maxHeld = 0
-for held = 0, 40 do
-  fillLog(held)
-  if E.PreRoom(st) then maxHeld = held else break end
-end
-assert(maxHeld > 0 and maxHeld < 37, "future mainline work retains reserved slots")
-fillLog(maxHeld - 1)
+fillLog(38)
 local state = E.Locate(st)
-assert(E.PreRoom(st, 1) and not E.PreRoom(st, 2))
+assert(E.HasQuestSpace(1) and not E.HasQuestSpace(2))
 assert(tryAccept(search, state))
 assert(tryAccept(otherPrep, state))
-assert(not tryAccept(search, state), "two pending clicks already consumed the available room")
+assert(not tryAccept(mainQuest, state), "two pending clicks already consumed the available room")
 now = now + 4
 
 level = 27
 fillLog(39)
-assert(tryAccept(mainQuest, E.Locate(st)), "regular mainline has its reserved place")
+assert(tryAccept(mainQuest, E.Locate(st)), "the last slot is also available to the main route")
 active[fallen], ready[fallen], turned[search], log[40] = true, true, true, fallen
 local full = E.Locate(st)
 local _, returnIndex = row(full, fallen, "turnin")
@@ -108,12 +128,9 @@ do
   wipe(ready)
   wipe(turned)
   local gorge = E.byId["04-45"]
-  -- The fullest log that still has exactly one prep slot left (depends on the mainline accepts ahead).
-  local held = 0
-  repeat held = held + 1; fillLog(held) until not E.PreRoom(gorge, 1) or held == 40
-  fillLog(held)
+  fillLog(39)
   local state = E.Locate(gorge)
-  assert(E.PreRoom(gorge) and not E.PreRoom(gorge, 1))
+  assert(E.HasQuestSpace() and not E.HasQuestSpace(1))
   assert(tryAccept(3801, state))
   now = now + 0.31
   handlers.OnEvent(nil, "QUEST_TURNED_IN", 999998)
@@ -127,7 +144,7 @@ end
 level = 27
 UnitName = nil
 
--- Ordinary quests do not need the dungeon-prep reserve, but still occupy a slot.
+-- Ordinary quests use the same slot limit.
 -- Both menu paths must keep an outstanding turn-in accessible at capacity.
 local secondQuest = 150
 local selected, turnins, rewards = {}, 0, 0

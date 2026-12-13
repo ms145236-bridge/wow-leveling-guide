@@ -129,7 +129,7 @@ do
   assert(not shown("04-34", "accept", 4134), "4134 needs level 50")
   lv = 53
   assert(shown("04-42", "accept", 4134), "4134 shows again at the next Kargath visit")
-  -- 04-34 已接（例如之前日誌預留延後、這次才接）：04-42 不重複
+  -- 04-34 已接，04-42 不重複
   onQ[4134] = true
   assert(not shown("04-42", "accept", 4134), "an accepted pickup is not repeated")
   onQ[4134] = nil

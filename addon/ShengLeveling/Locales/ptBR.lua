@@ -72,7 +72,6 @@ MG.Locales.ptBR = {
   ["找旅店老闆"] = "Fale com o estalajadeiro",
   ["找飛行管理員"] = "Fale com o mestre de voo",
   ["差 %d 級"] = "Faltam %d nível(is)",
-  ["之後再接"] = "Aceitar depois",
   ["先交或放棄一件"] = "Entregue ou abandone uma",
   ["副本 "] = "Masmorra: ",
   ["補做 "] = "Recuperar: ",
@@ -86,7 +85,6 @@ MG.Locales.ptBR = {
   -- status (right column)
   ["略過"] = "Pulada",
   ["接不到"] = "Bloqueada",
-  ["之後"] = "Depois",
   ["日誌滿"] = "Registro cheio",
   ["補做"] = "Recuperar",
   ["補經驗"] = "EXP extra",

@@ -72,7 +72,6 @@ MG.Locales.esMX = {
   ["找旅店老闆"] = "Habla con el tabernero",
   ["找飛行管理員"] = "Habla con el maestro de vuelo",
   ["差 %d 級"] = "Faltan %d nivel(es)",
-  ["之後再接"] = "Aceptar más tarde",
   ["先交或放棄一件"] = "Entrega o abandona una",
   ["副本 "] = "Calabozo: ",
   ["補做 "] = "Recuperar: ",
@@ -86,7 +85,6 @@ MG.Locales.esMX = {
   -- status (right column)
   ["略過"] = "Omitida",
   ["接不到"] = "Bloqueada",
-  ["之後"] = "Más tarde",
   ["日誌滿"] = "Registro lleno",
   ["補做"] = "Recuperar",
   ["補經驗"] = "EXP extra",

@@ -24,6 +24,7 @@ lua5.1 tools/tests/route-handoffs.lua
 lua5.1 tools/tests/duskwood-comb.lua
 lua5.1 tools/tests/merged-waypoints.lua
 lua5.1 tools/tests/portable-map-pin.lua
+lua5.1 tools/tests/objective-pins.lua
 lua5.1 tools/tests/thandol-chain.lua
 lua5.1 tools/tests/deadmines.lua
 lua5.1 tools/tests/dungeon-window.lua

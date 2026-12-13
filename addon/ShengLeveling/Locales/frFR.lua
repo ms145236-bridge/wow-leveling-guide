@@ -72,7 +72,6 @@ MG.Locales.frFR = {
   ["找旅店老闆"] = "Parler à l'aubergiste",
   ["找飛行管理員"] = "Parler au maître de vol",
   ["差 %d 級"] = "Il manque %d niveau(x)",
-  ["之後再接"] = "À prendre plus tard",
   ["先交或放棄一件"] = "Rendez ou abandonnez une quête",
   ["副本 "] = "Donjon : ",
   ["補做 "] = "Rattrapage : ",
@@ -86,7 +85,6 @@ MG.Locales.frFR = {
   -- status (right column)
   ["略過"] = "Passée",
   ["接不到"] = "Indisponible",
-  ["之後"] = "Plus tard",
   ["日誌滿"] = "Journal plein",
   ["補做"] = "Rattraper",
   ["補經驗"] = "Bonus d'XP",

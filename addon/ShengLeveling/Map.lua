@@ -206,6 +206,7 @@ function P.Update(st, force)
       if step.s.riftPhase then parts[#parts + 1] = step.s.riftPhase end
       if step.s.missingWeapon or step.s.farmDone then parts[#parts + 1] = "noLocation" end
       if step.s.surveyState then parts[#parts + 1] = step.s.surveyState end
+      if step.s.pickupState then parts[#parts + 1] = "items:" .. step.s.pickupState end
       if step.s.pickupItem then parts[#parts + 1] = step.s.x and "pickup" or "bag" end
       if step.s.roam and i ~= st.cur then local p = roamPt(step.s); parts[#parts + 1] = p and (p[2] .. ":" .. p[3]) or "-" end -- 走進／走出順路點範圍：重畫
     end

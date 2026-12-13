@@ -90,8 +90,8 @@ local function offer(state, q)
     if wrapper.s.t == "accept" and wrapper.s.q == q then return i end
   end
 end
--- Unstarted Un'Goro collection tasks reserve a slot on their actual pickup
--- visit. Quests already held still consume a real journal slot at Menethil.
+-- Held Un'Goro quests occupy real slots. Future pickups never hide the
+-- Menethil overlay, even when the player has to free a slot first.
 do
   turned[275], turned[484] = true, true
   for held = 0, 2 do
@@ -101,13 +101,13 @@ do
       active[q], log[i] = true, q
     end
     ns.C.LogQuestIDs = function() return log end
-    for i = 0, 6 do -- up to 8 held: both sides of the 5-slot threshold
-      if i > 0 then log[#log + 1] = 900000 + i end
+    for _, size in ipairs({held, 4, 5, 31, 39, 40}) do
+      for i = #log + 1, size do log[i] = 900000 + i end
+      assert(E.QuestLogSpace() == 40 - size)
       local state = E.Locate(a21)
       for _, q in ipairs({95646,98815}) do
-        -- The Gnomeregan accepts ahead carry dungeon-prep tags, so they no longer count as mainline growth.
-        -- 1.13.47 起淒涼之地在 35–37 級一次接較多主線，往後的主線預留多 2 格
-        assert((not state.na[assert(offer(state, q))]) == (#log < 5))
+        local at = assert(offer(state, q))
+        assert(not state.na[at] and not state.wait[at] and state.steps[at].defer == nil)
       end
     end
     active[4301],active[4496] = nil,nil
@@ -221,8 +221,7 @@ active[fallen], ready[fallen], turned[fallen] = nil, nil, true
 for _, row in ipairs(returns) do assert(not E.Applies(row.when)) end
 print("Wetlands Songblade first visit, level-24 group preparation, in-instance handoff and Lakeshire return passed")
 
--- The level-55 Stratholme rows must not reserve slots at level 26. Actual
--- accepted quests, mandatory future steps and pending accept clicks still count.
+-- Both ordinary and dungeon steps leave room until accepted.
 settings.optional, settings.dPre = true, true
 function UnitLevel() return 26 end
 local _, requiredIndex = step(E.byId["03-23"], "accept", 299)
@@ -230,22 +229,20 @@ local _, prepIndex = step(E.byId["04-56"], "accept", 5212)
 local required = E.byId["03-23"].list[requiredIndex]
 local prep = E.byId["04-56"].list[prepIndex]
 assert(not required.s.opt and prep.s.when.dungeonPrep)
-local savedStations = E.stations
-local plan = {index=1, list={required, prep}}
-E.stations = {plan}
 local journal = {}
 ns.C.LogQuestIDs = function() return journal end
 for free = 0, 5 do
   journal = {}
   for slot = 1, 40 - free do journal[slot] = 100000 + slot end
   for pending = 0, 2 do
-    assert(E.PreRoom(plan, pending) == (free - pending - 1 >= 3))
+    assert(E.HasQuestSpace(pending) == (free > pending))
+    assert(E.HasQuestSpace(pending, free) == (free > pending))
   end
 end
-assert(E.PreRoom(plan, 1))
+assert(E.HasQuestSpace(4) and not E.HasQuestSpace(5))
+assert(not E.HasQuestSpace(0, 0), "an explicit log snapshot takes precedence over a fresh count")
 active[5212] = true
 journal[#journal + 1] = 5212
-assert(E.PreRoom(plan) and not E.PreRoom(plan, 1))
+assert(E.HasQuestSpace(3) and not E.HasQuestSpace(4))
 active[5212], journal[#journal] = nil, nil
-E.stations = savedStations
-print("Dungeon-prep log capacity preserves real, mandatory and pending slots")
+print("Dungeon-prep log capacity counts held quests and pending clicks only")

@@ -276,6 +276,22 @@ export function openQuestieDB() {
     fixed.set(1, targets.map(n => [n]));
     return fixed;
   };
+  // 日誌順序只用於純拾取任務。混合事件、掉落、多個來源或重生點均沿用原導航。
+  const fixedPickups = (id, map) => {
+    const obj = objectives(id), items = list(get(obj, 3));
+    if (items.length < 2 || list(obj).some(group => group != null && group !== get(obj, 3))) return;
+    const points = [];
+    for (const item of items) {
+      const it = get(item, 1), objects = list(field("Item", it, 3));
+      if (objects.length !== 1 || list(field("Item", it, 2)).length) return;
+      const spawns = object(objects[0])?.spawns;
+      if (spawns?.length !== 1 || spawns[0].map !== map) return;
+      const { x, y } = spawns[0];
+      if (points.some(([key, px, py]) => key === it || (px === x && py === y))) return;
+      points.push([it, x, y]);
+    }
+    return points;
+  };
   const questMobs = (id, purchasedItems, localDrops) => {
     const obj = objectives(id);
     const out = [];
@@ -347,7 +363,7 @@ export function openQuestieDB() {
       [q.startNpcs, q.startObjects, q.startItems].map((a) => a.join(",")).join(";"), Math.max(0, ...q.startItems.map((it) => list(field("Item", it, 2)).length)), [1, 2, 3].map((k) => list(get(obj, k)).map((c) => get(c, 1)).join(",")).join(";"),
       q.obj.filter((t) => typeof t === "string").join(" / ").replace(/\s+/g, " ")].join("\t");
   };
-  return { field, quest, npc, object, questsByName, questMobs, allQuestIds: () => loadType("Quest").idList, norm, enByZh, itemEn, l10nName, l10nObj, idByEn, snapshot };
+  return { field, quest, npc, object, questsByName, questMobs, fixedPickups, allQuestIds: () => loadType("Quest").idList, norm, enByZh, itemEn, l10nName, l10nObj, idByEn, snapshot };
 }
 
 // 一群點取最密集一群的中心（同地圖、距離 5 以內算一群）

@@ -72,7 +72,6 @@ MG.Locales.deDE = {
   ["找旅店老闆"] = "Zum Gastwirt",
   ["找飛行管理員"] = "Zum Flugmeister",
   ["差 %d 級"] = "%d Stufe(n) zu niedrig",
-  ["之後再接"] = "Später annehmen",
   ["先交或放棄一件"] = "Erst eine abgeben oder abbrechen",
   ["副本 "] = "Dungeon: ",
   ["補做 "] = "Nachholen: ",
@@ -86,7 +85,6 @@ MG.Locales.deDE = {
   -- status (right column)
   ["略過"] = "Übersprungen",
   ["接不到"] = "Gesperrt",
-  ["之後"] = "Später",
   ["日誌滿"] = "Log voll",
   ["補做"] = "Nachholen",
   ["補經驗"] = "Extra-EP",

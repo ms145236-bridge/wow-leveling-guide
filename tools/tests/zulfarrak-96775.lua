@@ -104,16 +104,15 @@ assert(not nextIs(d,q,"accept"))
 map,x,y=1412,48,60
 assert(not nextIs(d,q,"accept"))
 x,y=33.42,22.59
-used = 39
-assert(not nextIs(d,q,"accept") and not offeredByClient(q))
-used = 40
-assert(not nextIs(d,q,"accept") and not offeredByClient(q))
-used = 38
-assert(not nextIs(d,q,"accept"))
-used = 37
-assert(nextIs(d,q,"accept"))
+for usedCount = 37, 40 do
+  now, used = now + 4, usedCount
+  assert((nextIs(d,q,"accept") or false) == (used < 40))
+  assert(offeredByClient(q) == (used < 40))
+  if used == 39 then assert(not nextIs(d,q,"accept"), "the last slot is pending") end
+end
 ns.db.dungeonFrom = "04-42"
-assert(not E.PreRoom(E.byId["04-42"]) and not nextIs(d,q,"accept") and not offeredByClient(q))
+used = 39
+assert(E.HasQuestSpace() and nextIs(d,q,"accept") and offeredByClient(q))
 assert(not isInside(d,q))
 used = 0
 x,y = 32.5,20.66

@@ -446,7 +446,7 @@ function E.Applies(when, anyLv, keepReady) -- 往後預估不看等級；指定�
       if MG.db.station ~= when.dungeonPrep then return false end
       local free, used, visible = E.QuestLogSpace()
       local pending = MG.PendingAccepts and MG.PendingAccepts(used, visible) or 0
-      if not E.PreRoom(E.byId[MG.db.dungeonFrom], pending, free) then return false end
+      if not E.HasQuestSpace(pending, free) then return false end
     end
   end
   if when.readyQuest and (not anyLv or keepReady) then
@@ -494,13 +494,7 @@ function E.Applies(when, anyLv, keepReady) -- 往後預估不看等級；指定�
     if not MG.UI.Get("optional") then return false end
     local free, used, visible = E.QuestLogSpace()
     local pending = MG.PendingAccepts and MG.PendingAccepts(used, visible) or 0
-    if when.manualPickup == "dungeon" or when.reserveDungeonPrep then
-      local main = E.byId[MG.db.station]
-      if not main or not main.index then main = E.byId[MG.db.dungeonFrom] end
-      if not E.PreRoom(main and main.index and main or nil, pending, free) then return false end
-    elseif free <= pending then
-      return false
-    end
+    if not E.HasQuestSpace(pending, free) then return false end
   end
   if when.canStart then
     local q = when.canStart
@@ -1269,24 +1263,6 @@ local function stepsOf(st)
   return out
 end
 
-local function deferAuthoredPrep(st, steps)
-  local deferred
-  for i, step in ipairs(steps) do
-    local s = step.s
-    if s.t == "accept" and s.when and s.when.dungeonPrep and not C.IsOnQuest(s.q) and not turned(s.q) and E.Applies(s.when) then
-      if not deferred then
-        if E.PreRoom(st) then return steps end
-        deferred = {unpack(steps)}
-      end
-      local row = {}
-      for k, v in pairs(step) do row[k] = v end
-      row.defer = true
-      deferred[i] = row
-    end
-  end
-  return deferred or steps
-end
-
 local function gray(q)
   local info = R.quests[q]
   return info and info.lvl and info.lvl > 0 and (UnitLevel("player") or 0) - info.lvl > (C.GreenRange() or 8)
@@ -1535,6 +1511,32 @@ local function shallowCopy(source)
   return copy
 end
 
+-- 一步內隨日誌或背包換點，不改站點原稿、進度鍵或任務完成判定。
+function E.PickupAction(s)
+  local view = shallowCopy(s)
+  view.x, view.y, view.more = nil, nil, nil
+  local objectives = C.Objectives(s.q)
+  local remaining = {}
+  for i, point in ipairs(s.pickups) do
+    local o = objectives and #objectives == #s.pickups and objectives[i]
+    local need = o and o.need and o.need > 0 and o.need or 1
+    local done = o and (o.done or (o.have and o.have >= need))
+    if not done and E.ItemCount(point[1]) < need then
+      remaining[#remaining + 1] = point[1]
+      if not view.x then
+        view.x, view.y = point[2], point[3]
+        -- 原本只有一個標記就依日誌順序顯示；多點與順路任務仍讓導航挑附近的點。
+        if not s.more and not s.roam then break end
+      else
+        view.more = view.more or {}
+        view.more[#view.more + 1] = {s.map, point[2], point[3]}
+      end
+    end
+  end
+  view.pickupState = table.concat(remaining, ":")
+  return view
+end
+
 -- 回 { st, steps, done[], na[], cur, auto, missed = { {q, i}... }, complete }
 function E.Locate(st)
   local db = MG.db
@@ -1543,7 +1545,6 @@ function E.Locate(st)
   local fillInfo = E.FillPlan(st)
   local steps = escortRecovery(stepsOf(st))
   pickAny(steps)
-  if not st.dungeon then steps = deferAuthoredPrep(st, steps) end
   -- 同一工作和舊釘選仍有效，失去破盾武器時暫收精英的目標與地圖點。
   local adjusted
   local physical = IsInInstance and IsInInstance()
@@ -1579,6 +1580,8 @@ function E.Locate(st)
       action.missingWeapon = weapon and true or nil
       action.farmDone = farmDone
       action.awaitJournal = farm and farmDone and (not info.supply or E.ItemCount(info.supply.item) >= info.supply.count)
+    elseif s.pickups and C.IsOnQuest(s.q) then
+      action = E.PickupAction(s)
     elseif s.instanceMaterial and physical and inList(st.inst or {}, id) then
       action = instanceMaterialAction(s)
     end
@@ -1654,7 +1657,7 @@ function E.Locate(st)
       portableSteps[i] = row
     end
     if s.t == "accept" and s.q then
-      if E.Applies(s.when) and not optOut(s) and not step.defer and not s.any then acc[s.q] = true end -- 接取步驟本身不適用（種族、職業、可跳過沒開、日誌快滿先不接）就不算本站有接
+      if E.Applies(s.when) and not optOut(s) and not s.any then acc[s.q] = true end -- 接取步驟本身不適用（種族、職業、可跳過沒開）就不算本站有接
       local need = s.pickLv or (R.quests[s.q] or {}).min -- 步驟沒寫接取等級就用任務資料的最低等級
       if need and lv < need and not C.IsOnQuest(s.q) and not turned(s.q) then lowQ[s.q] = need end
     end
@@ -1688,7 +1691,7 @@ function E.Locate(st)
     local s = step.s
     local open = not s.q or available(s.q)
     local wrongWing = s.wing and (id ~= 329 or (s.wing ~= "either" and s.wing ~= wing))
-    na[i] = wrongWing or step.transferHidden or (transfer and s.ungoroExit ~= nil and s.ungoroExit ~= "islandPortal") or (physical and (worldContact(s) or s.instanceMaterial)) or ((s.t == "do" or s.t == "turnin") and s.q and not acc[s.q] and not C.IsOnQuest(s.q) and not turned(s.q)) or step.defer or (s.q and notNowQ[s.q] and not C.IsOnQuest(s.q)) or s.t == "need" or not E.Applies(s.when) or (s.q and not raceOK(s.q)) or db.skip[step.key] or optOut(s) or (s.q and (excluded(s.q) or superseded(s.q) or not (open or planned(s.q)))) or (s.fq and (excluded(s.fq) or not raceOK(s.fq) or turned(s.fq))) or false
+    na[i] = wrongWing or step.transferHidden or (transfer and s.ungoroExit ~= nil and s.ungoroExit ~= "islandPortal") or (physical and (worldContact(s) or s.instanceMaterial)) or ((s.t == "do" or s.t == "turnin") and s.q and not acc[s.q] and not C.IsOnQuest(s.q) and not turned(s.q)) or (s.q and notNowQ[s.q] and not C.IsOnQuest(s.q)) or s.t == "need" or not E.Applies(s.when) or (s.q and not raceOK(s.q)) or db.skip[step.key] or optOut(s) or (s.q and (excluded(s.q) or superseded(s.q) or not (open or planned(s.q)))) or (s.fq and (excluded(s.fq) or not raceOK(s.fq) or turned(s.fq))) or false
     if s.t == "turnin" and s.outsideObjective and isCleanedRingReturn(s.q) and not turned(s.q)
         and (physical or not ready(s.q)) then
       na[i], waitingRingReturn = true, i
@@ -1911,10 +1914,10 @@ function E.Locate(st)
     local leftLocalContact = pinned and st.dungeon and pinned.when and pinned.when.nearPoint and not E.Applies(pinned.when)
     local escortUnavailable = pinned and pinned.q and pinned.when and pinned.when.onQuestAny and pinned.when.notFailedQuest == pinned.q
       and not turned(pinned.q) and not E.Applies(pinned.when)
-    -- 副本前置的接取：關了副本前置、這本選「不打」或日誌到預留門檻先不接時先不跟，釘選保留（記 suspended），
+    -- 副本前置的接取：關了副本前置或這本選「不打」時先不跟，釘選保留（記 suspended），
     -- 重新可接就回來；暫停期間主線自動步可能已往前，恢復時不拿舊的 pin.auto 比。已接、已交照常放開
     local prepOff = pinned and pinned.t == "accept" and pinned.when and pinned.when.dungeonPrep and not C.IsOnQuest(pinned.q) and not turned(pinned.q)
-      and (steps[found].defer or not E.Applies(pinned.when))
+      and not E.Applies(pinned.when)
     if prepOff or (found and found == waitingRingReturn) or unavailableWingStep or leftLocalContact or escortUnavailable or unavailableHunt or unavailableVisit or waitingMaterials or (pinned and physical and (worldContact(pinned) or pinned.instanceMaterial)) then
       -- Leave the saved pin in place and use the available work until it becomes actionable.
       if prepOff then pin.suspended = true end
@@ -2511,8 +2514,6 @@ end
 
 -- ── 副本 ────────────────────────────────────────────────────────────────────
 -- 副本站不在主線；它的前置（接／做／交）預設排進建議的主線站（pickAt），標「副本前置」。
--- 副本前置不搶主線的日誌格：空格扣掉主線往後還會多占的格數後不到 3 格，還沒接的副本前置先不接（之後再接），不分副本等級；
--- 已接的照常做、交。只是這一刻先不接，不寫進存檔；有空格了會自己回來。主線任務不受影響。
 function E.QuestLogSpace()
   local max = C_QuestLog and C_QuestLog.GetMaxNumQuestsCanAccept and C_QuestLog.GetMaxNumQuestsCanAccept()
   if (issecretvalue and issecretvalue(max)) or type(max) ~= "number" or max <= 0 then max = 40 end -- 永恆任務日誌上限
@@ -2526,46 +2527,9 @@ function E.QuestLogSpace()
 end
 function E.LogFull() return E.QuestLogSpace() <= 0 end
 
--- 主線往後還會多占幾格日誌：從這一站照步驟順序走到最後一站，數還沒接的「接」和之後的「交」，回傳比現在多出的最大值。
--- 「交」要是會做到的那一步才算騰出一格：不適用本角色、手動略過、手動勾掉的不算（任務還占著）；後面另有會做到的「交」就算在那裡。
--- 互斥的只算一個；補經驗補回來的可跳過任務估不到（留 3 格的餘裕）。每次用這一刻的日誌、略過、設定重算，不留到下一次
--- 主線列中的副本前置仍由玩家選擇，未接時不預留。接取後已由 logFree 計入。
-local function mainGrowth(st)
-  local state, n, peak = {}, 0, 0 -- state[q]：1＝預估會接著、2＝預估交掉了
-  for i = st.index, #E.stations do
-    local plannedWork = {}
-    for _, step in ipairs(E.stations[i].list) do
-      local s = step.s
-      local q = s.q
-      if s.t == "accept" and q and not (s.when and s.when.dungeonPrep) and (not s.reserveOnVisit or st.index == i)
-          and not state[q] and not C.IsOnQuest(q)
-          and not turned(q) and E.Applies(s.when, true) and not optOut(s) and raceOK(q) and not MG.db.skip[step.key] and not excluded(q) then
-        local clash = false
-        for _, o in ipairs((R.quests[q] or {}).ex or {}) do clash = clash or state[o] ~= nil end
-        if not clash then
-          state[q] = 1
-          n = n + 1
-          if n > peak then peak = n end
-        end
-      elseif s.t == "do" and q and (R.quests[q].requiredLoot or R.quests[q].killCount or (i == st.index and R.quests[q].confirmInteraction)) and (state[q] == 1 or C.IsOnQuest(q))
-          and E.Applies(s.when, true) and not optOut(s) and not MG.db.skip[step.key] and not MG.db.mark[step.key] then
-        plannedWork[q] = true
-      elseif s.t == "turnin" and q and state[q] ~= 2 and (state[q] or C.IsOnQuest(q))
-          and (E.Applies(s.when, true, s.afterWork or s.providedVisit) or (s.afterWork and plannedWork[q])
-            -- This authored visit uses the item issued by the projected acceptance. Held quests still use live eligibility.
-            or (s.providedVisit and state[q] == 1 and not optOut(s)))
-          and not MG.db.skip[step.key] and MG.db.mark[step.key] ~= true then
-        state[q] = 2
-        n = n - 1
-      end
-    end
-  end
-  return peak
-end
--- 這一刻還能不能再接副本前置：空格扣掉主線往後還會多占的格數，至少剩 3 格。步驟列的「之後」和自動接都問這裡（只查不寫）。
--- pending＝剛按了接受、日誌還沒更新的件數
-function E.PreRoom(st, pending, free)
-  return (free or E.QuestLogSpace()) - (pending or 0) - (st and mainGrowth(st) or 0) >= 3
+-- 主線和副本前置共用實際空位，剛接受但日誌還沒更新的任務也占一格。
+function E.HasQuestSpace(pending, free)
+  return (free or E.QuestLogSpace()) > (pending or 0)
 end
 
 -- 不經過 locate 的單步完成判定（副本分頁用；不動 fill）
@@ -2725,7 +2689,6 @@ function dungeonPreSteps(st)
   if not MG.UI.Get("dPre") or not st.index then return nil end
   local out
   local lv = UnitLevel("player") or 1
-  local room
   for _, d in ipairs(E.dungeons) do
     local from, to = d.pickAt and E.byId[d.pickAt], d.after and E.byId[d.after]
     from = (from and from.index) or (to and to.index) -- 接取錨點站不在本角色路線上（別的種族的新手區）：只排插入站
@@ -2774,13 +2737,12 @@ function dungeonPreSteps(st)
         local placed, drop = placePre(station, left, gone, hold, early)
         for k, step in ipairs(left) do
           if placed[k] and not (step.s.tag == "副本前置鏈" and drop[step.s.q]) then
-            -- 前面的站排過、但沒真的接／做／交（當時等級不夠、日誌預留延後、沒去做）：之後順路的站再排
+            -- 前面的站排過、但沒真的接／做／交（當時等級不夠、沒去做）：之後順路的站再排
             if i == st.index or E.QuickDone(step) then gone[step] = station end
             if i == st.index then
               local s = step.s
-              if room == nil then room = E.PreRoom(st) end
               out = out or {}
-              out[#out + 1] = { s = s, key = step.key, st = d, dungeon = d, at = placed[k], defer = not room and s.t == "accept" and not C.IsOnQuest(s.q) and not turned(s.q) or nil }
+              out[#out + 1] = { s = s, key = step.key, st = d, dungeon = d, at = placed[k] }
             end
           end
         end
@@ -3051,7 +3013,12 @@ function E.DungeonNext(d, inside)
     for _, step in ipairs(d.list) do
       local s = step.s
       if s.ph == ph and (not eligible or eligible(s)) and s.t ~= "travel" and s.t ~= "need" and E.Applies(s.when)
-        and not MG.db.skip[step.key] and not E.QuickDone(step) and canDo(s) then return step end
+        and not MG.db.skip[step.key] and not E.QuickDone(step) and canDo(s) then
+        if not s.pickups then return step end
+        local row = shallowCopy(step)
+        row.s = E.PickupAction(s)
+        return row
+      end
     end
   end
   local function nextJournalStep()
