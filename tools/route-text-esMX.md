@@ -14905,3 +14905,8 @@
 04-45到60級.md:2390｜說明｜雷克薩沿淒涼之地南北大路巡邏，座標為北端。｜Rexxar patrulla el camino de norte a sur en Desolace. Marca en el extremo norte.
 04-45到60級.md:2415｜說明｜雷克薩沿淒涼之地南北大路巡邏，座標為北端。；進奧妮克希亞巢穴時，把龍火護符放在背包即可。｜Rexxar patrulla el camino de norte a sur en Desolace. Marca en el extremo norte. Lleva el Amuleto Pirodraco en la bolsa para entrar en la Guarida de Onyxia.
 04-45到60級.md:2415｜說明｜進奧妮克希亞巢穴時，把龍火護符放在背包即可。｜Lleva el Amuleto Pirodraco en la bolsa para entrar en la Guarida de Onyxia.
+04-45到60級.md:1120｜步驟提醒｜滿 55 級可在烏米旁先接冬泉蔽形藥水，打奇美拉時順收毛皮，下次回鎮再交。｜Desde el nivel 55 puedes aceptar «Embozo de Invierno Salvaje» junto a Umi. Junta las pieles al matar quimeras y entrega la misión cuando vuelvas al pueblo.
+04-45到60級.md:1448｜步驟提醒｜首次進海加爾山前可做，交一次拿 3 瓶。不需要可略過。｜Antes de tu primera visita al Monte Hyjal, entrega la misión una vez para recibir 3 pociones. Si no las necesitas, puedes omitirla.
+04-45到60級.md:1450｜步驟提醒｜打冰風奇美拉收 5 張毛皮，打冬泉巨梟或冬泉鳴梟收 5 根羽毛。別打梟獸。｜Consigue 5 pieles de quimeras Viento Gélido y 5 plumas de lechuzas o estridadores de Cuna del Invierno. No ataques a las bestias búho.
+04-45到60級.md:1452｜步驟提醒｜先留著藥水，到了暗語峽谷口再喝。｜Guarda la poción hasta llegar a la entrada de la Garganta Negro Rumor.
+04-45到60級.md:1482｜步驟提醒｜進峽谷前先收寵物，有冬泉蔽形藥水就喝一瓶。只在冬泉谷降低警戒距離 10 分鐘，仍要繞開精英。｜Retira a tu mascota antes de entrar a la garganta. Si tienes una poción de ocultación de Cuna del Invierno, tómala. Reduce el radio de detección durante 10 min solo en Cuna del Invierno. Sigue evitando a los élites.

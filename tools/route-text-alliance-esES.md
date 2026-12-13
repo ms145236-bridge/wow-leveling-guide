@@ -1700,3 +1700,8 @@
 04-45到60級.md:1512｜說明｜黑石塔上層｜Cumbre de Roca Negra superior
 04-45到60級.md:1513｜說明｜進奧妮克希亞巢穴時，把龍火護符放在背包即可。｜Lleva el Amuleto Pirodraco en la bolsa para entrar en la Guarida de Onyxia.
 03-30到45級.md:1083｜說明｜從石爪峰飛棘齒城。｜Cima del Espolón → Vuelo Trinquete
+04-45到60級.md:822｜步驟提醒｜首次進海加爾山前可做，交一次拿 3 瓶。不需要可略過。｜Antes de ir por primera vez al Monte Hyjal, entrega la misión una vez para recibir 3 pociones. Sáltatela si no las necesitas.
+04-45到60級.md:824｜步驟提醒｜打冰風奇美拉收 5 張毛皮，打冬泉巨梟或冬泉鳴梟收 5 根羽毛。別打梟獸。｜Consigue 5 pieles de quimeras Viento Gélido y 5 plumas de lechuzas invernales o estridadores invernales. No ataques a las bestias búho.
+04-45到60級.md:826｜步驟提醒｜先留著藥水，到了暗語峽谷口再喝。｜Guarda la poción hasta llegar a la entrada de la Garganta Negro Rumor.
+04-45到60級.md:843｜步驟提醒｜進峽谷前先收寵物，有冬泉蔽形藥水就喝一瓶。只在冬泉谷降低警戒距離 10 分鐘，仍要繞開精英。｜Retira a tu mascota antes de entrar en la garganta. Si tienes una poción de ocultación de Cuna del Invierno, bébetela. Reduce el radio de detección durante 10 min solo en Cuna del Invierno. Sigue evitando a los élites.
+06-路線外任務.md:161｜路線外理由｜已有五張奇美拉皮和五根梟羽再交給埃文·維布魯，換冬泉谷隱蔽藥水。｜Cuando tengas cinco pieles de quimera y cinco plumas de búho, entrégalas a Evie Brebegira para obtener la poción de ocultación de Cuna del Invierno.

@@ -64,7 +64,7 @@ local function getPin()
   return b
 end
 
--- group：{ {step, i, n, cur}... }（依號碼排序）；S＝標點尺寸（點擊範圍），貼圖 S×4/3
+-- group：{ {step, i, n, cur}... }（依號碼排序，淡色收集分項置末）；S＝標點尺寸（點擊範圍），貼圖 S×4/3
 local function style(b, group, S)
   local lead, cur = group[1], false
   for _, g in ipairs(group) do if g.cur then lead, cur = g, true end end
@@ -185,7 +185,6 @@ function P.Update(st, force)
   local size = UI.Get("pinSize")
   local shown = size * 4 / 3 -- 貼圖實際大小（含金框）
   local near = UI.Get("pinMergeX") * shown * pe / pxPerPct
-  local far = 3 * shown * pe / pxPerPct -- 同一步的多個座標：在這距離內只畫一個
   P.diag.thresholdPx, P.diag.pxPerPct, P.diag.pinScale = UI.Get("pinMergeX") * shown * pe, pxPerPct, pe
   local steps = UI.Get("mapSteps")
   local pmap, px, py = MG.C.Position()
@@ -222,22 +221,26 @@ function P.Update(st, force)
   sig = key
 
   -- 收集各點：世界地圖畫目前步驟＋之後 mapSteps 步（相對編號），近的合併
-  -- 目前步驟有好幾群：箭頭指的那群照常畫，同地圖離它最近的另外 2 群小而淡；
-  -- 之後的步驟每步只畫 1 點：離前一步最近的那群（地圖上連成一條路）；順路任務只畫玩家所在地圖、10 格內最近的一群（淡點）
-  local groups, mini = {}, {}
+  -- 箭頭那群畫亮點；分項收集保留全部未完成位置，普通怪群最多另補最近的兩個淡點。
+  -- 之後每步只畫離前一步最近的一點；順路任務只畫玩家所在地圖、10 格內最近的一群。
+  local groups, mini, deferred = {}, {}, {}
   local prev
-  -- 同一步在一個圖釘群只列一次（以步驟序號去重）；目前群（亮）取代先放進去的淡色次群
-  local function add(g, e)
-    local k = g.has[e.i]
-    if not k then g.has[e.i] = #g + 1; g[#g + 1] = e
-    elseif e.cur and not g[k].cur then g[k] = e end
+  local function groupAt(p)
+    for _, g in ipairs(groups) do
+      if g.map == p[1] and (g.x - p[2]) ^ 2 + (g.y - p[3]) ^ 2 < near * near then return g end
+    end
+  end
+  local function newGroup(p)
+    local g = { map = p[1], x = p[2], y = p[3] }
+    groups[#groups + 1] = g
+    return g
   end
   for i, step in ipairs(st.steps) do
     local n = st.num[i]
     if n and n > steps + 1 and #mini >= UI.Get("miniSteps") then break end
     if n then
       local cur = i == st.cur
-      local entry = { step = step, i = i, n = n, cur = cur, at = {}, faint = step.s.roam and not cur or nil }
+      local entry = { step = step, i = i, n = n, cur = cur, faint = step.s.roam and not cur or nil }
       local pts = cur and via and { via } or points(step.s)
       local multi = #pts > 1
       local other
@@ -249,7 +252,7 @@ function P.Update(st, force)
         local rest = {}
         for _, p in ipairs(pts) do if p ~= p0 and p[1] == p0[1] then rest[#rest + 1] = p end end
         table.sort(rest, function(a, b) return d2(a, p0) < d2(b, p0) end)
-        other = { step = step, i = i, n = n, at = { rest[1], rest[2] }, faint = true }
+        other = { step = step, i = i, n = n, at = step.s.pickups and rest or { rest[1], rest[2] }, faint = true }
         pts = { p0 }
       elseif not cur and step.s.roam then
         pts = { roamPt(step.s) }
@@ -266,36 +269,31 @@ function P.Update(st, force)
       entry.pt = pts[1]
       if cur and multi and pts[1][1] ~= pmap then entry.pt = nil end
       if (cur or (st.cur and i > st.cur)) and #mini < UI.Get("miniSteps") and entry.pt then mini[#mini + 1] = entry end
-      if n > steps + 1 then pts, other = {}, nil end -- 超過世界地圖步數：只留給小地圖
-      for _, p in ipairs(other and other.at or {}) do
-        local hit
-        for _, g in ipairs(groups) do
-          if g.map == p[1] and (g.x - p[2]) ^ 2 + (g.y - p[3]) ^ 2 < near * near then hit = g; break end
+      if n <= steps + 1 and pts[1] then
+        if entry.faint then
+          deferred[#deferred + 1] = { point = pts[1], entry = entry }
+        else
+          local g = groupAt(pts[1]) or newGroup(pts[1])
+          g[#g + 1] = entry
+          if cur then g.x, g.y = pts[1][2], pts[1][3] end
         end
-        if not hit then hit = { map = p[1], x = p[2], y = p[3], has = {} }; groups[#groups + 1] = hit end
-        add(hit, other)
-      end
-      for _, p in ipairs(pts) do
-        local dup = false
-        for _, q in ipairs(entry.at) do
-          if q[1] == p[1] and (q[2] - p[2]) ^ 2 + (q[3] - p[3]) ^ 2 < far * far then dup = true; break end
-        end
-        if not dup then
-          entry.at[#entry.at + 1] = p
-          local hit
-          for _, g in ipairs(groups) do
-            if g.map == p[1] and (g.x - p[2]) ^ 2 + (g.y - p[3]) ^ 2 < near * near then hit = g; break end
+        for _, p in ipairs(other and other.at or {}) do
+          if step.s.pickups then
+            -- 先為各分項保留位置，最後才放入提示，讓重疊的正常步驟決定編號和點擊目標。
+            if not groupAt(p) then newGroup(p).pickup = other end
+          else
+            deferred[#deferred + 1] = { point = p, entry = other }
           end
-          if not hit then
-            hit = { map = p[1], x = p[2], y = p[3], has = {} }
-            groups[#groups + 1] = hit
-          end
-          -- 淡點先加入群組，與目前導航點合併時應採用箭頭和小地圖的座標。
-          if cur then hit.x, hit.y = p[2], p[3] end
-          add(hit, entry)
         end
       end
     end
+  end
+  for _, g in ipairs(groups) do
+    if g.pickup then g[#g + 1] = g.pickup end
+  end
+  -- 替代怪群與順路淡點只補空位，不移動一般標點或搶走其編號。
+  for _, f in ipairs(deferred) do
+    if not groupAt(f.point) then newGroup(f.point)[1] = f.entry end
   end
 
   local showFlag = HBD_PINS_WORLDMAP_SHOW_PARENT or 1

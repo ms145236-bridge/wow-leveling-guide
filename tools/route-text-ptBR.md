@@ -14741,3 +14741,8 @@
 04-45到60級.md:2390｜說明｜雷克薩沿淒涼之地南北大路巡邏，座標為北端。｜Rexxar patrulha a estrada norte-sul em Desolação. Marca no extremo norte.
 04-45到60級.md:2415｜說明｜雷克薩沿淒涼之地南北大路巡邏，座標為北端。；進奧妮克希亞巢穴時，把龍火護符放在背包即可。｜Rexxar patrulha a estrada norte-sul em Desolação. Marca no extremo norte. Leve o Amuleto da Chama Dracônica na bolsa para entrar no Covil de Onyxia.
 04-45到60級.md:2415｜說明｜進奧妮克希亞巢穴時，把龍火護符放在背包即可。｜Leve o Amuleto da Chama Dracônica na bolsa para entrar no Covil de Onyxia.
+04-45到60級.md:1120｜步驟提醒｜滿 55 級可在烏米旁先接冬泉蔽形藥水，打奇美拉時順收毛皮，下次回鎮再交。｜A partir do nível 55, você pode aceitar “Mortalha da Natureza Invernal” perto de Umi. Junte as peles ao matar as quimeras e entregue a missão na próxima vez que voltar à cidade.
+04-45到60級.md:1448｜步驟提醒｜首次進海加爾山前可做，交一次拿 3 瓶。不需要可略過。｜Antes da primeira visita ao Monte Hyjal, entregue a missão uma vez para ganhar 3 poções. Pule se não precisar delas.
+04-45到60級.md:1450｜步驟提醒｜打冰風奇美拉收 5 張毛皮，打冬泉巨梟或冬泉鳴梟收 5 根羽毛。別打梟獸。｜Consiga 5 peles de Quimeras Ventogelante e 5 penas de Corujas ou Guinchadoras de Hibérnia. Não ataque as bestas-coruja.
+04-45到60級.md:1452｜步驟提醒｜先留著藥水，到了暗語峽谷口再喝。｜Guarde a poção para beber na entrada da Garganta do Sussurro Sombrio.
+04-45到60級.md:1482｜步驟提醒｜進峽谷前先收寵物，有冬泉蔽形藥水就喝一瓶。只在冬泉谷降低警戒距離 10 分鐘，仍要繞開精英。｜Dispense seu ajudante antes de entrar na garganta. Se tiver uma poção de ocultação de Hibérnia, beba uma. Ela reduz o alcance de detecção por 10 min apenas em Hibérnia. Continue evitando os elites.

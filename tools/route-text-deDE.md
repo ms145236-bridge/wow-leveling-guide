@@ -14518,3 +14518,8 @@
 04-45到60級.md:2390｜說明｜雷克薩沿淒涼之地南北大路巡邏，座標為北端。｜Rexxar patrouilliert auf der Nord-Süd-Straße in Desolace. Markierung am Nordende.
 04-45到60級.md:2415｜說明｜雷克薩沿淒涼之地南北大路巡邏，座標為北端。；進奧妮克希亞巢穴時，把龍火護符放在背包即可。｜Rexxar patrouilliert auf der Nord-Süd-Straße in Desolace. Markierung am Nordende. Zum Betreten von Onyxias Hort reicht das Drachenfeueramulett in der Tasche.
 04-45到60級.md:2415｜說明｜進奧妮克希亞巢穴時，把龍火護符放在背包即可。｜Zum Betreten von Onyxias Hort reicht das Drachenfeueramulett in der Tasche.
+04-45到60級.md:1120｜步驟提醒｜滿 55 級可在烏米旁先接冬泉蔽形藥水，打奇美拉時順收毛皮，下次回鎮再交。｜Ab Stufe 55 kannst du bei Umi „Schleier der Winterwildnis“ annehmen. Sammle beim Töten der Schimären Felle und gib die Quest beim nächsten Besuch in der Stadt ab.
+04-45到60級.md:1448｜步驟提醒｜首次進海加爾山前可做，交一次拿 3 瓶。不需要可略過。｜Vor deinem ersten Besuch auf dem Hyjal bekommst du für eine Abgabe 3 Tränke. Überspring die Quest, wenn du sie nicht brauchst.
+04-45到60級.md:1450｜步驟提醒｜打冰風奇美拉收 5 張毛皮，打冬泉巨梟或冬泉鳴梟收 5 根羽毛。別打梟獸。｜Hol dir 5 Felle von Eiswindschimären und 5 Federn von Winterspringeulen oder Winterspringkreischern. Lass die Eulenbestien in Ruhe.
+04-45到60級.md:1452｜步驟提醒｜先留著藥水，到了暗語峽谷口再喝。｜Trink den Trank erst am Eingang zur Flüsternden Schlucht.
+04-45到60級.md:1482｜步驟提醒｜進峽谷前先收寵物，有冬泉蔽形藥水就喝一瓶。只在冬泉谷降低警戒距離 10 分鐘，仍要繞開精英。｜Schick vor der Schlucht deinen Begleiter weg. Trink einen Tarnungstrank von Winterspring, falls du einen hast. Er verringert die Aggroreichweite für 10 Min. und wirkt nur in Winterspring. Meide trotzdem Elitegegner.

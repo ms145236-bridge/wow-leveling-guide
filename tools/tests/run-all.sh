@@ -20,6 +20,9 @@ lua5.1 tools/tests/tooga-escort.lua
 lua5.1 tools/tests/tooga-escort.lua legacy
 lua5.1 tools/tests/tooga-horde.lua
 lua5.1 tools/tests/hyjal-crate.lua
+lua5.1 tools/tests/hyjal-objectives.lua
+lua5.1 tools/tests/hyjal-render.lua
+lua5.1 tools/tests/winter-shroud.lua
 lua5.1 tools/tests/route-handoffs.lua
 lua5.1 tools/tests/duskwood-comb.lua
 lua5.1 tools/tests/merged-waypoints.lua
@@ -54,6 +57,7 @@ lua5.1 tools/tests/alliance-endgame-dungeons.lua
 lua5.1 tools/tests/stratholme-target.lua
 lua5.1 tools/tests/pinned-target.lua
 lua5.1 tools/tests/post-turnin-detour.lua
+lua5.1 tools/tests/early-turnins.lua
 lua5.1 tools/tests/scarlet-library.lua
 lua5.1 tools/tests/auberdine-choice.lua
 lua5.1 tools/tests/skip-confirm.lua Alliance

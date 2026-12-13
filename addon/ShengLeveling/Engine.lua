@@ -562,6 +562,7 @@ function E.Build()
   if me.sky then me.bit = UnitFactionGroup("player") == "Alliance" and 33 or 34 end
   me.class = select(2, UnitClass("player"))
   wipe(E.stations); wipe(E.byId); wipe(E.dungeons); wipe(questSt); wipe(localVisitFrom); wipe(dunQ); wipe(mainKeyLast); wipe(mainKeyAt); wipe(mainTurnin); wipe(anyQ)
+  E.turninsByMap = {}
   local startKey = E.StartKey()
   wipe(me.originRaces)
   for race in (startKey or ""):gmatch("[^/]+") do me.originRaces[race] = true end
@@ -677,7 +678,15 @@ function E.Build()
           mainKeyLast[w.key] = { at = st.index, pos = pos, step = w }
           mainKeyAt[w.key] = mainKeyAt[w.key] or {}
           table.insert(mainKeyAt[w.key], { st.index, w.s })
-          if w.s.t == "turnin" and w.s.q and not mainTurnin[w.s.q] then mainTurnin[w.s.q] = st end
+          local s = w.s
+          if s.t == "turnin" and s.q then
+            mainTurnin[s.q] = mainTurnin[s.q] or st
+            if s.map and s.x and s.y then
+              local rows = E.turninsByMap[s.map] or {}
+              E.turninsByMap[s.map] = rows
+              rows[#rows+1] = w
+            end
+          end
         end
         for _, w in ipairs(st.list) do
           local s = w.s
@@ -957,13 +966,89 @@ local function travelBoundary(s)
   return SOFT[s.t] or s.t == "bind"
 end
 
--- 順路提醒（回傳步驟序號，或出本交的那一步）：本站裡現在就能做（接得到、在日誌未完成、可交）、離玩家比目前步驟近很多的步驟。
--- 條件：同地圖、距離 ≤ 設定值、且 < 目前步驟距離的 25%；不在「附近一起做」裡；同一步連續 3 秒都成立才提示；略過後 2 分鐘不再提。
+-- 主線交件不搬動原始步驟。已接的任務可在較早一站交，原站依實際交件事件收尾。
+local function usableTurnin(step, forecast)
+  local s, db = step.s, MG.db
+  return not db.skip[step.key] and not db.mark[step.key]
+    and raceOK(s.q) and E.Applies(s.when, forecast)
+end
+
+-- 以交件點所在的地圖為準（例如西瘟疫第二趟中的東瘟疫交件）。錯過原站仍能查到。
+function E.TurninPlan(q, st)
+  if not mainTurnin[q] or turned(q) or not C.IsOnQuest(q) then return end
+  local past
+  for _, station in ipairs(questSt[q]) do
+    if station.index and not station.dungeon then
+      for _, step in ipairs(station.list) do
+        if step.s.q == q and step.s.t == "turnin" then
+          -- 有回訪版本時不可用首訪的寬鬆條件繞過距離、背包或飛行限制。
+          if st and st.index and station.index <= st.index then past = nil end
+          if usableTurnin(step, true) then
+            if not st or not st.index or station.index >= st.index then return step end
+            past = step
+          end
+        end
+      end
+    end
+  end
+  return past
+end
+
+-- 額外提醒須有日誌可交訊號。空白目標、材料不足、已交還沒移出日誌都不算。
+function E.CanHandIn(step, st)
+  local q = step.s.q
+  return C.IsOnQuest(q) and not turned(q) and usableTurnin(step)
+    and not (C.IsFailed and C.IsFailed(q)) and journalReady(q)
+    and (not isCleanedRingReturn(q) or E.ItemCount(9362) > 0)
+    and (not st or step.st == st or E.TurninPlan(q, st) == step)
+end
+
+local function shownTurnins(state)
+  local seen = {}
+  local function add(i)
+    local s = state.steps[i].s
+    if s.t == "turnin" and s.q then seen[s.q] = true end
+  end
+  if state.cur then add(state.cur) end
+  for _, i in ipairs(state.group or {}) do add(i) end
+  return seen
+end
+
 local detourKey, detourSince, detourNo = nil, 0, {}
+-- 只在同名、同圖且同一位置的接交 NPC 合併。不要把隔壁的 NPC、物件或道具算進來。
+local function turninsAtNPC(at, st, seen, grouped)
+  local list = {}
+  if not at or not MG.UI.Get("groupOn") or (at.t ~= "accept" and at.t ~= "turnin")
+      or not at.npc or at.npc == "" or at.npcObj or not at.x or not at.y then return list end
+  local room = MG.UI.Get("groupMax") - 1 - (grouped or 0)
+  seen = seen or {}
+  if at.q then seen[at.q] = true end
+  for _, step in ipairs(E.turninsByMap[at.map] or {}) do
+    if #list >= room then break end
+    local s = step.s
+    if not seen[s.q] and not s.npcObj and (s.npcG or s.npc) == (at.npcG or at.npc)
+        and (not detourNo[step.key] or GetTime() - detourNo[step.key] >= 120)
+        and (s.x-at.x)^2 + (s.y-at.y)^2 <= 0.35^2 and E.CanHandIn(step, st) then
+      list[#list+1], seen[s.q] = step, true
+    end
+  end
+  return list
+end
+
+function E.MergedTurnins(state)
+  if not state or not state.cur or state.instance then return {} end
+  return turninsAtNPC(state.steps[state.cur].s, state.st, shownTurnins(state), #(state.group or {}))
+end
+
+-- 本站接、做須比原目標近四倍，已確認可交則只看順路距離。跨站回傳交件步驟。
+-- 同一步穩定 3 秒才提示，關閉後 2 分鐘不再提醒。
 function E.Detour(state)
-  if not (state and not state.instance and MG.UI.Get("detourOn")) then return end -- 本站做完（沒有目前步驟）時出本交的任務照樣提示
+  if not (state and not state.instance and MG.UI.Get("detourOn")) then detourKey = nil; return end
   local map, x, y = C.Position()
-  if not (map and x) then return end
+  if not (map and x and y) or (UnitOnTaxi and UnitOnTaxi("player")) then detourKey = nil; return end
+  local shown = shownTurnins(state)
+  for _, row in ipairs(E.MergedTurnins(state)) do shown[row.s.q] = true end
+  for _, row in ipairs(MG.wpOverride and MG.wpOverride.turnins or {}) do shown[row.s.q] = true end
   local function dist(s)
     local best
     local pts = { s.x and { s.map, s.x, s.y } or nil }
@@ -997,14 +1082,29 @@ function E.Detour(state)
       local ok = (s.t == "accept" and not onQ and lv >= ((R.quests[q] or {}).min or 0))
         or (s.t == "do" and onQ and not ready(q)) or (s.t == "turnin" and onQ and ready(q))
       local d = ok and dist(s)
-      if d and d <= lim and d < cd * 0.25 and (not bd or d < bd) then best, bd = i, d end
+      if d and d <= lim and (not bd or d < bd) then
+        if s.t == "turnin" then
+          if not shown[q] and E.CanHandIn(step) then best, bd = i, d end
+        elseif d < cd * 0.25 then best, bd = i, d end
+      end
+    end
+  end
+  -- 跨站可交：以玩家實際位置為準，不要求比目前目標近四倍，也不把交件插進主線。
+  if state.st and not state.st.dungeon then
+    for _, step in ipairs(E.turninsByMap[map] or {}) do
+      local s = step.s
+      if step.st ~= state.st and not shown[s.q]
+          and now - (detourNo[step.key] or -999) >= 120 then
+        local d = math.sqrt((s.x-x)^2 + (s.y-y)^2)
+        if d <= lim and (not bd or d < bd) and E.CanHandIn(step, state.st) then best, bd = step, d end
+      end
     end
   end
   -- 出本才交的副本任務（不在主線）：做完了、人走到交的人附近也提示；回傳那一步本身
   for _, dg in ipairs(E.dungeons) do
     for _, step in ipairs(dg.list) do
       local s, q = step.s, step.s.q
-      if s.ph == "post" and s.t == "turnin" and q and C.IsOnQuest(q) and ready(q) and E.Applies(s.when)
+      if s.ph == "post" and s.t == "turnin" and q and not shown[q] and C.IsOnQuest(q) and ready(q) and E.Applies(s.when)
           and now - (detourNo[step.key] or -999) >= 120 then
         local d = dist(s)
         -- 不在主線上，不比目前步驟近不近：人在附近就提示（交的人常就在下一步旁邊）
@@ -1014,7 +1114,13 @@ function E.Detour(state)
   end
   local key = best and (type(best) == "table" and best.key or state.steps[best].key)
   if key ~= detourKey then detourKey, detourSince = key, now end
-  if key and now - detourSince >= 3 then return best end
+  if key and now - detourSince >= 3 then
+    local row = type(best) == "table" and best or state.steps[best]
+    if row.s.t == "turnin" and row.st and row.st.index and not row.st.dungeon then
+      return best, turninsAtNPC(row.s, state.st, shown)
+    end
+    return best
+  end
 end
 function E.DetourNo(key) detourNo[key] = GetTime() end
 function E.DetourPending() return detourKey ~= nil end
@@ -1605,10 +1711,16 @@ function E.PickupAction(s)
   local remaining = {}
   for i, point in ipairs(s.pickups) do
     local o = objectives and #objectives == #s.pickups and objectives[i]
-    local need = o and o.need and o.need > 0 and o.need or 1
+    local need = point[4] or (o and o.need and o.need > 0 and o.need) or 1
+    -- 數量不同時，日誌的顯示順序可能與物品資料順序相反。
+    if point[4] and o and o.need and o.need ~= need then
+      for _, other in ipairs(objectives) do
+        if other.need == need then o = other; break end
+      end
+    end
     local done = o and (o.done or (o.have and o.have >= need))
-    if not done and E.ItemCount(point[1]) < need then
-      remaining[#remaining + 1] = point[1]
+    if not done and (point[1] == 0 or E.ItemCount(point[1]) < need) then
+      remaining[#remaining + 1] = point[1] == 0 and -i or point[1]
       if not view.x then
         view.x, view.y = point[2], point[3]
         -- 原本只有一個標記就依日誌順序顯示；多點與順路任務仍讓導航挑附近的點。

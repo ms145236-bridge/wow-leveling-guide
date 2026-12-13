@@ -658,6 +658,40 @@ end
 UI.TipOpen = tipOpen
 local function tipLine(t, c, wrap) c = c or TEXT; addLine(t, c[1], c[2], c[3], wrap) end
 UI.TipLine = tipLine
+-- 顯示實際交件地圖；一站常會跨區，不能直接拿站名當地點。
+function UI.TurninText(step)
+  local s, st = step.s, step.st
+  local map = s.map and C.MapName(s.map)
+  local parts = { map or st.name }
+  if s.npc and s.npc ~= "" then parts[#parts+1] = s.npc end
+  if st.lv and st.lv[1] then parts[#parts+1] = L["%d 級左右"]:format(st.lv[1]) end
+  return table.concat(parts, " · ")
+end
+
+function UI.TurninTip(q)
+  local step = E.TurninPlan(q, state and state.st)
+  if step then tipLine(L["預計交件"] .. "  " .. UI.TurninText(step), GREEN, true) end
+end
+
+-- 遠處交件只在滑鼠提示列出，不持續佔用追蹤框。
+function UI.PendingTurnins()
+  local pending = {}
+  for _, q in ipairs(C.LogQuestIDs() or {}) do
+    local step = E.TurninPlan(q, state and state.st)
+    if step and E.CanHandIn(step) then pending[#pending+1] = step end
+  end
+  table.sort(pending, function(a,b)
+    if a.st.index ~= b.st.index then return a.st.index < b.st.index end
+    return a.s.q < b.s.q
+  end)
+  if #pending == 0 then return end
+  tipLine(" ")
+  tipLine(L["可交任務"] .. "  " .. #pending, GREEN)
+  for _, step in ipairs(pending) do
+    tipLine(E.QName(step.s.q) .. "  " .. UI.TurninText(step), TEXT, true)
+  end
+end
+
 -- 站的完整資訊提示：全名、地區、等級、進度
 local function stationTip(owner, st, extra)
   tipOpen(owner, st.name or "")
@@ -689,6 +723,7 @@ function UI.StepTooltip(owner, s, prefix, side)
   tipScale()
   addLine((prefix or "") .. E.VerbTitle(s), GOLD[1], GOLD[2], GOLD[3])
   if onyPre[s.q] then tipLine(L["黑龍開門前置"], GOLD) end
+  if s.q and s.t ~= "turnin" then UI.TurninTip(s.q) end
   for _, d in ipairs(E.dungeonPrereqs[s.q] or {}) do tipLine(dungeonLabel(d), GOLD, true) end
   if s.npc then addLine(s.npc, TEXT[1], TEXT[2], TEXT[3]) end
   if (s.t == "travel" or s.t == "bind" or type(s.way) == "number") and s.text then addLine(s.text, TEXT[1], TEXT[2], TEXT[3], true) end
@@ -1638,6 +1673,7 @@ function UI.Create()
           end
         elseif s.npc then addLine(s.npc, DIM[1], DIM[2], DIM[3], true) end
       end
+      UI.PendingTurnins()
       GameTooltip:Show()
     elseif state and state.st and E.Next(state.st) then stationTip(self, E.Next(state.st)) end
   end)
@@ -2000,6 +2036,7 @@ local function questTip(owner, q)
     if not q or q == 0 then return end
     local where, v, why = E.QuestNote(q)
     addLine(where, GOLD[1], GOLD[2], GOLD[3])
+    UI.TurninTip(q)
     if v then
       local col = v == "值得做" and GREEN or (v == "可放掉" and DIM or AMBER)
       addLine(L[v] .. (why and (L["："] .. why) or ""), col[1], col[2], col[3], true)
@@ -2429,6 +2466,26 @@ local function objectiveLines(q)
 end
 UI.ObjectiveLines = objectiveLines
 
+function UI.TurninHint(row, extras)
+  local s = row.s
+  local rows = extras or {}
+  table.insert(rows, 1, row)
+  local names = {}
+  for i, step in ipairs(rows) do names[i] = E.QName(step.s.q) end
+  local function done()
+    for _, step in ipairs(rows) do if E.CanHandIn(step) then return false end end
+    return true
+  end
+  return { tag = L["附近可交"], color = GREEN, text = names[1] .. (#rows > 1 and " +" .. (#rows-1) or ""), sub = s.npc,
+    full = table.concat(names, "\n") .. "\n" .. UI.TurninText(row),
+    actLabel = L["去"], act = function()
+      if done() then MG.Refresh(true); return end
+      UI.SetOverride({ map = s.map, x = s.x, y = s.y, name = MG.Clean(s.npc or E.Title(s)),
+        keep = true, step = s, turnins = rows, done = done })
+    end,
+    close = function() for _, step in ipairs(rows) do E.DetourNo(step.key) end end }
+end
+
 -- S = { state, sug, nextSt }
 function UI.Render(S)
   state = S.state
@@ -2620,6 +2677,9 @@ function UI.Render(S)
     f:Show()
     y = y - (wrap and math.max(lh, math.ceil(f:GetStringHeight() or 0) + 5) or lh)
   end
+  for _, row in ipairs(E.MergedTurnins(state)) do
+    line(hex(GREEN) .. L["同一位 NPC 可交"] .. "|r " .. E.QName(row.s.q), TEXT, nil, 2)
+  end
   for k, i in ipairs(state and state.group or {}) do
     local s = state.steps[i].s
     local d = bar.divs[k]
@@ -2681,6 +2741,12 @@ function UI.Render(S)
       H[#H + 1] = { tag = L["原本"], color = GOLD, actLabel = L["返回"], text = E.VerbTitle(state.steps[state.auto].s),
         act = function() MG.db.pin[st.id] = nil; UI.ClearOverride() end }
     end
+    local vi, extras = E.Detour(state)
+    local handin = type(vi) == "table" and vi or (vi and state.steps[vi])
+    if handin and handin.s.t == "turnin" and handin.st and handin.st.index and not handin.st.dungeon then
+      H[#H + 1] = UI.TurninHint(handin, extras)
+      vi = nil
+    end
     local leave = UI.Leaving(state)
     if #leave > 0 then
       H[#H + 1] = { tag = L["離開前"], color = AMBER, text = L["還有 %d 個任務"]:format(#leave), actLabel = L["看"],
@@ -2721,7 +2787,6 @@ function UI.Render(S)
       H[#H + 1] = { tag = L["下一站"], color = GOLD, text = UI.StName(nx), sub = nx.lv[1] .. "-" .. nx.lv[2], actLabel = L["去"],
         act = function() E.Select(nx); lastCurKey = nil; MG.Refresh(true) end }
     end
-    local vi = E.Detour(state)
     if vi then
       local ext = type(vi) == "table" and vi -- 出本交的副本任務：不在本站，「去」設臨時航點
       local vs = ext and vi.s or state.steps[vi].s

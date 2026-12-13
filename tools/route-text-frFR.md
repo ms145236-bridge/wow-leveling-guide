@@ -14631,3 +14631,8 @@
 04-45到60級.md:2390｜說明｜雷克薩沿淒涼之地南北大路巡邏，座標為北端。｜Rexxar patrouille sur la route nord-sud de Désolace. Repère au nord.
 04-45到60級.md:2415｜說明｜雷克薩沿淒涼之地南北大路巡邏，座標為北端。；進奧妮克希亞巢穴時，把龍火護符放在背包即可。｜Rexxar patrouille sur la route nord-sud de Désolace. Repère au nord. Gardez l’amulette drakefeu dans vos sacs pour entrer dans le repaire d’Onyxia.
 04-45到60級.md:2415｜說明｜進奧妮克希亞巢穴時，把龍火護符放在背包即可。｜Gardez l’amulette drakefeu dans vos sacs pour entrer dans le repaire d’Onyxia.
+04-45到60級.md:1120｜步驟提醒｜滿 55 級可在烏米旁先接冬泉蔽形藥水，打奇美拉時順收毛皮，下次回鎮再交。｜Dès le niveau 55, tu peux accepter « Le voile des étendues sauvages hivernales » près d'Umi. Récupère les peaux en tuant les chimères et rends la quête à ton retour en ville.
+04-45到60級.md:1448｜步驟提醒｜首次進海加爾山前可做，交一次拿 3 瓶。不需要可略過。｜Avant ta première visite au mont Hyjal, rends cette quête une fois pour obtenir 3 potions. Passe-la si tu n'en as pas besoin.
+04-45到60級.md:1450｜步驟提醒｜打冰風奇美拉收 5 張毛皮，打冬泉巨梟或冬泉鳴梟收 5 根羽毛。別打梟獸。｜Récupère 5 peaux sur les chimères Noroît et 5 plumes sur les chouettes ou les hurleurs du Berceau-de-l'Hiver. Laisse les bêtes-hiboux tranquilles.
+04-45到60級.md:1452｜步驟提醒｜先留著藥水，到了暗語峽谷口再喝。｜Attends d'arriver à l'entrée de la gorge du Sombre murmure pour boire la potion.
+04-45到60級.md:1482｜步驟提醒｜進峽谷前先收寵物，有冬泉蔽形藥水就喝一瓶。只在冬泉谷降低警戒距離 10 分鐘，仍要繞開精英。｜Renvoie ton familier avant d'entrer dans la gorge. Si tu as une potion de dissimulation du Berceau-de-l'Hiver, bois-en une. Elle réduit le rayon de détection pendant 10 min, uniquement au Berceau-de-l'Hiver. Évite quand même les élites.
