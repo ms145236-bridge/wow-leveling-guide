@@ -926,7 +926,7 @@
 03-30到45級.md:819｜說明｜若比你高 3 級以上，可先跳過。｜Si elle a 3 niveaux de plus que toi ou davantage, tu peux la sauter d'abord.
 03-30到45級.md:823｜說明｜新鮮的蘋果在遠境堡附近的果樹下。｜Les pommes fraîches sont sous les arbres fruitiers près de Fort-Lointain.
 03-30到45級.md:831｜說明｜木材堆在透納的伐木場。｜Le tas de bois est au camp de bûcherons de Turner.
-03-30到45級.md:839｜說明｜斥候關在暮光之罩各處。｜Les éclaireurs sont prisonniers dans toute la Couronne du Crépuscule.
+03-30到45級.md:994｜說明｜擊殺暮光勇士取得暮光鑰匙，開籠救出斥候。｜Récupérez les clés du Crépuscule sur les champions du Crépuscule et ouvrez les cages pour libérer les éclaireurs.
 03-30到45級.md:851｜說明｜沼澤氣體在史利博附近的噴口收。｜Récupère le gaz des marais aux évents près de Slibo.
 03-30到45級.md:882｜說明｜任務 45 級；若比你高 3 級以上，可先跳過。｜Quête de niveau 45. Si elle a 3 niveaux de plus que toi ou davantage, tu peux la sauter d'abord.
 03-30到45級.md:882｜說明｜任務 45 級｜Quête de niveau 45
@@ -1165,7 +1165,7 @@
 04-45到60級.md:500｜說明｜多諾瓦北邊的冬泉熊怪營地，和熊怪任務同一批。｜Le camp de furbolgs Tombe-hiver au nord de Donova ; les mêmes monstres que pour la quête des furbolgs.
 04-45到60級.md:501｜說明｜同一個營地，施法怪。｜Même camp ; lanceurs de sorts.
 04-45到60級.md:536｜說明｜四色水晶散在環形山各處地上，前面沒撿夠的再補。｜Les cristaux de quatre couleurs sont éparpillés au sol un peu partout dans le cratère ; complète ceux qu'il te manquait jusque-là.
-04-45到60級.md:589｜說明｜黑色龍人和幼龍是 51–53 級精英。｜Les draconides noirs et les drakes sont des élites de niveau 51–53.
+04-45到60級.md:650｜說明｜黑色龍人、火鱗龍人和黑色幼龍都是精英。｜Les draconides noirs, les wyrmides noirs et les drakes noirs sont des élites.
 04-45到60級.md:653｜說明｜大鍋旁穀倉裡的日記。｜Le journal dans la grange à côté du chaudron.
 04-45到60級.md:677｜說明｜寶藏在辛特蘭東岸，要橫跨整張圖；交完用爐石回去。｜Le trésor est sur la côte est des Hinterlands, il faut traverser toute la carte ; après l'avoir rendue, utilise ta pierre de foyer pour revenir.
 04-45到60級.md:677｜說明｜寶藏在辛特蘭東岸，要橫跨整張圖｜Le trésor est sur la côte est des Hinterlands, il faut traverser toute la carte
@@ -1213,7 +1213,7 @@
 04-45到60級.md:731｜說明｜冬泉熊怪會掉空的火水瓶，撿到後右鍵接任務；還沒掉就繼續打熊怪。｜Les furbolgs Tombe-hiver font tomber le Flacon d'eau de feu vide ; une fois ramassé, fais un clic droit dessus pour prendre la quête ; s'il n'est pas encore tombé, continue à tuer des furbolgs.
 04-45到60級.md:731｜說明｜冬泉熊怪會掉空的火水瓶，撿到後右鍵接任務｜Les furbolgs Tombe-hiver font tomber le Flacon d'eau de feu vide ; une fois ramassé, fais un clic droit dessus pour prendre la quête
 04-45到60級.md:731｜說明｜還沒掉就繼續打熊怪。｜S'il n'est pas encore tombé, continue à tuer des furbolgs.
-04-45到60級.md:1089｜說明｜郵件散在永望鎮外的山丘上，照任務日誌的提示找；找不到可先略過。｜Le courrier est éparpillé sur les collines à l'extérieur de Long-guet ; cherche-le en suivant les indications du journal de quêtes ; si tu ne le trouves pas, tu peux la passer pour l'instant.
+04-45到60級.md:1157｜說明｜別往北找。到永望鎮東南方的洞口擊殺冰薊雪人，拾取 4 封遺失的郵件。｜Allez au sud-est de Long-Guet, pas au nord. Récupérez 4 lettres sur les yétis Chardon de glace à l’entrée de la grotte.
 04-45到60級.md:1089｜說明｜郵件散在永望鎮外的山丘上，照任務日誌的提示找｜Le courrier est éparpillé sur les collines à l'extérieur de Long-guet ; cherche-le en suivant les indications du journal de quêtes
 06-路線外任務.md:397｜說明｜夏拉卡在04-第58站嘉文關‧葉源附近（31.3, 50.3）接；小貓就在附近，照任務日誌的提示找。｜Shalla'kal se prend à 04-étape 58, près de Galvinquam Leafsyre (31.3, 50.3) ; les chatons sont tout près, cherche-les en suivant les indications du journal de quêtes.
 06-路線外任務.md:398｜說明｜洞穴甲蟲在樹皮地穴一帶，在那裡做其他任務時順便找。｜Les scarabées des cavernes sont du côté de la grotte d'écorce ; cherche-les au passage en y faisant d'autres quêtes.

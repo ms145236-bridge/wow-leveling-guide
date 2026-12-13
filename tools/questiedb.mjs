@@ -171,7 +171,10 @@ export function openQuestieDB() {
   // 任務目標數量更正（QuestieDB 和遊戲不符）：任務 ID → [原字, 更正]，套在繁中 obj、英文 objEn、其他語系 l10nObj 三處
   // 4145：QuestieDB 11/19 版繁中短文只寫兩種各 10；永恆版任務要求是四種各 5（https://nether.wowhead.com/forever/tooltip/quest/4145?locale=10）
   // 97284：QuestieDB 繁中只寫「殺死燃刃獸人」；永恆版要四種各 4（https://urgametips.com/wow-forever/quest-guides/vahlarriels-vengeance-burning-blade-thunder-axe/）。1459：「7瓶」的量詞建置數不到，改「7份」
-  const OBJ_FIX = { 97284: [["殺死燃刃獸人", "殺死4個火刃占兆師、4個燃刃劫奪者、4個燃刃老兵和4個燃刃魔僕"]], 1459: [["收集7瓶", "收集7份"]], 545: [["12 Elemental Slaves", "8 Elemental Slaves"]], 5212: [["10", "20"]], 5214: [["弗拉斯·希亞比", "艾茲拉‧格里姆"], ["希亞比的煙草", "格里姆的特級煙草"]], 96063: [["5", "8"], ["пять", "восемь"]], 4145: [["殺掉10個血瓣花鞭笞者和10個血瓣花捕獸者", "殺掉5個血瓣花鞭笞者、5個血瓣花捕獸者、5個血瓣花掠奪者和5個血瓣花猛擊者"]] }; // 氣態黃金：遊戲內要 8 瓶
+  // 4182：1.1.14 修回目標次序，繁簡中文仍漏第 3 項。台服任務追蹤實錄為 15、10、4、1。
+  const OBJ_FIX = {
+    4182: [["10條黑色龍人和1條黑色幼龍", "10條黑色龍人、4條火鱗龍人和1條黑色幼龍"], ["10条黑色龙兽和1条黑色幼龙", "10条黑色龙兽、4条火鳞龙人和1条黑色幼龙"]],
+    97284: [["殺死燃刃獸人", "殺死4個火刃占兆師、4個燃刃劫奪者、4個燃刃老兵和4個燃刃魔僕"]], 1459: [["收集7瓶", "收集7份"]], 545: [["12 Elemental Slaves", "8 Elemental Slaves"]], 5212: [["10", "20"]], 5214: [["弗拉斯·希亞比", "艾茲拉‧格里姆"], ["希亞比的煙草", "格里姆的特級煙草"]], 96063: [["5", "8"], ["пять", "восемь"]], 4145: [["殺掉10個血瓣花鞭笞者和10個血瓣花捕獸者", "殺掉5個血瓣花鞭笞者、5個血瓣花捕獸者、5個血瓣花掠奪者和5個血瓣花猛擊者"]] }; // 氣態黃金：遊戲內要 8 瓶
   const fixObj = (id, l) => OBJ_FIX[id] ? l.map((t) => typeof t === "string" ? OBJ_FIX[id].reduce((s, [a, b]) => s.split(a).join(b), t) : t) : l;
 
   // The Forever client lists the starter item, minimum level and Un'Goro zone for 87494.
@@ -255,8 +258,26 @@ export function openQuestieDB() {
   };
   // QuestieDB 掉落表裡的測試／停用怪：英文名「TEST …」開頭或「… UNUSED」結尾，而且沒有生成點（TEST WOLF (ALPHA FIRST)、Shambling Skeleton UNUSED…）。不列進目標，也不算進怪物等級
   const placeholder = (id) => /^TEST |(^| )UNUSED$/.test(field("Npc", id, 1) || "") && !spawnsOf("Npc", id).length;
-  const questMobs = (id, purchasedItems, localDrops) => {
+  // 1.1.14 的追蹤資料會把候選怪移入第 5 群，或只留下附近怪。只修已核對的組合，
+  // 不把整群候選名單當成多個擊殺計數。快照與路線讀同一個順序。
+  const objectives = (id) => {
     const obj = field("Quest", id, 10);
+    if (![4182, 92645, 92745, 96303, 96986].includes(id)) return obj;
+    const ids = list(get(obj, 1)).map(c => get(c, 1)).join(",");
+    const candidates = list(get(obj, 5)).flatMap(c => list(get(c, 1)));
+    let targets;
+    if (id === 4182 && ids === "7047,7040,7044,7041") targets = [7047, 7040, 7041, 7044];
+    if (id === 92645 && !ids && candidates.includes(252666)) targets = [252666];
+    if (id === 92745 && ids === "1426" && candidates.includes(1236)) targets = [1236, 1426];
+    if (id === 96303 && ids === "249493") targets = [3681]; // 用樹枝釋放小精靈
+    if (id === 96986 && ids === "269127") targets = [247126]; // 墓地騎士，不是莫德菈的影像
+    if (!targets) return obj;
+    const fixed = new Map(obj instanceof Map ? obj : obj.map((v, i) => [i + 1, v]));
+    fixed.set(1, targets.map(n => [n]));
+    return fixed;
+  };
+  const questMobs = (id, purchasedItems, localDrops) => {
+    const obj = objectives(id);
     const out = [];
     for (const c of list(get(obj, 1))) {
       const m = mobLevel(get(c, 1));
@@ -321,7 +342,7 @@ export function openQuestieDB() {
   const snapshot = (id) => {
     const q = quest(id);
     if (!q) return null;
-    const obj = field("Quest", id, 10);
+    const obj = objectives(id);
     return [id, q.reqLevel, q.level, q.races, q.classes, q.preGroup.join(","), q.preSingle.join(","), q.exclusiveTo.join(","), q.next,
       [q.startNpcs, q.startObjects, q.startItems].map((a) => a.join(",")).join(";"), Math.max(0, ...q.startItems.map((it) => list(field("Item", it, 2)).length)), [1, 2, 3].map((k) => list(get(obj, k)).map((c) => get(c, 1)).join(",")).join(";"),
       q.obj.filter((t) => typeof t === "string").join(" / ").replace(/\s+/g, " ")].join("\t");

@@ -926,7 +926,7 @@
 03-30到45級.md:819｜說明｜若比你高 3 級以上，可先跳過。｜Si es 3 o más niveles superior al tuyo, puedes omitirla por ahora.
 03-30到45級.md:823｜說明｜新鮮的蘋果在遠境堡附近的果樹下。｜Las manzanas frescas están bajo los manzanos cerca de Farholde.
 03-30到45級.md:831｜說明｜木材堆在透納的伐木場。｜Las pilas de madera están en el aserradero de Turner.
-03-30到45級.md:839｜說明｜斥候關在暮光之罩各處。｜Los exploradores están encerrados por todo el Sudario Crepuscular.
+03-30到45級.md:994｜說明｜擊殺暮光勇士取得暮光鑰匙，開籠救出斥候。｜Consigue llaves crepusculares de los campeones Crepusculares y abre las jaulas para liberar a los exploradores.
 03-30到45級.md:851｜說明｜沼澤氣體在史利博附近的噴口收。｜Recoge el gas del pantano en las fumarolas cerca de Sli'bo.
 03-30到45級.md:882｜說明｜任務 45 級；若比你高 3 級以上，可先跳過。｜Misión de nivel 45. Si es 3 o más niveles superior al tuyo, puedes omitirla por ahora.
 03-30到45級.md:882｜說明｜任務 45 級｜Misión de nivel 45.
@@ -1165,7 +1165,7 @@
 04-45到60級.md:500｜說明｜多諾瓦北邊的冬泉熊怪營地，和熊怪任務同一批。｜El campamento de furbolgs Nevada al norte de Donova; los mismos enemigos que para la misión de los furbolgs.
 04-45到60級.md:501｜說明｜同一個營地，施法怪。｜El mismo campamento; lanzadores de hechizos.
 04-45到60級.md:536｜說明｜四色水晶散在環形山各處地上，前面沒撿夠的再補。｜Los cristales de cuatro colores están esparcidos por el suelo en todo el cráter; completa aquí los que te hayan faltado antes.
-04-45到60級.md:589｜說明｜黑色龍人和幼龍是 51–53 級精英。｜Los dragonantes negros y los dracos son élites de nivel 51–53.
+04-45到60級.md:650｜說明｜黑色龍人、火鱗龍人和黑色幼龍都是精英。｜Los dragauros negros, los vermintes negros y los dracos negros son élites.
 04-45到60級.md:653｜說明｜大鍋旁穀倉裡的日記。｜El diario que está en el granero junto al caldero.
 04-45到60級.md:677｜說明｜寶藏在辛特蘭東岸，要橫跨整張圖；交完用爐石回去。｜El tesoro está en la costa este de las Tierras del Interior y hay que cruzar todo el mapa; después de entregarla, vuelve con la piedra de hogar.
 04-45到60級.md:677｜說明｜寶藏在辛特蘭東岸，要橫跨整張圖｜El tesoro está en la costa este de las Tierras del Interior y hay que cruzar todo el mapa
@@ -1213,7 +1213,7 @@
 04-45到60級.md:731｜說明｜冬泉熊怪會掉空的火水瓶，撿到後右鍵接任務；還沒掉就繼續打熊怪。｜Los furbolgs Nevada sueltan el Frasco vacío de aguardiente; cuando lo consigas, haz clic derecho para aceptar la misión; si aún no ha caído, sigue matando furbolgs.
 04-45到60級.md:731｜說明｜冬泉熊怪會掉空的火水瓶，撿到後右鍵接任務｜Los furbolgs Nevada sueltan el Frasco vacío de aguardiente; cuando lo consigas, haz clic derecho para aceptar la misión
 04-45到60級.md:731｜說明｜還沒掉就繼續打熊怪。｜Si aún no ha caído, sigue matando furbolgs.
-04-45到60級.md:1089｜說明｜郵件散在永望鎮外的山丘上，照任務日誌的提示找；找不到可先略過。｜El correo está esparcido por las colinas de las afueras de Vista Eterna; búscalo siguiendo las pistas del registro de misiones; si no lo encuentras, puedes saltártela por ahora.
+04-45到60級.md:1157｜說明｜別往北找。到永望鎮東南方的洞口擊殺冰薊雪人，拾取 4 封遺失的郵件。｜Ve al sureste de Vista Eterna, no al norte. Recoge 4 cartas de los yetis Cardo Nevado junto a la entrada de la cueva.
 04-45到60級.md:1089｜說明｜郵件散在永望鎮外的山丘上，照任務日誌的提示找｜El correo está esparcido por las colinas de las afueras de Vista Eterna; búscalo siguiendo las pistas del registro de misiones
 06-路線外任務.md:397｜說明｜夏拉卡在04-第58站嘉文關‧葉源附近（31.3, 50.3）接；小貓就在附近，照任務日誌的提示找。｜Shalla'kal se acepta en 04-parada 58, cerca de Galvinquam Leafsyre (31.3, 50.3); los gatitos están cerca, búscalos siguiendo las pistas del registro de misiones.
 06-路線外任務.md:398｜說明｜洞穴甲蟲在樹皮地穴一帶，在那裡做其他任務時順便找。｜Los escarabajos de cueva están por la zona de la cueva Corteza; búscalos de paso mientras haces otras misiones ahí.

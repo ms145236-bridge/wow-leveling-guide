@@ -13725,7 +13725,7 @@
 04-45到60級.md:1630｜說明｜沒拿到骨灰，就略過山脈法杖與其後續；不需要法杖的山頂任務照做。｜Kommst du nicht an die Asche, überspring den Gebirgsstab und alles danach. Die Quests auf dem Gipfel, die den Stab nicht brauchen, machst du wie gewohnt.
 04-45到60級.md:1630｜說明｜沒拿到骨灰，就略過山脈法杖與其後續｜Kommst du nicht an die Asche, überspring den Gebirgsstab und alles danach.
 04-45到60級.md:1630｜說明｜不需要法杖的山頂任務照做。｜Die Quests auf dem Gipfel, die den Stab nicht brauchen, machst du wie gewohnt.
-04-45到60級.md:1647｜說明｜先依任務日誌找郵件掉落處；找不到可先略過。｜Such den Fundort der Post zuerst anhand deines Questlogs. Findest du ihn nicht, überspring es vorerst.
+04-45到60級.md:1702｜說明｜別往北找。到永望鎮東南方的洞口擊殺冰薊雪人，拾取 4 封遺失的郵件。｜Geht von Everlook nach Südosten statt nach Norden. Erbeutet am Höhleneingang 4 vermisste Briefe von Eisdistelyetis.
 04-45到60級.md:1647｜說明｜先依任務日誌找郵件掉落處｜Such den Fundort der Post zuerst anhand deines Questlogs.
 04-45到60級.md:1647｜說明｜找不到可先略過。｜Findest du ihn nicht, überspring es vorerst.
 04-45到60級.md:1678｜說明｜解放諾達希爾樹根下原本就在的幽光，不是在空地用道具召出來；在樹根一帶找。｜Befreie das leuchtende Licht, das schon unter den Wurzeln von Nordrassil steckt, und beschwöre es nicht mit einem Gegenstand auf der Lichtung. Such rund um die Wurzeln.

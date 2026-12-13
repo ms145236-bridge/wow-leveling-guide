@@ -13570,7 +13570,7 @@
 04-45到60級.md:1630｜說明｜沒拿到骨灰，就略過山脈法杖與其後續；不需要法杖的山頂任務照做。｜If you don't get the ashes, skip the Mountain Staff and its follow-ups. Do the summit quests that don't need the staff.
 04-45到60級.md:1630｜說明｜沒拿到骨灰，就略過山脈法杖與其後續｜If you don't get the ashes, skip the Mountain Staff and its follow-ups.
 04-45到60級.md:1630｜說明｜不需要法杖的山頂任務照做。｜Do the summit quests that don't need the staff.
-04-45到60級.md:1647｜說明｜先依任務日誌找郵件掉落處；找不到可先略過。｜First check your quest log for where the mail drops. If you can't find it, you can skip it for now.
+04-45到60級.md:1702｜說明｜別往北找。到永望鎮東南方的洞口擊殺冰薊雪人，拾取 4 封遺失的郵件。｜Go southeast of Everlook, not north. Loot 4 pieces of Missing Mail from Ice Thistle Yetis near the cave entrance.
 04-45到60級.md:1647｜說明｜先依任務日誌找郵件掉落處｜First check your quest log for where the mail drops.
 04-45到60級.md:1647｜說明｜找不到可先略過。｜If you can't find it, you can skip it for now.
 04-45到60級.md:1678｜說明｜解放諾達希爾樹根下原本就在的幽光，不是在空地用道具召出來；在樹根一帶找。｜Free the glowing light that's already beneath the roots of Nordrassil, rather than summoning it with an item in the clearing. Look around the roots.
