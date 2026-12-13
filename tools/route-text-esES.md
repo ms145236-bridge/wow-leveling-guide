@@ -14113,7 +14113,7 @@
 04-45到60級.md:1630｜說明｜沒拿到骨灰，就略過山脈法杖與其後續；不需要法杖的山頂任務照做。｜Si no consigues las cenizas, salta el Bastón de las Montañas y sus continuaciones. Haz las misiones de la cumbre que no requieren el bastón.
 04-45到60級.md:1630｜說明｜沒拿到骨灰，就略過山脈法杖與其後續｜Si no consigues las cenizas, salta el Bastón de las Montañas y sus continuaciones.
 04-45到60級.md:1630｜說明｜不需要法杖的山頂任務照做。｜Haz las misiones de la cumbre que no requieren el bastón.
-04-45到60級.md:1647｜說明｜先依任務日誌找郵件掉落處；找不到可先略過。｜Primero busca, según el registro de misiones, dónde se consigue la carta. Si no la encuentras, sáltala por ahora.
+04-45到60級.md:1702｜說明｜別往北找。到永望鎮東南方的洞口擊殺冰薊雪人，拾取 4 封遺失的郵件。｜Ve al sureste de Vista Eterna, no al norte. Recoge 4 cartas de los yetis Cardo Nevado junto a la entrada de la cueva.
 04-45到60級.md:1647｜說明｜先依任務日誌找郵件掉落處｜Primero busca, según el registro de misiones, dónde se consigue la carta.
 04-45到60級.md:1647｜說明｜找不到可先略過。｜Si no la encuentras, sáltala por ahora.
 04-45到60級.md:1678｜說明｜解放諾達希爾樹根下原本就在的幽光，不是在空地用道具召出來；在樹根一帶找。｜Libera la luz brillante que ya está bajo las raíces de Nordrassil, en lugar de invocarla con un objeto en el claro. Búscala por la zona de las raíces.

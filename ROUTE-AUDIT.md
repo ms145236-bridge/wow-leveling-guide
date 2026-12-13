@@ -582,3 +582,12 @@ lua5.1 tools/audit-map-order.lua Horde > horde-revisits.tsv
 - 聯盟 3824 蠻王戈泰什：目標只剩戈泰什，怪物等級 57 改 54。
 
 部落 5306 沃什加斯的菊石改成和聯盟一樣【可跳過】，只給已走武器鍛造、想專精斧類的人（Polestar #5921，維護者確認）。
+
+## 2026-12-13　QuestieDB 1.1.14 與台服任務紀錄
+
+- [4182 黑龍的威脅](https://github.com/Questie/QuestieDB/commit/2df1fb9) 的目標順序改成 7047、7040、7041、7044。台服任務計數與[永恆任務](https://azeroth.wiki/forever/quests/dragonkin-menace)一致，依序為 15、10、4、1。繁簡短文漏了第 3 項，補回火鱗龍人。燃燒平原、黑石深淵前置和開門站一起核對。
+- [94888 一個士兵都不能少](https://github.com/Questie/QuestieDB/commit/d8148ac) 補入 265821。依[任務全文](https://db.icy-veins.com/wow-forever/quests/94888)先打暮光勇士取得暮光鑰匙再開籠。兩個野外任務的副本前置共用指引與座標。
+- [93406 恢復配送](https://github.com/Questie/QuestieDB/commit/0e657d7) 的 258323 新版掉落表指向 7458，與[玩家紀錄](https://github.com/Polestar-Guides/polestar/pull/3620)及[實跑位置](https://wowfwiki.com/wiki/Unfrozen_Deliveries)一致。兩陣營都指向永望鎮東南洞口，建置辨識「封」以保留 4 封的數量，不假定每隻必掉。
+- 新版第 5 群候選目標和任務計數分開處理。依[92645](https://db.icy-veins.com/wow-forever/quests/92645)保留指揮官 252666，[92745](https://questing.wiki/wow-forever/quests/92745/) 保留狗頭人 4、河爪礦工 6。[96303](https://zephras.com/forever/enUS/quest/96303/) 是釋放小精靈，不估擊殺經驗。[96986](https://db.icy-veins.com/wow-forever/quests/96986) 沿用墓地騎士 247126，排除 269127 莫德菈的影像。只對已知錯誤組合覆蓋。
+- 其餘快照變動已核對。部落 364 → 3901 和現有接序一致。聯盟 94773、94817 各限人類、地精牧師，和路線條件一致。90750、93030 為交談，92959 為選做精英，94829 補鬆土與紀念物。其餘是任務文字、譯名和缺文回填，沒有改動接交順序。
+- 兩陣營建置均 0 項需要處理。TX_NEED 只剩原有的木喉與血鬃。Lua 5.1、十語系指引、18 趟代表性重播與完整 183 趟重播通過。快照 14 欄，最後一欄空白也保留分隔符。

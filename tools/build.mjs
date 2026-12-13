@@ -215,12 +215,12 @@ const mobsOf = (q) => {
   if (!mobs.length) return undefined;
   // 全形數字先轉半形；中文「N 個…」之外也認英文目標的「Kill／Defeat… N」（永恆新任務常只有英文）
   const objText = q.obj.join(" ").replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
-  const nums = [...objText.matchAll(/(\d+)\s*(?:[大小]?塊|[個只隻根張份束件頭名條把顆片枚台臺])|\b(?:Kill|Slay|Defeat|Destroy|Collect|Gather|Obtain|Retrieve|Recover|Bring)\s+(\d+)\b/gi)].map((m) => +(m[1] ?? m[2]));
+  const nums = [...objText.matchAll(/(\d+)\s*(?:[大小]?塊|[個只隻根張份束件頭名條把顆片枚台臺封])|\b(?:Kill|Slay|Defeat|Destroy|Collect|Gather|Obtain|Retrieve|Recover|Bring)\s+(\d+)\b/gi)].map((m) => +(m[1] ?? m[2]));
   // 怪物目標其實是跟 NPC 互動（聽提里奧說話、餵受訓者、救人、把動物趕回／送回…）：目標文字是對話／餵食，或任務說明只有互動、沒有打的字眼 → 不算打怪經驗
   const fight = /殺|擊敗|打敗|消滅|擊殺|幹掉|摧毀|征服|打死|制服|釋放|捕獲/.test(objText);
   const talkQ = /聽聽|聆聽|談話|交談|談談|談一談|談壹談|對話|包紮|餵|飽餐|救出|解救|送回|趕回|趕到|馴服/.test(objText) && !fight;
   const ownSide = (m) => (m.friendly || "").includes(ALLY ? "A" : "H"); // 目標是本陣營友善的 NPC、目標文字又沒有打的字眼：是互動
-  const talk = (m) => m.kind === "kill" && (talkQ || (ownSide(m) && !fight) || /\b(talk|speak|listen|feed|fed|tame)\b/i.test(m.text || ""));
+  const talk = (m) => m.kind === "kill" && (q.id === 96303 || talkQ || (ownSide(m) && !fight) || /\b(talk|speak|listen|feed|fed|tame)\b/i.test(m.text || ""));
   return mobs.map((m, k) => m && m.kind !== "object" && !talk(m)
     ? [Math.round(m.lvl * 10) / 10, m.elite ? 0 : (nums.length ? (nums[k] ?? 1) : 1), m.kind === "drop" ? 2 : 1, m.elite ? 1 : 0] // 目標文字沒數字當 1；全是精英的目標數量記 0（單人補經驗不算，在日誌裡時遊戲給的剩餘數量照算）
     : [0, 0, 1, 0]);

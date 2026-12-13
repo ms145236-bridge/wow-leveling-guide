@@ -926,7 +926,7 @@
 03-30到45級.md:819｜說明｜若比你高 3 級以上，可先跳過。｜If it's 3 or more levels above you, you can skip it for now.
 03-30到45級.md:823｜說明｜新鮮的蘋果在遠境堡附近的果樹下。｜The fresh apples are under the fruit trees near Far Watch Post.
 03-30到45級.md:831｜說明｜木材堆在透納的伐木場。｜The lumber piles are at Turner's Mill.
-03-30到45級.md:839｜說明｜斥候關在暮光之罩各處。｜Scouts are imprisoned all over Twilight's Shroud.
+03-30到45級.md:994｜說明｜擊殺暮光勇士取得暮光鑰匙，開籠救出斥候。｜Loot Twilight Keys from Twilight Champions and open the cages to free the scouts.
 03-30到45級.md:851｜說明｜沼澤氣體在史利博附近的噴口收。｜Collect the swamp gas at the vents near Sleebo.
 03-30到45級.md:882｜說明｜任務 45 級；若比你高 3 級以上，可先跳過。｜Quest level 45. If it's 3 or more levels above you, you can skip it for now.
 03-30到45級.md:882｜說明｜任務 45 級｜Quest level 45.
@@ -1165,7 +1165,7 @@
 04-45到60級.md:500｜說明｜多諾瓦北邊的冬泉熊怪營地，和熊怪任務同一批。｜The Winterfall furbolg camp north of Donova; the same mobs as for the furbolg quest.
 04-45到60級.md:501｜說明｜同一個營地，施法怪。｜Same camp; casters.
 04-45到60級.md:536｜說明｜四色水晶散在環形山各處地上，前面沒撿夠的再補。｜Crystals in four colors are scattered on the ground all over the crater; top up any you were short on earlier.
-04-45到60級.md:589｜說明｜黑色龍人和幼龍是 51–53 級精英。｜The black dragonspawn and drakes are level 51–53 elites.
+04-45到60級.md:650｜說明｜黑色龍人、火鱗龍人和黑色幼龍都是精英。｜Black Dragonspawn, Black Wyrmkin and Black Drakes are elites.
 04-45到60級.md:653｜說明｜大鍋旁穀倉裡的日記。｜The diary in the barn next to the cauldron.
 04-45到60級.md:677｜說明｜寶藏在辛特蘭東岸，要橫跨整張圖；交完用爐石回去。｜The treasure is on the east coast of the Hinterlands, all the way across the map; use your Hearthstone to get back after turning in.
 04-45到60級.md:677｜說明｜寶藏在辛特蘭東岸，要橫跨整張圖｜The treasure is on the east coast of the Hinterlands, all the way across the map
@@ -1213,7 +1213,7 @@
 04-45到60級.md:731｜說明｜冬泉熊怪會掉空的火水瓶，撿到後右鍵接任務；還沒掉就繼續打熊怪。｜Winterfall furbolgs drop the Empty Firewater Flask; once you loot it, right-click it to accept the quest; if it hasn't dropped yet, keep killing furbolgs.
 04-45到60級.md:731｜說明｜冬泉熊怪會掉空的火水瓶，撿到後右鍵接任務｜Winterfall furbolgs drop the Empty Firewater Flask; once you loot it, right-click it to accept the quest
 04-45到60級.md:731｜說明｜還沒掉就繼續打熊怪。｜If it hasn't dropped yet, keep killing furbolgs.
-04-45到60級.md:1089｜說明｜郵件散在永望鎮外的山丘上，照任務日誌的提示找；找不到可先略過。｜The mail is scattered over the hills outside Everlook; follow the hints in the quest log to find it; if you can't find it, skip it for now.
+04-45到60級.md:1157｜說明｜別往北找。到永望鎮東南方的洞口擊殺冰薊雪人，拾取 4 封遺失的郵件。｜Go southeast of Everlook, not north. Loot 4 pieces of Missing Mail from Ice Thistle Yetis near the cave entrance.
 04-45到60級.md:1089｜說明｜郵件散在永望鎮外的山丘上，照任務日誌的提示找｜The mail is scattered over the hills outside Everlook; follow the hints in the quest log to find it
 06-路線外任務.md:397｜說明｜夏拉卡在04-第58站嘉文關‧葉源附近（31.3, 50.3）接；小貓就在附近，照任務日誌的提示找。｜Pick up Shalla'kal at 04-Stop 58 near Galvinquam Leafsyre (31.3, 50.3); the kittens are nearby, so follow the hints in the quest log to find them.
 06-路線外任務.md:398｜說明｜洞穴甲蟲在樹皮地穴一帶，在那裡做其他任務時順便找。｜The cave beetles are around the Barkskin cave; look for them while you're doing other quests there.

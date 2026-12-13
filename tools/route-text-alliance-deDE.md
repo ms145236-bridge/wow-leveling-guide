@@ -926,7 +926,7 @@
 03-30到45級.md:819｜說明｜若比你高 3 級以上，可先跳過。｜Ist sie mehr als 3 Stufen höher als du, überspring sie vorerst.
 03-30到45級.md:823｜說明｜新鮮的蘋果在遠境堡附近的果樹下。｜Die frischen Äpfel liegen unter den Obstbäumen bei Farholde.
 03-30到45級.md:831｜說明｜木材堆在透納的伐木場。｜Der Holzstapel steht in Turners Holzfällerlager.
-03-30到45級.md:839｜說明｜斥候關在暮光之罩各處。｜Die Späher sind überall im Zwielichtschleier eingesperrt.
+03-30到45級.md:994｜說明｜擊殺暮光勇士取得暮光鑰匙，開籠救出斥候。｜Erbeutet Twilightschlüssel von Twilight-Champions und öffnet die Käfige, um die Späher zu befreien.
 03-30到45級.md:851｜說明｜沼澤氣體在史利博附近的噴口收。｜Sammle das Sumpfgas an den Schloten in der Nähe von Sleebo.
 03-30到45級.md:882｜說明｜任務 45 級；若比你高 3 級以上，可先跳過。｜Quest, Stufe 45. Ist sie mehr als 3 Stufen höher als du, überspring sie vorerst.
 03-30到45級.md:882｜說明｜任務 45 級｜Quest, Stufe 45.
@@ -1165,7 +1165,7 @@
 04-45到60級.md:500｜說明｜多諾瓦北邊的冬泉熊怪營地，和熊怪任務同一批。｜Das Lager der Winterfelle nördlich von Donova; dieselben Gegner wie für die Furbolg-Quest.
 04-45到60級.md:501｜說明｜同一個營地，施法怪。｜Dasselbe Lager; Zauberwirker.
 04-45到60級.md:536｜說明｜四色水晶散在環形山各處地上，前面沒撿夠的再補。｜Kristalle in vier Farben liegen überall im Krater verstreut am Boden; sammle nach, was dir von vorhin noch fehlt.
-04-45到60級.md:589｜說明｜黑色龍人和幼龍是 51–53 級精英。｜Die schwarze Drachenbrut und die Schwarzdrachen sind Elitegegner der Stufe 51–53.
+04-45到60級.md:650｜說明｜黑色龍人、火鱗龍人和黑色幼龍都是精英。｜Schwarze Großdrachenbrut, schwarze Wyrmkin und Schwarzdrachen sind Elitegegner.
 04-45到60級.md:653｜說明｜大鍋旁穀倉裡的日記。｜Das Tagebuch in der Scheune neben dem Kessel.
 04-45到60級.md:677｜說明｜寶藏在辛特蘭東岸，要橫跨整張圖；交完用爐石回去。｜Der Schatz liegt an der Ostküste des Hinterlands, du musst quer über die ganze Karte; benutze nach der Abgabe deinen Ruhestein für den Rückweg.
 04-45到60級.md:677｜說明｜寶藏在辛特蘭東岸，要橫跨整張圖｜Der Schatz liegt an der Ostküste des Hinterlands, du musst quer über die ganze Karte
@@ -1213,7 +1213,7 @@
 04-45到60級.md:731｜說明｜冬泉熊怪會掉空的火水瓶，撿到後右鍵接任務；還沒掉就繼續打熊怪。｜Die Furbolgs der Winterfelle droppen das Leere Feuerwasserfläschchen; hast du es geplündert, nimm die Quest per Rechtsklick an; ist es noch nicht gedroppt, töte weiter Furbolgs.
 04-45到60級.md:731｜說明｜冬泉熊怪會掉空的火水瓶，撿到後右鍵接任務｜Die Furbolgs der Winterfelle droppen das Leere Feuerwasserfläschchen; hast du es geplündert, nimm die Quest per Rechtsklick an
 04-45到60級.md:731｜說明｜還沒掉就繼續打熊怪。｜Ist es noch nicht gedroppt, töte weiter Furbolgs.
-04-45到60級.md:1089｜說明｜郵件散在永望鎮外的山丘上，照任務日誌的提示找；找不到可先略過。｜Die Post liegt verstreut auf den Hügeln vor der Ewigen Warte, such sie anhand der Hinweise im Questlog; findest du sie nicht, kannst du sie vorerst auslassen.
+04-45到60級.md:1157｜說明｜別往北找。到永望鎮東南方的洞口擊殺冰薊雪人，拾取 4 封遺失的郵件。｜Geht von Everlook nach Südosten statt nach Norden. Erbeutet am Höhleneingang 4 vermisste Briefe von Eisdistelyetis.
 04-45到60級.md:1089｜說明｜郵件散在永望鎮外的山丘上，照任務日誌的提示找｜Die Post liegt verstreut auf den Hügeln vor der Ewigen Warte, such sie anhand der Hinweise im Questlog
 06-路線外任務.md:397｜說明｜夏拉卡在04-第58站嘉文關‧葉源附近（31.3, 50.3）接；小貓就在附近，照任務日誌的提示找。｜Shalla'kal nimmst du in 04-Station 58 bei Galvinquam Leafsyre an (31.3, 50.3); die Kätzchen sind ganz in der Nähe, such sie anhand der Hinweise im Questlog.
 06-路線外任務.md:398｜說明｜洞穴甲蟲在樹皮地穴一帶，在那裡做其他任務時順便找。｜Die Höhlenkäfer sind im Bereich der Rindenhöhle; such sie nebenbei, wenn du dort andere Quests erledigst.

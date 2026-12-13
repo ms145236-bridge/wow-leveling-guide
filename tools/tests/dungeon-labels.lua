@@ -29,6 +29,35 @@ local function test(side,loc)
   local E,UI=ns.E,ns.UI
   E.Localize()
   E.Build()
+  local mail
+  for _,station in ipairs(ns.Route.stations) do
+    for _,s in ipairs(station.steps) do
+      if s.t=="do" and s.q==93406 then
+        mail=s
+        assert(s.desc and s.desc:find("4",1,true) and s.map==1452,loc.." 93406")
+      end
+    end
+  end
+  assert(mail,side.." Missing Mail")
+  if alliance then
+    local dragon, scout = 0, 0
+    for _,station in ipairs(ns.Route.stations) do
+      for _,s in ipairs(station.steps) do
+        if s.t=="do" and s.q==4182 then
+          dragon=dragon+1
+          local name=loc=="zhTW" and "火鱗龍人" or loc=="zhCN" and "火鳞龙人"
+          assert(s.hint and s.hint:find("4",1,true) and (not name or s.hint:find(name,1,true)),loc.." 4182 "..station.id)
+        elseif s.t=="do" and s.q==94888 then
+          scout=scout+1
+          assert(s.desc and s.desc~="" and s.map==2548 and s.x and s.y,loc.." 94888 "..station.id)
+          if loc=="zhTW" then assert(s.desc:find("暮光鑰匙",1,true)) end
+        end
+      end
+    end
+    assert(dragon>=3 and scout>=2,"missing route or dungeon prerequisites")
+    local targets=ns.Route.quests[4182].tgo
+    assert(targets[3][1]=="火鱗龍人" and targets[4][1]=="黑色幼龍","match quest log order")
+  end
   local function check(q,d)
     local name=d.name=="黑石深淵 第二趟" and "黑石深淵" or d.name
     assert(name and name~=d.id and name~="",loc.." "..d.id)

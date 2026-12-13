@@ -13838,7 +13838,7 @@
 04-45到60級.md:1630｜說明｜沒拿到骨灰，就略過山脈法杖與其後續；不需要法杖的山頂任務照做。｜Si tu n'as pas pu prendre les cendres, saute le Bâton de la montagne et sa suite. Fais quand même les quêtes du sommet qui n'ont pas besoin du bâton.
 04-45到60級.md:1630｜說明｜沒拿到骨灰，就略過山脈法杖與其後續｜Si tu n'as pas pu prendre les cendres, saute le Bâton de la montagne et sa suite.
 04-45到60級.md:1630｜說明｜不需要法杖的山頂任務照做。｜Fais quand même les quêtes du sommet qui n'ont pas besoin du bâton.
-04-45到60級.md:1647｜說明｜先依任務日誌找郵件掉落處；找不到可先略過。｜Cherche d'abord où se trouve le courrier d'après ton journal de quêtes. Si tu ne le trouves pas, tu peux le sauter.
+04-45到60級.md:1702｜說明｜別往北找。到永望鎮東南方的洞口擊殺冰薊雪人，拾取 4 封遺失的郵件。｜Allez au sud-est de Long-Guet, pas au nord. Récupérez 4 lettres sur les yétis Chardon de glace à l’entrée de la grotte.
 04-45到60級.md:1647｜說明｜先依任務日誌找郵件掉落處｜Cherche d'abord où se trouve le courrier d'après ton journal de quêtes.
 04-45到60級.md:1647｜說明｜找不到可先略過。｜Si tu ne le trouves pas, tu peux le sauter.
 04-45到60級.md:1678｜說明｜解放諾達希爾樹根下原本就在的幽光，不是在空地用道具召出來；在樹根一帶找。｜Libère la lueur qui se trouve déjà sous les racines de Nordrassil, au lieu de l'invoquer avec un objet dans la clairière. Cherche autour des racines.

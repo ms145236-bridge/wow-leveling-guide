@@ -53,6 +53,18 @@ for _, faction in ipairs({ "Horde", "Alliance" }) do
   local ns = {}
   assert(loadfile("addon/ShengLeveling/Data/" .. (faction == "Alliance" and "RouteA.lua" or "Route.lua")))("ShengLeveling", ns)
   local route, db = ns.Route, snap[faction]
+  local q = route.quests
+  assert(q[92645].tgo and q[92645].tgo[1][1]=="指揮官貝吉蘿絲","92645 Commander Belguilos")
+  assert(q[96303].tgo[1][1]=="小精靈" and q[96303].mob[1][2]==0,"96303 release, do not kill")
+  assert(q[93406].tgo[1][1]=="冰薊雪人" and q[93406].mob[1][2]==4,"93406 four letters")
+  if faction == "Horde" then
+    assert(not q[96986].tgo or q[96986].tgo[1][1]~="大法師莫德菈的影像","96986 Atrexis, not Modera")
+  else
+    local mine=q[92745]
+    assert(mine.tgo[1][1]=="狗頭人掘地工" and mine.mob[1][2]==4 and
+           mine.tgo[2][1]=="河爪礦工" and mine.mob[2][2]==6,"92745 mine counters")
+    assert(q[94888].items[1]==265821,"94888 Twilight Key")
+  end
   assert(route.built == built[faction], faction .. "：Data 和 QuestieDB 快照不是同一次建置（重跑 node tools/build.mjs）")
   local notes = {}
   for _, st in ipairs(route.stations) do
