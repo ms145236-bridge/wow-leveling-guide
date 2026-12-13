@@ -3165,6 +3165,95 @@ function E.DungeonTargets(d)
   return targets
 end
 
+local function dungeonAction(step)
+  local s = step.s
+  if s.pickupItem and E.ItemCount(s.pickupItem) > 0 then
+    local row = shallowCopy(step)
+    row.s = shallowCopy(s)
+    row.s.map, row.s.x, row.s.y, row.s.more = nil, nil, nil, nil
+    return row
+  end
+  if not (s.pickups or s.mobPoints) then return step end
+  local row = shallowCopy(step)
+  row.s = s.mobPoints and E.MobAction(s) or E.PickupAction(s)
+  return row
+end
+
+-- 只預覽本角色的接任順序。保留尚未解鎖的步驟，使用主線同一個進度鍵，不經過會推進站點的 Locate。
+function E.DungeonIntake(d)
+  local rows, seen, post = {}, {}, {}
+  for _, step in ipairs(d.list) do
+    local s = step.s
+    if s.ph == "post" and s.t == "turnin" and s.q then post[s.q] = true end
+  end
+  local lv = UnitLevel("player") or 1
+  local free, used, visible = E.QuestLogSpace()
+  local full = not E.HasQuestSpace(MG.PendingAccepts and MG.PendingAccepts(used, visible) or 0, free)
+  local inside = IsInInstance and IsInInstance()
+  local function eligible(s)
+    local q, w = s.q, s.when
+    if q and (not raceOK(q) or excluded(q) or superseded(q)) then return false end
+    return not w or E.Applies({race=w.race, notRace=w.notRace, class=w.class, notClass=w.notClass,
+      raceOrOrigin=w.raceOrOrigin, neitherRaceNorOrigin=w.neitherRaceNorOrigin, notOrigin=w.notOrigin})
+  end
+  local function missing(info, w)
+    if w.turnedQuest and not turned(w.turnedQuest) then return w.turnedQuest end
+    for _, p in ipairs(info.pg or {}) do if not turned(p) then return p end end
+    -- 任一符合即可。優先顯示日誌中的前置，再選本陣營路線收錄的選項。
+    local choice
+    for _, p in ipairs(info.ps or {}) do
+      if turned(p) then return nil end
+      if C.IsOnQuest(p) then choice = p
+      elseif not choice and R.quests[p] and raceOK(p) and not excluded(p) then choice = p end
+    end
+    return choice
+  end
+  local function entry(step)
+    local s = step.s
+    local q, t, w = s.q, s.t, s.when or {}
+    local row = {step=step, done=false, skipped=false, locked=false}
+    local on = q and C.IsOnQuest(q)
+    local pickup = t == "accept" or t == "need"
+    if E.QuickDone(step) or (q and turned(q)) or (pickup and on) then row.done = true; return row end
+    if MG.db.skip[step.key] then row.skipped = true; return row end
+    -- 未撿到起始物品時只允許手動指向掉落地，實際接取和主線仍檢查背包。
+    if pickup and s.pickupItem and w.bag and w.bag.item == s.pickupItem and E.ItemCount(s.pickupItem) == 0 then
+      row.collect = true
+      w = shallowCopy(w)
+      w.bag = nil
+    end
+    local blocked = not E.Applies(w) or optOut(s) or (inside and (worldContact(s) or s.instanceMaterial))
+    if pickup then
+      local info = R.quests[q] or {}
+      local minimum = math.max(s.pickLv or 0, info.min or 0, w.lvMin or 0)
+      if lv < minimum then row.low = minimum end
+      row.need = missing(info, w)
+      row.afterExit = post[row.need]
+      blocked = blocked or t == "need" or full or row.low or row.need or not available(q)
+      row.step = dungeonAction(step)
+    elseif t == "do" or t == "turnin" then
+      blocked = blocked or not on or (t == "turnin" and not ready(q))
+      if on and t == "do" then row.step = dungeonAction(step) end
+    end
+    row.locked = not not blocked
+    return row
+  end
+  for _, step in ipairs(d.list) do
+    local s = step.s
+    if s.ph == "pre" and eligible(s) then
+      local key = s.q and not s.skey and (s.t .. ":" .. s.q) or step.key
+      local prior = seen[key]
+      local row = entry(step)
+      -- 同一動作有替代地點時只列一次，優先使用目前可走的點。
+      if not prior or (rows[prior].locked and not row.locked) then
+        seen[key] = prior or (#rows + 1)
+        rows[seen[key]] = row
+      end
+    end
+  end
+  return rows
+end
+
 -- 目標任務已接數／總數（在日誌或已交都算）
 function E.DungeonTargetCount(d)
   local list = E.DungeonTargets(d)
@@ -3211,6 +3300,7 @@ function E.DungeonNext(d, inside)
         and available(q) and not excluded(q) and not superseded(q)
     end
     if s.t == "turnin" then return C.IsOnQuest(q) and ready(q) end
+    if s.t == "do" and s.strictReady then return C.IsOnQuest(q) and not C.IsReady(q) end
     if s.t == "do" then return C.IsOnQuest(q) and not ready(q) end
     return true
   end
@@ -3219,10 +3309,7 @@ function E.DungeonNext(d, inside)
       local s = step.s
       if s.ph == ph and (not eligible or eligible(s)) and s.t ~= "travel" and s.t ~= "need" and E.Applies(s.when)
         and not MG.db.skip[step.key] and not E.QuickDone(step) and canDo(s) then
-        if not (s.pickups or s.mobPoints) then return step end
-        local row = shallowCopy(step)
-        row.s = s.mobPoints and E.MobAction(s) or E.PickupAction(s)
-        return row
+        return dungeonAction(step)
       end
     end
   end

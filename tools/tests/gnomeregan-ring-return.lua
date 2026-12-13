@@ -9,6 +9,7 @@ function UnitRace()
 end
 function UnitClass() return "Priest", "PRIEST" end
 function UnitLevel() return level end
+function GetTime() return 100 end
 function GetMoney() return money end
 function GetItemCount(id) return bags[id] or 0 end
 function IsInInstance() return inside, inside and "party" or "none" end

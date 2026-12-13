@@ -871,10 +871,28 @@ local function buildItems()
           for _, x in ipairs(all or {}) do if x == d then inside = true end end
         end
         local nx = not waitingForID and E.DungeonNext(d, inside)
+        local order
+        if nx and nx.kind == "ent" and not inside and not UI.dPhase[d.id] then
+          -- 仍可先撿起始物品。接任條件不放寬，只有此頁提供前往掉落點的選項。
+          order = E.DungeonIntake(d)
+          for _, entry in ipairs(order) do
+            if entry.collect and not entry.locked then nx = {kind="pre", step=entry.step, collect=true}; break end
+          end
+        end
         if nx then items[#items + 1] = { kind = "dnext", d = d, nx = nx } end
-        local phase = UI.dPhase[d.id] or (nx and ((nx.kind == "ent" or nx.kind == "in") and "in" or (nx.step and nx.step.s.ph))) or "pre"
+        local phase = UI.dPhase[d.id] or (nx and ((nx.kind == "ent" or nx.kind == "in") and "in" or (nx.step and nx.step.s.ph)))
+        if not phase or (not UI.dPhase[d.id] and phase == "pre") then phase = "order" end
         items[#items + 1] = { kind = "dphase", d = d, phase = phase }
-        if phase == "pre" then
+        if phase == "order" then
+          order = order or E.DungeonIntake(d)
+          if #order == 0 then
+            items[#items + 1] = { kind = "dtext", text = L["目前沒有進本前要接的任務。"] }
+          end
+          for i, entry in ipairs(order) do
+            local current = nx and nx.step and nx.step.key == entry.step.key
+            items[#items + 1] = { kind = "dorder", d = d, entry = entry, i = i, current = current }
+          end
+        elseif phase == "pre" then
           for _, t in ipairs(E.DungeonTargets(d)) do
             items[#items + 1] = { kind = "dq", d = d, t = t }
             if UI.dChain[t.q] and #t.chain > 0 then
@@ -976,7 +994,7 @@ local function fillRow(row, it)
   for _, b in ipairs(row.acts) do b:Hide() end
   row.mini:Hide()
   row.name:SetFont(FONT, 13, "")
-  local top = it.kind == "dnext" or it.kind == "farm"
+  local top = it.kind == "dnext" or it.kind == "dorder" or it.kind == "farm"
   local function at(f, x, w)
     f:ClearAllPoints()
     if top then f:SetPoint("TOPLEFT", x, -6) else f:SetPoint("LEFT", x, 0) end
@@ -1098,7 +1116,8 @@ local function fillRow(row, it)
       else
         row.box:Show(); row.ck:Hide()
         row.box:SetState(nil)
-        row.verb:SetText(E.Verb(s))
+        if nx.collect then row.box:Hide() end
+        row.verb:SetText(nx.collect and L["撿"] or E.Verb(s))
         title = E.Title(s)
         if nx.kind == "in" and s.q and C.IsOnQuest(s.q) then
           for _, o in ipairs(C.Objectives(s.q) or {}) do if not o.done and o.need then right = o.have .. "/" .. o.need; break end end
@@ -1125,6 +1144,7 @@ local function fillRow(row, it)
       return n
     end
     local labels = {
+      { "order", L["接任順序"] },
       { "pre", L["前置 "] .. (got >= total and hex(GREEN) .. got .. "/" .. total .. "|r" or (got .. "/" .. total)) },
       { "in", L["副本內 "] .. count("in") },
       { "post", L["出本交 "] .. count("post") },
@@ -1148,6 +1168,32 @@ local function fillRow(row, it)
       b:Show()
     end
     height = 22 + line * 20
+  elseif it.kind == "dorder" then
+    local entry = it.entry
+    local s = entry.step.s
+    local complete = entry.done or entry.skipped
+    row.bgx:Show()
+    row.no:SetText(it.i)
+    row.verb:SetText(entry.collect and L["撿"] or E.Verb(s))
+    row.name:SetText(E.Title(s))
+    if complete then
+      row.ck:SetText(entry.skipped and "–" or "√")
+      if entry.skipped then row.prog:SetText(L["略過"]); paint(row.ck, DIM) end
+      paint(row.name, FAINT); paint(row.verb, FAINT)
+    else
+      if entry.locked then
+        paint(row.name, DIM); paint(row.verb, DIM)
+        row.prog:SetText(entry.low and L["%d 級"]:format(entry.low) or L["待解鎖"])
+      elseif it.current then
+        row.cur:Show(); row.strip:Show()
+      end
+      local zone = s.map and C.MapName(s.map) or ""
+      local place = s.npc or (s.t == "do" and (s.hint or s.text)) or ""
+      local sub = zone .. (zone ~= "" and place ~= "" and "  " or "") .. place
+      if entry.need then sub = L[entry.afterExit and "出本交「%s」後再接" or "先交「%s」"]:format(E.QName(entry.need)) end
+      if s.x and s.y and not entry.locked then row.prog:SetText(string.format("%.1f, %.1f", s.x, s.y)) end
+      if sub ~= "" then row.sub:SetText(sub); row.sub:Show(); height = 43 end
+    end
   elseif it.kind == "dq" then
     local t = it.t
     local s = t.step.s
@@ -1317,7 +1363,7 @@ local function drawList()
   -- 捲動上限＝最後一列剛好貼底：從最後一列往回量，量到放不下為止（副本分頁幾種列高度不一，要實際填過才知道）
   local full = UI.Rows() * ROW_H
   local maxScroll, fit = #items, 0
-  local TALL = { farm = true, dnext = true, dphase = true, dact = true, dtext = true }
+  local TALL = { farm = true, dnext = true, dorder = true, dphase = true, dact = true, dtext = true }
   while maxScroll > 0 do
     local h = ROW_H
     if TALL[items[maxScroll].kind] then h = fillRow(rows[1], items[maxScroll]) end
@@ -1483,10 +1529,10 @@ end
 -- 副本分頁設的點：換回步驟／路線分頁、收起這本副本、出副本、走到了都收回
 -- 有任務的點：目標巨集也換成這一步的 NPC／怪（step）；走到了不收，接到（接）、目標完成（做）、交掉（交）才收
 function UI.WaypointStep(s)
-  if not (s and s.x) then return end
+  if not (s and s.x) or (s.pickupItem and E.ItemCount(s.pickupItem) > 0) then return end
   local q = s.q
   local done = q and function()
-    if s.t == "accept" then return C.IsOnQuest(q) or E.Turned(q) end
+    if s.t == "accept" then return C.IsOnQuest(q) or E.Turned(q) or (s.pickupItem and E.ItemCount(s.pickupItem) > 0) end
     if s.t == "do" then return C.IsReady(q) or E.Turned(q) end
     return E.Turned(q)
   end
@@ -1565,6 +1611,9 @@ local function onRowClick(row, button)
   elseif it.kind == "dnext" then
     if it.nx.kind == "ent" then UI.WaypointEntrance(it.d)
     elseif it.nx.step then UI.WaypointStep(it.nx.step.s) end
+  elseif it.kind == "dorder" then
+    local entry = it.entry
+    if not (entry.done or entry.skipped or entry.locked) then UI.WaypointStep(entry.step.s) end
   elseif it.kind == "dq" then
     local done = 0
     for _, step in ipairs(it.t.chain) do if E.Turned(step.s.q) then done = done + 1 end end
@@ -1893,7 +1942,7 @@ function UI.Create()
     row.sub = text(row, 12, DIM)
     row.sub:SetPoint("TOPLEFT", 50, -25); row.sub:SetWidth(318 - 50 - 12); row.sub:Hide()
     row.tabs = {}
-    for k = 1, 3 do
+    for k = 1, 4 do
       local b = CreateFrame("Button", nil, row)
       b:SetHeight(20)
       if k == 1 then b:SetPoint("LEFT", 22, 0) else b:SetPoint("LEFT", row.tabs[k - 1], "RIGHT", 4, 0) end
@@ -1937,6 +1986,10 @@ function UI.Create()
       local it = self.it
       if it and it.kind == "step" then UI.StepTooltip(self, it.step.s, nil, true)
       elseif it and it.kind == "dnext" and it.nx.step then UI.StepTooltip(self, it.nx.step.s, nil, true)
+      elseif it and it.kind == "dorder" then
+        local need = it.entry.need
+        local hint = need and L[it.entry.afterExit and "出本交「%s」後再接" or "先交「%s」"]:format(E.QName(need))
+        UI.StepTooltip(self, it.entry.step.s, hint and (hint .. "\n"), true)
       elseif it and it.kind == "dq" then UI.StepTooltip(self, it.t.step.s, nil, true)
       elseif it and it.kind == "dqi" and it.step then UI.StepTooltip(self, it.step.s, nil, true)
       elseif it and it.kind == "dch" then UI.StepTooltip(self, it.steps[1].s, nil, true)

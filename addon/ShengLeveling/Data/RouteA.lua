@@ -2,7 +2,7 @@ if UnitFactionGroup("player") ~= "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route-alliance/*.md
 local _, MG = ...
 MG.Route = {
-  built = "3f7d2a26",
+  built = "985922ff",
   stations = {
     { id="01-1", start="Human", name="北郡山谷", short=nil, visit=nil, map=1429, lv={1, 6}, video=nil, test=nil, alt=nil, when={race={"Human"}}, tips={{k="交通", text="人類出生地。別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長。", s={{"人類出生地", {race={"Human"}}}, {"別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長"}}}}, dungeon=nil, grind=nil, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="丹尼爾修士", map=1429, x=47.5, y=41.6}}, danger=nil,
       steps = {
@@ -1252,7 +1252,7 @@ MG.Route = {
       } },
     { id="05-d1", start=nil, name="族長之廳", short=nil, visit=nil, map=1455, lv={13, 18}, video=nil, test=nil, alt=nil, when=nil, tips={}, dungeon=true, grind=nil, after="02-11", entrance="鐵爐堡 27.63, 47.83", pickup="走到丹莫洛與洛克莫丹時先接進本前的任務，進本前不必專程回頭。天裔精靈不走 「丹莫洛與洛克莫丹」：第一次到鐵爐堡時往東到丹莫洛找大地先知法森，補做法森的遠視能力、防患於未然和地底地圖再回鐵爐堡；不想繞路就略過舊鐵爐堡入侵。", pickupS={{"走到丹莫洛與洛克莫丹時先接進本前的任務，進本前不必專程回頭"}, {"天裔精靈不走 「丹莫洛與洛克莫丹」：第一次到鐵爐堡時往東到丹莫洛找大地先知法森，補做法森的遠視能力、防患於未然和地底地圖再回鐵爐堡", {race={"Skyborne"}}}, {"不想繞路就略過舊鐵爐堡入侵"}}, pickAt="01-9", inst={3065}, dq={96393, 96394, 96395, 96403}, supply=nil, danger=nil,
       steps = {
-        {t="accept", q=96391, ph="pre", opt=true, tag="副本前置鏈", when={bag={item=274268, count=1}}},
+        {pickupItem=274268, t="accept", q=96391, ph="pre", opt=true, desc="右鍵背包裡的黑鐵地圖接任務。", tag="副本前置鏈", npc="物品 黑鐵地圖", map=1426, x=77.5, y=61.2, when={bag={item=274268, count=1}}},
         {t="turnin", q=96391, ph="pre", tag="副本前置鏈", npc="大地先知法森", tgt="大地先知法森", map=1426, x=64.9, y=58.5},
         {t="accept", q=96393, ph="pre", pickLv=9, recLv=16, npc="大地先知法森", tgt="大地先知法森", map=1426, x=64.87, y=58.47, when={turnedQuest=96391}},
         {t="accept", q=96394, ph="pre", pickLv=10, recLv=15, npc="阿琺卓‧頓沃", tgt="阿琺卓‧頓沃", map=1455, x=33.23, y=48},
@@ -1628,8 +1628,9 @@ MG.Route = {
         {t="accept", q=142, ph="pre", tag="副本前置鏈", npc="格里安·斯托曼", tgt="格里安·斯托曼", map=1436, x=56.3, y=47.5},
         {t="do", q=142, ph="pre", tag="副本前置鏈", hint="追蹤西部荒野的迪菲亞信差，並將他身上攜帶的信件交給斯托曼。"},
         {t="turnin", q=142, ph="pre", tag="副本前置鏈", npc="格里安·斯托曼", tgt="格里安·斯托曼", map=1436, x=56.3, y=47.5},
-        {t="accept", q=155, ph="pre", tag="副本前置鏈", npc="迪菲亞叛徒", tgt="迪菲亞叛徒", map=1436, x=55.7, y=47.5},
-        {t="turnin", q=155, ph="pre", tag="副本前置鏈", npc="格里安·斯托曼", tgt="格里安·斯托曼", map=1436, x=56.3, y=47.5},
+        {outsideObjective=true, t="accept", q=155, ph="pre", tag="副本前置鏈", npc="迪菲亞叛徒", tgt="迪菲亞叛徒", map=1436, x=55.7, y=47.5},
+        {strictReady=true, outsideObjective=true, t="do", q=155, ph="pre", desc="跟著迪菲亞叛徒走到月溪鎮，路上有怪打他要幫忙；到了再回哨兵嶺。", tag="副本前置鏈", hint="護送迪菲亞叛徒前往迪菲亞兄弟會的秘密藏身處。", map=1436, x=42.5, y=71.7},
+        {outsideObjective=true, t="turnin", q=155, ph="pre", tag="副本前置鏈", npc="格里安·斯托曼", tgt="格里安·斯托曼", map=1436, x=56.3, y=47.5, when={readyQuest=155}},
         {t="accept", q=166, ph="pre", pickLv=14, recLv=22, npc="格里安·斯托曼", tgt="格里安·斯托曼", map=1436, x=56.33, y=47.52},
         {t="accept", q=214, ph="pre", pickLv=14, recLv=17, npc="哨兵瑞爾", tgt="哨兵瑞爾", map=1436, x=56.67, y=47.35},
         {t="accept", q=92742, ph="pre", tag="副本前置鏈", npc="艾芭‧皎月", tgt="艾芭‧皎月", map=1436, x=52.5, y=53},

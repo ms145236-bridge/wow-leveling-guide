@@ -817,13 +817,20 @@ for (const d of dungeons) {
       const base = { id: p, zh: questName(pq), en: pq.en, ph: "pre", tag: "副本前置鏈", chainOf: qid, where: d.where, when, outsideObjective: Boolean(outdoor) };
       // 野外接取寫了持物條件（物品起始、撿到才接）：補的接取沿用同一條件與可跳過，沒撿到就不出現
       const heldAccept = stations.flatMap((x) => x.steps).find((x) => x.t === "accept" && x.id === p && x.when?.bag);
-      out.push({ ...base, t: "accept", verb: "接", when: heldAccept ? { ...when, bag: heldAccept.when.bag } : when, ...(heldAccept?.opt ? { opt: true } : {}) });
+      const pickup = { ...base, t: "accept", verb: "接", when: heldAccept ? { ...when, bag: heldAccept.when.bag } : when, ...(heldAccept?.opt ? { opt: true } : {}) };
+      // 共用地底地圖的掉落點，但仍須持有黑鐵地圖才能接任。
+      if (p === 96391 && heldAccept?.coord) Object.assign(pickup, {
+        npc: heldAccept.npc, coord: heldAccept.coord, desc: heldAccept.desc, pickupItem: heldAccept.when.bag.item,
+      });
+      out.push(pickup);
       if (outdoor || db.questMobs(p).length) {
         const work = { ...base, t: "do", verb: "做", hint: pq.obj.filter(Boolean).join(" ") };
-        if (outdoor) Object.assign(work, { desc: outdoor.desc, coord: outdoor.coord, authoredPoints: outdoor.authoredPoints });
+        if (outdoor) Object.assign(work, { desc: outdoor.desc, coord: outdoor.coord, authoredPoints: outdoor.authoredPoints, strictReady: outdoor.strictReady });
+        if (outdoor?.strictReady) work.hint = outdoor.hint;
         out.push(work);
       }
-      out.push({ ...base, t: "turnin", verb: "交" });
+      const handoff = outdoor?.strictReady ? { ...when, readyQuest: p } : when;
+      out.push({ ...base, t: "turnin", verb: "交", when: handoff });
       listed.add(p);
       added.push(p);
     }

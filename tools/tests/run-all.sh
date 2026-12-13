@@ -45,6 +45,7 @@ lua5.1 tools/tests/wetlands-dungeon.lua
 lua5.1 tools/tests/dungeon-prep-room.lua
 lua5.1 tools/tests/dungeon-prep-pin.lua
 lua5.1 tools/tests/mainline-prep-detail.lua
+lua5.1 tools/tests/dungeon-intake-order.lua
 lua5.1 tools/tests/dungeon-intake-followup.lua Alliance
 lua5.1 tools/tests/dungeon-intake-followup.lua Horde
 lua5.1 tools/tests/wetlands-relic.lua
