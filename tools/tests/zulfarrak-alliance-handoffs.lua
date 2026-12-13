@@ -87,7 +87,8 @@ pickup(gahz, "03-32", fizz, 39, 6, true, false, false)
 pickup(gahz, "03-32", fizz, 40, 6, true, true, true)
 pickup(gahz, "04-47", wizzle, 49, 6, true, true, true)
 for _, station in ipairs({"03-32", "04-47"}) do
-  for _, used in ipairs({39,40}) do pickup(gahz, station, wizzle, 49, used, true, false, false) end
+  -- The authored route step stays visible. The manual dungeon pickup needs a free slot.
+  for _, used in ipairs({39,40}) do pickup(gahz, station, wizzle, 49, used, true, true, used < 40) end
   pickup(gahz, station, wizzle, 49, 6, false, false, false)
 end
 pickup(crown, "03-32", theramore, 40, 6, true, nil, false)
@@ -95,7 +96,7 @@ for _, className in ipairs({"MAGE", "WARLOCK", "PRIEST"}) do
   class = className
   pickup(crown, "03-32", tabetha, 39, 6, true, nil, false)
   pickup(crown, "03-32", tabetha, 40, 6, true, nil, true) -- No 2861 prerequisite.
-  for _, used in ipairs({39,40}) do pickup(crown, "03-32", tabetha, 40, used, true, nil, false) end
+  for _, used in ipairs({39,40}) do pickup(crown, "03-32", tabetha, 40, used, true, nil, used < 40) end
   pickup(crown, "03-32", tabetha, 40, 6, false, nil, false)
 end
 
@@ -142,4 +143,4 @@ for _, check in ipairs({{gahz,8707,wizzle}, {crown,9234,tabetha}}) do
   active[q],ready[q],items[item] = nil,nil,nil
 end
 
-print("Alliance Zul'Farrak: raceway level and distance, Tabetha, reserved slots, manual quest detail, held objectives and saved pins")
+print("Alliance Zul'Farrak: raceway level and distance, Tabetha, live capacity, manual quest detail, held objectives and saved pins")

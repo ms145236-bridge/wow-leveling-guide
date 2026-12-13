@@ -91,19 +91,21 @@ do
   active[2923], active[2930] = nil, nil
 end
 
--- A full log temporarily defers the prep accept; the pin waits and returns when a slot frees up.
+-- The pinned pickup stays current even when the last slot fills up.
 do
   local st = E.byId["03-23"]
   local state = E.Locate(st)
   E.PinIndex(state, index(state, 2930, "accept"))
   local key = ns.db.pin[st.id].key
   for k = 1, 39 do log[k] = 100000 + k end
-  state = E.Locate(st)
-  local at = byKey(state, key)
-  assert(state.steps[at].defer and state.steps[state.cur].key ~= key and ns.db.pin[st.id].key == key, "capacity defer suspends the pin")
+  for _, held in ipairs({39, 40, 39}) do
+    log[40] = held == 40 and 100040 or nil
+    state = E.Locate(st)
+    local at = assert(byKey(state, key))
+    assert(state.steps[at].defer == nil and not state.na[at] and state.cur == at and ns.db.pin[st.id].key == key,
+      "log capacity must not suspend the pin")
+  end
   wipe(log)
-  state = E.Locate(st)
-  assert(state.steps[state.cur].key == key and ns.db.pin[st.id].key == key, "a freed slot resumes the pin")
   ns.db.pin[st.id] = nil
 end
 print("Pinned dungeon-prep accepts suspend while the prep is off or skipped, and resume when re-enabled")

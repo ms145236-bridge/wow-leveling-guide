@@ -87,7 +87,7 @@ ns.C.LogQuestIDs = function()
   for i = 2, 40 do log[i] = 100000 + i end
   return log
 end
-assert(E.LogFull() and not E.PreRoom(E.byId["03-23"]))
+assert(E.LogFull() and not E.HasQuestSpace())
 local applicable, report, index = world("03-23", "turnin", relic)
 local _, nextQuest, nextIndex = world("03-23", "accept", prism)
 assert(applicable and report.map == 1437 and report.x == 38.81 and report.y == 52.39)

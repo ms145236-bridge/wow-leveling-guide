@@ -412,20 +412,21 @@ for _,t in ipairs({"accept","turnin"}) do
 end
 assert(ns.Route.quests[3524].min == 11)
 assert(E.FillPlan(check).questXP == 0)
--- At the very end of the route only the explicit three-slot reserve remains.
-local afterLast = {index=#E.stations+1}
+-- A pending acceptance consumes one slot even before the journal updates.
 local journal = {}
 ns.C.LogQuestIDs = function() return journal end
 for n = 1, 40 do
   journal[n] = n
   if n >= 36 then
-    assert(E.PreRoom(afterLast) == (n <= 37))
-    assert(E.PreRoom(afterLast, 1) == (n <= 36))
+    assert(E.HasQuestSpace() == (n < 40))
+    assert(E.HasQuestSpace(1) == (n < 39))
     assert(E.LogFull() == (n == 40))
   end
 end
+table.remove(journal)
+assert(E.HasQuestSpace() and not E.HasQuestSpace(1))
 while #journal > 37 do table.remove(journal) end
-assert(E.PreRoom(afterLast))
+assert(E.HasQuestSpace(2) and not E.HasQuestSpace(3))
 print("All 20 Alliance origin combinations, conditional transport, quest handoffs and XP boundaries passed")
 
 -- A mage standing below the Azshara cliff can have the same map position as

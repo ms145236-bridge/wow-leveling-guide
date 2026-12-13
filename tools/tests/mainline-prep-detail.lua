@@ -1,6 +1,6 @@
 -- From the project root: lua5.1 tools/tests/mainline-prep-detail.lua
 -- 主線上的副本前置接取（1.13.36：奧格瑪 Nogg 的設備之戰 2841，05-d15 諾姆瑞根）：
--- 主卡還沒刷新時，NPC 直接跳出任務內容（QUEST_DETAIL）也要用存檔的站算預留；選「不打」不接。
+-- NPC 直接跳出任務內容（QUEST_DETAIL）時，依即時日誌空位與前置設定決定是否接取。
 local quest, prep = 2841, "05-d15"
 local active, log = {}, {}
 local now, offered = 100, quest
@@ -54,26 +54,29 @@ local function tryAccept()
   return #accepted > count
 end
 
--- 主卡沒有刷新過（lastState 是 nil）：預留照存檔的站算
-local blocked = 0
-for held = 0, 39 do
-  fillLog(held)
-  local room = E.PreRoom(st)
-  assert(tryAccept() == room, ("日誌 %d 格：自動接取要和主線預留一致"):format(held))
-  if not room then blocked = blocked + 1 end
+local function checkCapacity(card)
+  for held = 0, 40 do
+    fillLog(held)
+    assert(tryAccept() == (held < 40), ("%s，日誌已用 %d 格，有空位才自動接取"):format(card, held))
+  end
 end
-assert(blocked > 0, "日誌快滿時會擋")
-for _, held in ipairs({34, 35, 36, 37}) do
-  fillLog(held)
-  assert(not E.PreRoom(st) and not tryAccept(), ("日誌 %d 格不接副本前置"):format(held))
-end
+checkCapacity("主卡尚未刷新")
 
 fillLog(0)
 ns.db.dNo[prep] = true
 assert(not tryAccept(), "選「不打」不接")
 ns.db.dNo[prep] = nil
-assert(tryAccept(), "空日誌、沒選不打才接")
--- 主卡刷新成副本卡（設諾姆瑞根為目標）時，用出發的主線站算預留；回到主線後用主線卡
+settings.dPre = false
+assert(not tryAccept(), "關閉副本前置不接")
+settings.dPre = true
+settings.optional = false
+assert(not tryAccept(), "副本分頁的同一任務不能繞過主線的選做設定")
+settings.optional = true
+ns.db.skip["a:" .. quest] = true
+assert(not tryAccept(), "手動略過不接")
+ns.db.skip["a:" .. quest] = nil
+assert(tryAccept(), "恢復前置設定後可以接取")
+-- 設諾姆瑞根為目標，再回到主線，兩種卡片都依即時空位接取。
 local upvalue
 for i = 1, math.huge do
   local key = debug.getupvalue(handlers.OnUpdate, i)
@@ -85,18 +88,12 @@ local gnomeregan = assert(E.byId[prep])
 E.RunDungeon(gnomeregan)
 assert(ns.db.station == prep and ns.db.dungeonFrom == "03-18")
 debug.setupvalue(handlers.OnUpdate, upvalue, {st = gnomeregan, steps = {}})
-for held = 0, 39 do
-  fillLog(held)
-  assert(tryAccept() == E.PreRoom(st), ("副本卡、日誌 %d 格：用出發站 03-18 的預留"):format(held))
-end
-for _, held in ipairs({34, 35, 36, 37}) do
-  fillLog(held)
-  assert(not tryAccept(), ("副本卡、日誌 %d 格不接副本前置"):format(held))
-end
+checkCapacity("副本卡")
+fillLog(39)
+settings.optional, settings.dPre = false, false
+assert(tryAccept(), "手選副本時，依該副本的必接步驟接取")
+settings.optional, settings.dPre = true, true
 ns.db.station, ns.db.dungeonFrom = "03-18", nil
 debug.setupvalue(handlers.OnUpdate, upvalue, E.Locate(st))
-for held = 0, 39 do
-  fillLog(held)
-  assert(tryAccept() == E.PreRoom(st), ("回到主線卡、日誌 %d 格：預留一致"):format(held))
-end
-print("Mainline dungeon prep: QUEST_DETAIL keeps the main-station reservation before the first refresh, on the dungeon card and back on the main card")
+checkCapacity("回到主線卡")
+print("Mainline dungeon prep: QUEST_DETAIL checks live capacity before refresh, on the dungeon card and back on the main card")

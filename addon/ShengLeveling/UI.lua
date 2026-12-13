@@ -795,7 +795,7 @@ local function buildItems()
     end
     for i, step in ipairs(state.steps) do
       local hideDone = not UI.Get("showDone") and state.done[i] and i ~= state.cur and not (state.low and state.low[i])
-      if (not state.na[i] or MG.db.skip[step.key] or step.defer or MG.db.notNow[step.key] or (state.low and state.low[i])) and not hideDone then items[#items + 1] = { kind = "step", i = i, step = step } end
+      if (not state.na[i] or MG.db.skip[step.key] or MG.db.notNow[step.key] or (state.low and state.low[i])) and not hideDone then items[#items + 1] = { kind = "step", i = i, step = step } end
     end
     local grind = state.st and state.st.grind
     if grind and #grind > 0 then
@@ -1004,7 +1004,6 @@ local function fillRow(row, it)
     if skipped then status = L["略過"]
     elseif state.low and state.low[i] then status = L["%d 級"]:format(state.lowLv[i] or 0); paint(row.name, FAINT); paint(row.verb, FAINT)
     elseif MG.db.notNow[it.step.key] and not (s.q and (C.IsOnQuest(s.q) or E.Turned(s.q))) then status = L["接不到"]
-    elseif it.step.defer then status = L["之後"]
     elseif i == state.cur and s.t == "accept" and not state.done[i] and not (state.wait and state.wait[i]) and E.LogFull() then status = L["日誌滿"]
     elseif not state.done[i] then
       if it.step.carry then status = L["補做"]
@@ -2476,8 +2475,6 @@ function UI.Render(S)
     if s.t == "turnin" and C.IsOnQuest(s.q) and E.Ready(s.q) then titleColor = GREEN end
     if info and info.min and lv < info.min then
       l3, l3warn = L["差 %d 級"]:format(info.min - lv), true
-    elseif step.defer then
-      l3, l3warn = L["之後再接"], true
     elseif s.t == "accept" and not state.done[state.cur] and not (state.wait and state.wait[state.cur]) and E.LogFull() then
       l3, l3warn = L["先交或放棄一件"], true
     elseif s.t == "do" and info and (info.requiredLoot or info.killCount) and not s.farmDone and s.desc then

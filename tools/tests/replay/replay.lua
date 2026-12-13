@@ -235,8 +235,6 @@ local function run(st, isRun)
       -- Explicit held-item conditions were already checked by E.Applies; other conditional entries stay unmodelled.
       if not why and i.cond and not (s.when and s.when.bag) and not observedToogaPickup then why="conditional" end
       if not why and level<math.max(i.min or 0,s.pickLv or 0) then why,detail="low",math.max(i.min or 0,s.pickLv or 0) end
-      -- Authored mainline dungeon prep waits while the log lacks the 3-slot reserve (Engine deferAuthoredPrep).
-      if not why and not isRun and s.when and s.when.dungeonPrep and not E.PreRoom(st) then why="prep-deferred" end
       if not why and open>=40 then why="full" end
       if why then log(why,s,detail);if stats[why] then stats[why]=stats[why]+1 end
       else

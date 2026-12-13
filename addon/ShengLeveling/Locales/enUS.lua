@@ -72,7 +72,6 @@ MG.Locales.enUS = {
   ["找旅店老闆"] = "Talk to the innkeeper",
   ["找飛行管理員"] = "Talk to the flight master",
   ["差 %d 級"] = "%d level(s) too low",
-  ["之後再接"] = "Accept later",
   ["先交或放棄一件"] = "Turn in or abandon one",
   ["副本 "] = "Dungeon: ",
   ["補做 "] = "Catch-up: ",
@@ -86,7 +85,6 @@ MG.Locales.enUS = {
   -- status (right column)
   ["略過"] = "Skipped",
   ["接不到"] = "Locked",
-  ["之後"] = "Later",
   ["日誌滿"] = "Log full",
   ["補做"] = "Catch up",
   ["補經驗"] = "XP top-up",

@@ -51,6 +51,10 @@ local function navPoint(s)
   local prog = ""
   for _, o in ipairs(s.q and C.Objectives(s.q) or {}) do prog = prog .. tostring(o.have) .. tostring(o.done) .. "," end
   local pick = MG.navPick
+  -- 同一批未撿物品每次重算會產生新步驟副本，保留原本的換點距離和等待時間。
+  if s.pickups and pick and pick.s and pick.s.pickups == s.pickups and pick.s.pickupState == s.pickupState then
+    pick.s = s
+  end
   if not (pick and pick.s == s and pick.map == map) then pick = { s = s, map = map, prog = prog } end
   local progressed = pick.prog ~= prog -- 任務進度變了：夠近的那群不用等 2 秒就換（差一點點的不換，邊打邊移動時箭頭不會在兩群之間跳）
   pick.prog = prog
@@ -168,6 +172,12 @@ local function refresh()
   if o then
     local map, x, y = C.Position()
     local reached = not o.keep and map == o.map and x and y and math.abs(x - o.x) + math.abs(y - o.y) < 0.6
+    -- 從副本頁手動設的「做」航點也要跟著物品移動，直到撿齊才收回。
+    if o.step and o.step.pickups and C.IsOnQuest(o.step.q) then
+      local pickup = E.PickupAction(o.step)
+      if pickup.x then o.map, o.x, o.y = pickup.map, pickup.x, pickup.y
+      else reached = true end
+    end
     if reached or (o.done and o.done()) then
       if o.grind then MG.grindActive = nil end
       MG.wpOverride, o = nil, nil
@@ -308,7 +318,8 @@ for _, st in ipairs(R.stations) do
       for _, q in ipairs(s.any or { s.q }) do -- 任一組：每個成員都記同一筆（同一個可跳過、略過狀態）
         local l = accQ[q] or {}
         accQ[q] = l
-        l[#l + 1] = { when = s.when, opt = s.opt, d = st.dungeon and st.id or (s.when and s.when.dungeonPrep), at = not st.dungeon and st.id or nil, manual = s.manualAccept }
+        if not st.dungeon and s.when and s.when.dungeonPrep then l.authoredPrep = s.when.dungeonPrep end
+        l[#l + 1] = { when = s.when, opt = s.opt, prep = s.ph == "pre", d = st.dungeon and st.id or (s.when and s.when.dungeonPrep), at = not st.dungeon and st.id or nil, manual = s.manualAccept }
         if s.when and s.when.manualPickup then
           local source = manualFrom[q] or { visits = {} }
           source.station, source.visits[st.id] = st.id, s
@@ -353,32 +364,13 @@ local function inRoute(id, forAccept)
     if not start.index or not visit or not visit.index or visit.index >= start.index then return false end
   end
   local optional = UI.Get("optional") or E.Fill[id]
-  -- 日誌快滿先不接的副本前置：NPC 給了也不自動接。用這一刻的日誌算（和步驟列的「之後」同一個判斷），不看上次畫好的清單
-  local pre, authored = false, false
-  for _, a in ipairs(accQ[id] or {}) do
-    if a.d and not MG.db.dNo[a.d] then
-      pre = true
-      authored = authored or a.at ~= nil
-    end
-  end
-  local st = pre and lastState and not lastState.instance and lastState.st
-  -- 主線上寫的副本前置：主卡還沒刷新（登入、重載後第一次對話），或主卡是副本卡時，用存檔的站（副本流程中用出發的主線站）算預留
-  if authored and not (st and not st.dungeon) then
-    local saved = E.Current()
-    if saved and saved.dungeon then saved = MG.db.dungeonFrom and E.byId[MG.db.dungeonFrom] end
-    st = saved or st
-  end
-  local main = st and st.index and st
-  local pending, nextSlot, free = 0, nil, nil
-  if forAccept or main or authored then
-    local used, visible
-    free, used, visible = E.QuestLogSpace()
-    local listed
-    pending, listed = MG.PendingAccepts(used, visible)
-    if forAccept and (listed[id] or autoQ[id] or free <= pending) then return false end
+  local nextSlot
+  if forAccept then
+    local free, used, visible = E.QuestLogSpace()
+    local pending, listed = MG.PendingAccepts(used, visible)
+    if listed[id] or autoQ[id] or not E.HasQuestSpace(pending, free) then return false end
     nextSlot = used + pending + 1
   end
-  local tight = (main or authored) and not E.PreRoom(main, pending, free)
   for _, a in ipairs(accQ[id] or {}) do
     local when = a.when
     if when and when.lvMin and not (when.canStart or when.hubArea) then -- 普通 NPC 已給的任務不看等級；明列條件的物品起始和順訪任務仍須符合。
@@ -389,12 +381,11 @@ local function inRoute(id, forAccept)
     if a.at == "04-63" then
       -- 手選門票不改動一般副本的選做或自動接取規則。
       if MG.db.station == a.at and not a.manual and E.Applies(when) and (not a.opt or optional) then return true, nextSlot end
-    elseif not a.manual and E.Applies(when) and (not a.opt or optional) then
-      if a.d then
-        if not MG.db.dNo[a.d] and not tight then return true, nextSlot end
-      elseif not tight or not main or (E.byId[a.at] and E.byId[a.at].index <= main.index) then
-        return true, nextSlot -- 主線的接。快滿時的副本前置：主線這一站或之前就排了才接，排在後面站的走到再接
-      end
+    elseif not a.manual and (not a.d or not MG.db.dNo[a.d])
+      -- 同一前置也會列在副本頁，不能從該列繞過主線的接取設定。
+      and (not a.prep or MG.db.station == a.d or (UI.Get("dPre") and accQ[id].authoredPrep ~= a.d))
+      and E.Applies(when) and (not a.opt or optional) then
+      return true, nextSlot
     end
   end
   return not accQ[id], nextSlot
@@ -466,7 +457,8 @@ local function notOffered(event)
   local cur = lastState and lastState.cur and lastState.steps[lastState.cur]
   local s = cur and cur.s
   if not (s and s.t == "accept" and s.q) or C.IsOnQuest(s.q) or E.Turned(s.q) then return end
-  if not speakingTo(s) then return end
+  -- 滿格時 NPC 即使沒有列出任務，也不能據此記成「接不到」。
+  if E.LogFull() or not speakingTo(s) then return end
   local want = {}
   for _, q in ipairs(s.any or { s.q }) do want[q] = true end -- 任一組：NPC 給其中任何一個都算有給
   for _, id in ipairs(ids) do if want[id] then return end end
@@ -557,8 +549,15 @@ end
 local function onEvent(_, event, ...)
   if event == "BAG_UPDATE_DELAYED" then
     local row = lastState and lastState.cur and lastState.steps[lastState.cur]
-    if (row and row.s.q and (R.quests[row.s.q] or {}).riftTools)
+    local override = MG.wpOverride and MG.wpOverride.step
+    if (override and override.pickups) or (row and row.s.q and (R.quests[row.s.q] or {}).riftTools)
       or (lastState and lastState.st and visitChecks[lastState.st.id]) then dirty = true end
+    -- 日誌可能比背包晚更新。玩家原地拾取時，連同預覽中的任務也要重畫。
+    if not dirty and lastState and lastState.steps then
+      for _, step in ipairs(lastState.steps) do
+        if step.s.pickupState then dirty = true; break end
+      end
+    end
     return
   end
   if event == "ADDON_LOADED" then

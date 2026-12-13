@@ -106,15 +106,16 @@ end
 local main = E.byId["04-59"]
 ns.db.station = main.id
 E.RunDungeon(d)
-assert(ns.db.dungeonFrom == main.id and E.PreRoom(main))
+assert(ns.db.dungeonFrom == main.id and E.HasQuestSpace())
 assert(nextStep()==agent.s and visible(d, agent.s))
 for _, count in ipairs({38, 39, 40}) do
   used = count
-  assert(not E.PreRoom(main))
-  assert(nextStep()~=agent.s and not visible(d, agent.s))
-  assert(not visible(main, earlyAgent.s), "the main route still defers an unaccepted follow-up")
+  local room = count < 40
+  assert(E.HasQuestSpace() == room)
+  assert((nextStep()==agent.s) == room and visible(d, agent.s) == room)
+  assert(visible(main, earlyAgent.s) == room, "the main route uses the same live capacity")
   ns.db.station = main.id
-  assert(nextStep()~=agent.s, "viewing the dungeon tab keeps the current main route's reserve")
+  assert((nextStep()==agent.s) == room, "the dungeon tab uses the same live capacity")
   ns.db.station = d.id
 end
 active[5213], ready[5213], bag[13176] = true, true, 1
@@ -122,8 +123,8 @@ local agentReturn = row(d, 5213, "turnin", "post").s
 assert(nextStep() == agentReturn and visible(d, agentReturn))
 active[5213], ready[5213], bag[13176] = nil, nil, nil
 ns.db.dungeonFrom = nil
-used, pending = 37, 0
-assert(nextStep()==agent.s and visible(d, agent.s), "an older save without a main station retains the standard three-slot floor")
+used, pending = 39, 0
+assert(nextStep()==agent.s and visible(d, agent.s), "older saves without a main station can use the last slot")
 pending = 1
 assert(nextStep()~=agent.s and not visible(d, agent.s))
 used, pending, ns.db.skip[agent.key] = 25, 0, true
@@ -155,10 +156,10 @@ assert(headOutside.s.when.reserveDungeonPrep and not headOutside.s.when.manualPi
 ns.db.dungeonFrom = main.id
 for _, count in ipairs({38, 39, 40}) do
   used = count
-  assert(nextStep()~=headOutside.s and not visible(d, headOutside.s))
+  assert((nextStep()==headOutside.s) == (count < 40) and visible(d, headOutside.s) == (count < 40))
 end
 ns.db.dungeonFrom = nil
-used, pending = 37, 1
+used, pending = 39, 1
 assert(nextStep()~=headOutside.s and not visible(d, headOutside.s))
 pending = 0
 assert(nextStep()==headOutside.s and visible(d, headOutside.s))
@@ -189,7 +190,7 @@ assert(nextStep() == follow)
 ns.db.dungeonFrom = main.id
 for _, count in ipairs({38, 39, 40}) do
   used = count
-  assert(nextStep() ~= follow and not visible(d, follow))
+  assert((nextStep()==follow) == (count < 40) and visible(d, follow) == (count < 40))
 end
 used = 25
 x,y = 69.93,53.72
