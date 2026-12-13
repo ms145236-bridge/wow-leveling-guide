@@ -51,8 +51,9 @@ local function navPoint(s)
   local prog = ""
   for _, o in ipairs(s.q and C.Objectives(s.q) or {}) do prog = prog .. tostring(o.have) .. tostring(o.done) .. "," end
   local pick = MG.navPick
-  -- 同一批未撿物品每次重算會產生新步驟副本，保留原本的換點距離和等待時間。
-  if s.pickups and pick and pick.s and pick.s.pickups == s.pickups and pick.s.pickupState == s.pickupState then
+  -- 同一批未完成目標每次重算會產生新步驟副本，保留原本的換點距離和等待時間。
+  if pick and pick.s and ((s.pickups and pick.s.pickups == s.pickups and pick.s.pickupState == s.pickupState)
+      or (s.mobPoints and pick.s.mobPoints == s.mobPoints and pick.s.mobState == s.mobState)) then
     pick.s = s
   end
   if not (pick and pick.s == s and pick.map == map) then pick = { s = s, map = map, prog = prog } end
@@ -172,10 +173,13 @@ local function refresh()
   if o then
     local map, x, y = C.Position()
     local reached = not o.keep and map == o.map and x and y and math.abs(x - o.x) + math.abs(y - o.y) < 0.6
-    -- 從副本頁手動設的「做」航點也要跟著物品移動，直到撿齊才收回。
-    if o.step and o.step.pickups and C.IsOnQuest(o.step.q) then
-      local pickup = E.PickupAction(o.step)
-      if pickup.x then o.map, o.x, o.y = pickup.map, pickup.x, pickup.y
+    -- 手動釘選也依任務進度更新；抵達舊點不等於抵達下一個目標。
+    if o.step and (o.step.pickups or o.step.mobPoints) and C.IsOnQuest(o.step.q) then
+      local action = o.step.mobPoints and E.MobAction(o.step) or E.PickupAction(o.step)
+      local p = action.x and (action.mobPoints and navPoint(action) or {action.map, action.x, action.y})
+      if p then
+        o.map, o.x, o.y = unpack(p)
+        reached = not o.keep and map == o.map and x and y and math.abs(x - o.x) + math.abs(y - o.y) < 0.6
       else reached = true end
     end
     if reached or (o.done and o.done()) then

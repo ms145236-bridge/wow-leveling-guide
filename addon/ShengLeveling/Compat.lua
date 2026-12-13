@@ -279,7 +279,7 @@ pick("Objectives",
     if not list then return nil end
     local out = {}
     for _, o in ipairs(list) do
-      out[#out + 1] = { text = label(o.text), have = o.numFulfilled, need = o.numRequired, done = o.finished and true or false }
+      out[#out + 1] = { text = label(o.text), kind = o.type, have = o.numFulfilled, need = o.numRequired, done = o.finished and true or false }
     end
     return out
   end,
@@ -288,9 +288,9 @@ pick("Objectives",
     if not i then return nil end
     local out = {}
     for j = 1, (GetNumQuestLeaderBoards and GetNumQuestLeaderBoards(i) or 0) do
-      local text, _, finished = GetQuestLogLeaderBoard(j, i)
+      local text, kind, finished = GetQuestLogLeaderBoard(j, i)
       local have, need = tostring(text or ""):match("(%d+)%s*/%s*(%d+)")
-      out[#out + 1] = { text = label(text), have = tonumber(have), need = tonumber(need), done = finished and true or false }
+      out[#out + 1] = { text = label(text), kind = kind, have = tonumber(have), need = tonumber(need), done = finished and true or false }
     end
     return out
   end)

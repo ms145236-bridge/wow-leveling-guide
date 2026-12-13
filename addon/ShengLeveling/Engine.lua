@@ -135,7 +135,7 @@ function E.Localize()
   for id, q in pairs(R.quests) do
     local d, g = D and D.quests[id] or none, G and G.quests[id] or none
     q.nG = q.n
-    if G then q.nG, q.zt, q.tgo, q.objs = g.n or q.n, nil, g.tgo, g.objs end
+    if G then q.nG, q.zt, q.tgo, q.objs, q.drops = g.n or q.n, nil, g.tgo, g.objs, g.drops end
     if en then q.n, q.d, q.star = P(d.n or q.n), P(d.d), d.star end
   end
   if en then
@@ -1511,6 +1511,92 @@ local function shallowCopy(source)
   return copy
 end
 
+-- 同一列只能代表一個目標。先取最長的完整怪名（小夜行蜘蛛／夜行蜘蛛），
+-- 掉落組只對物品名稱，不能拿來源怪名去認領擊殺列。再按剩餘日誌的相對順序補位。
+function E.MobDone(q)
+  local info = R.quests[q]
+  local done = {}
+  if not info or not info.tgo or info.requiredLoot or info.killCount or not C.IsOnQuest(q) then return done end
+  -- 一絲希望的兩份情報同名，日誌文字無法區分，依安格弗／阿格曼奇各自的物品判斷。
+  if q == 4282 then return {E.ItemCount(11464) > 0, E.ItemCount(11465) > 0} end
+  local rows = C.Objectives(q)
+  if not rows or #rows == 0 then return done end
+  local used, labels = {}, {}
+  for k, names in ipairs(info.tgo) do
+    local m = info.mob and info.mob[k]
+    local item = info.drops and info.drops[k]
+    if item or (m and m[3] == 2) then
+      labels[k] = item and {item} or {}
+    else
+      labels[k] = names
+    end
+  end
+  local function fits(k, row)
+    local m = info.mob and info.mob[k]
+    if not m or m[1] == 0 then return true end
+    if row.kind == "item" then return m[3] == 2 end
+    if row.kind == "monster" then return m[3] == 1 end
+    return true
+  end
+  local function assign(k, j)
+    local row = rows[j]
+    done[k] = row.done or (row.need and row.need > 0 and row.have and row.have >= row.need) or false
+    used[j] = true
+  end
+  for j, row in ipairs(rows) do
+    local best, length = nil, 0
+    for k, names in ipairs(labels) do
+      if row.text and fits(k, row) then
+        for _, name in ipairs(names) do
+          if #name > length and row.text:find(name, 1, true) then best, length = k, #name end
+        end
+      end
+    end
+    if best and done[best] == nil then assign(best, j) end
+  end
+  if #rows == #labels then
+    for k = 1, #labels do
+      if done[k] == nil then
+        for j, row in ipairs(rows) do
+          if not used[j] and fits(k, row) then assign(k, j); break end
+        end
+      end
+    end
+  end
+  return done
+end
+
+-- 保留原始路線，第一組完成後才把各未完目標的怪群交給既有最近點導航。
+function E.MobAction(s)
+  s = s.mobSource or s
+  local done = E.MobDone(s.q)
+  local changed = false
+  for _, complete in pairs(done) do if complete then changed = true; break end end
+  if not changed then return s end
+  local remaining, points, seen = {}, {}, {}
+  for i, group in ipairs(s.mobPoints) do
+    if not done[i] then
+      remaining[#remaining + 1] = i
+      for _, p in ipairs(group) do
+        local key = table.concat(p, ":")
+        if not seen[key] then points[#points + 1] = p; seen[key] = true end
+      end
+    end
+  end
+  local view = shallowCopy(s)
+  view.mobSource = s
+  view.mobState = table.concat(remaining, ":")
+  view.more = nil
+  if points[1] then
+    view.map, view.x, view.y = unpack(points[1])
+    if #points > 1 then view.more = {unpack(points, 2)} end
+  else
+    -- 只剩沒有可靠座標的材料（例如副本掉落），不可重新指向已完成的野外怪。
+    view.x, view.y = nil, nil
+  end
+  return view
+end
+
 -- 一步內隨日誌或背包換點，不改站點原稿、進度鍵或任務完成判定。
 function E.PickupAction(s)
   local view = shallowCopy(s)
@@ -1582,6 +1668,9 @@ function E.Locate(st)
       action.awaitJournal = farm and farmDone and (not info.supply or E.ItemCount(info.supply.item) >= info.supply.count)
     elseif s.pickups and C.IsOnQuest(s.q) then
       action = E.PickupAction(s)
+    elseif s.mobPoints and C.IsOnQuest(s.q) then
+      action = E.MobAction(s)
+      if action == s then action = nil end
     elseif s.instanceMaterial and physical and inList(st.inst or {}, id) then
       action = instanceMaterialAction(s)
     end
@@ -3014,9 +3103,9 @@ function E.DungeonNext(d, inside)
       local s = step.s
       if s.ph == ph and (not eligible or eligible(s)) and s.t ~= "travel" and s.t ~= "need" and E.Applies(s.when)
         and not MG.db.skip[step.key] and not E.QuickDone(step) and canDo(s) then
-        if not s.pickups then return step end
+        if not (s.pickups or s.mobPoints) then return step end
         local row = shallowCopy(step)
-        row.s = E.PickupAction(s)
+        row.s = s.mobPoints and E.MobAction(s) or E.PickupAction(s)
         return row
       end
     end

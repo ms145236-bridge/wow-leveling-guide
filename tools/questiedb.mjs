@@ -254,7 +254,7 @@ export function openQuestieDB() {
     const lo = field("Npc", id, 4), hi = field("Npc", id, 5);
     if (typeof lo !== "number") return null;
     const zh = localName("Npc", id, "zhTW");
-    return { lvl: (lo + (typeof hi === "number" ? hi : lo)) / 2, hi: typeof hi === "number" ? hi : lo, elite: [1, 2].includes(field("Npc", id, 6)), friendly: field("Npc", id, 13) || "", name: zh || field("Npc", id, 1), en: field("Npc", id, 1), zhMissing: !zh };
+    return { id, lvl: (lo + (typeof hi === "number" ? hi : lo)) / 2, hi: typeof hi === "number" ? hi : lo, elite: [1, 2].includes(field("Npc", id, 6)), friendly: field("Npc", id, 13) || "", name: zh || field("Npc", id, 1), en: field("Npc", id, 1), zhMissing: !zh };
   };
   // QuestieDB 掉落表裡的測試／停用怪：英文名「TEST …」開頭或「… UNUSED」結尾，而且沒有生成點（TEST WOLF (ALPHA FIRST)、Shambling Skeleton UNUSED…）。不列進目標，也不算進怪物等級
   const placeholder = (id) => /^TEST |(^| )UNUSED$/.test(field("Npc", id, 1) || "") && !spawnsOf("Npc", id).length;
@@ -292,17 +292,19 @@ export function openQuestieDB() {
     }
     return points;
   };
+  // 物品列排在擊殺、物件之後，保留包括非怪物掉落的物品 ID 以比對日誌。
+  const objectiveItems = id => list(get(objectives(id), 3)).map(it => get(it, 1));
   const questMobs = (id, purchasedItems, localDrops) => {
     const obj = objectives(id);
     const out = [];
     for (const c of list(get(obj, 1))) {
       const m = mobLevel(get(c, 1));
-      out.push(m ? { ...m, kind: "kill", names: [m.name], namesEn: [m.en], zhMissing: m.zhMissing, text: get(c, 2) } : null);
+      out.push(m ? { ...m, kind: "kill", npcIds: [m.id], names: [m.name], namesEn: [m.en], zhMissing: m.zhMissing, text: get(c, 2) } : null);
     }
     // 物件目標（第 2 群）：遊戲內目標順序是 怪、物件、物品，留位置才對得上
     for (const o of list(get(obj, 2))) {
       const name = localName("Object", get(o, 1), "zhTW") || field("Object", get(o, 1), 1);
-      out.push(name ? { kind: "object", objects: [name], objectsEn: [field("Object", get(o, 1), 1)].filter(Boolean) } : null);
+      out.push(name ? { kind: "object", objectIds: [get(o, 1)], objects: [name], objectsEn: [field("Object", get(o, 1), 1)].filter(Boolean) } : null);
     }
     for (const it of list(get(obj, 3))) {
       if (purchasedItems?.has(get(it, 1))) {
@@ -312,13 +314,13 @@ export function openQuestieDB() {
       const sources = localDrops?.get(get(it, 1)) || list(field("Item", get(it, 1), 2));
       const drops = [...sources].filter((n) => !placeholder(n)).map(mobLevel).filter(Boolean);
       if (drops.length) {
-        out.push({ lvl: drops.reduce((a, d) => a + d.lvl, 0) / drops.length, hi: Math.min(...drops.map((d) => d.hi)), elite: drops.every((d) => d.elite), kind: "drop", names: drops.slice(0, 8).map((d) => d.name), namesEn: drops.slice(0, 8).map((d) => d.en), zhMissing: drops.slice(0, 8).some((d) => d.zhMissing) });
+        out.push({ lvl: drops.reduce((a, d) => a + d.lvl, 0) / drops.length, hi: Math.min(...drops.map((d) => d.hi)), elite: drops.every((d) => d.elite), kind: "drop", npcIds: drops.slice(0, 8).map(d => d.id), names: drops.slice(0, 8).map((d) => d.name), namesEn: drops.slice(0, 8).map((d) => d.en), zhMissing: drops.slice(0, 8).some((d) => d.zhMissing) });
       } else {
         // 不是怪物掉的：看是不是地上的物件（箱子、植物…）
         const oids = list(field("Item", get(it, 1), 3));
         const objs = oids.map((o) => localName("Object", o, "zhTW") || field("Object", o, 1)).filter(Boolean);
         const objsEn = oids.map((o) => field("Object", o, 1)).filter(Boolean);
-        out.push(objs.length ? { kind: "object", objects: [...new Set(objs)].slice(0, 3), objectsEn: [...new Set(objsEn)].slice(0, 3) } : null);
+        out.push(objs.length ? { kind: "object", objectIds: oids, objects: [...new Set(objs)].slice(0, 3), objectsEn: [...new Set(objsEn)].slice(0, 3) } : null);
       }
     }
     return out;
@@ -363,7 +365,7 @@ export function openQuestieDB() {
       [q.startNpcs, q.startObjects, q.startItems].map((a) => a.join(",")).join(";"), Math.max(0, ...q.startItems.map((it) => list(field("Item", it, 2)).length)), [1, 2, 3].map((k) => list(get(obj, k)).map((c) => get(c, 1)).join(",")).join(";"),
       q.obj.filter((t) => typeof t === "string").join(" / ").replace(/\s+/g, " ")].join("\t");
   };
-  return { field, quest, npc, object, questsByName, questMobs, fixedPickups, allQuestIds: () => loadType("Quest").idList, norm, enByZh, itemEn, l10nName, l10nObj, idByEn, snapshot };
+  return { field, quest, npc, object, questsByName, questMobs, objectiveItems, fixedPickups, allQuestIds: () => loadType("Quest").idList, norm, enByZh, itemEn, l10nName, l10nObj, idByEn, snapshot };
 }
 
 // 一群點取最密集一群的中心（同地圖、距離 5 以內算一群）
