@@ -1700,3 +1700,8 @@
 04-45到60級.md:1512｜說明｜黑石塔上層｜Obere Schwarzfelsspitze
 04-45到60級.md:1513｜說明｜進奧妮克希亞巢穴時，把龍火護符放在背包即可。｜Zum Betreten von Onyxias Hort reicht das Drachenfeueramulett in der Tasche.
 03-30到45級.md:1083｜說明｜從石爪峰飛棘齒城。｜Der Steinkrallengipfel → Flug Ratchet
+04-45到60級.md:822｜步驟提醒｜首次進海加爾山前可做，交一次拿 3 瓶。不需要可略過。｜Vor deinem ersten Besuch auf dem Hyjal bekommst du für eine Abgabe 3 Tränke. Überspring die Quest, wenn du sie nicht brauchst.
+04-45到60級.md:824｜步驟提醒｜打冰風奇美拉收 5 張毛皮，打冬泉巨梟或冬泉鳴梟收 5 根羽毛。別打梟獸。｜Hol dir 5 Felle von Eiswindschimären und 5 Federn von Winterspringeulen oder Winterspringkreischern. Lass die Eulenbestien in Ruhe.
+04-45到60級.md:826｜步驟提醒｜先留著藥水，到了暗語峽谷口再喝。｜Trink den Trank erst am Eingang zur Flüsternden Schlucht.
+04-45到60級.md:843｜步驟提醒｜進峽谷前先收寵物，有冬泉蔽形藥水就喝一瓶。只在冬泉谷降低警戒距離 10 分鐘，仍要繞開精英。｜Schick vor der Schlucht deinen Begleiter weg. Trink einen Tarnungstrank von Winterspring, falls du einen hast. Er verringert die Aggroreichweite für 10 Min. und wirkt nur in Winterspring. Meide trotzdem Elitegegner.
+06-路線外任務.md:161｜路線外理由｜已有五張奇美拉皮和五根梟羽再交給埃文·維布魯，換冬泉谷隱蔽藥水。｜Bring fünf Chimärenfelle und fünf Eulenfedern zu Evie Whirlbrew, um den Tarnungstrank von Winterspring zu erhalten.

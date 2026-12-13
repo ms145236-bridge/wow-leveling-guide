@@ -174,7 +174,8 @@ for _, faction in ipairs({"Horde","Alliance"}) do
           local pending = {}
           for i,p in ipairs(s.pickups) do
             local have = math.floor(mask/2^(i-1))%2
-            objectives[i]={done=have==1,have=have,need=1}
+            local need = p[4] or 1
+            objectives[i]={done=have==1,have=have*need,need=need}
             if have==0 then pending[#pending+1]=p end
           end
           local v=sim.E.Locate(solo).steps[1].s

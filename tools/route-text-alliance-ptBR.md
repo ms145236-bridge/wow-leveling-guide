@@ -1700,3 +1700,8 @@
 04-45到60級.md:1512｜說明｜黑石塔上層｜Pico da Rocha Negra Superior
 04-45到60級.md:1513｜說明｜進奧妮克希亞巢穴時，把龍火護符放在背包即可。｜Leve o Amuleto da Chama Dracônica na bolsa para entrar no Covil de Onyxia.
 03-30到45級.md:1083｜說明｜從石爪峰飛棘齒城。｜Morro das Torres de Pedra → Voo Vila Catraca
+04-45到60級.md:822｜步驟提醒｜首次進海加爾山前可做，交一次拿 3 瓶。不需要可略過。｜Antes da primeira visita ao Monte Hyjal, entregue a missão uma vez para ganhar 3 poções. Pule se não precisar delas.
+04-45到60級.md:824｜步驟提醒｜打冰風奇美拉收 5 張毛皮，打冬泉巨梟或冬泉鳴梟收 5 根羽毛。別打梟獸。｜Consiga 5 peles de Quimeras Ventogelante e 5 penas de Corujas ou Guinchadoras de Hibérnia. Não ataque as bestas-coruja.
+04-45到60級.md:826｜步驟提醒｜先留著藥水，到了暗語峽谷口再喝。｜Guarde a poção para beber na entrada da Garganta do Sussurro Sombrio.
+04-45到60級.md:843｜步驟提醒｜進峽谷前先收寵物，有冬泉蔽形藥水就喝一瓶。只在冬泉谷降低警戒距離 10 分鐘，仍要繞開精英。｜Dispense seu ajudante antes de entrar na garganta. Se tiver uma poção de ocultação de Hibérnia, beba uma. Ela reduz o alcance de detecção por 10 min apenas em Hibérnia. Continue evitando os elites.
+06-路線外任務.md:161｜路線外理由｜已有五張奇美拉皮和五根梟羽再交給埃文·維布魯，換冬泉谷隱蔽藥水。｜Se já tiver cinco couros de quimera e cinco penas de coruja, entregue a Evie Rodacerva para obter a poção de ocultação de Hibérnia.

@@ -1700,3 +1700,8 @@
 04-45到60級.md:1512｜說明｜黑石塔上層｜Pic Rochenoire supérieur
 04-45到60級.md:1513｜說明｜進奧妮克希亞巢穴時，把龍火護符放在背包即可。｜Gardez l’amulette drakefeu dans vos sacs pour entrer dans le repaire d’Onyxia.
 03-30到45級.md:1083｜說明｜從石爪峰飛棘齒城。｜Pic des Serres-Rocheuses → Vol Cabestan
+04-45到60級.md:822｜步驟提醒｜首次進海加爾山前可做，交一次拿 3 瓶。不需要可略過。｜Avant ta première visite au mont Hyjal, rends cette quête une fois pour obtenir 3 potions. Passe-la si tu n'en as pas besoin.
+04-45到60級.md:824｜步驟提醒｜打冰風奇美拉收 5 張毛皮，打冬泉巨梟或冬泉鳴梟收 5 根羽毛。別打梟獸。｜Récupère 5 peaux sur les chimères Noroît et 5 plumes sur les chouettes ou les hurleurs du Berceau-de-l'Hiver. Laisse les bêtes-hiboux tranquilles.
+04-45到60級.md:826｜步驟提醒｜先留著藥水，到了暗語峽谷口再喝。｜Attends d'arriver à l'entrée de la gorge du Sombre murmure pour boire la potion.
+04-45到60級.md:843｜步驟提醒｜進峽谷前先收寵物，有冬泉蔽形藥水就喝一瓶。只在冬泉谷降低警戒距離 10 分鐘，仍要繞開精英。｜Renvoie ton familier avant d'entrer dans la gorge. Si tu as une potion de dissimulation du Berceau-de-l'Hiver, bois-en une. Elle réduit le rayon de détection pendant 10 min, uniquement au Berceau-de-l'Hiver. Évite quand même les élites.
+06-路線外任務.md:161｜路線外理由｜已有五張奇美拉皮和五根梟羽再交給埃文·維布魯，換冬泉谷隱蔽藥水。｜Si tu as cinq peaux de chimère et cinq plumes de hibou de Berceau-de-l'Hiver, apporte-les à Evie Whirlbrew pour la potion de dissimulation.

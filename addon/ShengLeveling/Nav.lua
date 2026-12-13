@@ -17,18 +17,10 @@ local function wpui()
   return api and type(api.NewUserNavigation) == "function" and api or nil
 end
 
--- 現在地圖上的使用者航點是不是我們的（沒有航點也算可覆蓋）
-local function free()
-  if not (C_Map and C_Map.HasUserWaypoint and C_Map.HasUserWaypoint()) then return true end
-  local api = wpui()
-  if api and api.IsUserNavigationFlagged and api.IsUserNavigationFlagged(FLAG) then return true end
-  local p = C_Map.GetUserWaypoint and C_Map.GetUserWaypoint()
-  local mine = MG.db.wp -- 我們上次放的點（存檔，/reload 後仍認得）
-  if p and mine and p.uiMapID == mine.map and p.position then
-    local x, y = xy(p.position)
-    if x and y and math.abs(x * 100 - mine.x) < 0.2 and math.abs(y * 100 - mine.y) < 0.2 then return true end
-  end
-  return false
+local function samePoint(p, map, x, y)
+  if not (p and p.uiMapID == map and p.position) then return false end
+  local px, py = xy(p.position)
+  return px and py and math.abs(px * 100 - x) < 0.0001 and math.abs(py * 100 - y) < 0.0001
 end
 
 function N.Method()
@@ -44,9 +36,11 @@ local function ours()
   if api and api.IsUserNavigationFlagged then return api.IsUserNavigationFlagged(FLAG) and true or false end
   local p = C_Map.GetUserWaypoint and C_Map.GetUserWaypoint()
   local mine = MG.db.wp
-  if not (p and mine and p.uiMapID == mine.map and p.position) then return false end
-  local x, y = xy(p.position)
-  return x ~= nil and y ~= nil and math.abs(x * 100 - mine.x) < 0.2 and math.abs(y * 100 - mine.y) < 0.2
+  return mine and samePoint(p, mine.map, mine.x, mine.y)
+end
+
+local function free()
+  return not (C_Map and C_Map.HasUserWaypoint and C_Map.HasUserWaypoint()) or ours()
 end
 
 local function set(map, x, y, name)
@@ -57,13 +51,10 @@ local function set(map, x, y, name)
   force = nil
   -- 地圖上的航點已經是這個位置：不重放（避免箭頭、音效重來一次）
   local p = C_Map and C_Map.HasUserWaypoint and C_Map.HasUserWaypoint() and C_Map.GetUserWaypoint and C_Map.GetUserWaypoint()
-  if p and p.uiMapID == map and p.position then
-    local px, py = xy(p.position)
-    if px and py and math.abs(px * 100 - x) < 0.2 and math.abs(py * 100 - y) < 0.2 then
-      MG.db.wp = { map = map, x = x, y = y }
-      last = key
-      return
-    end
+  if samePoint(p, map, x, y) then
+    MG.db.wp = { map = map, x = x, y = y }
+    last = key
+    return
   end
   local api = wpui()
   if api then

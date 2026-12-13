@@ -1700,3 +1700,8 @@
 04-45到60級.md:1512｜說明｜黑石塔上層｜Upper Blackrock Spire
 04-45到60級.md:1513｜說明｜進奧妮克希亞巢穴時，把龍火護符放在背包即可。｜Keep the Drakefire Amulet in your bags to enter Onyxia’s Lair.
 03-30到45級.md:1083｜說明｜從石爪峰飛棘齒城。｜Stonetalon Peak → Fly Ratchet
+04-45到60級.md:822｜步驟提醒｜首次進海加爾山前可做，交一次拿 3 瓶。不需要可略過。｜Before your first trip to Mount Hyjal, turn this in once for 3 potions. Skip it if you don't need them.
+04-45到60級.md:824｜步驟提醒｜打冰風奇美拉收 5 張毛皮，打冬泉巨梟或冬泉鳴梟收 5 根羽毛。別打梟獸。｜Get 5 furs from Chillwind Chimaeras and 5 feathers from Winterspring Owls or Winterspring Screechers. Skip the wildkin.
+04-45到60級.md:826｜步驟提醒｜先留著藥水，到了暗語峽谷口再喝。｜Save the potion until you reach the entrance to Darkwhisper Gorge.
+04-45到60級.md:843｜步驟提醒｜進峽谷前先收寵物，有冬泉蔽形藥水就喝一瓶。只在冬泉谷降低警戒距離 10 分鐘，仍要繞開精英。｜Dismiss your pet before entering the gorge. Drink a Potion of Winterspring Shrouding if you have one. It reduces aggro range for 10 min in Winterspring only. Still steer clear of elites.
+06-路線外任務.md:161｜路線外理由｜已有五張奇美拉皮和五根梟羽再交給埃文·維布魯，換冬泉谷隱蔽藥水。｜Bring five Chillwind Chimaera Fur and five Winterspring Owl Feathers to Evie Whirlbrew for the concealment potion.
