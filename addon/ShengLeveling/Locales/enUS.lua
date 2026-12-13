@@ -179,6 +179,10 @@ MG.Locales.enUS = {
   ["影響後續："] = "Affects later: ",
 
   -- menu
+  ["是"] = "Yes",
+  ["否"] = "No",
+  ["要略過「%s」嗎？"] = "Skip “%s”?",
+  ["將一併略過 %d 個後續任務"] = "Follow-up quests that will also be skipped: %d",
   ["略過這步"] = "Skip this step",
   ["分享這個任務"] = "Share this quest",
   ["重新對齊"] = "Resync",

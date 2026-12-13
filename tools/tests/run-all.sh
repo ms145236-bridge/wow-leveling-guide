@@ -54,6 +54,8 @@ lua5.1 tools/tests/pinned-target.lua
 lua5.1 tools/tests/post-turnin-detour.lua
 lua5.1 tools/tests/scarlet-library.lua
 lua5.1 tools/tests/auberdine-choice.lua
+lua5.1 tools/tests/skip-confirm.lua Alliance
+lua5.1 tools/tests/skip-confirm.lua Horde
 lua5.1 tools/tests/auberdine-corruption.lua
 lua5.1 tools/tests/flint-second-visit.lua
 lua5.1 tools/tests/blightcaller-survey.lua
