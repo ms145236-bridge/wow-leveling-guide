@@ -453,6 +453,7 @@
 04-45到60級.md:574｜說明｜從鷹巢山往北走山路進西瘟疫之地東南角（65.30, 86.80），再沿路往西到冰風崗。｜Do Ninho da Águia, siga a trilha da montanha para o norte até o canto sudeste das Terras Pestilentas Ocidentais (65.30, 86.80) e depois siga a estrada para o oeste até o Acampamento Ventogelante.
 04-45到60級.md:575｜說明｜冰風崗｜Acampamento Ventogelante
 04-45到60級.md:625｜說明｜從鷹巢山往北走山路進西瘟疫之地，再往東過索多里爾河進東瘟疫之地，提里奧·弗丁就在入口旁的小屋。｜Do Ninho da Águia, siga a trilha da montanha para o norte até as Terras Pestilentas Ocidentais e depois vá para leste, atravessando o Rio Thondroril, até as Terras Pestilentas Orientais. Tirion Fordring está na cabana ao lado da entrada.
+04-45到60級.md:742｜說明｜往東過索多里爾河，在東瘟疫之地入口旁的小屋找提里奧·弗丁。｜Atravesse o rio Thondroril rumo ao leste. Procure Tirion Fordring na cabana na entrada das Terras Pestilentas Orientais.
 04-45到60級.md:665｜說明｜會經冰風崗或鷹巢山轉機；飛行地圖沒有南海鎮就照舊飛暴風城，到港口搭船去奧伯丁。｜Você fará uma conexão no Acampamento Ventogelante ou no Ninho da Águia; se Costa Sul não estiver no seu mapa de voo, voe para Ventobravo como de costume e pegue o barco para Auberdine no porto.
 04-45到60級.md:665｜說明｜會經冰風崗或鷹巢山轉機｜Você fará uma conexão no Acampamento Ventogelante ou no Ninho da Águia
 04-45到60級.md:665｜說明｜飛行地圖沒有南海鎮就照舊飛暴風城，到港口搭船去奧伯丁。｜Se Costa Sul não estiver no seu mapa de voo, voe para Ventobravo como de costume e pegue o barco para Auberdine no porto.

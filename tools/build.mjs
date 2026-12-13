@@ -91,7 +91,7 @@ const VERB = { 接: "accept", 做: "do", 交: "turnin", 到: "goto", 鳥: "fp", 
 const COND_TAG = /^(掉落才接|有掉落才做|掉落時才做|掉落觸發|巡邏掉落觸發|有遇到才做|已遇到才做|見到獵物才接|撿到水球才接|材料齊才做|頁數齊才做|看得到才接)$/;
 // 必做任務的可跳過前置，帶這些理由的不升成必做：精英、怪比你高 3 級、要另外繞路、條件入口
 const KEEP_TAG = /^(有隊伍再做|能打高階怪再做|路過才做)$/;
-const HIDDEN_TAG = /^(QuestieDB|補充|所在[：:]|影片|有前置|僅|非|說明|\d+\s*級起|接取等級|建議等級|可共享|不可共享|共享|前置[：:]|★|掉率|位置|副本前置[：:]|副本座標|副本區域[：:]|順序|部落可接|需遊戲實測|改道終點|替代|沒開[^：]*：|人在(?:卡林多|東部王國)$|已開鳥點|未開鳥點|黑海岸分流|排除起點：|種族或起點：|排除種族與起點：|(?:持有|缺少)材料[：:]|舊鍵[：:]|已接任一[：:]|銀幣至少[：:]|副本內接取|出本優先回報|本外完成|當地補接種族[：:]|本次做完後回報|限用路線座標|共用野外前置|計數擊殺[：:]|收取任務物品[：:]|取得後繼續路線|攜物尋訪[：:]|在地辦理[：:]|人在任務點附近|站點區域[：:]|順訪不追回|前任已交[：:]|限真實副本[：:]|手動物品起任|保留主線日誌|裂隙捕捉|就地採集[：:]|自備材料[：:]|交回物品[：:]|副本材料怪[：:]|本內亦可取得[：:]|出本後才提示交件|戰鬥武器[：:]|持有或裝備[：:]|日誌確認互動|目標完成才交[：:]|任務未?失敗[：:]|原生可交|到[：:]|手動順路補接|徽章偵察[：:]|永恆接取等級|到站再預留|背包物品接取[：:]|怪物[：:]|自行選點補級|原進度文字[：:]|隨同交件[：:]|尚可接取[：:]|同一步座標|護送完成才勾|同圖才預覽下一點|安戈洛離站[：:])/;
+const HIDDEN_TAG = /^(QuestieDB|補充|所在[：:]|影片|有前置|僅|非|說明|\d+\s*級起|接取等級|建議等級|可共享|不可共享|共享|前置[：:]|★|掉率|位置|副本前置[：:]|副本座標|副本區域[：:]|順序|部落可接|需遊戲實測|改道終點|替代|沒開[^：]*：|人在(?:卡林多|東部王國)$|已開鳥點|未開鳥點|黑海岸分流|排除起點：|種族或起點：|排除種族與起點：|(?:持有|缺少)材料[：:]|舊鍵[：:]|已接任一[：:]|銀幣至少[：:]|副本內接取|出本優先回報|本外完成|當地補接種族[：:]|本次做完後回報|限用路線座標|共用野外前置|計數擊殺[：:]|收取任務物品[：:]|取得後繼續路線|攜物尋訪[：:]|在地辦理[：:]|起任掉落[：:]|交件繞路[：:]|(?:人|不)在地圖[：:]|人在任務點附近|站點區域[：:]|順訪不追回|前任已交[：:]|限真實副本[：:]|手動物品起任|保留主線日誌|裂隙捕捉|就地採集[：:]|自備材料[：:]|交回物品[：:]|副本材料怪[：:]|本內亦可取得[：:]|出本後才提示交件|戰鬥武器[：:]|持有或裝備[：:]|日誌確認互動|目標完成才交[：:]|任務未?失敗[：:]|原生可交|到[：:]|手動順路補接|徽章偵察[：:]|永恆接取等級|到站再預留|背包物品接取[：:]|怪物[：:]|自行選點補級|原進度文字[：:]|隨同交件[：:]|尚可接取[：:]|同一步座標|護送完成才勾|同圖才預覽下一點|安戈洛離站[：:])/;
 // 【★獎勵：物品名（職業／職業…）】→ { item, class[] }；「全職業」或沒寫＝不限
 const starOf = (tags) => {
   for (const t of tags) {
@@ -186,6 +186,36 @@ const MD_NAME = new Map(); // 名稱 → 英文（訓練師、補給、練怪用
 }
 const mdEnt = (id, zh) => { const v = zh && MD_ENT.get(id + "|" + db.norm(cleanName(zh))); return v && (v.startsWith("?") ? "Quest object" : v); }; // 查無：中性的說法
 const mdName = (zh) => zh && MD_NAME.get(db.norm(cleanName(zh)));
+// Only quest starters. The objective mobs after accepting can be entirely different.
+// Keys and containers stop the hunt as soon as they enter the bag.
+const starterContainers = new Map([[830, 4882], [2876, 9276]]);
+const starterNamesTW = {250660: "男爵", 260326: "遺物守護者", 259256: "吞克"}; // DungeonsForever zhTW loot / quest data
+function starterNames(ids, locale) {
+  const names = ids.map(id => db.l10nName("Npc", id, locale)
+    || (locale === "zhTW" && starterNamesTW[id]) || db.npc(id)?.en);
+  if (names.some(n => !n)) throw new Error("缺少起始掉落怪名 " + ids);
+  return [...new Set(names.map(n => locale === "zhTW" ? gameName(n) : cleanName(n)))];
+}
+function addStarterTargets(step, q) {
+  if (!step.hunt && (step.t !== "accept" || !/^物品\s/.test(step.npc || ""))) return;
+  if (q.startItems.length !== 1) return;
+  const quest = step.hunt || step.id;
+  const [item] = q.startItems;
+  // Already-held starters, trainer introductions and the tradable Dire Maul book are not hunts.
+  if (step.when?.bag?.item === item || step.pickupItem || [6681, 7506].includes(step.id)) return;
+  const container = starterContainers.get(quest);
+  const sources = db.field("Item", container || item, 2);
+  if (!sources?.size && !sources?.length) return;
+  let ids = [...sources.values()];
+  // The journal is a zone-wide random drop. Prefer ordinary mobs by the route instead of devilsaurs.
+  if (quest === 3884) ids = [6512, 9164, 6559, 9167].filter(id => ids.includes(id));
+  // The note drops throughout Blackrock Depths. Prefer the prison guards near Windsor.
+  if (quest === 4264) ids = [8890, 8891, 8892, 8889].filter(id => ids.includes(id));
+  if (!ids.length || ids.length > 8) throw new Error(step.where + " 請核對起始物品掉落來源 " + item);
+  step.starter = { item, container, quest: step.hunt, map: quest === 184 ? 1429 : undefined, instanceID: quest === 4264 ? 230 : undefined };
+  step.starterIds = ids;
+  step.starterMobs = starterNames(ids, "zhTW");
+}
 const nameIssues = []; // 名稱不一致（建置報告）
 const dungeons = []; // 副本站：插在指定的站後面，引擎當成可選站
 // 副本區域（QuestieDB support/Forever/Zones）：areaId → { name, alts }；instanceID → areaId
@@ -285,6 +315,10 @@ const parseWhen = (tags) => {
     }
     const localMap = tag.match(/^在地辦理[：:](\d+)$/);
     if (localMap) when.workMap = Number(localMap[1]);
+    const trip = tag.match(/^交件繞路[：:](\d+)$/);
+    if (trip) when.detourQuest = +trip[1];
+    const zone = tag.match(/^(人|不)在地圖[：:](\d+)$/);
+    if (zone) when[zone[1] === "人" ? "inMap" : "outsideMap"] = +zone[2];
     const parent = tag.match(/^前任已交[：:](\d+)$/);
     if (parent) when.turnedQuest = Number(parent[1]);
     // 【任務失敗：648】只在日誌回報失敗時適用；【任務未失敗：648】反之
@@ -439,10 +473,11 @@ for (const file of files.filter((f) => !sideFile(f))) {
     const tags = [...rest0.matchAll(/【([^】]*)】/g)].map((m) => m[1]);
     const body = rest0.replace(/【[^】]*】/g, "").trim();
     const keep = /★/.test(body);
+    const hunt = tags.find(t => t.startsWith("起任掉落："))?.match(/^起任掉落：(\d+)$/);
     const exitLeg = tags.find(t => t.startsWith("安戈洛離站："))?.slice("安戈洛離站：".length);
     const f = body.replace(/★/g, "").split("｜").map((s) => s.trim());
     // no、raw：職業任務段落的插入點用（#K、「動詞｜文字」）
-    const step = { pick: verb === "撿" || undefined, surveyTag: tags.find(t => /^徽章偵察[：:]/.test(t)), verb, ungoroExit: ({東岸:"east", 北營:"camp", 北線船:"ship", 奧伯丁:"port", 確認位置:"wait", 島內傳送門:"islandPortal", 東渡北營:"eastCamp", 東渡碼頭:"eastPort", 暴風回程:"stormReturn", 東渡待確認:"eastWait", 暴風靠岸:"stormDock", 另一位發任人:"teacher", 鐵堡回程:"ironReturn"})[exitLeg], t: VERB[verb], authoredPoints: tags.includes("限用路線座標"), sharedOutdoorPrereq: tags.includes("共用野外前置"), sameObjective: tags.includes("同一步座標") || undefined, sameMapPreview: tags.includes("同圖才預覽下一點") || undefined, reserveOnVisit: tags.includes("到站再預留") || undefined, strictReady: tags.includes("護送完成才勾") || undefined, exitPriority: tags.includes("出本優先回報") || undefined, instancePickup: tags.includes("副本內接取") || undefined, outsideObjective: tags.includes("本外完成") || undefined, no: no ? +no : undefined, raw: verb + "｜" + body, where, when: parseWhen(tags), keep, video: tags.includes("影片") || undefined,
+    const step = { hunt: hunt && +hunt[1], pick: verb === "撿" || undefined, surveyTag: tags.find(t => /^徽章偵察[：:]/.test(t)), verb, ungoroExit: ({東岸:"east", 北營:"camp", 北線船:"ship", 奧伯丁:"port", 確認位置:"wait", 島內傳送門:"islandPortal", 東渡北營:"eastCamp", 東渡碼頭:"eastPort", 暴風回程:"stormReturn", 東渡待確認:"eastWait", 暴風靠岸:"stormDock", 另一位發任人:"teacher", 鐵堡回程:"ironReturn"})[exitLeg], t: VERB[verb], authoredPoints: tags.includes("限用路線座標"), sharedOutdoorPrereq: tags.includes("共用野外前置"), sameObjective: tags.includes("同一步座標") || undefined, sameMapPreview: tags.includes("同圖才預覽下一點") || undefined, reserveOnVisit: tags.includes("到站再預留") || undefined, strictReady: tags.includes("護送完成才勾") || undefined, exitPriority: tags.includes("出本優先回報") || undefined, instancePickup: tags.includes("副本內接取") || undefined, outsideObjective: tags.includes("本外完成") || undefined, no: no ? +no : undefined, raw: verb + "｜" + body, where, when: parseWhen(tags), keep, video: tags.includes("影片") || undefined,
       tag: tags.filter((t) => !HIDDEN_TAG.test(t)).join("・") || undefined, opt: tags.includes("可跳過") || undefined, hold: (VERB[verb] !== "accept" && tags.includes("材料齊才做")) || undefined, native: (VERB[verb] === "do" && tags.includes("原生可交")) || undefined, cond: (VERB[verb] === "accept" && tags.includes("可跳過") && (f.slice(1, 3).some((x) => /^物品\s/.test(x)) || tags.some((t) => COND_TAG.test(t)))) || undefined, keepOpt: tags.some((t) => KEEP_TAG.test(t)) || undefined, hard: (tags.includes("可跳過") && tags.includes("能打高階怪再做")) || undefined, anyRace: tags.includes("部落可接") || undefined,
       desc: [...tags.filter((t) => /^說明[：:]/.test(t)).map((t) => t.replace(/^說明[：:]\s*/, "")),
         ...tags.filter((t) => /^(位置|順序)[：:]/.test(t)).map((t) => t.replace(/^(位置|順序)[：:]\s*/, "$1："))].join("；") || undefined,
@@ -850,6 +885,14 @@ for (const st of stations) {
   st.map ||= ZONE_MAP[st.name.split(/[・·]/)[0]];
   for (const p of [...(st.grind || []), ...(st.supply || []), ...(st.danger || [])]) p.map ||= st.map; // 解析當下站的地圖可能還沒定
   for (const step of st.steps) {
+    if (step.hunt) {
+      const q = db.quest(step.hunt);
+      if (!q || !["goto", "buy"].includes(step.t) || (step.pick && (step.fq !== step.hunt || !q.startItems.includes(step.item)))) {
+        throw new Error(step.where + " 起任掉落與任務不符");
+      }
+      addStarterTargets(step, q);
+      if (!step.starter) throw new Error(step.where + " 找不到起任掉落怪");
+    }
     if (!["accept", "do", "turnin"].includes(step.t)) {
       for (const p of [step.coord, ...(step.via || [])]) if (p) p.map ||= st.map;
       continue;
@@ -1013,6 +1056,7 @@ for (const st of stations) {
     if (step.star) quests.get(id).star = step.star;
     if (+step.rate > 0) quests.get(id).rate = +step.rate / 100;
     if (step.t === "do" || !q) { if (step.coord) step.coord.map ||= st.map; continue; }
+    addStarterTargets(step, q);
     // 接/交：NPC 名與座標
     const npcIds = step.t === "accept" ? q.startNpcs : q.endNpcs;
     const objIds = step.t === "accept" ? q.startObjects : q.endObjects;
@@ -1419,7 +1463,7 @@ const stepWhen = (w, sw) => {
 };
 const stepOut = (s, st) => ({
   manualAccept: s.manualAccept, wing: s.wing,
-  pickupItem: s.pickupItem,
+  pickupItem: s.pickupItem, starter: s.starter, starterMobs: s.starterMobs,
   sameObjective: s.sameObjective, sameMapPreview: s.t === "travel" && s.sameMapPreview || undefined, reserveOnVisit: s.t === "accept" && s.reserveOnVisit || undefined, strictReady: s.t === "do" && s.strictReady || undefined,
   exitPriority: s.ph === "post" && ["accept", "do", "turnin"].includes(s.t) && s.exitPriority || undefined,
   chooseGrindSpot: s.chooseGrindSpot, ungoroExit: s.ungoroExit,
@@ -1700,6 +1744,7 @@ const emitRoute = (X) => {
       cov.steps++;
       const e = {};
       const q = step.id && quests.get(step.id);
+      if (step.starterIds) e.starterMobs = starterNames(step.starterIds, loc);
       if (step.componentNpcId) {
         // The Forever esES name differs from the Questie translation and from esMX.
         const nativeName = step.componentNpcId === 641 && loc === "esES" ? "Tallamadera goblin" : undefined;

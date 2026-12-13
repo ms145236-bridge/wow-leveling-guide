@@ -184,7 +184,7 @@
 01-第一段-1到12級.md:293｜標籤｜掉率 80%｜Taxa de saque: 80%
 01-第一段-1到12級.md:294｜標籤｜掉率 100%｜Taxa de saque: 100%
 01-第一段-1到12級.md:295｜標籤｜掉率 80%｜Taxa de saque: 80%
-01-第一段-1到12級.md:296｜步驟說明｜刺背野豬人掉落沾滿泥土的地圖，拾取後點開。｜Pegue o mapa manchado de sujeira de Javatusco Costagulha e clique com o botão direito nele.
+01-第一段-1到12級.md:299｜說明｜在刺背營地的地上撿沾滿泥土的地圖，從背包點開接任務。｜Pegue o mapa sujo de terra no chão do acampamento dos Costagulha e use-o na bolsa para iniciar a missão.
 01-第一段-1到12級.md:296｜標籤｜可跳過｜Opcional
 01-第一段-1到12級.md:300｜標籤｜可跳過｜Opcional
 01-第一段-1到12級.md:301｜標籤｜可跳過｜Opcional

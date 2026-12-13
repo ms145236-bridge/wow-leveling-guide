@@ -184,7 +184,7 @@
 01-第一段-1到12級.md:293｜標籤｜掉率 80%｜Prob. de botín: 80%
 01-第一段-1到12級.md:294｜標籤｜掉率 100%｜Prob. de botín: 100%
 01-第一段-1到12級.md:295｜標籤｜掉率 80%｜Prob. de botín: 80%
-01-第一段-1到12級.md:296｜步驟說明｜刺背野豬人掉落沾滿泥土的地圖，拾取後點開。｜Saquea el mapa manchado de suciedad de Jabaespín Lomopelo y haz clic derecho en él.
+01-第一段-1到12級.md:299｜說明｜在刺背營地的地上撿沾滿泥土的地圖，從背包點開接任務。｜Recoge el mapa manchado de tierra del suelo del campamento Erizapúa y úsalo en la bolsa para iniciar la misión.
 01-第一段-1到12級.md:296｜標籤｜可跳過｜Opcional
 01-第一段-1到12級.md:300｜標籤｜可跳過｜Opcional
 01-第一段-1到12級.md:301｜標籤｜可跳過｜Opcional

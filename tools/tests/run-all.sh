@@ -13,6 +13,7 @@ lua5.1 tools/tests/mage-silk-alliance.lua
 lua5.1 tools/tests/stonewatch-objects.lua
 lua5.1 tools/tests/loch-modan-parcel.lua
 lua5.1 tools/tests/locked-away.lua
+lua5.1 tools/tests/cortello-trip.lua
 lua5.1 tools/tests/redridge-trophies.lua
 lua5.1 tools/tests/ungoro-escort.lua
 lua5.1 tools/tests/tooga-escort.lua

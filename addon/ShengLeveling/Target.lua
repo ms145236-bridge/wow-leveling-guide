@@ -40,9 +40,11 @@ local function mobsOf(q, out, seen)
     end
   end
 end
+-- Both locked objects need a dropped key before the quest can be accepted.
+local objectKeys = { [5059]=12738, [5060]=12739 }
 local function workTargets(s, out, seen)
-  -- 「被鎖起來的農夫」先撿廁所鑰匙才能與物件互動，接取時就需要找掉落怪。
-  if s.q == 5059 and MG.E.ItemCount(12738) > 0 then return end
+  local keyItem = objectKeys[s.q]
+  if keyItem and MG.E.ItemCount(keyItem) > 0 then return end
   local info = MG.Route.quests[s.q]
   if info and info.riftTools then
     local name = s.componentNpcG or s.componentNpc
@@ -72,7 +74,18 @@ function T.Targets(state)
   local out, seen = {}, {}
   local gm = MG.grindActive and (MG.grindActive.mobG or MG.grindActive.mob) -- 客戶端語言的怪名
   if gm then out[1] = gm; seen[gm] = true end
-  if (s.t == "do" and s.q) or (s.t == "accept" and s.q == 5059) then
+  if s.starter then
+    local src = s.starter
+    local q = src.quest or s.q
+    if not C.IsOnQuest(q) and not MG.E.Turned(q) and MG.E.ItemCount(src.item) == 0
+        and (not src.instanceID or MG.E.Applies({instanceID=src.instanceID}))
+        and (not src.container or MG.E.ItemCount(src.container) == 0)
+        and (not src.map or C.Position() == src.map) then
+      for _, name in ipairs(s.starterMobs or {}) do
+        if not seen[name] then out[#out + 1] = name; seen[name] = true end
+      end
+    end
+  elseif (s.t == "do" and s.q) or (s.t == "accept" and objectKeys[s.q]) then
     workTargets(s, out, seen)
   elseif (s.t == "accept" or s.t == "turnin") and (s.tgt or s.npcG or s.npc) and not s.npcObj and not (s.npcG or s.npc or ""):find("^物件") and not (s.npcG or s.npc or ""):find("^物品") then
     -- 用建置時從 QuestieDB 取的遊戲名（tgt，客戶端語言）；沒有才用路線上的名字，去掉引號類符號

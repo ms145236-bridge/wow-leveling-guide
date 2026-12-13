@@ -453,6 +453,7 @@
 04-45到60級.md:574｜說明｜從鷹巢山往北走山路進西瘟疫之地東南角（65.30, 86.80），再沿路往西到冰風崗。｜Depuis le Nid-de-l'Aigle, prends le sentier de montagne vers le nord jusqu'au coin sud-est des Maleterres de l'Ouest (65.30, 86.80), puis suis la route vers l'ouest jusqu'au camp du Noroît.
 04-45到60級.md:575｜說明｜冰風崗｜Camp du Noroît
 04-45到60級.md:625｜說明｜從鷹巢山往北走山路進西瘟疫之地，再往東過索多里爾河進東瘟疫之地，提里奧·弗丁就在入口旁的小屋。｜Depuis le Nid-de-l'Aigle, prends le sentier de montagne vers le nord jusqu'aux Maleterres de l'Ouest, puis va vers l'est en traversant la rivière Thondroril jusqu'aux Maleterres de l'Est. Tirion Fordring se trouve dans la cabane juste à l'entrée.
+04-45到60級.md:742｜說明｜往東過索多里爾河，在東瘟疫之地入口旁的小屋找提里奧·弗丁。｜Traversez la Thondroril vers l’est. Retrouvez Tirion Fordring dans la cabane à l’entrée des Maleterres de l’Est.
 04-45到60級.md:665｜說明｜會經冰風崗或鷹巢山轉機；飛行地圖沒有南海鎮就照舊飛暴風城，到港口搭船去奧伯丁。｜Tu feras escale au camp du Noroît ou au Nid-de-l'Aigle ; si Austrivage n'est pas sur ta carte des vols, vole jusqu'à Hurlevent comme d'habitude et prends le bateau pour Auberdine au port.
 04-45到60級.md:665｜說明｜會經冰風崗或鷹巢山轉機｜Tu feras escale au camp du Noroît ou au Nid-de-l'Aigle
 04-45到60級.md:665｜說明｜飛行地圖沒有南海鎮就照舊飛暴風城，到港口搭船去奧伯丁。｜Si Austrivage n'est pas sur ta carte des vols, vole jusqu'à Hurlevent comme d'habitude et prends le bateau pour Auberdine au port.
