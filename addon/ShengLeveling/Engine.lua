@@ -94,6 +94,7 @@ function E.Localize()
       s.key0 = s.key0 or tostring(s.node or s.bind or s.to or s.text or s.lv or "") -- 存檔用的步驟鍵不跟語言變
       s.bindK = s.bind -- 爐石地點（中文）：zhTW 客戶端比對 GetBindLocation／區域名用，非中文介面的 bind 換成翻譯地名
       local d, g = ds.steps and ds.steps[i] or none, gs.steps and gs.steps[i] or none
+      if G and s.starter then s.starterMobs = g.starterMobs end
       s.componentNpcG = G and g.componentNpc or s.componentNpc
       if en then s.componentNpc = d.componentNpc end
       s.npcG = s.npc
@@ -421,6 +422,14 @@ end
 
 function E.Applies(when, anyLv, keepReady) -- 往後預估不看等級；指定交接仍核對日誌
   if not when then return true end
+  if when.inMap and C.Position() ~= when.inMap then return false end
+  if when.outsideMap and C.Position() == when.outsideMap then return false end
+  -- 交件本身要到寶藏才完成，不能要求出發前日誌已可交。
+  if when.detourQuest then
+    local q = when.detourQuest
+    local k = "t:" .. q
+    if not C.IsOnQuest(q) or turned(q) or MG.db.skip[k] or MG.db.mark[k] then return false end
+  end
   if when.notOrigin and originMatch(when.notOrigin) then return false end
   local routeRaces = when.raceOrOrigin or when.neitherRaceNorOrigin
   if routeRaces then

@@ -453,6 +453,7 @@
 04-45到60級.md:574｜說明｜從鷹巢山往北走山路進西瘟疫之地東南角（65.30, 86.80），再沿路往西到冰風崗。｜Desde el Pico Nidal, toma el camino de montaña al norte hasta el extremo sureste de las Tierras de la Peste del Oeste (65.30, 86.80) y sigue la carretera al oeste hasta el Campamento del Orvallo.
 04-45到60級.md:575｜說明｜冰風崗｜Campamento del Orvallo
 04-45到60級.md:625｜說明｜從鷹巢山往北走山路進西瘟疫之地，再往東過索多里爾河進東瘟疫之地，提里奧·弗丁就在入口旁的小屋。｜Desde el Pico Nidal, toma el camino de montaña al norte hasta las Tierras de la Peste del Oeste y luego ve al este cruzando el río Thondroril hasta las Tierras de la Peste del Este. Tirión Vadín está en la cabaña junto a la entrada.
+04-45到60級.md:742｜說明｜往東過索多里爾河，在東瘟疫之地入口旁的小屋找提里奧·弗丁。｜Cruza el río Thondroril hacia el este. Busca a Tirion Vadín en la cabaña a la entrada de las Tierras de la Peste del Este.
 04-45到60級.md:665｜說明｜會經冰風崗或鷹巢山轉機；飛行地圖沒有南海鎮就照舊飛暴風城，到港口搭船去奧伯丁。｜Harás escala en el Campamento del Orvallo o en el Pico Nidal; si Costasur no está en tu mapa de vuelos, vuela a Ventormenta como siempre y toma el barco a Auberdine en el puerto.
 04-45到60級.md:665｜說明｜會經冰風崗或鷹巢山轉機｜Harás escala en el Campamento del Orvallo o en el Pico Nidal
 04-45到60級.md:665｜說明｜飛行地圖沒有南海鎮就照舊飛暴風城，到港口搭船去奧伯丁。｜Si Costasur no está en tu mapa de vuelos, vuela a Ventormenta como siempre y toma el barco a Auberdine en el puerto.

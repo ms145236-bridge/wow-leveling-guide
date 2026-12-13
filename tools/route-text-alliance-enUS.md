@@ -453,6 +453,7 @@
 04-45到60級.md:574｜說明｜從鷹巢山往北走山路進西瘟疫之地東南角（65.30, 86.80），再沿路往西到冰風崗。｜From Aerie Peak, take the mountain road north into the southeast corner of the Western Plaguelands (65.30, 86.80), then follow the road west to Chillwind Camp.
 04-45到60級.md:575｜說明｜冰風崗｜Chillwind Camp
 04-45到60級.md:625｜說明｜從鷹巢山往北走山路進西瘟疫之地，再往東過索多里爾河進東瘟疫之地，提里奧·弗丁就在入口旁的小屋。｜From Aerie Peak, take the mountain road north into the Western Plaguelands, then head east across the Thondroril River into the Eastern Plaguelands. Tirion Fordring is in the cabin right by the entrance.
+04-45到60級.md:742｜說明｜往東過索多里爾河，在東瘟疫之地入口旁的小屋找提里奧·弗丁。｜Cross the Thondroril River to the east. Find Tirion Fordring in the cabin at the entrance to the Eastern Plaguelands.
 04-45到60級.md:665｜說明｜會經冰風崗或鷹巢山轉機；飛行地圖沒有南海鎮就照舊飛暴風城，到港口搭船去奧伯丁。｜You'll connect through Chillwind Camp or Aerie Peak; if Southshore isn't on your flight map, fly to Stormwind as usual and take the boat to Auberdine from the harbor.
 04-45到60級.md:665｜說明｜會經冰風崗或鷹巢山轉機｜You'll connect through Chillwind Camp or Aerie Peak
 04-45到60級.md:665｜說明｜飛行地圖沒有南海鎮就照舊飛暴風城，到港口搭船去奧伯丁。｜If Southshore isn't on your flight map, fly to Stormwind as usual and take the boat to Auberdine from the harbor.

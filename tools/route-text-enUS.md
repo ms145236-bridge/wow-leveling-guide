@@ -183,7 +183,7 @@
 01-第一段-1到12級.md:293｜標籤｜掉率 80%｜Drop rate: 80%
 01-第一段-1到12級.md:294｜標籤｜掉率 100%｜Drop rate: 100%
 01-第一段-1到12級.md:295｜標籤｜掉率 80%｜Drop rate: 80%
-01-第一段-1到12級.md:296｜步驟說明｜刺背野豬人掉落沾滿泥土的地圖，拾取後點開。｜Loot the Dirt-Stained Map from Bristleback quilboar and right-click it.
+01-第一段-1到12級.md:299｜說明｜在刺背營地的地上撿沾滿泥土的地圖，從背包點開接任務。｜Pick up the Dirt-stained Map from the ground in the Bristleback camp and use it in your bags to start the quest.
 01-第一段-1到12級.md:296｜標籤｜可跳過｜Optional
 01-第一段-1到12級.md:300｜標籤｜可跳過｜Optional
 01-第一段-1到12級.md:301｜標籤｜可跳過｜Optional

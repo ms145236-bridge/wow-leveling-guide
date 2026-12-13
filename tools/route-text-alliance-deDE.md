@@ -453,6 +453,7 @@
 04-45到60級.md:574｜說明｜從鷹巢山往北走山路進西瘟疫之地東南角（65.30, 86.80），再沿路往西到冰風崗。｜Geh vom Aerie Peak auf dem Bergpfad nach Norden in die Südostecke der Westlichen Pestländer (65.30, 86.80) und folge dann der Straße nach Westen zur Chillwindspitze.
 04-45到60級.md:575｜說明｜冰風崗｜Chillwindspitze
 04-45到60級.md:625｜說明｜從鷹巢山往北走山路進西瘟疫之地，再往東過索多里爾河進東瘟疫之地，提里奧·弗丁就在入口旁的小屋。｜Geh vom Aerie Peak auf dem Bergpfad nach Norden in die Westlichen Pestländer, dann nach Osten über den Thondroril in die Östlichen Pestländer. Tirion Fordring ist in der Hütte direkt am Eingang.
+04-45到60級.md:742｜說明｜往東過索多里爾河，在東瘟疫之地入口旁的小屋找提里奧·弗丁。｜Überquere den Thondroril nach Osten. Suche Tirion Fordring in der Hütte am Eingang der Östlichen Pestländer.
 04-45到60級.md:665｜說明｜會經冰風崗或鷹巢山轉機；飛行地圖沒有南海鎮就照舊飛暴風城，到港口搭船去奧伯丁。｜Du steigst an der Chillwindspitze oder am Aerie Peak um; ist Southshore nicht auf deiner Flugkarte, flieg wie gewohnt nach Sturmwind und nimm im Hafen das Schiff nach Auberdine.
 04-45到60級.md:665｜說明｜會經冰風崗或鷹巢山轉機｜Du steigst an der Chillwindspitze oder am Aerie Peak um
 04-45到60級.md:665｜說明｜飛行地圖沒有南海鎮就照舊飛暴風城，到港口搭船去奧伯丁。｜Ist Southshore nicht auf deiner Flugkarte, flieg wie gewohnt nach Sturmwind und nimm im Hafen das Schiff nach Auberdine.
