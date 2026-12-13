@@ -93,7 +93,7 @@ local function test(side,loc)
   end
   if alliance then
     check(5089,upper)
-    check(4022,E.byId["05-d12"])
+    check(4022,E.byId["05-d11"])
     local target={t="do",q=4024}
     assert(UI.StepTitle(target)==E.Title(target),"same-name dungeon objective is not the prerequisite")
     check(5065,E.byId["05-d26"])

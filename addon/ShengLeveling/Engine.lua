@@ -771,13 +771,24 @@ end
 local fill = {}
 local function optOut(s)
   -- 手選的開門任務已取得便箋時，必須顯示手動接取才能繼續。
-  if s.manualAccept and s.q == 4264 and s.when and s.when.bag and E.Applies(s.when) then return false end
+  if not s.ph and s.manualAccept and s.q == 4264 and s.when and s.when.bag and E.Applies(s.when) then return false end
   return s.opt and not MG.UI.Get("optional") and not (s.q and (C.IsOnQuest(s.q) or fill[s.q])) or false
 end
 E.OptOut = optOut
 -- 【副本內接取】的可跳過任務（本內找 NPC 起頭）照選做設定；「有隊伍再做」（進本就有隊伍）、背包起始物品、本內交完前置的後續照舊顯示
 local function instanceOptOut(s)
   return s.instancePickup and not (s.when and s.when.bag) and not (s.tag or ""):find("有隊伍再做", 1, true) and optOut(s)
+end
+
+-- 本內打怪撿起任物品時尚無日誌任務。保留原撿取步驟與巨集，接取資格則看它對應的任務。
+local function instanceHunt(s)
+  return s.ph == "in" and s.pick and s.starter and s.fq
+end
+
+local function canDungeonPickup(d, s, q, lv)
+  if (s.manualAccept or s.starter) and (MG.db.dNo[d.id] or optOut(s) or E.LogFull()) then return false end
+  return not instanceOptOut(s) and lv >= math.max(s.pickLv or 0, (R.quests[q] or {}).min or 0)
+    and raceOK(q) and available(q) and not excluded(q) and not superseded(q)
 end
 
 -- 任一組的接（s.any，例如紮營入門指南任選專業）：s.q 換成玩家日誌裡的那個，其次已交的，都沒有就用第一個還能接的。
@@ -1913,6 +1924,9 @@ function E.Locate(st)
     local open = not s.q or available(s.q)
     local wrongWing = s.wing and (id ~= 329 or (s.wing ~= "either" and s.wing ~= wing))
     na[i] = wrongWing or step.transferHidden or (transfer and s.ungoroExit ~= nil and s.ungoroExit ~= "islandPortal") or (physical and (worldContact(s) or s.instanceMaterial)) or ((s.t == "do" or s.t == "turnin") and s.q and not acc[s.q] and not C.IsOnQuest(s.q) and not turned(s.q)) or (s.q and notNowQ[s.q] and not C.IsOnQuest(s.q)) or s.t == "need" or not E.Applies(s.when) or (s.q and not raceOK(s.q)) or db.skip[step.key] or optOut(s) or (s.q and (excluded(s.q) or superseded(s.q) or not (open or planned(s.q)))) or (s.fq and (excluded(s.fq) or not raceOK(s.fq) or turned(s.fq))) or false
+    if not na[i] and s.ph == "in" and (s.manualAccept or instanceHunt(s)) then
+      na[i] = not canDungeonPickup(st, s, s.q or s.fq, lv)
+    end
     if s.t == "turnin" and s.outsideObjective and isCleanedRingReturn(s.q) and not turned(s.q)
         and (physical or not ready(s.q)) then
       na[i], waitingRingReturn = true, i
@@ -2906,6 +2920,9 @@ local function placePre(st, pre, gone, hold, early)
   end
   return placed, drop
 end
+local function allianceDepths(d)
+  return d.inst and inList(d.inst, 230) and UnitFactionGroup("player") == "Alliance"
+end
 function dungeonPreSteps(st)
   if not MG.UI.Get("dPre") or not st.index then return nil end
   local out
@@ -2918,7 +2935,9 @@ function dungeonPreSteps(st)
       local seen, pre = {}, {}
       for _, step in ipairs(d.list) do
         local s = step.s
-        if s.ph == "pre" and s.t ~= "travel" and s.t ~= "need" and not seen[step.key] and (not s.pickLv or lv >= s.pickLv) then
+        -- 黑鐵的遺產要以靈魂狀態進山，不能當作燃燒平原路過的接取點。
+        local ghost = (s.q == 3801 or s.q == 3802) and allianceDepths(d)
+        if not ghost and s.ph == "pre" and s.t ~= "travel" and s.t ~= "need" and not seen[step.key] and (not s.pickLv or lv >= s.pickLv) then
           seen[step.key] = true
           pre[#pre + 1] = step
         end
@@ -3074,7 +3093,7 @@ function E.DungeonByInstance(id)
   return all[1], all
 end
 
--- 副本裡的步驟列：列出日誌中還沒完成的任務、可在副本內交件的任務，以及已撿到起始物品的任務。
+-- 副本裡的步驟列：列出日誌中還沒完成的任務、可在副本內交件的任務，以及本內可接取或可撿起任物品的任務。
 
 function E.InstanceState(d, all)
   local steps, seen, inTurn, inDo, outsideObjective = {}, {}, {}, {}, {}
@@ -3123,25 +3142,32 @@ function E.InstanceState(d, all)
     for _, p in ipairs(info.ps or {}) do if inTurn[p] and turned(p) then return true end end
     return false
   end
-  for _, x in ipairs(all or { d }) do
-    for _, step in ipairs(x.list or {}) do
-      local s, q = step.s, step.s.q
-      if q and s.ph == "in" and s.t == "accept" and not seen[q] and inPickup(s) and E.Applies(s.when)
-          and (not namedWing or x == namedWing or (s.when and s.when.bag))
-          and not E.QuickDone(step) and not MG.db.skip[step.key]
-          and (not s.manualAccept or (not MG.db.dNo[x.id] and not optOut(s) and not E.LogFull())) and not instanceOptOut(s)
-          and (UnitLevel("player") or 1) >= math.max(s.pickLv or 0, (R.quests[q] or {}).min or 0)
-          and raceOK(q) and available(q) and not excluded(q) and not superseded(q) then
-        seen[q] = true
-        steps[#steps + 1] = { s = s, key = step.key, st = x }
-      else
-        add(q)
-      end
-    end
-    -- Preserve the full index for lookup, but omit objectives that take place outside this instance.
+  -- 兩趟共用區域索引。先走本內順序，避免接取順序或另一趟的索引搶先列出王座。
+  local ordered = allianceDepths(d)
+  local function addIndex(x)
     for _, q in ipairs(x.dq or {}) do
       if not x.outsideIndexed or not inList(x.outsideIndexed, q) then add(q) end
     end
+  end
+  local visits = all or { d }
+  for _, x in ipairs(visits) do
+    for _, step in ipairs(x.list or {}) do
+      local s, hunt = step.s, instanceHunt(step.s)
+      local q = s.q or hunt
+      if q and s.ph == "in" and not seen[q] and (hunt or (s.t == "accept" and inPickup(s))) and E.Applies(s.when)
+          and (not namedWing or x == namedWing or (s.when and s.when.bag))
+          and not E.QuickDone(step) and not MG.db.skip[step.key]
+          and canDungeonPickup(x, s, q, UnitLevel("player") or 1) then
+        seen[q] = true
+        steps[#steps + 1] = { s = s, key = step.key, st = x }
+      elseif not ordered or s.ph == "in" then
+        add(s.q)
+      end
+    end
+    if not ordered then addIndex(x) end
+  end
+  if ordered then
+    for _, x in ipairs(visits) do addIndex(x) end
   end
   if #steps == 0 then return nil end
   local done, na, num, group, inGroup = {}, {}, {}, {}, {}
@@ -3308,23 +3334,32 @@ function E.DungeonNext(d, inside)
   end
   local function canDo(s)
     if external(s) or not wingApplies(s) then return false end
-    local q = s.q
+    local q = s.q or instanceHunt(s)
     if not q then return true end
-    if not raceOK(q) then return false end
-    if s.t == "accept" then
+    if s.t == "accept" or s.pick then
       if s.ph == "pre" and optOut(s) then return false end
-      return (not s.manualAccept or (not optOut(s) and not E.LogFull())) and not instanceOptOut(s) and lv >= math.max(s.pickLv or 0, (R.quests[q] or {}).min or 0)
-        and available(q) and not excluded(q) and not superseded(q)
+      return canDungeonPickup(d, s, q, lv)
     end
+    if not raceOK(q) then return false end
     if s.t == "turnin" then return C.IsOnQuest(q) and ready(q) end
     if s.t == "do" and s.strictReady then return C.IsOnQuest(q) and not C.IsReady(q) end
     if s.t == "do" then return C.IsOnQuest(q) and not ready(q) end
     return true
   end
+  local function applies(s)
+    -- 兩封信都在手上才主動引導回摩根，單獨的溫德索爾交件仍只在附近提醒。
+    if not inside and s.q == 4242 and s.exitPriority and s.when and s.when.nearPoint
+        and C.IsOnQuest(4361) and ready(4361) and not MG.db.skip["t:4361"] then
+      local w = shallowCopy(s.when)
+      w.nearPoint = nil
+      return E.Applies(w)
+    end
+    return E.Applies(s.when)
+  end
   local function first(ph, eligible)
     for _, step in ipairs(d.itinerary or d.list) do
       local s = step.s
-      if s.ph == ph and (not eligible or eligible(s)) and s.t ~= "travel" and s.t ~= "need" and E.Applies(s.when)
+      if s.ph == ph and (not eligible or eligible(s)) and s.t ~= "travel" and s.t ~= "need" and applies(s)
         and not MG.db.skip[step.key] and not E.QuickDone(step) and canDo(s) then
         return dungeonAction(step)
       end
@@ -3384,7 +3419,7 @@ function E.DungeonNext(d, inside)
   end
   local _, kind, revisit = E.DungeonStatus(d)
   if kind == "past" then
-    local pickup = inside and first("in", function(s) return s.manualAccept or s.wing end)
+    local pickup = inside and first("in", function(s) return s.manualAccept or instanceHunt(s) or s.wing end)
     if pickup then return { kind = "in", step = pickup } end
     return materialInInstance()
   end

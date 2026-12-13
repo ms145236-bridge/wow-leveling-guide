@@ -82,7 +82,7 @@ for _, side in ipairs({"Alliance","Horde"}) do
       end
     end
     assert(count==6)
-    for _,q in ipairs(expected) do assert(covered[q]==(q==3181 and 2 or 1), side.." "..loc.." "..q) end
+    for _,q in ipairs(expected) do assert(covered[q]==((q==3181 or q==4264) and 2 or 1), side.." "..loc.." "..q) end
   end
 end
 print("Drop starters and Locked Away: both factions, ten locales, before and after looting the key passed")
