@@ -179,6 +179,10 @@ MG.Locales.ptBR = {
   ["影響後續："] = "Afeta missões futuras: ",
 
   -- menu
+  ["是"] = "Sim",
+  ["否"] = "Não",
+  ["要略過「%s」嗎？"] = "Pular “%s”?",
+  ["將一併略過 %d 個後續任務"] = "Missões seguintes que também serão puladas: %d",
   ["略過這步"] = "Pular esta etapa",
   ["分享這個任務"] = "Compartilhar esta missão",
   ["重新對齊"] = "Ressincronizar",

@@ -179,6 +179,10 @@ MG.Locales.deDE = {
   ["影響後續："] = "Betrifft spätere Quests: ",
 
   -- menu
+  ["是"] = "Ja",
+  ["否"] = "Nein",
+  ["要略過「%s」嗎？"] = "„%s“ überspringen?",
+  ["將一併略過 %d 個後續任務"] = "Ebenfalls übersprungene Folgequests: %d",
   ["略過這步"] = "Schritt überspringen",
   ["分享這個任務"] = "Quest teilen",
   ["重新對齊"] = "Neu abgleichen",

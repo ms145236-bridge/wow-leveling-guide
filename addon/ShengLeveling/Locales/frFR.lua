@@ -179,6 +179,10 @@ MG.Locales.frFR = {
   ["影響後續："] = "Affecte la suite : ",
 
   -- menu
+  ["是"] = "Oui",
+  ["否"] = "Non",
+  ["要略過「%s」嗎？"] = "Passer « %s » ?",
+  ["將一併略過 %d 個後續任務"] = "Quêtes suivantes également ignorées : %d",
   ["略過這步"] = "Passer cette étape",
   ["分享這個任務"] = "Partager cette quête",
   ["重新對齊"] = "Resynchroniser",

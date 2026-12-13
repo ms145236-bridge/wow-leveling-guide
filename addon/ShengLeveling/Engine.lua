@@ -2355,9 +2355,15 @@ function E.ToggleSkip(key)
   if root then skip[root == true and key or root] = nil else skip[key] = key end
   E.RecomputeSkip()
 end
--- 交了任務、登入後任務日誌到了也重算（Core）：略過的前置後來還是做了，被連帶的後續要回來
-function E.RecomputeSkip()
-  local skip = MG.db.skip
+-- 帶 # 的獨立採集步驟不會切斷任務。~2 等重複的接取點仍屬同一任務。
+local function skipQuest(key)
+  local t, q = key:match("^([adt]):(%d+)$")
+  if not q then t, q = key:match("^([adt]):(%d+)~%d+$") end
+  return t, tonumber(q)
+end
+
+-- 只改傳入的表。預覽和實際寫入都走相同的前置與連帶略過判斷。
+local function rebuildSkip(skip)
   local roots = {}
   for k, v in pairs(skip) do
     if v == k or v == true then roots[#roots + 1] = k end
@@ -2377,9 +2383,7 @@ function E.RecomputeSkip()
   -- 略過「接」或「做」→ 整個任務；略過「交」→ 只連帶後續。全部起點先標完再算後續
   local cut, rootQ, queue = {}, {}, {}
   for _, k in ipairs(roots) do
-    local t, q = k:match("^(%a):(%d+)$")
-    if not q then t, q = k:match("^(%a):(%d+)~%d+$") end -- 同站重複的步驟（a:任務~2）
-    q = tonumber(q)
+    local t, q = skipQuest(k)
     if q then
       rootQ[q] = true
       queue[#queue + 1] = { q = q, from = k }
@@ -2412,6 +2416,30 @@ function E.RecomputeSkip()
       end
     end
   end
+  return queue, rootQ
+end
+
+-- 交了任務或登入後重算，讓已補做前置的後續回來。
+function E.RecomputeSkip()
+  rebuildSkip(MG.db.skip)
+end
+
+function E.SkipImpact(key)
+  local skip = MG.db.skip
+  local _, q = skipQuest(key)
+  if skip[key] or not q or not (R.quests[q] or {}).fol or turned(q) then return end
+  local trial, affected = {}, {}
+  for k, v in pairs(skip) do trial[k] = v end
+  trial[key] = key
+  local queue, roots = rebuildSkip(trial)
+  -- 依任務鏈順序列出這次新增的後續，排除原本就已略過的分支。
+  for _, entry in ipairs(queue) do
+    local id = entry.q
+    if not roots[id] and not skip["a:"..id] and not skip["t:"..id] and raceOK(id) then
+      affected[#affected+1] = id
+    end
+  end
+  return q, affected
 end
 
 -- 任務本身或後續是副本任務（沒選不打的）、有本職業的好獎勵 → { hit, why, chain }；整條鏈都不重要 → false（這次登入記著）

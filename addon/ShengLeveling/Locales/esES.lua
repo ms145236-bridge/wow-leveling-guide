@@ -179,6 +179,10 @@ MG.Locales.esES = {
   ["影響後續："] = "Afecta a las siguientes: ",
 
   -- menu
+  ["是"] = "Sí",
+  ["否"] = "No",
+  ["要略過「%s」嗎？"] = "¿Omitir «%s»?",
+  ["將一併略過 %d 個後續任務"] = "Misiones posteriores que también se omitirán: %d",
   ["略過這步"] = "Omitir este paso",
   ["分享這個任務"] = "Compartir esta misión",
   ["重新對齊"] = "Resincronizar",

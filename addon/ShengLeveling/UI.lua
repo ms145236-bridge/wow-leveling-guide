@@ -411,13 +411,15 @@ local function reloadPrompt(msgText)
   reloadPop:SetSize(312, math.ceil(reloadPop.text:GetStringHeight()) + 16 + 16 + 22 + 14)
   reloadPop:Show()
 end
--- 確認框：做了收不回來的動作（全部重設）先問一次
+-- 共用確認框：重設、路線選擇、略過有後續的任務。
 local confirmPop
-local function confirmPrompt(msgText, okText, run, otherText, otherRun)
+local function confirmPrompt(msgText, okText, run, otherText, otherRun, pages)
   if not confirmPop then
     local p = CreateFrame("Frame", "MetroGuideConfirmPopup", UIParent)
     p:SetFrameStrata("FULLSCREEN_DIALOG"); p:EnableMouse(true); p:SetPoint("CENTER", 0, 120)
     box(p, EDGE2)
+    p:SetClampedToScreen(true)
+    p.hasPager = false
     p.text = text(p, 13, TEXT, "CENTER"); p.text:SetWordWrap(true); p.text:SetWidth(280); p.text:SetPoint("TOP", 0, -16)
     p.ok = goldButton(p, "", 80)
     p.ok:SetPoint("BOTTOMRIGHT", p, "BOTTOM", -4, 14)
@@ -432,11 +434,78 @@ local function confirmPrompt(msgText, okText, run, otherText, otherRun)
   local bw = math.max(textWidth(okText, 13), textWidth(otherText, 13)) + 28
   confirmPop.ok.label:SetText(okText); confirmPop.ok:SetWidth(bw)
   confirmPop.no.label:SetText(otherText); confirmPop.no:SetWidth(bw)
-  confirmPop.text:SetText(msgText)
-  confirmPop.run, confirmPop.otherRun = run, otherRun
-  confirmPop:SetSize(math.max(312, bw * 2 + 28), math.ceil(confirmPop.text:GetStringHeight() or 14) + 16 + 16 + 22 + 14)
-  confirmPop:Show()
+  local p = confirmPop
+  p.run, p.otherRun = run, otherRun
+  local multi = pages and #pages > 1
+  local width = math.max(pages and 378 or 312, bw * 2 + 28)
+  p.text:SetWidth(width-32)
+  if p.text.SetNonSpaceWrap then p.text:SetNonSpaceWrap(true) end
+  -- 最長的一頁決定視窗高度，翻頁時「是／否」按鈕位置固定。
+  if multi and not p.hasPager then
+    p.hasPager = true
+    p.prevPage, p.nextPage = goldButton(p,"<",34), goldButton(p,">",34)
+    p.prevPage:SetPoint("BOTTOM", -54, 46)
+    p.nextPage:SetPoint("BOTTOM", 54, 46)
+    p.pageCount = text(p,12,DIM,"CENTER")
+    p.pageCount:SetPoint("BOTTOM",0,51)
+    local function move(delta)
+      if not p.pages then return end
+      p.page = math.max(1, math.min(#p.pages, p.page+delta))
+      p.text:SetText(p.pages[p.page])
+      p.pageCount:SetText(p.page.." / "..#p.pages)
+      p.prevPage:SetAlpha(p.page>1 and 1 or 0.4)
+      p.nextPage:SetAlpha(p.page<#p.pages and 1 or 0.4)
+    end
+    p.prevPage:SetScript("OnClick",function() move(-1) end)
+    p.nextPage:SetScript("OnClick",function() move(1) end)
+    p:SetScript("OnMouseWheel",function(_,delta) move(delta>0 and -1 or 1) end)
+    p.movePage = move
+  end
+  p.pages, p.page = pages, 1
+  if p.hasPager then
+    for _, control in ipairs({p.prevPage,p.nextPage,p.pageCount}) do
+      if multi then control:Show() else control:Hide() end
+    end
+    p:EnableMouseWheel(not not multi)
+  end
+  local height = 0
+  for _, message in ipairs(pages or {msgText}) do
+    p.text:SetText(message)
+    height = math.max(height, math.ceil(p.text:GetStringHeight() or 14))
+  end
+  if multi then p.movePage(0) end
+  p:SetSize(width, height + 68 + (multi and 32 or 0))
+  p:Show()
 end
+-- 只有玩家手動略過且會影響其他任務時才確認。取消、Esc 和翻頁都不動進度。
+function UI.RequestSkip(key)
+  if confirmPop and confirmPop:IsShown() then return end
+  local q, ids = E.SkipImpact(key)
+  if not ids or #ids == 0 then E.ToggleSkip(key); return end
+  local db, station, active = MG.db, MG.db.station, C.IsOnQuest(q)
+  local pages, lines, perPage = {}, {}, 6
+  local heading = hex(GOLD)..L["要略過「%s」嗎？"]:format(E.QName(q)).."|r"
+    .."\n"..L["將一併略過 %d 個後續任務"]:format(#ids).."\n"
+  for i, id in ipairs(ids) do
+    lines[#lines+1] = i..". "..E.QName(id).."  "..hex(DIM).."#"..id.."|r"
+    if #lines == perPage or i == #ids then
+      pages[#pages+1] = heading.."\n"..table.concat(lines,"\n")
+      lines = {}
+    end
+  end
+  confirmPrompt(nil, L["是"], function()
+    if db ~= MG.db or station ~= db.station or db.skip[key] or E.Turned(q) or C.IsOnQuest(q) ~= active then return end
+    -- 日誌或另一條前置改變時，不能照舊清單確認新的連帶略過。
+    local _, current = E.SkipImpact(key)
+    if not current or table.concat(current,",") ~= table.concat(ids,",") then
+      if current and #current > 0 then UI.RequestSkip(key) end
+      return
+    end
+    E.ToggleSkip(key)
+    MG.Refresh(true)
+  end, L["否"], nil, pages)
+end
+
 -- 玩家抵達碼頭且已完成當地交接後，可以接黑海岸第一站或保留東渡行程。
 -- 按 Esc 關掉或先選了東渡：人還在奧伯丁時，可從步驟列選單重新選（見 openMenu）。
 local dockPromptShown
@@ -509,7 +578,7 @@ local function openMenu()
   if menu:IsShown() then menu:Hide(); return end
   local entries = {}
   local cur = state and state.cur and state.steps[state.cur]
-  if cur then entries[#entries + 1] = { L["略過這步"], function() E.ToggleSkip(cur.key) end } end
+  if cur then entries[#entries + 1] = { L["略過這步"], function() UI.RequestSkip(cur.key) end } end
   if cur and cur.s.share == 1 and cur.s.q and C.IsOnQuest(cur.s.q) and IsInGroup and IsInGroup() then
     entries[#entries + 1] = { L["分享這個任務"], function() C.ShareQuest(cur.s.q) end }
   end
@@ -1428,11 +1497,11 @@ local function onRowClick(row, button)
   if it.kind == "prehead" then preOpen = not preOpen
   elseif it.kind == "imphead" then impOpen = not impOpen
   elseif it.kind == "imp" then
-    if button == "RightButton" then E.ToggleSkip(state.steps[it.m.i].key) else E.PinIndex(state, it.m.i) end
+    if button == "RightButton" then UI.RequestSkip(state.steps[it.m.i].key) else E.PinIndex(state, it.m.i) end
   elseif it.kind == "misshead" then missOpen = not missOpen
   elseif it.kind == "miss" then E.PinIndex(state, it.m.i)
   elseif it.kind == "step" then
-    if button == "RightButton" then E.ToggleSkip(it.step.key) else E.PinIndex(state, it.i) end
+    if button == "RightButton" then UI.RequestSkip(it.step.key) else E.PinIndex(state, it.i) end
   elseif it.kind == "shead" then
     UI.supOpen = not UI.supOpen
   elseif it.kind == "danhead" then
