@@ -174,11 +174,25 @@ local UI=ns.UI
 UI.TurninTip(5245)
 assert(lines[1]:find("東瘟疫之地",1,true) and lines[1]:find("奧蘿拉",1,true) and lines[1]:find("59 級左右",1,true),lines[1])
 assert(not lines[1]:find("西瘟疫",1,true))
+local shift, scans = false, 0
+function IsShiftKeyDown() return shift end
+local questIDs = ns.C.LogQuestIDs
+ns.C.LogQuestIDs = function()
+  scans = scans + 1
+  return questIDs()
+end
+log[5245]=true
 UI.PendingTurnins()
-assert(#lines==1)
+assert(scans==0 and #lines==1, "normal tracker hover must not scan the log or list distant turn-ins")
+shift=true
+log[5245]=false
+UI.PendingTurnins()
+assert(scans==1 and #lines==1, "no extra heading if nothing is ready")
 log[5245]=true
 UI.PendingTurnins()
 assert(lines[#lines]:find(E.QName(5245),1,true))
+shift=false
+ns.C.LogQuestIDs=questIDs
 local h=UI.TurninHint(plan)
 h.act()
 local o=assert(ns.wpOverride)
