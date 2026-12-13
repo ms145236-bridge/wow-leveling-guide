@@ -95,7 +95,7 @@ for _, case in ipairs({{209, 45, 3042}, {109, 52, 3446}}) do
   wipe(journal)
   wipe(ready)
   -- Represent the normal visit after the preceding preparation in this guide.
-  for _, step in ipairs(dungeon.list) do
+  for _, step in ipairs(dungeon.itinerary or dungeon.list) do
     if step.s.q == 3520 then break end
     if step.s.q then turned[step.s.q] = true end
   end

@@ -18,6 +18,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { markIntakeOrder } from "./dungeon-intake.mjs";
 import { ADDONS, openQuestieDB, clusterCenter, localVersion, readSnapshot, diffSnapshot, SNAPSHOT_COLS, SNAPSHOT_GONE } from "./questiedb.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -842,6 +843,7 @@ for (const d of dungeons) {
     withChain.push(x);
   }
   d.steps = withChain;
+  markIntakeOrder(d, ALLY);
   d.chainAdded = added;
   stations.splice(at + 1, 0, d);
 }
@@ -1544,7 +1546,7 @@ function mobPoints(s, st) {
 }
 const stepOut = (s, st) => ({
   manualAccept: s.manualAccept, wing: s.wing,
-  pickupItem: s.pickupItem, starter: s.starter, starterMobs: s.starterMobs,
+  intake: s.intake, pickupItem: s.pickupItem, starter: s.starter, starterMobs: s.starterMobs,
   sameObjective: s.sameObjective, sameMapPreview: s.t === "travel" && s.sameMapPreview || undefined, strictReady: s.t === "do" && s.strictReady || undefined,
   exitPriority: s.ph === "post" && ["accept", "do", "turnin"].includes(s.t) && s.exitPriority || undefined,
   chooseGrindSpot: s.chooseGrindSpot, ungoroExit: s.ungoroExit,

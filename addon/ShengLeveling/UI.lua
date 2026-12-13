@@ -673,8 +673,9 @@ function UI.TurninTip(q)
   if step then tipLine(L["預計交件"] .. "  " .. UI.TurninText(step), GREEN, true) end
 end
 
--- 遠處交件只在滑鼠提示列出，不持續佔用追蹤框。
+-- 按住 Shift 移入追蹤框才查整本日誌。一般提示只保留目前步驟和附近一起做的任務。
 function UI.PendingTurnins()
+  if not IsShiftKeyDown() then return end
   local pending = {}
   for _, q in ipairs(C.LogQuestIDs() or {}) do
     local step = E.TurninPlan(q, state and state.st)
@@ -925,7 +926,11 @@ local function buildItems()
         if not (nx and nx.kind == "ent") and d.entrance then items[#items + 1] = { kind = "dent", d = d } end
         items[#items + 1] = { kind = "dact", d = d }
         if UI.dMore[d.id] then
-          for _, t in ipairs(UI.Sentences(d.pickupS, bullets(d.pickup or ""))) do items[#items + 1] = { kind = "dtext", text = "‧ " .. t } end
+          local pickup = UI.Sentences(d.pickupS, bullets(d.pickup or ""))
+          if d.itinerary and #pickup > 0 then
+            items[#items + 1] = { kind = "dtext", text = L["順路接副本前置"] }
+          end
+          for _, t in ipairs(pickup) do items[#items + 1] = { kind = "dtext", text = "‧ " .. t } end
           for _, tip in ipairs(d.tips or {}) do
             if tip.k == "動線" then
               -- 「→」是多位元組字，用純文字搜尋切開，不能放進樣式字元類別

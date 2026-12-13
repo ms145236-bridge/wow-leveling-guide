@@ -654,6 +654,22 @@ function E.Build()
         end
       end
       st.list = list
+      -- 主線沿用站點順序，專程跑副本及其接任頁才走實跑路線。共用步驟物件與進度鍵。
+      st.itinerary = nil
+      if st.dungeon then
+        local pre = {}
+        for _, step in ipairs(list) do
+          if step.s.intake then pre[#pre + 1] = step end
+        end
+        if #pre > 0 then
+          table.sort(pre, function(a,b) return a.s.intake < b.s.intake end)
+          local ordered, n = {}, 0
+          for i, step in ipairs(list) do
+            if step.s.intake then n = n + 1; ordered[i] = pre[n] else ordered[i] = step end
+          end
+          st.itinerary = ordered
+        end
+      end
       st.componentVisit = nil
       for _, step in ipairs(list) do
         if st.dungeon and (step.s.instanceMaterial or (step.s.ph == "in" and step.s.when and step.s.when.missingBag)) then st.componentVisit = true end
@@ -1336,7 +1352,7 @@ local CITY = { [1453] = true, [1454] = true, [1455] = true, [1456] = true, [1457
 local function stepsOf(st)
   local carry = MG.db.carry[st.id]
   local pre = not st.dungeon and dungeonPreSteps(st)
-  if (not carry or #carry == 0) and not pre then return st.list end
+  if (not carry or #carry == 0) and not pre then return st.itinerary or st.list end
   local out = {}
   carry = carry or {}
   local here = {}
@@ -1356,7 +1372,7 @@ local function stepsOf(st)
       end
     end
   end
-  local list = st.list
+  local list = st.itinerary or st.list
   local cut = #list
   while cut > 0 and SOFT[list[cut].s.t] do cut = cut - 1 end
   local after = {}
@@ -3238,7 +3254,7 @@ function E.DungeonIntake(d)
     row.locked = not not blocked
     return row
   end
-  for _, step in ipairs(d.list) do
+  for _, step in ipairs(d.itinerary or d.list) do
     local s = step.s
     if s.ph == "pre" and eligible(s) then
       local key = s.q and not s.skey and (s.t .. ":" .. s.q) or step.key
@@ -3296,6 +3312,7 @@ function E.DungeonNext(d, inside)
     if not q then return true end
     if not raceOK(q) then return false end
     if s.t == "accept" then
+      if s.ph == "pre" and optOut(s) then return false end
       return (not s.manualAccept or (not optOut(s) and not E.LogFull())) and not instanceOptOut(s) and lv >= math.max(s.pickLv or 0, (R.quests[q] or {}).min or 0)
         and available(q) and not excluded(q) and not superseded(q)
     end
@@ -3305,7 +3322,7 @@ function E.DungeonNext(d, inside)
     return true
   end
   local function first(ph, eligible)
-    for _, step in ipairs(d.list) do
+    for _, step in ipairs(d.itinerary or d.list) do
       local s = step.s
       if s.ph == ph and (not eligible or eligible(s)) and s.t ~= "travel" and s.t ~= "need" and E.Applies(s.when)
         and not MG.db.skip[step.key] and not E.QuickDone(step) and canDo(s) then

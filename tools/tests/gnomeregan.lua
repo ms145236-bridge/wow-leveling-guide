@@ -103,6 +103,9 @@ assert(not samples["2962/post/accept"])
 assert(second.pickLv == 20 and second.npc == first.npc)
 assert(first.map == 1426 and second.map == first.map)
 level = 31
+-- Both vial pickups are optional. Enable them explicitly for the two-visit scenario.
+assert(nextSample(false) ~= first)
+ns.UI.Get = function(k) return k == "optional" end
 assert(nextSample(false) == first)
 active[2926], bags[9283] = true, 1
 assert(nextSample(true) == sample(2926, "in", "do"))
