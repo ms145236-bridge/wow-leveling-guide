@@ -35,6 +35,8 @@ lua5.1 tools/tests/dungeon-window.lua
 lua5.1 tools/tests/alliance-dungeon-pickups.lua
 lua5.1 tools/tests/brd-prison-visit.lua Alliance
 lua5.1 tools/tests/brd-prison-visit.lua Horde
+lua5.1 tools/tests/brd-two-visits.lua
+lua5.1 tools/tests/brd-note.lua
 lua5.1 tools/tests/stockades.lua
 lua5.1 tools/tests/alcaz-prison.lua
 lua5.1 tools/tests/horde-dungeon-journal.lua

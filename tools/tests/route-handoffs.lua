@@ -573,12 +573,13 @@ end
 assert(foundLateOffer)
 print("Uldaman tablets checked for initial and repeat visits")
 
--- A party can still pick up Dark Iron Legacy early. The scheduled visit belongs
--- between the return to the Eastern Kingdoms and the Burning Steppes chapter.
+-- A party can pick up Dark Iron Legacy on the return to the Eastern Kingdoms.
+-- Schedule the full visit after Burning Steppes opens both prison quests.
 local depths = E.byId["05-d11"]
-assert(depths.after == "04-52" and depths.pickAt == "04-45")
-assert(E.Next(E.byId[depths.after]).id == "04-54")
-local anchor = E.byId[depths.after].list
+assert(depths.after == "04-54" and depths.pickAt == "04-52")
+assert(E.Next(E.byId[depths.pickAt]).id == "04-54")
+assert(E.Next(E.byId[depths.after]).id == "04-55")
+local anchor = E.byId[depths.pickAt].list
 local ship, lastHandIn
 for _, step in ipairs(anchor) do
   local s = step.s
@@ -593,9 +594,12 @@ wipe(active)
 wipe(completed)
 wipe(db.fpNodes)
 level = 52
+-- Isolate the key from the other pickups on this visit.
+local beforeDepths = ns.C.IsTurnedIn
+ns.C.IsTurnedIn = function(q) return q ~= 3801 and q ~= 3802 end
 local early = E.DungeonNext(depths, false)
 assert(early and early.step.s.q == 3801 and early.step.s.t == "accept")
-ns.C.IsTurnedIn = function(q) return q == 3801 end
+ns.C.IsTurnedIn = function(q) return q ~= 3802 end
 active[3802] = true
 local objective = E.DungeonNext(depths, true)
 assert(objective and objective.step.s.ph == "in" and objective.step.s.t == "do" and objective.step.s.q == 3802)
@@ -603,10 +607,11 @@ completed[3802] = true
 local monument = E.DungeonNext(depths, true)
 assert(monument and monument.step.s.ph == "in" and monument.step.s.t == "turnin" and monument.step.s.q == 3802)
 active[3802] = nil
-ns.C.IsTurnedIn = function(q) return q == 3801 or q == 3802 end
+ns.C.IsTurnedIn = function(q) return true end
 local _, status = E.DungeonStatus(depths)
 assert(status == "past")
 assert(not E.DungeonNext(depths, false))
+ns.C.IsTurnedIn = beforeDepths
 print("Blackrock Depths reaches the Eastern Kingdoms by boat, retains early pickup and finishes inside")
 
 -- Both quests visit the platform, but its plan and the elite's head are independent.

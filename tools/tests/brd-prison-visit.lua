@@ -10,7 +10,11 @@ function UnitClass() return ally and "Priest" or "Paladin",ally and "PRIEST" or 
 function UnitLevel() return level end
 function IsInGroup() return group end
 function IsShiftKeyDown() return false end
-function GetTime() return 30 end
+local now, note, instance=30,0,nil
+function GetTime() return now end
+function GetItemCount(item) return item==11446 and note or 0 end
+function IsInInstance() return instance~=nil,instance and "party" or "none" end
+function GetInstanceInfo() return nil,nil,nil,nil,nil,nil,nil,instance end
 function GetNumQuestLogEntries() return slots,slots end
 function GetQuestID() return offered end
 function AcceptQuest() presses=presses+1 end
@@ -56,8 +60,10 @@ local function nextIs(st,inDungeon,s)
   return n and n.step and n.step.s==s
 end
 if ally then
+  assert(not row(3981,"accept"))
   for _,info in ipairs({{4341,4342,50},{4241,4242,48}}) do
     local p,q,min=unpack(info)
+    instance=230
     local pick,st=row(q,"accept")
     assert(pick and pick.npc==row(p,"turnin").npc)
     active[p],ready[p]=true,true
@@ -76,6 +82,7 @@ if ally then
       ready[q]=true; assert(inside(q)==row(q,"turnin"))
     else
       assert(not inside(q))
+      instance=nil
       local handoff=row(q,"turnin")
       map,x,y=handoff.map,handoff.x,handoff.y
       assert(not E.Applies(handoff.when))
@@ -89,7 +96,50 @@ if ally then
     active[q],ready[q],done[q]=nil,nil,true
     assert(not inside(q))
   end
+  -- Active or ready is not enough to start a follow-up. Wait for the actual hand-in.
+  now,level,slots,instance=45,59,39,230
+  local function unlock(prev,q)
+    local pick=assert(row(q,"accept"),"missing prison pickup "..q)
+    done[prev],active[prev],ready[prev]=nil,true,true
+    assert(not inside(q),"premature prison pickup "..q)
+    active[prev],ready[prev],done[prev]=nil,nil,true
+    assert(inside(q)==pick,"missing prison pickup "..q)
+  end
+  unlock(4342,4361)
+  active[4361]=true
+  assert(not inside(4361) and not inside(4362))
+  ready[4361]=true
+  assert(not inside(4361) and not inside(4362))
+
+  active[4361],ready[4361],done[4361]=nil,nil,true
+  unlock(4362,4363)
+  active[4363]=true
+  assert(not inside(4363))
+  ready[4363]=true
+  assert(not inside(4363))
+
+  local start,visit=row(4264,"accept")
+  assert(start and visit.id=="05-d12" and start.manualAccept)
+  assert(not inside(4264))
+  note=1
+  unlock(4242,4264)
+  assert(not claim(4264),"the note must be accepted manually")
+  active[4264],note,ready[4264]=true,0,true
+  assert(inside(4264)==row(4264,"turnin"))
+  unlock(4264,4282)
+  active[4282]=true
+  assert(inside(4282)==row(4282,"do") and not inside(4322))
+  ready[4282]=true
+  assert(inside(4282)==row(4282,"turnin"))
+  unlock(4282,4322)
+  active[4322]=true
+  assert(inside(4322)==row(4322,"do"))
+  ready[4322]=true
+  assert(not inside(4322),"return to Morgan's Vigil outside BRD")
 else
+  for _,q in ipairs({4341,4342,4361,4362,4363,4241,4242,4264,4282,4322}) do
+    assert(not row(q,"accept"),"Alliance quest in Horde BRD: "..q)
+  end
   local pickup,st=row(3981,"accept")
   assert(pickup and not row(3982,"accept") and not row(4001,"turnin"))
   level=48
