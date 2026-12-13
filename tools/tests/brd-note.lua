@@ -109,8 +109,15 @@ end
 reset()
 instance=nil
 ns.C.Position=function() return 1427,34.8,85.3 end
+for _,step in ipairs(first.list) do
+  local q=step.s.q
+  if q and q~=4242 and q~=4361 then done[q]=true end
+end
 active[4242],active[4361]=true,true
 local function outside(q)
+  local loc = E.Locate(first)
+  local nextQ = loc.cur and loc.steps[loc.cur].s.q
+  assert(nextQ==q,"tracker handoff expected "..q.." got "..tostring(nextQ))
   local row = E.DungeonNext(first,false)
   assert(row and row.kind=="post" and row.step.s.q==q,"next handoff "..q)
 end

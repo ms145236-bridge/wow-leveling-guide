@@ -466,7 +466,10 @@ function E.Applies(when, anyLv, keepReady) -- 往後預估不看等級；指定�
     local map,x,y = C.Position()
     if map ~= when.workMap or not x or not y then return false end
   end
-  if when.nearPoint and (not when.localRaces or raceMatch(when.localRaces)) then
+  -- 兩封信都能交時先回摩根，再去鐵爐堡。單獨交溫德索爾的信仍只在附近提醒。
+  local bothLetters = when.readyQuest == 4242 and C.IsOnQuest(4361) and journalReady(4361)
+    and not MG.db.skip["t:4361"] and not (IsInInstance and IsInInstance())
+  if when.nearPoint and not bothLetters and (not when.localRaces or raceMatch(when.localRaces)) then
     if not C.Position or (UnitOnTaxi and UnitOnTaxi("player")) then return false end
     local point = when.nearPoint
     local map, x, y = C.Position()
@@ -3346,20 +3349,10 @@ function E.DungeonNext(d, inside)
     if s.t == "do" then return C.IsOnQuest(q) and not ready(q) end
     return true
   end
-  local function applies(s)
-    -- 兩封信都在手上才主動引導回摩根，單獨的溫德索爾交件仍只在附近提醒。
-    if not inside and s.q == 4242 and s.exitPriority and s.when and s.when.nearPoint
-        and C.IsOnQuest(4361) and ready(4361) and not MG.db.skip["t:4361"] then
-      local w = shallowCopy(s.when)
-      w.nearPoint = nil
-      return E.Applies(w)
-    end
-    return E.Applies(s.when)
-  end
   local function first(ph, eligible)
     for _, step in ipairs(d.itinerary or d.list) do
       local s = step.s
-      if s.ph == ph and (not eligible or eligible(s)) and s.t ~= "travel" and s.t ~= "need" and applies(s)
+      if s.ph == ph and (not eligible or eligible(s)) and s.t ~= "travel" and s.t ~= "need" and E.Applies(s.when)
         and not MG.db.skip[step.key] and not E.QuickDone(step) and canDo(s) then
         return dungeonAction(step)
       end
