@@ -1713,9 +1713,13 @@ function E.PickupAction(s)
     local o = objectives and #objectives == #s.pickups and objectives[i]
     local need = point[4] or (o and o.need and o.need > 0 and o.need) or 1
     -- 數量不同時，日誌的顯示順序可能與物品資料順序相反。
-    if point[4] and o and o.need and o.need ~= need then
+    if point[4] and o and o.need ~= need then
+      o = nil
       for _, other in ipairs(objectives) do
-        if other.need == need then o = other; break end
+        if other.need == need then
+          if o then o = nil; break end
+          o = other
+        end
       end
     end
     local done = o and (o.done or (o.have and o.have >= need))

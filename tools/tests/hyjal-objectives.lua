@@ -116,6 +116,13 @@ for _,side in ipairs({"Alliance","Horde"}) do
   if side=="Horde" then objectives(E,96622,{{0,12.86,53.69},{0,11.86,48.64}}) end
   objectives(E,95319,{{274412,nil,nil,8},{268990,48.08,82.64,1}})
   objectives(E,93759,{{251641,nil,nil,2},{267289,nil,nil,6}})
+  if side=="Alliance" then
+    objectives(E,96992,{{276087,nil,nil,30},{276088,nil,nil,6}})
+    objectives(E,92011,{{250775,nil,nil,5},{269244,nil,nil,5},{269246,nil,nil,5}})
+    local work=step(E,96992)
+    journal={{done=true,have=6,need=6},{done=false,have=0,need=0}}
+    checkPoints(E.PickupAction(work),{work.pickups[1]},"missing nail quantity")
+  end
   local _,station = step(E,95611)
   checkPoints(E.Locate(station).steps[1].s,{{0,66.6,84.1}},side.." 95611 altar")
   print(side.." Hyjal interactions, collection counts and altar passed")
