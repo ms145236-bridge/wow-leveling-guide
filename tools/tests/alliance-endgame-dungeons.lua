@@ -1,9 +1,10 @@
 -- Exercise the eight Alliance cards and the live subzone selection of shared instances.
 local subzone, active, turned, bags = "", {}, {}, {}
+local level = 60
 function UnitFactionGroup() return "Alliance" end
 function UnitRace() return "Human", "Human", 1 end
 function UnitClass() return "Priest", "PRIEST" end
-function UnitLevel() return 60 end
+function UnitLevel() return level end
 function GetLocale() return "enUS" end
 function GetSubZoneText() return subzone end
 function GetItemCount(id) return bags[id] or 0 end
@@ -93,6 +94,20 @@ assert(not objective(north, dire, 1193))
 bags[15994] = 1
 assert(objective(north, dire, 1193).t == "accept")
 assert(not objective(north, dire, 7461))
+
+for _, q in ipairs({7483, 7484, 7485}) do
+  level, active[7482], turned[7482] = 54, true, nil
+  assert(not objective(north, dire, q), q .. " requires turning in Elven Legends")
+  level, active[7482], turned[7482] = 53, nil, true
+  assert(not objective(north, dire, q), q .. " offered below level 54")
+  level = 54
+  local offer = objective(north, dire, q)
+  assert(offer and offer.t == "accept", q .. " missing at level 54 after Elven Legends")
+  assert(offer.pickLv == 54 and ns.Route.quests[q].min == 54, q .. " pickup level")
+end
+
+local beads = ns.Route.quests[93925]
+assert(beads.lvl == 57 and beads.min == 54, "93925 quest level 57, minimum 54")
 
 -- Horde cards and Wings.lua still use the original shared room tables.
 function UnitFactionGroup() return "Horde" end
