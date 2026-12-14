@@ -1710,3 +1710,10 @@
 05-副本.md:458｜說明｜交完糟糕的消息才接王國的命運，交完被遺棄的希望再進本打便箋。｜Rendez « Le porteur des mauvaises nouvelles » avant d’accepter « Le destin du Royaume ». Rendez « Espoir abandonné » avant de retourner dans le donjon pour récupérer la note sur les ennemis.
 05-副本.md:460｜說明｜拿到便箋就回監牢找溫德索爾。取回兩份情報後折返，清好路再護送。→接著去黑鐵酒吧，過七賢取核心碎片，最後到王座救公主。｜Dès que vous trouvez la note, retournez voir Windsor en prison. Rapportez-lui les deux renseignements et dégagez le chemin avant de l’escorter. → Allez au Sinistre écluseur, passez les Sept, récupérez le Fragment du Magma puis sauvez la princesse dans la salle du trône.
 05-副本.md:484｜說明｜不要殺公主，擊敗大帝後等她能交談再交任務。｜Épargnez la princesse. Après avoir vaincu l’empereur, attendez de pouvoir lui parler pour lui rendre la quête.
+04-45到60級.md:1040｜說明｜先到古野村交「西邊哨站」，再來找伊露涅絲。｜Rends « Le poste ouest » à Sylvancienne avant de parler à Eluneth.
+04-45到60級.md:1041｜說明｜沒看到老兵就到 20, 58 附近打被遺忘的士兵，老兵現身後立刻接任務。｜Si le vétéran est absent, tue des soldats oubliés vers 20, 58. Accepte la quête dès qu’il apparaît.
+04-45到60級.md:1043｜說明｜沿山路上木橋，在橋頭靠瀑布處使用空葫蘆，不要跳下去。｜Suis le sentier jusqu’au pont en bois. Utilise la gourde vide à l’entrée du pont, près de la cascade. Ne saute pas en contrebas.
+04-45到60級.md:1013｜說明｜松語長者有給才接，進死木巢穴時一起做。｜Accepte la quête uniquement si l’ancien Parlepin te la propose. Fais-la avec les autres quêtes du repaire des Mort-bois.
+04-45到60級.md:1024｜說明｜從 24, 64 附近進洞找籠子。若族母已被護送走，等她回來或先做別的任務。｜Entre dans la grotte vers 24, 64 et cherche la cage. Si la matriarche a déjà été escortée, attends son retour ou fais d’autres quêtes.
+04-45到60級.md:1012｜說明｜先交樹皮祝福和震懾死木。若聲望還沒到中立，可交珠串再問長者。｜Rends d’abord « Bénédictions liées par l'écorce » et « Semer la mort au bois ». Si ta réputation est encore sous Neutre, rapporte des perles et reparle à l’ancien.
+04-45到60級.md:1073｜說明｜需 57 級。還沒升級就先做附近任務，升級後回古野村接。｜Niveau 57 requis. Fais les quêtes des environs jusqu’au niveau 57, puis retourne à Sylvancienne pour accepter celle-ci.

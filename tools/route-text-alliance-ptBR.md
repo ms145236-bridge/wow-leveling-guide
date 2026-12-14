@@ -1710,3 +1710,10 @@
 05-副本.md:458｜說明｜交完糟糕的消息才接王國的命運，交完被遺棄的希望再進本打便箋。｜Entregue “Informante das más notícias” antes de aceitar “O destino do reino”. Entregue “Esperança abandonada” antes de voltar à masmorra e matar inimigos para conseguir o bilhete.
 05-副本.md:460｜說明｜拿到便箋就回監牢找溫德索爾。取回兩份情報後折返，清好路再護送。→接著去黑鐵酒吧，過七賢取核心碎片，最後到王座救公主。｜Assim que pegar o bilhete, volte a falar com Vilasboas na prisão. Leve as duas informações até ele e limpe o caminho antes de escoltá-lo. → Vá ao Glutão Implacável, passe pelos Sete, pegue o Fragmento de Núcleo e resgate a princesa na sala do trono.
 05-副本.md:484｜說明｜不要殺公主，擊敗大帝後等她能交談再交任務。｜Não mate a princesa. Depois de derrotar o imperador, espere até poder falar com ela e entregue a missão.
+04-45到60級.md:1040｜說明｜先到古野村交「西邊哨站」，再來找伊露涅絲。｜Entregue “O posto ocidental” em Velhamata antes de falar com Eluneth.
+04-45到60級.md:1041｜說明｜沒看到老兵就到 20, 58 附近打被遺忘的士兵，老兵現身後立刻接任務。｜Se não vir o veterano, mate Soldados Esquecidos perto de 20, 58. Aceite a missão assim que ele aparecer.
+04-45到60級.md:1043｜說明｜沿山路上木橋，在橋頭靠瀑布處使用空葫蘆，不要跳下去。｜Suba pela trilha até a ponte de madeira. Use a cabaça vazia na entrada da ponte, perto da cachoeira. Não pule lá embaixo.
+04-45到60級.md:1013｜說明｜松語長者有給才接，進死木巢穴時一起做。｜Aceite a missão só se o Ancião Pinheileto a oferecer. Faça junto com as outras missões na toca dos Lenha Morta.
+04-45到60級.md:1024｜說明｜從 24, 64 附近進洞找籠子。若族母已被護送走，等她回來或先做別的任務。｜Entre na caverna perto de 24, 64 e procure a jaula. Se já escoltaram a matriarca para fora, aguarde o retorno dela ou faça outras missões.
+04-45到60級.md:1012｜說明｜先交樹皮祝福和震懾死木。若聲望還沒到中立，可交珠串再問長者。｜Entregue primeiro “Bênçãos oferecidas pela casca” e “Pavor para os Lenha Morta”. Se sua reputação ainda estiver abaixo de Neutro, entregue contas e fale de novo com o ancião.
+04-45到60級.md:1073｜說明｜需 57 級。還沒升級就先做附近任務，升級後回古野村接。｜Requer nível 57. Faça missões por perto até chegar ao nível 57 e volte a Velhamata para aceitar esta missão.

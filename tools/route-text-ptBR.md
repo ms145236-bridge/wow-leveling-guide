@@ -14746,3 +14746,6 @@
 04-45到60級.md:1450｜步驟提醒｜打冰風奇美拉收 5 張毛皮，打冬泉巨梟或冬泉鳴梟收 5 根羽毛。別打梟獸。｜Consiga 5 peles de Quimeras Ventogelante e 5 penas de Corujas ou Guinchadoras de Hibérnia. Não ataque as bestas-coruja.
 04-45到60級.md:1452｜步驟提醒｜先留著藥水，到了暗語峽谷口再喝。｜Guarde a poção para beber na entrada da Garganta do Sussurro Sombrio.
 04-45到60級.md:1482｜步驟提醒｜進峽谷前先收寵物，有冬泉蔽形藥水就喝一瓶。只在冬泉谷降低警戒距離 10 分鐘，仍要繞開精英。｜Dispense seu ajudante antes de entrar na garganta. Se tiver uma poção de ocultação de Hibérnia, beba uma. Ela reduz o alcance de detecção por 10 min apenas em Hibérnia. Continue evitando os elites.
+04-45到60級.md:1622｜說明｜先到古野村交「西邊哨站」，再來找伊露涅絲。｜Entregue “O posto ocidental” em Velhamata antes de falar com Eluneth.
+04-45到60級.md:1623｜說明｜沒看到老兵就到 20, 58 附近打被遺忘的士兵，老兵現身後立刻接任務。｜Se não vir o veterano, mate Soldados Esquecidos perto de 20, 58. Aceite a missão assim que ele aparecer.
+04-45到60級.md:1636｜說明｜沿山路上木橋，在橋頭靠瀑布處使用空葫蘆，不要跳下去。｜Suba pela trilha até a ponte de madeira. Use a cabaça vazia na entrada da ponte, perto da cachoeira. Não pule lá embaixo.

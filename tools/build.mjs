@@ -205,6 +205,12 @@ function starterNames(ids, locale) {
   return [...new Set(names.map(n => locale === "zhTW" ? gameName(n) : cleanName(n)))];
 }
 function addStarterTargets(step, q) {
+  // A Forgotten Soldier kill can summon the veteran. No starter item is involved.
+  if (step.t === "accept" && step.id === 92100) {
+    step.starterIds = [249247];
+    step.starterMobs = starterNames(step.starterIds, "zhTW");
+    return;
+  }
   if (!step.hunt && (step.t !== "accept" || !/^物品\s/.test(step.npc || ""))) return;
   if (q.startItems.length !== 1) return;
   const quest = step.hunt || step.id;
@@ -1104,6 +1110,9 @@ for (const st of stations) {
       const e = quests.get(id);
       if (!(e.pg || []).includes(p) && !(e.ps || []).includes(p)) e.pg = [...(e.pg || []), p];
     }
+    // 樹皮地穴：長者與芬納的第二輪任務要中立。兩個聲望任務只限制交件。
+    if ([93833, 93828, 93830].includes(id)) (step.when ||= {}).barkskinQuest = id;
+    if (step.t === "turnin" && [94504, 96666].includes(id)) (step.when ||= {}).barkskinTurn = id;
     if (step.star) quests.get(id).star = step.star;
     if (+step.rate > 0) quests.get(id).rate = +step.rate / 100;
     if (step.t === "do" || !q) { if (step.coord) step.coord.map ||= st.map; continue; }

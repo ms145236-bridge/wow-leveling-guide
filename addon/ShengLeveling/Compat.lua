@@ -191,7 +191,7 @@ function MG.try(where, fn, ...) return after(where, pcall(fn, ...)) end
 local QL = C_QuestLog
 local function fn(t, k) return type(t) == "table" and type(t[k]) == "function" and t[k] or nil end
 -- 一次重算內重複查同一個任務的結果共用（C.memo 由 MG.Refresh／位置檢查開關）
-local MEMO = { IsOnQuest = true, IsTurnedIn = true, IsReady = true, IsFailed = true, Objectives = true, Title = true, QuestLevel = true }
+local MEMO = { FactionRank = true, IsOnQuest = true, IsTurnedIn = true, IsReady = true, IsFailed = true, Objectives = true, Title = true, QuestLevel = true }
 local function pick(name, ...)
   local list, n = { ... }, select("#", ...) -- 中間可能有 nil，不能用 #list
   for i = 1, n, 2 do
@@ -225,6 +225,20 @@ local function logIndex(id)
   if i and i > 0 then return i end
 end
 C.LogIndex = function(id) return MG.try("LogIndex", logIndex, id) end
+
+-- 無法讀取聲望時保留路線，讓玩家以 NPC 任務選單為準。
+local function validRank(rank)
+  if issecretvalue and issecretvalue(rank) then return nil end
+  if type(rank)=="number" and rank>=1 and rank<=8 then return rank end
+end
+pick("FactionRank",
+  "C_Reputation.GetFactionDataByID", fn(C_Reputation,"GetFactionDataByID") and function(id)
+    local data=C_Reputation.GetFactionDataByID(id)
+    if data then return validRank(data.reaction) end
+  end,
+  "GetFactionInfoByID", GetFactionInfoByID and function(id)
+    return validRank(select(3,GetFactionInfoByID(id)))
+  end)
 
 pick("IsOnQuest",
   "C_QuestLog.IsOnQuest", fn(QL, "IsOnQuest") and function(id) return QL.IsOnQuest(id) and true or false end,

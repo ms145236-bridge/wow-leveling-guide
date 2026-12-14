@@ -14636,3 +14636,6 @@
 04-45到60級.md:1450｜步驟提醒｜打冰風奇美拉收 5 張毛皮，打冬泉巨梟或冬泉鳴梟收 5 根羽毛。別打梟獸。｜Récupère 5 peaux sur les chimères Noroît et 5 plumes sur les chouettes ou les hurleurs du Berceau-de-l'Hiver. Laisse les bêtes-hiboux tranquilles.
 04-45到60級.md:1452｜步驟提醒｜先留著藥水，到了暗語峽谷口再喝。｜Attends d'arriver à l'entrée de la gorge du Sombre murmure pour boire la potion.
 04-45到60級.md:1482｜步驟提醒｜進峽谷前先收寵物，有冬泉蔽形藥水就喝一瓶。只在冬泉谷降低警戒距離 10 分鐘，仍要繞開精英。｜Renvoie ton familier avant d'entrer dans la gorge. Si tu as une potion de dissimulation du Berceau-de-l'Hiver, bois-en une. Elle réduit le rayon de détection pendant 10 min, uniquement au Berceau-de-l'Hiver. Évite quand même les élites.
+04-45到60級.md:1622｜說明｜先到古野村交「西邊哨站」，再來找伊露涅絲。｜Rends « Le poste ouest » à Sylvancienne avant de parler à Eluneth.
+04-45到60級.md:1623｜說明｜沒看到老兵就到 20, 58 附近打被遺忘的士兵，老兵現身後立刻接任務。｜Si le vétéran est absent, tue des soldats oubliés vers 20, 58. Accepte la quête dès qu’il apparaît.
+04-45到60級.md:1636｜說明｜沿山路上木橋，在橋頭靠瀑布處使用空葫蘆，不要跳下去。｜Suis le sentier jusqu’au pont en bois. Utilise la gourde vide à l’entrée du pont, près de la cascade. Ne saute pas en contrebas.

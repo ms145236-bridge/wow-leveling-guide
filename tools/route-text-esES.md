@@ -14911,3 +14911,6 @@
 04-45到60級.md:1450｜步驟提醒｜打冰風奇美拉收 5 張毛皮，打冬泉巨梟或冬泉鳴梟收 5 根羽毛。別打梟獸。｜Consigue 5 pieles de quimeras Viento Gélido y 5 plumas de lechuzas invernales o estridadores invernales. No ataques a las bestias búho.
 04-45到60級.md:1452｜步驟提醒｜先留著藥水，到了暗語峽谷口再喝。｜Guarda la poción hasta llegar a la entrada de la Garganta Negro Rumor.
 04-45到60級.md:1482｜步驟提醒｜進峽谷前先收寵物，有冬泉蔽形藥水就喝一瓶。只在冬泉谷降低警戒距離 10 分鐘，仍要繞開精英。｜Retira a tu mascota antes de entrar en la garganta. Si tienes una poción de ocultación de Cuna del Invierno, bébetela. Reduce el radio de detección durante 10 min solo en Cuna del Invierno. Sigue evitando a los élites.
+04-45到60級.md:1622｜說明｜先到古野村交「西邊哨站」，再來找伊露涅絲。｜Entrega «El puesto occidental» en Saucoancestro antes de hablar con Eluneth.
+04-45到60級.md:1623｜說明｜沒看到老兵就到 20, 58 附近打被遺忘的士兵，老兵現身後立刻接任務。｜Si no ves al veterano, mata a soldados olvidados cerca de 20, 58. Acepta la misión en cuanto aparezca.
+04-45到60級.md:1636｜說明｜沿山路上木橋，在橋頭靠瀑布處使用空葫蘆，不要跳下去。｜Sube por el sendero hasta el puente de madera. Usa la calabaza vacía al inicio del puente, junto a la cascada. No saltes.

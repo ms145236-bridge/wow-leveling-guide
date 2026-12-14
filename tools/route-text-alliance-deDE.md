@@ -1710,3 +1710,10 @@
 05-副本.md:458｜說明｜交完糟糕的消息才接王國的命運，交完被遺棄的希望再進本打便箋。｜Gib „Der Überbringer schlechter Botschaften...“ ab, bevor du „Das Schicksal des Königreichs“ annimmst. Gib „Verlorene Hoffnung“ ab, bevor du wieder in der Instanz Gegner für die Notiz tötest.
 05-副本.md:460｜說明｜拿到便箋就回監牢找溫德索爾。取回兩份情報後折返，清好路再護送。→接著去黑鐵酒吧，過七賢取核心碎片，最後到王座救公主。｜Kehre mit der Notiz zu Windsor ins Gefängnis zurück. Bring ihm beide Informationen und räume vor der Eskorte den Weg frei. → Geh zum Grimmigen Säufer, hol hinter den Sieben das Kernfragment und rette dann die Prinzessin im Thronsaal.
 05-副本.md:484｜說明｜不要殺公主，擊敗大帝後等她能交談再交任務。｜Lass die Prinzessin am Leben. Warte nach dem Sieg über den Imperator, bis du sie ansprechen kannst, und gib die Quest bei ihr ab.
+04-45到60級.md:1040｜說明｜先到古野村交「西邊哨站」，再來找伊露涅絲。｜Gib zuerst „Der westliche Posten“ in Holderwild ab und sprich dann mit Eluneth.
+04-45到60級.md:1041｜說明｜沒看到老兵就到 20, 58 附近打被遺忘的士兵，老兵現身後立刻接任務。｜Fehlt der Veteran, töte Vergessene Soldaten bei 20, 58. Nimm die Quest an, sobald er erscheint.
+04-45到60級.md:1043｜說明｜沿山路上木橋，在橋頭靠瀑布處使用空葫蘆，不要跳下去。｜Folge dem Bergpfad zur Holzbrücke. Benutze den leeren Kürbis am Brückenanfang beim Wasserfall. Spring nicht hinunter.
+04-45到60級.md:1013｜說明｜松語長者有給才接，進死木巢穴時一起做。｜Nimm die Quest nur an, wenn Ältester Pinespeaker sie anbietet. Erledige sie mit den anderen Aufgaben im Bau der Totenwaldfelle.
+04-45到60級.md:1024｜說明｜從 24, 64 附近進洞找籠子。若族母已被護送走，等她回來或先做別的任務。｜Geh bei 24, 64 in die Höhle und suche den Käfig. Wurde die Matriarchin schon hinausbegleitet, warte auf ihre Rückkehr oder erledige andere Quests.
+04-45到60級.md:1012｜說明｜先交樹皮祝福和震懾死木。若聲望還沒到中立，可交珠串再問長者。｜Gib zuerst „Baumrindensegen“ und „Tod den Totenwaldfellen“ ab. Ist dein Ruf noch unter Neutral, gib Perlen ab und frag den Ältesten erneut.
+04-45到60級.md:1073｜說明｜需 57 級。還沒升級就先做附近任務，升級後回古野村接。｜Erfordert Stufe 57. Erledige bis dahin Quests in der Nähe und kehre dann nach Holderwild zurück, um diese Quest anzunehmen.
