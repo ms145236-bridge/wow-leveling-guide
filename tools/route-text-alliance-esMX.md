@@ -1710,3 +1710,10 @@
 05-副本.md:458｜說明｜交完糟糕的消息才接王國的命運，交完被遺棄的希望再進本打便箋。｜Entrega «Portador de malas noticias» antes de aceptar «El destino del reino». Entrega «Esperanza perdida» antes de volver a entrar y matar enemigos para conseguir la nota.
 05-副本.md:460｜說明｜拿到便箋就回監牢找溫德索爾。取回兩份情報後折返，清好路再護送。→接著去黑鐵酒吧，過七賢取核心碎片，最後到王座救公主。｜Cuando consigas la nota, regresa con Windsor a la prisión. Llévale los dos informes y despeja el camino antes de escoltarlo. → Ve al Tragapenas, pasa a los Siete, recoge el trozo del Núcleo y rescata a la princesa en la sala del trono.
 05-副本.md:484｜說明｜不要殺公主，擊敗大帝後等她能交談再交任務。｜No mates a la princesa. Después de derrotar al emperador, espera a poder hablar con ella y entrégale la misión.
+04-45到60級.md:1040｜說明｜先到古野村交「西邊哨站」，再來找伊露涅絲。｜Entrega «El puesto oeste» en Flora Antigua antes de hablar con Eluneth.
+04-45到60級.md:1041｜說明｜沒看到老兵就到 20, 58 附近打被遺忘的士兵，老兵現身後立刻接任務。｜Si no ves al veterano, mata a soldados olvidados cerca de 20, 58. Acepta la misión en cuanto aparezca.
+04-45到60級.md:1043｜說明｜沿山路上木橋，在橋頭靠瀑布處使用空葫蘆，不要跳下去。｜Sube por el sendero hasta el puente de madera. Usa la calabaza vacía al inicio del puente, junto a la cascada. No saltes.
+04-45到60級.md:1013｜說明｜松語長者有給才接，進死木巢穴時一起做。｜Acéptala solo si te la ofrece el anciano Orapinos. Hazla junto con las demás misiones de la guarida de los Muertobosque.
+04-45到60級.md:1024｜說明｜從 24, 64 附近進洞找籠子。若族母已被護送走，等她回來或先做別的任務。｜Entra en la cueva cerca de 24, 64 y busca la jaula. Si ya escoltaron a la matriarca, espera a que regrese o haz otras misiones.
+04-45到60級.md:1012｜說明｜先交樹皮祝福和震懾死木。若聲望還沒到中立，可交珠串再問長者。｜Entrega primero «Bendiciones de la corteza» y «Mete miedo a los Muertobosque». Si aún no tienes reputación Neutral, entrega cuentas y vuelve a hablar con el anciano.
+04-45到60級.md:1073｜說明｜需 57 級。還沒升級就先做附近任務，升級後回古野村接。｜Requiere nivel 57. Haz misiones cercanas hasta llegar al 57 y regresa a Flora Antigua para aceptarla.

@@ -14367,3 +14367,6 @@
 04-45到60級.md:1450｜步驟提醒｜打冰風奇美拉收 5 張毛皮，打冬泉巨梟或冬泉鳴梟收 5 根羽毛。別打梟獸。｜Get 5 furs from Chillwind Chimaeras and 5 feathers from Winterspring Owls or Winterspring Screechers. Skip the wildkin.
 04-45到60級.md:1452｜步驟提醒｜先留著藥水，到了暗語峽谷口再喝。｜Save the potion until you reach the entrance to Darkwhisper Gorge.
 04-45到60級.md:1482｜步驟提醒｜進峽谷前先收寵物，有冬泉蔽形藥水就喝一瓶。只在冬泉谷降低警戒距離 10 分鐘，仍要繞開精英。｜Dismiss your pet before entering the gorge. Drink a Potion of Winterspring Shrouding if you have one. It reduces aggro range for 10 min in Winterspring only. Still steer clear of elites.
+04-45到60級.md:1622｜說明｜先到古野村交「西邊哨站」，再來找伊露涅絲。｜Turn in The Western Post at Elderwild before talking to Eluneth.
+04-45到60級.md:1623｜說明｜沒看到老兵就到 20, 58 附近打被遺忘的士兵，老兵現身後立刻接任務。｜If the veteran is missing, kill Forgotten Soldiers near 20, 58. Pick up the quest as soon as he appears.
+04-45到60級.md:1636｜說明｜沿山路上木橋，在橋頭靠瀑布處使用空葫蘆，不要跳下去。｜Follow the mountain trail up to the wooden bridge. Use the empty gourd by the waterfall at the start of the bridge. Don't jump down.

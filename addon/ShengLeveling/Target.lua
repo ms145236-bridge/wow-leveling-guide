@@ -15,6 +15,7 @@ BINDING_HEADER_METROGUIDE = MG.gameCJK and "阿聖練等幫手" or "Sheng Leveli
 _G["BINDING_NAME_CLICK MetroGuideTargetButton:LeftButton"] = MG.gameCJK and "選取任務目標" or "Target quest mob"
 
 local btn, pending, rot, names, key = nil, false, 0, {}, ""
+local fixedOrder = false
 local stepKey = "" -- 目前步驟（換步驟時名單和輪換重來）
 T.stats = { presses = 0, targetChanged = 0, lastPress = 0, lastTarget = -1 }
 
@@ -84,6 +85,12 @@ function T.Targets(state)
       for _, mark in ipairs({ "『", "』", "「", "」", "《", "》" }) do n = n:gsub(mark, "") end -- 逐個去（不能用字元集，會切壞 UTF-8）
     end
     if not seen[n] then out[#out + 1] = n; seen[n] = true end
+    -- 老兵已現身就選他，找不到才選能觸發他的士兵。
+    if s.starterMobs and not C.IsOnQuest(s.q) and not MG.E.Turned(s.q) then
+      for _, name in ipairs(s.starterMobs) do
+        if not seen[name] then out[#out + 1] = name; seen[name] = true end
+      end
+    end
   end
   -- 同組（附近一起做）的「做」步驟的怪也算進來
   for _, i in ipairs(not pinned and state.group or {}) do
@@ -122,7 +129,9 @@ local PRESS_LINE = "/run MGTP()"
 local function macro()
   if #names == 0 then return "" end
   local order, n = {}, #names
-  for k = 0, n - 1 do order[#order + 1] = names[(rot + k) % n + 1] end
+  -- 需要擊殺才現身的接任 NPC 永遠優先，按第二次也不能先選觸發怪。
+  local offset = fixedOrder and 0 or rot
+  for k = 0, n - 1 do order[#order + 1] = names[(offset + k) % n + 1] end
   local lines, size = { "/cleartarget" }, #"/cleartarget"
   local mark = markLine()
   size = size + 1 + #PRESS_LINE + (mark and (1 + #mark) or 0)
@@ -211,6 +220,8 @@ function T.Update(state)
   local k = sk .. "|" .. table.concat(list, "|") .. "|" .. (T.objNote or "") .. tostring(T.visible) .. tostring(MetroGuideFrame and MetroGuideFrame:IsShown()) .. tostring(MG.UI.Get("markOn")) .. MG.UI.Get("markIcon")
   if k == key and not pending then return end
   if sk ~= stepKey or table.concat(list, "|") ~= table.concat(names, "|") then rot = 0 end
+  local current = pinned or (step and step.s)
+  fixedOrder = current and current.t == "accept" and current.starterMobs and not current.starter
   stepKey = sk
   names, key = list, k
   T.Apply()

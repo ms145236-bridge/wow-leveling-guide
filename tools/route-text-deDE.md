@@ -14523,3 +14523,6 @@
 04-45到60級.md:1450｜步驟提醒｜打冰風奇美拉收 5 張毛皮，打冬泉巨梟或冬泉鳴梟收 5 根羽毛。別打梟獸。｜Hol dir 5 Felle von Eiswindschimären und 5 Federn von Winterspringeulen oder Winterspringkreischern. Lass die Eulenbestien in Ruhe.
 04-45到60級.md:1452｜步驟提醒｜先留著藥水，到了暗語峽谷口再喝。｜Trink den Trank erst am Eingang zur Flüsternden Schlucht.
 04-45到60級.md:1482｜步驟提醒｜進峽谷前先收寵物，有冬泉蔽形藥水就喝一瓶。只在冬泉谷降低警戒距離 10 分鐘，仍要繞開精英。｜Schick vor der Schlucht deinen Begleiter weg. Trink einen Tarnungstrank von Winterspring, falls du einen hast. Er verringert die Aggroreichweite für 10 Min. und wirkt nur in Winterspring. Meide trotzdem Elitegegner.
+04-45到60級.md:1622｜說明｜先到古野村交「西邊哨站」，再來找伊露涅絲。｜Gib zuerst „Der westliche Posten“ in Holderwild ab und sprich dann mit Eluneth.
+04-45到60級.md:1623｜說明｜沒看到老兵就到 20, 58 附近打被遺忘的士兵，老兵現身後立刻接任務。｜Fehlt der Veteran, töte Vergessene Soldaten bei 20, 58. Nimm die Quest an, sobald er erscheint.
+04-45到60級.md:1636｜說明｜沿山路上木橋，在橋頭靠瀑布處使用空葫蘆，不要跳下去。｜Folge dem Bergpfad zur Holzbrücke. Benutze den leeren Kürbis am Brückenanfang beim Wasserfall. Spring nicht hinunter.

@@ -1710,3 +1710,10 @@
 05-副本.md:458｜說明｜交完糟糕的消息才接王國的命運，交完被遺棄的希望再進本打便箋。｜Turn in The Bearer of Bad News before accepting The Fate of the Kingdom. Turn in Abandoned Hope before heading back in to kill mobs for the note.
 05-副本.md:460｜說明｜拿到便箋就回監牢找溫德索爾。取回兩份情報後折返，清好路再護送。→接著去黑鐵酒吧，過七賢取核心碎片，最後到王座救公主。｜Once you loot the note, return to Windsor in the prison. Bring back both pieces of information and clear the path before escorting him. → Head to the Grim Guzzler, get the Core Fragment past the Seven, then rescue the princess in the throne room.
 05-副本.md:484｜說明｜不要殺公主，擊敗大帝後等她能交談再交任務。｜Keep the princess alive. After defeating the emperor, wait until you can speak to her to turn in the quest.
+04-45到60級.md:1040｜說明｜先到古野村交「西邊哨站」，再來找伊露涅絲。｜Turn in The Western Post at Elderwild before talking to Eluneth.
+04-45到60級.md:1041｜說明｜沒看到老兵就到 20, 58 附近打被遺忘的士兵，老兵現身後立刻接任務。｜If the veteran is missing, kill Forgotten Soldiers near 20, 58. Pick up the quest as soon as he appears.
+04-45到60級.md:1043｜說明｜沿山路上木橋，在橋頭靠瀑布處使用空葫蘆，不要跳下去。｜Follow the mountain trail up to the wooden bridge. Use the empty gourd by the waterfall at the start of the bridge. Don't jump down.
+04-45到60級.md:1013｜說明｜松語長者有給才接，進死木巢穴時一起做。｜Only take it if Elder Pinespeaker offers it. Do it with the other quests in Deadwood Den.
+04-45到60級.md:1024｜說明｜從 24, 64 附近進洞找籠子。若族母已被護送走，等她回來或先做別的任務。｜Enter the cave near 24, 64 and find the cage. If someone has escorted the matriarch away, wait for her to return or do other quests first.
+04-45到60級.md:1012｜說明｜先交樹皮祝福和震懾死木。若聲望還沒到中立，可交珠串再問長者。｜Turn in Barkbound Blessings and Deal Dread to Deadwood first. If you're still below Neutral, turn in beads and ask the elder again.
+04-45到60級.md:1073｜說明｜需 57 級。還沒升級就先做附近任務，升級後回古野村接。｜Requires level 57. Do nearby quests until you reach 57, then return to Elderwild to pick this up.
