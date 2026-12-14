@@ -858,7 +858,7 @@
 04-45到60級.md:824｜說明｜箱裡的電池約兩小時後失效，下飛行點直接送凱蕾娜。｜The batteries in the crate fail after about two hours, so deliver it straight to Kaylaena from the flight point.
 04-45到60級.md:825｜說明｜下飛行點直接往北騎到凱蕾娜的工坊，先送木箱。｜From the flight point ride straight north to Kaylaena's workshop and deliver the crate first.
 04-45到60級.md:842｜說明｜下飛行點直接往北騎到工坊，先送木箱。｜From the flight point ride straight north to the workshop and deliver the crate first.
-04-45到60級.md:848｜說明｜從隱士洞往西北騎到艾維娜聖壇。｜Ride northwest from the Hermit's Cave to the Shrine of Aviana.
+04-45到60級.md:985｜說明｜先沿山麓往西走，清完戴根廢墟再去艾維娜聖壇。｜Head west along the foothills first. Visit the Shrine of Aviana after clearing Dae'gun.
 04-45到60級.md:879｜說明｜看得到任務才接；身上已有 8 串珠子才交，不夠不用刷。｜Pick it up only if you can see the quest. Only turn it in if you already have 8 strings of beads; no need to farm more.
 04-45到60級.md:879｜說明｜看得到任務才接｜Pick it up only if you can see the quest.
 04-45到60級.md:879｜說明｜身上已有 8 串珠子才交，不夠不用刷。｜Only turn it in if you already have 8 strings of beads; no need to farm more.

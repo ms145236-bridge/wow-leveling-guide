@@ -858,7 +858,7 @@
 04-45到60級.md:824｜說明｜箱裡的電池約兩小時後失效，下飛行點直接送凱蕾娜。｜Les piles de la caisse cessent de fonctionner après environ deux heures ; livre-la directement à Kaylaena depuis le point de vol.
 04-45到60級.md:825｜說明｜下飛行點直接往北騎到凱蕾娜的工坊，先送木箱。｜Depuis le point de vol, chevauche droit vers le nord jusqu'à l'atelier de Kaylaena et livre d'abord la caisse.
 04-45到60級.md:842｜說明｜下飛行點直接往北騎到工坊，先送木箱。｜Depuis le point de vol, chevauche droit vers le nord jusqu'à l'atelier et livre d'abord la caisse.
-04-45到60級.md:848｜說明｜從隱士洞往西北騎到艾維娜聖壇。｜Chevauche vers le nord-ouest depuis la Grotte de l'ermite jusqu'au Sanctuaire d’Aviana.
+04-45到60級.md:985｜說明｜先沿山麓往西走，清完戴根廢墟再去艾維娜聖壇。｜Longe le pied de la montagne vers l’ouest. Va au sanctuaire d’Aviana après les quêtes de Dae'gun.
 04-45到60級.md:879｜說明｜看得到任務才接；身上已有 8 串珠子才交，不夠不用刷。｜Ne la prends que si tu vois la quête. Ne la rends que si tu as déjà 8 chapelets de perles ; inutile d'en farmer plus.
 04-45到60級.md:879｜說明｜看得到任務才接｜Ne la prends que si tu vois la quête.
 04-45到60級.md:879｜說明｜身上已有 8 串珠子才交，不夠不用刷。｜Ne la rends que si tu as déjà 8 chapelets de perles ; inutile d'en farmer plus.
