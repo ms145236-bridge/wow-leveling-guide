@@ -20,6 +20,7 @@ lua5.1 tools/tests/tooga-escort.lua
 lua5.1 tools/tests/tooga-escort.lua legacy
 lua5.1 tools/tests/tooga-horde.lua
 lua5.1 tools/tests/hyjal-crate.lua
+lua5.1 tools/tests/hyjal-aviana.lua
 lua5.1 tools/tests/hyjal-objectives.lua
 lua5.1 tools/tests/hyjal-render.lua
 lua5.1 tools/tests/winter-shroud.lua

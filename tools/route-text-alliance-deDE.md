@@ -858,7 +858,7 @@
 04-45到60級.md:824｜說明｜箱裡的電池約兩小時後失效，下飛行點直接送凱蕾娜。｜Die Batterien in der Kiste fallen nach etwa zwei Stunden aus; liefere sie direkt vom Flugpunkt aus an Kaylaena.
 04-45到60級.md:825｜說明｜下飛行點直接往北騎到凱蕾娜的工坊，先送木箱。｜Reite vom Flugpunkt direkt nach Norden zu Kaylaenas Werkstatt und liefere zuerst die Kiste.
 04-45到60級.md:842｜說明｜下飛行點直接往北騎到工坊，先送木箱。｜Reite vom Flugpunkt direkt nach Norden zur Werkstatt und liefere zuerst die Kiste.
-04-45到60級.md:848｜說明｜從隱士洞往西北騎到艾維娜聖壇。｜Reite von der Einsiedlerhöhle nach Nordwesten zum Schrein von Aviana.
+04-45到60級.md:985｜說明｜先沿山麓往西走，清完戴根廢墟再去艾維娜聖壇。｜Folge dem Bergfuß nach Westen. Geh erst nach den Aufgaben in Dae'gun zum Schrein von Aviana.
 04-45到60級.md:879｜說明｜看得到任務才接；身上已有 8 串珠子才交，不夠不用刷。｜Nimm sie nur an, wenn du sie sehen kannst. Gib sie nur ab, wenn du schon 8 Perlenketten hast; du musst nicht extra farmen.
 04-45到60級.md:879｜說明｜看得到任務才接｜Nimm sie nur an, wenn du sie sehen kannst.
 04-45到60級.md:879｜說明｜身上已有 8 串珠子才交，不夠不用刷。｜Gib sie nur ab, wenn du schon 8 Perlenketten hast; du musst nicht extra farmen.

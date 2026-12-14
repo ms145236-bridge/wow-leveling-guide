@@ -858,7 +858,7 @@
 04-45到60級.md:824｜說明｜箱裡的電池約兩小時後失效，下飛行點直接送凱蕾娜。｜As baterias da caixa param de funcionar após cerca de duas horas, então entregue-a direto a Kaylaena a partir do ponto de voo.
 04-45到60級.md:825｜說明｜下飛行點直接往北騎到凱蕾娜的工坊，先送木箱。｜Do ponto de voo cavalgue direto ao norte até a oficina de Kaylaena e entregue primeiro a caixa.
 04-45到60級.md:842｜說明｜下飛行點直接往北騎到工坊，先送木箱。｜Do ponto de voo cavalgue direto ao norte até a oficina e entregue primeiro a caixa.
-04-45到60級.md:848｜說明｜從隱士洞往西北騎到艾維娜聖壇。｜Cavalgue a noroeste da Caverna do Eremita até o Santuário de Aviana.
+04-45到60級.md:985｜說明｜先沿山麓往西走，清完戴根廢墟再去艾維娜聖壇。｜Siga para oeste pelo sopé da montanha. Vá ao Santuário de Aviana após concluir as missões de Dae'gun.
 04-45到60級.md:879｜說明｜看得到任務才接；身上已有 8 串珠子才交，不夠不用刷。｜Só aceite se conseguir ver a missão. Só entregue se já tiver 8 fios de contas; não precisa farmar mais.
 04-45到60級.md:879｜說明｜看得到任務才接｜Só aceite se conseguir ver a missão.
 04-45到60級.md:879｜說明｜身上已有 8 串珠子才交，不夠不用刷。｜Só entregue se já tiver 8 fios de contas; não precisa farmar mais.
