@@ -2,7 +2,7 @@ if UnitFactionGroup("player") ~= "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route-alliance/*.md
 local _, MG = ...
 MG.Route = {
-  built = "c6768af2",
+  built = "053eaae6",
   stations = {
     { id="01-1", start="Human", name="北郡山谷", short=nil, visit=nil, map=1429, lv={1, 6}, video=nil, test=nil, alt=nil, when={race={"Human"}}, tips={{k="交通", text="人類出生地。別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長。", s={{"人類出生地", {race={"Human"}}}, {"別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長"}}}}, dungeon=nil, grind=nil, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="丹尼爾修士", map=1429, x=47.5, y=41.6}}, danger=nil,
       steps = {
@@ -1884,13 +1884,13 @@ MG.Route = {
         {t="accept", q=94495, npc="諾里克‧洛克賽恩", tgt="諾里克‧洛克賽恩", map=1432, x=41.76, y=19.05, when={lvMin=20, class={"SHAMAN"}}},
         {t="turnin", q=94495, npc="赫妲娜‧薩格魯", tgt="赫妲娜‧薩格魯", map=1437, x=65.76, y=76.52, when={lvMin=20, class={"SHAMAN"}}},
         {t="accept", q=94497, npc="赫妲娜‧薩格魯", tgt="赫妲娜‧薩格魯", map=1437, x=65.76, y=76.52, when={lvMin=20, class={"SHAMAN"}}},
-        {t="do", q=94497, hint="到赫妲娜的洞穴下方，用瀑布的水裝滿空的棕色水囊，然後把水囊交給她。", map=1437, x=65.8, y=76.5, when={lvMin=20, class={"SHAMAN"}}},
+        {t="do", q=94497, hint="到赫妲娜的洞穴下方，用瀑布的水裝滿空的棕色水囊，然後把水囊交給她。", map=1437, x=64.8, y=74.8, when={lvMin=20, class={"SHAMAN"}}},
         {t="turnin", q=94497, npc="赫妲娜‧薩格魯", tgt="赫妲娜‧薩格魯", map=1437, x=65.76, y=76.52, when={lvMin=20, class={"SHAMAN"}}},
         {t="accept", q=94499, npc="赫妲娜‧薩格魯", tgt="赫妲娜‧薩格魯", map=1437, x=65.76, y=76.52, when={lvMin=20, class={"SHAMAN"}}},
-        {t="do", q=94499, hint="到夜行者魚人附近的石望瀑布把空的紅色水囊裝滿水，然後回到濕地找赫妲娜‧薩格魯。", map=1433, x=76.1, y=59.5, when={lvMin=20, class={"SHAMAN"}}},
+        {t="do", q=94499, hint="到夜行者魚人附近的石望瀑布把空的紅色水囊裝滿水，然後回到濕地找赫妲娜‧薩格魯。", map=1433, x=66.3, y=62.9, when={lvMin=20, class={"SHAMAN"}}},
         {t="turnin", q=94499, npc="赫妲娜‧薩格魯", tgt="赫妲娜‧薩格魯", map=1437, x=65.76, y=76.52, when={lvMin=20, class={"SHAMAN"}}},
         {t="accept", q=94500, npc="赫妲娜‧薩格魯", tgt="赫妲娜‧薩格魯", map=1437, x=65.76, y=76.52, when={lvMin=20, class={"SHAMAN"}}},
-        {t="do", q=94500, desc="米奈希爾港北碼頭搭船到奧伯丁（中途停南海鎮不用下船），飛阿斯特蘭納取水；回程飛奧伯丁搭船回米奈希爾港，再走回赫妲娜的洞穴。", hint="到梣谷的阿斯特蘭納水域附近把未裝滿的藍色水囊裝滿水，然後回到濕地找赫妲娜‧薩格魯。", map=1440, x=36.6, y=50, when={lvMin=20, class={"SHAMAN"}}},
+        {t="do", q=94500, desc="米奈希爾港北碼頭搭船到奧伯丁（中途停南海鎮不用下船），飛阿斯特蘭納取水；回程飛奧伯丁搭船回米奈希爾港，再走回赫妲娜的洞穴。", hint="到梣谷的阿斯特蘭納水域附近把未裝滿的藍色水囊裝滿水，然後回到濕地找赫妲娜‧薩格魯。", map=1440, x=34.2, y=47.8, when={lvMin=20, class={"SHAMAN"}}},
         {t="turnin", q=94500, npc="赫妲娜‧薩格魯", tgt="赫妲娜‧薩格魯", map=1437, x=65.76, y=76.52, when={lvMin=20, class={"SHAMAN"}}},
         {t="accept", q=94501, npc="赫妲娜‧薩格魯", tgt="赫妲娜‧薩格魯", map=1437, x=65.76, y=76.52, when={lvMin=20, class={"SHAMAN"}}},
         {t="turnin", q=94501, npc="諾里克‧洛克賽恩", tgt="諾里克‧洛克賽恩", map=1432, x=41.76, y=19.05, when={lvMin=20, class={"SHAMAN"}}},
