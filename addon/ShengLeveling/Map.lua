@@ -57,7 +57,7 @@ local function getPin()
     end)
     b:SetScript("OnLeave", function() GameTooltip:Hide() end)
     b:SetScript("OnClick", function(self)
-      if state and self.world then E.PinIndex(state, self.group[1].i); MG.Refresh(true) end
+      if state and not state.guide and self.world then E.PinIndex(state, self.group[1].i); MG.Refresh(true) end
     end)
     pool[used] = b
   end
@@ -199,6 +199,7 @@ function P.Update(st, force)
     return best
   end
   local parts = { st.st.id, tostring(st.cur), size, UI.Get("miniPinSize"), UI.Get("miniSteps"), UI.Get("pinAlpha"), math.floor(near * 100), steps, tostring(pmap) }
+  if st.guide then parts[#parts + 1] = st.steps[st.cur].key end
   for i, step in ipairs(st.steps) do
     if not st.done[i] and not st.na[i] then
       parts[#parts + 1] = i

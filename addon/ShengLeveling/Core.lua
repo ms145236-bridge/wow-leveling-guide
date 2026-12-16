@@ -29,6 +29,7 @@ local function instanceView()
   E.DeferOutdoorHandoff(E.byId[MG.db.station], id)
   local d, all = E.DungeonByInstance(id)
   local ist = d and E.InstanceState(d, all)
+  if UI.StopDungeonGuide then UI.StopDungeonGuide() end
   lastState = ist
   N.Clear()
   MG.try("地圖標點", MG.P.Clear)
@@ -99,8 +100,10 @@ local function refresh()
       end
     end
   end
-  local st = E.Current()
-  local state = st and E.Locate(st)
+  -- 暫時跟著副本時不定位或推進主線。事件、巨集、物品、箭頭和地圖都用畫面上的同一步。
+  local guide = UI.DungeonGuide and UI.DungeonGuide()
+  local st = not guide and E.Current()
+  local state = guide or (st and E.Locate(st))
   -- 副本流程做完（出本後交完）→ 回主線
   if st and st.dungeon and state and state.complete then
     MG.db.station = MG.db.deferredHandoffRun == st.id and MG.db.dungeonFrom or nil
@@ -125,17 +128,17 @@ local function refresh()
   end
   lastState = state
   -- 手動略過的任務本身或後面有副本任務、好獎勵：聊天框提一次；可跳過沒開的整站合成一句
-  for _, step in ipairs(state and state.steps or {}) do
+  for _, step in ipairs(not guide and state and state.steps or {}) do
     local s = step.s
     local text = s.q and MG.db.skip[step.key] and E.Applies(s.when) and E.SkipNotice(s.q)
     if text then MG.msg(text) end
   end
-  local optText = state and state.st and E.OptNotice(state)
+  local optText = not guide and state and state.st and E.OptNotice(state)
   if optText then MG.msg(optText) end
   local nextSt = st and E.Next(st)
   if UI.Visible() then
-    UI.Render({ state = state, sug = E.Suggest(st), nextSt = nextSt })
-    UI.AuberdineChoice(state)
+    UI.Render({ state = state, sug = not guide and E.Suggest(st), nextSt = nextSt })
+    if not guide then UI.AuberdineChoice(state) end
   end -- 步驟列關著就不畫（打開時會重算）
   MG.try("目標按鈕", MG.T.Update, state)
   MG.try("任務物品", MG.I.Update, state)
@@ -266,7 +269,7 @@ f:SetScript("OnUpdate", function(_, dt)
       if MG.wpOverride then dirty = true end -- 臨時航點：走到了要收回
       -- 順路提醒、附近危險、沒開的飛行點：位置一變就要重看，結果有變才重畫
       local danger, fp = E.Nearby(lastState and not lastState.instance and lastState.st)
-      local d = tostring((E.Detour(lastState))) .. tostring(danger) .. tostring(fp)
+      local d = tostring((E.Detour(lastState and not lastState.guide and lastState))) .. tostring(danger) .. tostring(fp)
       if d ~= lastDetour then lastDetour = d; dirty = true end
       end)
       if moved and lastState and not lastState.instance then MG.try("地圖標點", MG.P.Update, lastState) end -- 走進／走出順路點的顯示範圍（簽章沒變就不重畫）
@@ -554,7 +557,7 @@ local function onEvent(_, event, ...)
   if event == "BAG_UPDATE_DELAYED" then
     local row = lastState and lastState.cur and lastState.steps[lastState.cur]
     local override = MG.wpOverride and MG.wpOverride.step
-    if (override and override.pickups) or (row and row.s.q and (R.quests[row.s.q] or {}).riftTools)
+    if (lastState and lastState.guide) or (override and override.pickups) or (row and row.s.q and (R.quests[row.s.q] or {}).riftTools)
       or (lastState and lastState.st and visitChecks[lastState.st.id]) then dirty = true end
     -- 日誌可能比背包晚更新。玩家原地拾取時，連同預覽中的任務也要重畫。
     if not dirty and lastState and lastState.steps then

@@ -3233,6 +3233,13 @@ local function dungeonAction(step)
   return row
 end
 
+-- 與主線共用 NPC 暫時未提供的紀錄，重新提供或任務進度更新後再推薦。
+local function dungeonUnavailable(step)
+  local s = step.s
+  return s.ph == "pre" and s.t == "accept" and MG.db.notNow and MG.db.notNow[step.key]
+    and s.q and not C.IsOnQuest(s.q)
+end
+
 -- 只預覽本角色的接任順序。保留尚未解鎖的步驟，使用主線同一個進度鍵，不經過會推進站點的 Locate。
 function E.DungeonIntake(d)
   local rows, seen, post = {}, {}, {}
@@ -3289,7 +3296,8 @@ function E.DungeonIntake(d)
       blocked = blocked or not on or (t == "turnin" and not ready(q))
       if on and t == "do" then row.step = dungeonAction(step) end
     end
-    row.locked = not not blocked
+    row.notNow = dungeonUnavailable(step)
+    row.locked = not not (blocked or row.notNow)
     return row
   end
   for _, step in ipairs(d.itinerary or d.list) do
@@ -3323,6 +3331,36 @@ local function minPickLv(d)
 end
 E.MinPickLv = minPickLv
 
+local function dungeonCanDo(d, s, lv)
+  local q = s.q or instanceHunt(s)
+  if not q then return true end
+  if s.t == "accept" or s.pick then
+    if s.ph == "pre" and optOut(s) then return false end
+    return canDungeonPickup(d, s, q, lv)
+  end
+  if not raceOK(q) then return false end
+  if s.t == "turnin" then return C.IsOnQuest(q) and ready(q) end
+  if s.t == "do" and s.strictReady then return C.IsOnQuest(q) and not C.IsReady(q) end
+  if s.t == "do" then return C.IsOnQuest(q) and not ready(q) end
+  return true
+end
+
+-- 清單也列出尚未解鎖的步驟。點選和每次刷新都檢查，放棄、做完或條件消失就回到自動推薦。
+function E.DungeonManual(d, step, byQuest)
+  local s = step.s
+  if s.ph == "pre" then
+    for _, entry in ipairs(E.DungeonIntake(d)) do
+      if not (entry.locked or entry.done or entry.skipped)
+        and (entry.step.key == step.key or (byQuest and s.q and entry.step.s.q == s.q)) then
+        return entry
+      end
+    end
+  elseif not MG.db.skip[step.key] and not E.QuickDone(step) and E.Applies(s.when)
+    and dungeonCanDo(d, s, UnitLevel("player") or 1) then
+    return {step=dungeonAction(step)}
+  end
+end
+
 -- 下一步：{ kind = low/in/pre/wait/ent/post, step, title }；已過或不打回 nil
 function E.DungeonNext(d, inside)
   if MG.db.dNo[d.id] then return nil end
@@ -3346,23 +3384,13 @@ function E.DungeonNext(d, inside)
   end
   local function canDo(s)
     if external(s) or not wingApplies(s) then return false end
-    local q = s.q or instanceHunt(s)
-    if not q then return true end
-    if s.t == "accept" or s.pick then
-      if s.ph == "pre" and optOut(s) then return false end
-      return canDungeonPickup(d, s, q, lv)
-    end
-    if not raceOK(q) then return false end
-    if s.t == "turnin" then return C.IsOnQuest(q) and ready(q) end
-    if s.t == "do" and s.strictReady then return C.IsOnQuest(q) and not C.IsReady(q) end
-    if s.t == "do" then return C.IsOnQuest(q) and not ready(q) end
-    return true
+    return dungeonCanDo(d, s, lv)
   end
   local function first(ph, eligible)
     for _, step in ipairs(d.itinerary or d.list) do
       local s = step.s
       if s.ph == ph and (not eligible or eligible(s)) and s.t ~= "travel" and s.t ~= "need" and E.Applies(s.when)
-        and not MG.db.skip[step.key] and not E.QuickDone(step) and canDo(s) then
+        and not MG.db.skip[step.key] and not dungeonUnavailable(step) and not E.QuickDone(step) and canDo(s) then
         return dungeonAction(step)
       end
     end
