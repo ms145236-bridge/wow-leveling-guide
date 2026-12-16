@@ -237,14 +237,18 @@ end
 -- 臨時航點（不是目前步驟）：tab＝從清單哪個分頁設的（換到別的分頁就收回）；keep＝走到了也不收（練怪點）；done()＝目的達成就收回
 -- 收回時箭頭回到目前步驟；手動收回只走提示列「前往 … 返回」（點步驟列只開關清單）
 function UI.SetOverride(o) MG.wpOverride = o; MG.Refresh(true) end
+function UI.StopDungeonGuide()
+  UI.dGuide, UI.dManual = nil, nil
+end
 function UI.ClearOverride()
+  UI.StopDungeonGuide()
   MG.wpOverride, MG.grindActive = nil, nil
   MG.N.Forget(true)
   MG.Refresh(true)
 end
 local function clearTabOverride(t)
   local o = MG.wpOverride
-  if o and o.tab and o.tab ~= t then UI.ClearOverride() end
+  if (UI.dGuide and t ~= "dg") or (o and o.tab and o.tab ~= t) then UI.ClearOverride() end
 end
 local function paint(s, color) s:SetTextColor(color[1], color[2], color[3]) end
 
@@ -578,14 +582,14 @@ local function openMenu()
   if menu:IsShown() then menu:Hide(); return end
   local entries = {}
   local cur = state and state.cur and state.steps[state.cur]
-  if cur then entries[#entries + 1] = { L["略過這步"], function() UI.RequestSkip(cur.key) end } end
+  if cur and (not state.guide or cur.s.q) then entries[#entries + 1] = { L["略過這步"], function() UI.RequestSkip(cur.key) end } end
   if cur and cur.s.share == 1 and cur.s.q and C.IsOnQuest(cur.s.q) and IsInGroup and IsInGroup() then
     entries[#entries + 1] = { L["分享這個任務"], function() C.ShareQuest(cur.s.q) end }
   end
   if UI.AuberdineCanRechoose(state) then
     entries[#entries + 1] = { L["重新選擇黑海岸路線"], function() UI.AuberdineRechoose(state) end }
   end
-  entries[#entries + 1] = { L["重新對齊"], function() E.Realign() end }
+  if not (state and state.guide) then entries[#entries + 1] = { L["重新對齊"], function() E.Realign() end } end
   for _, sp in ipairs(SPEC) do
     if sp.menu then entries[#entries + 1] = { L[sp.label], function() toggleSetting(sp) end, UI.Get(sp.key) } end
   end
@@ -806,6 +810,66 @@ local function bullets(t)
 end
 
 -- ── 面板 ────────────────────────────────────────────────────────────────────
+-- 清單和上方追蹤共用同一次判斷，包含還沒撿到的起始物品。
+function UI.DungeonRecommendation(d)
+  local inside, waitingForID = false, false
+  local physicallyInside = IsInInstance and IsInInstance()
+  if physicallyInside or (physicallyInside == nil and state and state.instance) then
+    local instanceID = GetInstanceInfo and select(8, GetInstanceInfo())
+    -- 進本讀圖時可能只有「已進本」旗標。等副本 ID 到齊再推薦下一步，仍可翻閱各階段。
+    waitingForID = physicallyInside and (not instanceID or instanceID == 0)
+    local _, all = E.DungeonByInstance(instanceID)
+    for _, x in ipairs(all or {}) do if x == d then inside = true end end
+  end
+  local nx = not waitingForID and E.DungeonNext(d, inside)
+  local order
+  if nx and nx.kind == "ent" and not inside and (UI.dGuide == d or not (UI.dPhase and UI.dPhase[d.id])) then
+    -- 仍可先撿起始物品。接任條件不放寬，只有此頁提供前往掉落點的選項。
+    order = E.DungeonIntake(d)
+    for _, entry in ipairs(order) do
+      if entry.collect and not entry.locked then nx = {kind="pre", step=entry.step, collect=true}; break end
+    end
+  end
+  return nx, order
+end
+
+-- 展開只暫時接管指引，不執行 RunDungeon，也不寫入主線的站點和釘選。
+function UI.FocusDungeon(d, manual)
+  UI.dOpen = d.id
+  UI.StopDungeonGuide()
+  if (IsInInstance and IsInInstance()) or MG.db.dNo[d.id] then return end
+  UI.dGuide, UI.dManual = d, manual
+  MG.wpOverride, MG.grindActive = nil, nil
+  MG.N.Forget(true)
+end
+
+function UI.DungeonGuide()
+  local d = UI.dGuide
+  if not d then return end
+  if tab ~= "dg" or UI.dOpen ~= d.id or MG.db.dNo[d.id] or (IsInInstance and IsInInstance()) then
+    UI.StopDungeonGuide()
+    return
+  end
+  local nx, order = UI.DungeonRecommendation(d)
+  local m = UI.dManual
+  if m and m.step then
+    m = E.DungeonManual(d, m.step)
+    UI.dManual = m
+  end
+  local action = m or nx
+  if not action then UI.StopDungeonGuide(); return end
+  local step = action.step
+  if action.kind == "ent" then
+    local ent = UI.Entrance(d)
+    step = {key=d.id..":entrance", s={t="goto", map=d.map, x=ent.x, y=ent.y, text=L["%s入口"]:format(d.name)}}
+  elseif action.title then
+    step = {key=d.id..":"..action.kind, s={t="status", text=action.title}}
+  end
+  if not step then return end
+  return {guide=true, st=d, steps={step}, cur=1, auto=1, num={1}, total=1, done={}, na={}, group={},
+    missed={}, fill={}, collect=action.collect, recommendation=nx, order=order}
+end
+
 local function buildItems()
   wipe(items)
   if not state then return end
@@ -862,24 +926,9 @@ local function buildItems()
     for _, d in ipairs(E.dungeons) do
       if not folded(d) or UI.dPastOpen then items[#items + 1] = { kind = "dg", d = d } end
       if UI.dOpen == d.id then
-        local inside, waitingForID = false, false
-        local physicallyInside = IsInInstance and IsInInstance()
-        if physicallyInside or (physicallyInside == nil and state and state.instance) then
-          local instanceID = GetInstanceInfo and select(8, GetInstanceInfo())
-          -- 進本讀圖時可能只有「已進本」旗標。等副本 ID 到齊再推薦下一步，仍可翻閱各階段。
-          waitingForID = physicallyInside and (not instanceID or instanceID == 0)
-          local _, all = E.DungeonByInstance(instanceID)
-          for _, x in ipairs(all or {}) do if x == d then inside = true end end
-        end
-        local nx = not waitingForID and E.DungeonNext(d, inside)
-        local order
-        if nx and nx.kind == "ent" and not inside and not UI.dPhase[d.id] then
-          -- 仍可先撿起始物品。接任條件不放寬，只有此頁提供前往掉落點的選項。
-          order = E.DungeonIntake(d)
-          for _, entry in ipairs(order) do
-            if entry.collect and not entry.locked then nx = {kind="pre", step=entry.step, collect=true}; break end
-          end
-        end
+        local nx, order
+        if state.guide and state.st == d then nx, order = state.recommendation, state.order
+        else nx, order = UI.DungeonRecommendation(d) end
         if nx then items[#items + 1] = { kind = "dnext", d = d, nx = nx } end
         local phase = UI.dPhase[d.id] or (nx and ((nx.kind == "ent" or nx.kind == "in") and "in" or (nx.step and nx.step.s.ph)))
         if not phase or (not UI.dPhase[d.id] and phase == "pre") then phase = "order" end
@@ -1188,7 +1237,7 @@ local function fillRow(row, it)
     else
       if entry.locked then
         paint(row.name, DIM); paint(row.verb, DIM)
-        row.prog:SetText(entry.low and L["%d 級"]:format(entry.low) or L["待解鎖"])
+        row.prog:SetText(entry.notNow and L["接不到"] or entry.low and L["%d 級"]:format(entry.low) or L["待解鎖"])
       elseif it.current then
         row.cur:Show(); row.strip:Show()
       end
@@ -1269,7 +1318,7 @@ local function fillRow(row, it)
     local d = it.d
     row.bgx:Show()
     row.name:SetText("")
-    local running = state and state.st == d
+    local running = MG.db.station == d.id
     local _, kind = E.DungeonStatus(d)
     local inactive = kind == "past" or MG.db.dNo[d.id]
     local b1, b2, b3 = row.acts[1], row.acts[2], row.acts[3]
@@ -1533,6 +1582,17 @@ function UI.GoGrind(g)
 end
 -- 副本分頁設的點：換回步驟／路線分頁、收起這本副本、出副本、走到了都收回
 -- 有任務的點：目標巨集也換成這一步的 NPC／怪（step）；走到了不收，接到（接）、目標完成（做）、交掉（交）才收
+function UI.TrackDungeonStep(step, byQuest)
+  if step and UI.dOpen and not (IsInInstance and IsInInstance()) then
+    local d = E.byId[UI.dOpen]
+    if d and not MG.db.dNo[d.id] then
+      local manual = E.DungeonManual(d, step, byQuest)
+      if manual then UI.FocusDungeon(d, manual) end
+      return
+    end
+  end
+  UI.WaypointStep(step.s)
+end
 function UI.WaypointStep(s)
   if not (s and s.x) or (s.pickupItem and E.ItemCount(s.pickupItem) > 0) then return end
   local q = s.q
@@ -1544,10 +1604,15 @@ function UI.WaypointStep(s)
   UI.SetOverride({ map = s.map, x = s.x, y = s.y, name = MG.Clean(E.Title(s, true)), tab = "dg", step = q and s, keep = q and true, done = done })
 end
 function UI.WaypointEntrance(d)
+  if UI.dOpen == d.id and not (IsInInstance and IsInInstance()) and not MG.db.dNo[d.id] then
+    UI.FocusDungeon(d, {kind="ent"})
+    return
+  end
   local ent = UI.Entrance(d)
   if ent.x then UI.SetOverride({ map = d.map, x = ent.x, y = ent.y, name = MG.Clean(L["%s入口"]:format(d.name)), tab = "dg" }) end
 end
 function UI.DungeonAction(act, d)
+  if act == "run" or act == "back" then UI.StopDungeonGuide() end
   if act == "run" then E.RunDungeon(d); tab = "steps"; scroll = 0; lastCurKey = nil; MG.wpOverride = nil; MG.N.Forget(true)
   elseif act == "back" then MG.db.deferredHandoffRun = nil; MG.db.station = MG.db.dungeonFrom; MG.db.dungeonFrom = nil; lastCurKey = nil; MG.wpOverride = nil; MG.N.Forget(true)
   elseif act == "more" then UI.dMore[d.id] = not UI.dMore[d.id] or nil; UI.ScrollToDungeon(d)
@@ -1611,23 +1676,26 @@ local function onRowClick(row, button)
     UI.GoGrind(it.c.g)
   elseif it.kind == "dg" then
     local d = it.d
-    if UI.dOpen == d.id then UI.dOpen = nil; UI.dPhase[d.id] = nil; clearTabOverride() else UI.dOpen = d.id end
+    if UI.dOpen == d.id then UI.dOpen = nil; UI.dPhase[d.id] = nil; clearTabOverride() else UI.FocusDungeon(d) end
     UI.ScrollToDungeon(d)
   elseif it.kind == "dnext" then
-    if it.nx.kind == "ent" then UI.WaypointEntrance(it.d)
+    if not (IsInInstance and IsInInstance()) then UI.FocusDungeon(it.d)
+    elseif it.nx.kind == "ent" then UI.WaypointEntrance(it.d)
     elseif it.nx.step then UI.WaypointStep(it.nx.step.s) end
   elseif it.kind == "dorder" then
     local entry = it.entry
-    if not (entry.done or entry.skipped or entry.locked) then UI.WaypointStep(entry.step.s) end
+    if not (entry.done or entry.skipped or entry.locked) then UI.TrackDungeonStep(entry.step) end
   elseif it.kind == "dq" then
     local done = 0
     for _, step in ipairs(it.t.chain) do if E.Turned(step.s.q) then done = done + 1 end end
     if #it.t.chain > 0 and done < #it.t.chain then UI.dChain[it.t.q] = not UI.dChain[it.t.q] or nil
-    else UI.WaypointStep(it.t.step.s) end
+    else UI.TrackDungeonStep(it.t.step, true) end
   elseif it.kind == "dch" then
-    UI.WaypointStep(it.steps[1].s)
+    for _, step in ipairs(it.steps) do
+      if not E.Turned(step.s.q) then UI.TrackDungeonStep(step, true); break end
+    end
   elseif it.kind == "dqi" then
-    if it.step then UI.WaypointStep(it.step.s) end
+    if it.step then UI.TrackDungeonStep(it.step) end
   elseif it.kind == "dent" then
     UI.WaypointEntrance(it.d)
   elseif it.kind == "start" then
@@ -1727,7 +1795,7 @@ function UI.Create()
           end
         elseif s.npc then addLine(s.npc, DIM[1], DIM[2], DIM[3], true) end
       end
-      UI.PendingTurnins()
+      if not state.guide then UI.PendingTurnins() end
       GameTooltip:Show()
     elseif state and state.st and E.Next(state.st) then stationTip(self, E.Next(state.st)) end
   end)
@@ -1736,7 +1804,7 @@ function UI.Create()
   local wheelOn, gearA = false, 0.3
   bar:EnableMouseWheel(false)
   bar:SetScript("OnMouseWheel", function(_, delta)
-    if IsShiftKeyDown() and state and state.st then E.Move(state, delta > 0 and -1 or 1); MG.Refresh(true) end
+    if IsShiftKeyDown() and state and not state.guide and state.st then E.Move(state, delta > 0 and -1 or 1); MG.Refresh(true) end
   end)
   local function hovered()
     if root:IsMouseOver() or (panel:IsShown() and panel:IsMouseOver()) then return true end
@@ -2558,7 +2626,7 @@ function UI.Render(S)
     local step = state.steps[state.cur]
     local s = step.s
     local info = s.q and MG.Route.quests[s.q]
-    verb = E.Verb(s)
+    verb = state.collect and L["撿"] or E.Verb(s)
     title = UI.StepTitle(s)
     if state.tails and state.tails[state.cur] then title = L["前往下一站："] .. title end
     if E.StarFor(s.q, s) then title = hex(GOLD) .. "★|r " .. title end
@@ -2587,6 +2655,10 @@ function UI.Render(S)
     elseif s.way == "recall" then l2 = C.SpellName(556)
     elseif type(s.way) == "number" then l2 = s.text and select(2, E.Clause(s.text))
     elseif s.t == "travel" then l2 = s.text and select(2, E.Clause(s.text)) end
+    if state.guide and s.map and s.t ~= "do" then
+      local zone = C.MapName(s.map)
+      if zone then l2 = zone .. (l2 and ("  " .. l2) or "") end
+    end
     if s.t == "turnin" and C.IsOnQuest(s.q) and E.Ready(s.q) then titleColor = GREEN end
     if info and info.min and lv < info.min then
       l3, l3warn = L["差 %d 級"]:format(info.min - lv), true
@@ -2643,7 +2715,7 @@ function UI.Render(S)
   local x0 = 12 + vbw + 8
   local barW = UI.Get("barWidth")
   local avail = barW - x0 - 10 -- 標題以下各行的寬
-  if UI.Get("showCount") and state and state.cur then
+  if UI.Get("showCount") and state and not state.guide and state.cur then
     right = L["剩 "] .. state.total .. (right ~= "" and ("   " .. right) or "")
   end
   bar.lv:SetText(right)
@@ -2780,7 +2852,10 @@ function UI.Render(S)
 
   -- 提示：安全 ＞ 走了就來不及 ＞ 人在附近 ＞ 隨時能做。副本中全部不顯示
   local H = {}
-  local st = state and not state.instance and state.st
+  local st = state and not state.instance and not state.guide and state.st
+  if state and state.guide then
+    H[1] = {tag=L["副本"], color=GOLD, text=state.st.name, actLabel=L["返回"], act=UI.ClearOverride}
+  end
   -- 臨時航點：走到了或 done() 成立（修好裝、開了飛行點）就收回
   local function goTo(p, name, done) UI.SetOverride({ map = p.map, x = p.x, y = p.y, name = name, done = done }) end
   local function pin(i) return function() E.PinIndex(state, i); MG.wpOverride, MG.grindActive = nil, nil; MG.Refresh(true) end end
@@ -2872,8 +2947,8 @@ function UI.Render(S)
       if d then
         H[#H + 1] = { tag = L["副本"], color = GOLD, text = d.name, sub = d.lv[1] .. "-" .. d.lv[2] .. (missing and (" " .. missing) or ""), actLabel = L["看"],
           act = function()
-            UI.dOpen = d.id
-            panel:Show(); setTab("dg")
+            UI.FocusDungeon(d)
+            panel:Show(); setTab("dg"); MG.Refresh(true)
             for k, it in ipairs(items) do if it.kind == "dg" and it.d == d then scroll = math.max(0, k - 1) end end
             drawPanel()
           end,
