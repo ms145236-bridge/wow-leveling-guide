@@ -5,6 +5,7 @@ cd "$(dirname "$0")/../.."
 find addon/ShengLeveling -name '*.lua' -print0 | xargs -0 -n1 luac5.1 -p
 lua5.1 tools/tests/map-order.lua
 lua5.1 tools/tests/waterskins.lua
+lua5.1 tools/tests/darrowshire-target.lua
 lua5.1 tools/tests/keep-quest.lua
 lua5.1 tools/tests/mage-materials.lua
 lua5.1 tools/tests/mage-captures.lua Alliance

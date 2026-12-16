@@ -1127,7 +1127,7 @@ MG.RouteL.enUS = function() return {
     [5168] = {n="Heroes of Darrowshire", d="Bring Davil's Libram and Redpath's Shield to Carlin Redpath.", objs={"Chair", "Redpath's Shield"}},
     [5181] = {n="Villains of Darrowshire", d="Bring the Skull of Horgus and the Shattered Sword of Marduk to Carlin Redpath at Light's Hope Chapel.", objs={"Horgus' Skull", "Shattered Sword of Marduk"}},
     [5210] = {n="Brother Carlin", d="Bring the Extended Annals of Darrowshire to Carlin Redpath in Eastern Plaguelands."},
-    [5211] = {n="Defenders of Darrowshire", d="Free 15 Darrowshire Spirits and return to Carlin Redpath.", tgo={{"Darrowshire Spirit"}}},
+    [5211] = {n="Defenders of Darrowshire", d="Free 15 Darrowshire Spirits and return to Carlin Redpath.", tgo={{"Darrowshire Spirit", "Cannibal Ghoul", "Gibbering Ghoul", "Diseased Flayer"}}},
     [5212] = {n="The Flesh Does Not Lie", d="Recover 20 Plagued Flesh Samples from Stratholme and return them to Betina Bigglezink. You suspect that any creature in Stratholme would have said flesh sample.", tgo={{"Ravaged Cadaver", "Mangled Cadaver", "Plague Ghoul", "Ghoul Ravener", "Fleshflayer Ghoul", "Crypt Crawler", "Crypt Beast", "Patchwork Horror"}}},
     [5213] = {n="The Active Agent", d="Travel to Stratholme and search the ziggurats. Find and return new Scourge Data to Betina Bigglezink.", objs={"Scourge Data"}},
     [5214] = {n="The Great Ezra Grimm", d="Find Ezra Grimm's smoke shop in Stratholme and recover a box of Grimm's Premium Tobacco. Return to Smokey LaRue when the job is done.", tgo={{"Ezra Grimm"}}},
