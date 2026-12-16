@@ -1127,7 +1127,7 @@ MG.RouteL.deDE = function() return {
     [5168] = {n="Helden von Darrowshire", d="Bringt Davils Buchband und Redpaths Schild zu Carlin Redpath.", objs={"Stuhl", "Redpaths Schild"}},
     [5181] = {n="Bösewichte von Darrowshire", d="Bringt den Schädel von Horgus und das zertrümmerte Schwert von Marduk zu Carlin Redpath in der Kapelle des hoffnungsvollen Lichts.", objs={"Horgus' Schädel", "Zertrümmertes Schwert von Marduk"}},
     [5210] = {n="Bruder Carlin", d="Bringt die erweiterten 'Annalen von Darrowshire' zu Carlin Redpath in den Östlichen Pestländern."},
-    [5211] = {n="Verteidiger von Darrowshire", d="Befreit 15 Geister von Darrowshire und kehrt dann zu Carlin Redpath zurück.", tgo={{"Geist von Darrowshire"}}},
+    [5211] = {n="Verteidiger von Darrowshire", d="Befreit 15 Geister von Darrowshire und kehrt dann zu Carlin Redpath zurück.", tgo={{"Geist von Darrowshire", "Menschenfresserghul", "Jammernder Ghul", "Kranker Schinder"}}},
     [5212] = {n="Das Fleisch lügt nicht", d="Sammelt 20 verseuchte Fleischproben in Stratholme und bringt sie zu Betina Bigglezink zurück. Ihr vermutet, dass Ihr besagte Fleischproben bei jeder Kreatur in Stratholme finden könnt.", tgo={{"Verheerter Kadaver", "Geschundener Kadaver", "Seuchenghul", "Tobsüchtiger Ghul", "Fleischschinderghul", "Gruftkriecher", "Gruftbestie", "Flickwerkschrecken"}}},
     [5213] = {n="Der aktive Wirkstoff", d="Reist nach Stratholme und durchsucht die Ziggurats. Sucht neue Geißeldaten und bringt sie zu Betina Bigglezink zurück.", objs={"Geißeldaten"}},
     [5214] = {n="Der große Ezra Grimm", d="Sucht Ezra Grimms Raucherladen in Stratholme und bergt einen Kasten von Grimms Tollem Tabak. Kehrt zu Smokey LaRue zurück, wenn Eure Aufgabe erledigt ist.", tgo={{"Ezra Grimm"}}},

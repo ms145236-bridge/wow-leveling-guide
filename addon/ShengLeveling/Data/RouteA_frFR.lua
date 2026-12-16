@@ -1127,7 +1127,7 @@ MG.RouteL.frFR = function() return {
     [5168] = {n="Héros du Darrowshire", d="Apporter le Libram de Davil et le Bouclier Redpath à Carlin Redpath.", objs={"Libram de Davil", "Bouclier de Redpath"}},
     [5181] = {n="Vilains de Darrowshire", d="Rapporter le Crâne d'Horgus et l'Epée brisée de Marduk à Carlin Redpath à la chapelle de l'Espoir de Lumière.", objs={"Crâne d'Horgus", "Epée brisée de Marduk"}},
     [5210] = {n="Frère Carlin", d="Apporter les Annales complètes de Darrowshire à Carlin Redpath dans les Maleterres de l'est."},
-    [5211] = {n="Défenseurs de Darrowshire", d="Libérer 15 Esprits de Darrowshire et retourner auprès de Carlin Redpath.", tgo={{"Esprit de Darrowshire"}}},
+    [5211] = {n="Défenseurs de Darrowshire", d="Libérer 15 Esprits de Darrowshire et retourner auprès de Carlin Redpath.", tgo={{"Esprit de Darrowshire", "Goule cannibale", "Goule bredouillante", "Ecorcheur maladif"}}},
     [5212] = {n="La chair ne ment pas", d="Récupérer 20 Echantillons de chair pestiférée à Stratholme puis les rapporter à Betina Bigglezink. Vous pensez que toutes les créatures de Stratholme possèdent de tels échantillons de chair.", tgo={{"Cadavre en décomposition", "Cadavre mutilé", "Goule pestilentielle", "Goule vorace", "Goule écorcheuse", "Rampant des cryptes", "Bête des cryptes", "Horreur régénérée"}}},
     [5213] = {n="L'agent actif", d="Se rendre jusqu'à Stratholme et fouiller les ziggourats. Trouver et ramener de nouvelles informations sur le Fléau à Betina Bigglezink.", objs={"Donnée du Fléau"}},
     [5214] = {n="Le grand Ezra Grimm", d="Trouver le magasin de tabac d'Ezra Grimm à Stratholme et récupérer une boîte de Tabac d'Ezra. Retourner auprès de Smokey LaRue quand ce sera fait.", tgo={{"Ezra Grimm"}}},

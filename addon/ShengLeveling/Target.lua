@@ -15,7 +15,7 @@ BINDING_HEADER_METROGUIDE = MG.gameCJK and "阿聖練等幫手" or "Sheng Leveli
 _G["BINDING_NAME_CLICK MetroGuideTargetButton:LeftButton"] = MG.gameCJK and "選取任務目標" or "Target quest mob"
 
 local btn, pending, rot, names, key = nil, false, 0, {}, ""
-local fixedOrder = false
+local fixedPrefix = 0
 local stepKey = "" -- 目前步驟（換步驟時名單和輪換重來）
 T.stats = { presses = 0, targetChanged = 0, lastPress = 0, lastTarget = -1 }
 
@@ -129,9 +129,10 @@ local PRESS_LINE = "/run MGTP()"
 local function macro()
   if #names == 0 then return "" end
   local order, n = {}, #names
-  -- 需要擊殺才現身的接任 NPC 永遠優先，按第二次也不能先選觸發怪。
-  local offset = fixedOrder and 0 or rot
-  for k = 0, n - 1 do order[#order + 1] = names[(offset + k) % n + 1] end
+  -- 固定優先目標，剩下的名字才輪替。避免靈魂在下一次按鍵時被擠出巨集。
+  for i = 1, fixedPrefix do order[i] = names[i] end
+  local count = n - fixedPrefix
+  for k = 0, count - 1 do order[#order + 1] = names[fixedPrefix + (rot + k) % count + 1] end
   local lines, size = { "/cleartarget" }, #"/cleartarget"
   local mark = markLine()
   size = size + 1 + #PRESS_LINE + (mark and (1 + #mark) or 0)
@@ -221,7 +222,13 @@ function T.Update(state)
   if k == key and not pending then return end
   if sk ~= stepKey or table.concat(list, "|") ~= table.concat(names, "|") then rot = 0 end
   local current = pinned or (step and step.s)
-  fixedOrder = current and current.t == "accept" and current.starterMobs and not current.starter
+  fixedPrefix = 0
+  if current and current.t == "accept" and current.starterMobs and not current.starter then
+    fixedPrefix = #list
+  elseif current and current.t == "do" and current.q == 5211 and #list > 0 then
+    local groups = MG.Route.quests[5211].tgo
+    if groups and groups[1] and list[1] == groups[1][1] then fixedPrefix = 1 end
+  end
   stepKey = sk
   names, key = list, k
   T.Apply()
