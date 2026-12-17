@@ -2,7 +2,7 @@ if UnitFactionGroup("player") ~= "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route-alliance/*.md
 local _, MG = ...
 MG.Route = {
-  built = "c3e3367d",
+  built = "b6b3a423",
   stations = {
     { id="01-1", start="Human", name="北郡山谷", short=nil, visit=nil, map=1429, lv={1, 6}, video=nil, test=nil, alt=nil, when={race={"Human"}}, tips={{k="交通", text="人類出生地。別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長。", s={{"人類出生地", {race={"Human"}}}, {"別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長"}}}}, dungeon=nil, grind=nil, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="丹尼爾修士", map=1429, x=47.5, y=41.6}}, danger=nil,
       steps = {
@@ -3100,10 +3100,10 @@ MG.Route = {
         {t="do", q=192, desc="深喉獵豹會潛行，要貼近牠們的重生點走才會現身。", hint="奈辛瓦里探險隊的艾爾加丁爵士要你去殺死10隻深喉獵豹。", map=1434, x=38.7, y=37.4, more={{1434, 48.09, 24.09}}},
         {t="do", q=213, hint="打納菲瑞提湖東邊營地的風險投資公司地質學家，收集打磨過的水晶 ×8。", map=1434, x=44.5, y=20.4},
         {t="do", q=195, hint="赫米特·奈辛瓦里要你去殺死10隻鞭尾迅猛龍。", map=1434, x=31.6, y=21.6},
-        {t="do", q=189, hint="拿15個血頂食人妖的耳朵回來給藏寶海灣的科博克。", map=1434, x=29.4, y=20},
         {t="accept", q=97328, desc="要在祖昆達廢墟找回 8 個遭竊的貨物，在廢墟裡沿路找；找不齊就略過。", npc="物件 被徹底搜刮的補給品", map=1434, x=31.5, y=12.85},
         {t="accept", q=97329, desc="被關在祖昆達廢墟的哥布林。", npc="吉米克斯‧噴火", tgt="吉米克斯‧噴火", map=1434, x=23.46, y=12.79},
-        {t="do", q=97329, hint="打祖昆達廢墟的血頂食人妖取鑰匙，和耳朵一起打。", map=1434, x=20.87, y=15.38},
+        {t="do", q=97329, hint="打祖昆達廢墟的血頂食人妖取鑰匙，和耳朵一起打。", map=1434, x=23.43, y=12.37},
+        {t="do", q=189, hint="拿15個血頂食人妖的耳朵回來給藏寶海灣的科博克。", map=1434, x=23.43, y=12.37},
         {t="turnin", q=97329, npc="吉米克斯‧噴火", tgt="吉米克斯‧噴火", map=1434, x=23.46, y=12.79},
         {t="accept", q=97331, desc="護送他離開廢墟，之後回藏寶海灣找碼頭管理員回報。", tag="護送", npc="吉米克斯‧噴火", tgt="吉米克斯‧噴火", map=1434, x=23.46, y=12.79},
         {strictReady=true, t="do", q=97331, desc="跟著吉米克斯走出廢墟，路上的怪會打他要保護；日誌顯示完成再去獵虎。", tag="護送", hint="護送吉米克斯離開祖昆達廢墟。", map=1434, x=23.46, y=12.79, when={onQuestAny={97331}}},
