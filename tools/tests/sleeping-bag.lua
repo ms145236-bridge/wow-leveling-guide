@@ -121,10 +121,17 @@ local main = assert(E.Current())
 assert(main.index)
 E.Select(st)
 assert(E.Current() == st)
-level = 13
+level = 19
 local low = E.Locate(st)
-assert(not low.cur, "quest offered before level 14")
-level = 14
+assert(not low.cur, "quest offered before level 20")
+assert(st.lv[1] == 20 and st.lv[2] == 30, "recommended range")
+-- An existing character may have picked up the paper before the route changed.
+level, active = 14, chain[1][1]
+expect("turnin", active)
+assert(not E.Locate(st).low[1], "old pickup still shown as level locked")
+level, active = 31, nil
+assert(not E.Suggest(st), "do not redirect older players from a selected side route")
+level = 20
 for _, leg in ipairs(chain) do
   local q = leg[1]
   expect("accept", q)
@@ -158,10 +165,16 @@ local function inline(id, after, quest, expected)
   end
   assert(table.concat(got,",") == expected, id .. " got " .. table.concat(got,",") .. " expected " .. expected)
 end
-local origin = alliance and "02-11" or "02-10"
-anchor = alliance and 9 or 98093
+level = 20
+if alliance then
+  anchor = 9
+  inline("02-11","d:9",nil,"")
+end
+local origin = alliance and "02-14" or "02-10"
+anchor = alliance and 142 or 98093
+local after = alliance and "a:92747" or "d:98093"
 local firstKey = "a:" .. chain[1][1]
-inline(origin,"d:"..anchor,nil,firstKey)
+inline(origin,after,nil,firstKey)
 local farm = E.byId[origin]
 local visit = E.Locate(farm)
 local offer
@@ -182,14 +195,21 @@ visit = E.Locate(farm)
 assert(visit.cur and not visit.steps[visit.cur].sleepingBag and not db.pin[farm.id], "did not resume after pickup")
 active = nil
 wipe(db.mark)
-level = 13
-inline(origin,"d:"..anchor,nil,"")
-level = 14
+level = 19
+inline(origin,after,nil,"")
+level = 30
+inline(origin,after,nil,firstKey)
+if alliance then
+  anchor = 92747
+  inline(origin,after,nil,firstKey)
+  anchor = 142
+end
+level = 20
 E.ToggleSkip(firstKey)
-inline(origin,"d:"..anchor,nil,"")
+inline(origin,after,nil,"")
 E.ToggleSkip(firstKey)
-inline(origin,"d:"..anchor,nil,firstKey)
-inline(origin,"d:"..anchor,chain[1][1],"")
+inline(origin,after,nil,firstKey)
+inline(origin,after,chain[1][1],"")
 anchor = nil
 inline(origin,nil,nil,"")
 level = 36
