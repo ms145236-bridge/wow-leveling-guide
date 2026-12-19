@@ -1717,3 +1717,6 @@
 04-45到60級.md:1024｜說明｜從 24, 64 附近進洞找籠子。若族母已被護送走，等她回來或先做別的任務。｜Entre dans la grotte vers 24, 64 et cherche la cage. Si la matriarche a déjà été escortée, attends son retour ou fais d’autres quêtes.
 04-45到60級.md:1012｜說明｜先交樹皮祝福和震懾死木。若聲望還沒到中立，可交珠串再問長者。｜Rends d’abord « Bénédictions liées par l'écorce » et « Semer la mort au bois ». Si ta réputation est encore sous Neutre, rapporte des perles et reparle à l’ancien.
 04-45到60級.md:1073｜說明｜需 57 級。還沒升級就先做附近任務，升級後回古野村接。｜Niveau 57 requis. Fais les quêtes des environs jusqu’au niveau 57, puis retourne à Sylvancienne pour accepter celle-ci.
+03-30到45級.md:1394｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城已宰的羔羊旅店的厄蘇拉·德林免費補學。｜Vous n’avez pas appris la monte (apprenti) après la quête de classe de niveau 40 ? Parlez à Ursula Deline à l’Agneau assassiné à Hurlevent pour l’apprendre gratuitement.
+03-30到45級.md:1450｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城大教堂的格雷森·沙東布瑞克公爵免費補學。｜Vous n’avez pas appris la monte (apprenti) après la quête de classe de niveau 40 ? Parlez à Seigneur Grayson Shadowbreaker à la cathédrale de Hurlevent pour l’apprendre gratuitement.
+05-副本.md:794｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Les fragments tombent pour chaque membre du groupe. Chacun doit les ramasser.

@@ -14749,3 +14749,7 @@
 04-45到60級.md:1622｜說明｜先到古野村交「西邊哨站」，再來找伊露涅絲。｜Entregue “O posto ocidental” em Velhamata antes de falar com Eluneth.
 04-45到60級.md:1623｜說明｜沒看到老兵就到 20, 58 附近打被遺忘的士兵，老兵現身後立刻接任務。｜Se não vir o veterano, mate Soldados Esquecidos perto de 20, 58. Aceite a missão assim que ele aparecer.
 04-45到60級.md:1636｜說明｜沿山路上木橋，在橋頭靠瀑布處使用空葫蘆，不要跳下去。｜Suba pela trilha até a ponte de madeira. Use a cabaça vazia na entrada da ponte, perto da cachoeira. Não pule lá embaixo.
+03-30到45級.md:1005｜說明｜交完 40 級職業任務若還缺學徒騎術，可找班達利昂要塞的丹妮莎‧莫爾免費補學。｜Se ainda não aprendeu Montaria de Aprendiz após a missão de classe do nível 40, fale com Danitha Morr na Fortaleza de Bandarion para aprender de graça.
+03-30到45級.md:1592｜說明｜交完 40 級職業任務若還缺學徒騎術，可找奧格瑪暗影裂口的澤弗洛斯特免費補學。｜Se ainda não aprendeu Montaria de Aprendiz após a missão de classe do nível 40, fale com Zevrost na Fenda das Sombras em Orgrimmar para aprender de graça.
+05-副本.md:1098｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Os fragmentos caem para todos os integrantes do grupo. Cada um deve saquear os seus.
+05-副本.md:1816｜說明｜同隊多人可拾取同一個聖匣，記得各自拾取。｜Vários integrantes do grupo podem saquear o mesmo relicário. Cada um deve fazer isso.

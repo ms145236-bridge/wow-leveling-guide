@@ -1717,3 +1717,6 @@
 04-45到60級.md:1024｜說明｜從 24, 64 附近進洞找籠子。若族母已被護送走，等她回來或先做別的任務。｜Entre na caverna perto de 24, 64 e procure a jaula. Se já escoltaram a matriarca para fora, aguarde o retorno dela ou faça outras missões.
 04-45到60級.md:1012｜說明｜先交樹皮祝福和震懾死木。若聲望還沒到中立，可交珠串再問長者。｜Entregue primeiro “Bênçãos oferecidas pela casca” e “Pavor para os Lenha Morta”. Se sua reputação ainda estiver abaixo de Neutro, entregue contas e fale de novo com o ancião.
 04-45到60級.md:1073｜說明｜需 57 級。還沒升級就先做附近任務，升級後回古野村接。｜Requer nível 57. Faça missões por perto até chegar ao nível 57 e volte a Velhamata para aceitar esta missão.
+03-30到45級.md:1394｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城已宰的羔羊旅店的厄蘇拉·德林免費補學。｜Se ainda não aprendeu Montaria de Aprendiz após a missão de classe do nível 40, fale com Úrsula Deline no Cordeiro Imolado em Ventobravo para aprender de graça.
+03-30到45級.md:1450｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城大教堂的格雷森·沙東布瑞克公爵免費補學。｜Se ainda não aprendeu Montaria de Aprendiz após a missão de classe do nível 40, fale com Lorde Grayson Quebrassombra na catedral de Ventobravo para aprender de graça.
+05-副本.md:794｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Os fragmentos caem para todos os integrantes do grupo. Cada um deve saquear os seus.

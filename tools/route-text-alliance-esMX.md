@@ -1717,3 +1717,6 @@
 04-45到60級.md:1024｜說明｜從 24, 64 附近進洞找籠子。若族母已被護送走，等她回來或先做別的任務。｜Entra en la cueva cerca de 24, 64 y busca la jaula. Si ya escoltaron a la matriarca, espera a que regrese o haz otras misiones.
 04-45到60級.md:1012｜說明｜先交樹皮祝福和震懾死木。若聲望還沒到中立，可交珠串再問長者。｜Entrega primero «Bendiciones de la corteza» y «Mete miedo a los Muertobosque». Si aún no tienes reputación Neutral, entrega cuentas y vuelve a hablar con el anciano.
 04-45到60級.md:1073｜說明｜需 57 級。還沒升級就先做附近任務，升級後回古野村接。｜Requiere nivel 57. Haz misiones cercanas hasta llegar al 57 y regresa a Flora Antigua para aceptarla.
+03-30到45級.md:1394｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城已宰的羔羊旅店的厄蘇拉·德林免費補學。｜Si te falta Aprendiz jinete tras la misión de clase de nivel 40, habla con Ursula Deline en El Cordero Degollado de Ventormenta para aprenderlo gratis.
+03-30到45級.md:1450｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城大教堂的格雷森·沙東布瑞克公爵免費補學。｜Si te falta Aprendiz jinete tras la misión de clase de nivel 40, habla con Lord Grisillo Quiebrasombras en la catedral de Ventormenta para aprenderlo gratis.
+05-副本.md:794｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Los fragmentos caen para todos los miembros del grupo. Cada uno debe recoger los suyos.

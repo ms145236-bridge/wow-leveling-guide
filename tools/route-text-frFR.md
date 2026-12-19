@@ -14639,3 +14639,7 @@
 04-45到60級.md:1622｜說明｜先到古野村交「西邊哨站」，再來找伊露涅絲。｜Rends « Le poste ouest » à Sylvancienne avant de parler à Eluneth.
 04-45到60級.md:1623｜說明｜沒看到老兵就到 20, 58 附近打被遺忘的士兵，老兵現身後立刻接任務。｜Si le vétéran est absent, tue des soldats oubliés vers 20, 58. Accepte la quête dès qu’il apparaît.
 04-45到60級.md:1636｜說明｜沿山路上木橋，在橋頭靠瀑布處使用空葫蘆，不要跳下去。｜Suis le sentier jusqu’au pont en bois. Utilise la gourde vide à l’entrée du pont, près de la cascade. Ne saute pas en contrebas.
+03-30到45級.md:1005｜說明｜交完 40 級職業任務若還缺學徒騎術，可找班達利昂要塞的丹妮莎‧莫爾免費補學。｜Vous n’avez pas appris la monte (apprenti) après la quête de classe de niveau 40 ? Parlez à Danitha Morr au donjon de Bandarion pour l’apprendre gratuitement.
+03-30到45級.md:1592｜說明｜交完 40 級職業任務若還缺學徒騎術，可找奧格瑪暗影裂口的澤弗洛斯特免費補學。｜Vous n’avez pas appris la monte (apprenti) après la quête de classe de niveau 40 ? Parlez à Zevrost dans la Faille de l’Ombre à Orgrimmar pour l’apprendre gratuitement.
+05-副本.md:1098｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Les fragments tombent pour chaque membre du groupe. Chacun doit les ramasser.
+05-副本.md:1816｜說明｜同隊多人可拾取同一個聖匣，記得各自拾取。｜Plusieurs membres du groupe peuvent fouiller le même reliquaire. Chacun doit le faire.

@@ -1717,3 +1717,6 @@
 04-45到60級.md:1024｜說明｜從 24, 64 附近進洞找籠子。若族母已被護送走，等她回來或先做別的任務。｜Enter the cave near 24, 64 and find the cage. If someone has escorted the matriarch away, wait for her to return or do other quests first.
 04-45到60級.md:1012｜說明｜先交樹皮祝福和震懾死木。若聲望還沒到中立，可交珠串再問長者。｜Turn in Barkbound Blessings and Deal Dread to Deadwood first. If you're still below Neutral, turn in beads and ask the elder again.
 04-45到60級.md:1073｜說明｜需 57 級。還沒升級就先做附近任務，升級後回古野村接。｜Requires level 57. Do nearby quests until you reach 57, then return to Elderwild to pick this up.
+03-30到45級.md:1394｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城已宰的羔羊旅店的厄蘇拉·德林免費補學。｜Still missing Apprentice Riding after the level 40 class quest? Talk to Ursula Deline at the Slaughtered Lamb in Stormwind for free training.
+03-30到45級.md:1450｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城大教堂的格雷森·沙東布瑞克公爵免費補學。｜Still missing Apprentice Riding after the level 40 class quest? Talk to Lord Grayson Shadowbreaker in Stormwind Cathedral for free training.
+05-副本.md:794｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Shards drop for every party member. Each player should loot them.
