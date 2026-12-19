@@ -1953,6 +1953,36 @@ function E.Locate(st)
     elseif not na[i] and s.q and lowQ[s.q] and QUEST[s.t] then
       na[i], low[i], lowLv[i] = true, true, lowQ[s.q]
     end
+    -- 舊版將回城接交誤記為已出發。只在首次載入這兩站、仍在起點且未接下一件時修復；
+    -- 不重設其他交通，也不碰手動進度。之後真正抵達再回城時不會重複修復。
+    if not db.departureChecked and map and st.id == db.station and not st.dungeon then
+      local nextStep = steps[i + 1] and steps[i + 1].s
+      local west = st.id == "02-11" and s.t == "travel" and nextStep and nextStep.q == 109
+      local peak = st.id == "04-42" and s.t == "fly" and nextStep and nextStep.t == "fp" and nextStep.map == 1428
+      if west or peak then
+        db.departureChecked = true
+        if db.latch[step.key] and map == (west and 1453 or 1418) and not na[i] and db.mark[step.key] == nil
+            and not db.skip[west and "a:109" or "a:4296"] then
+          -- 倒著查，已交的回報（例如鼻環）本身不能再拿來當這趟去過的證據。
+          local visited, returned, reports = false, false, {}
+          for k = n, i + 1, -1 do
+            local later = steps[k].s
+            local q = later.q
+            if q and later.map == map then
+              if later.t == "turnin" and turned(q) then reports[q], returned = true, true end
+              if later.t == "accept" and (C.IsOnQuest(q) or turned(q)) then returned = true end
+            -- 地契可從背包接，須看交件。部落只認烈焰峰，不含巨槌石的鼻環線。
+            elseif q and ((west and (later.map == 1429 or later.map == 1436))
+                or (peak and (q == 4324 or q == 4296 or q == 4726)))
+                and ((later.t == "turnin" and turned(q))
+                  or (later.t == "accept" and not later.starter and not reports[q] and (C.IsOnQuest(q) or turned(q)))) then
+              visited = true
+            end
+          end
+          if returned and not visited then db.latch[step.key] = nil end
+        end
+      end
+    end
     local auto = stepDone(step) -- 先讀既有進度，位置到達只在輪到該步時寫入
     autoDone[i] = auto
     local mark = db.mark[step.key]
@@ -2005,14 +2035,22 @@ function E.Locate(st)
         if leg.last and SOFT[t] and t ~= "fp" and t ~= "goto" then break end
         if QUEST[t] and not na[k] then leg.last = k; leg.open = leg.open or not done[k] end
       end
-      for k = i - 1, 1, -1 do leg.from = leg.from or (not steps[k].s.way and steps[k].s.map or nil) end
+      -- 角色適用的上一站才是出發地。也保留緊鄰的路線地圖，避免在支線交會處誤判已離開。
+      for k = i - 1, 1, -1 do
+        local prev = steps[k].s
+        if prev.map and not prev.way then
+          leg.adjacent = leg.adjacent or prev.map
+          if not na[k] then leg.from = prev.map; break end
+        end
+      end
       local before = not leg.from and st.index and E.stations[st.index - 1]
       for k = before and #before.list or 0, 1, -1 do leg.from = leg.from or before.list[k].s.map end
     end
     if leg.last and not leg.open then return true end
     if (steps[j].s.map or st.map) ~= map then return false end
-    if leg.from ~= map then return true end
+    -- 後一段的交件不能證明已走過這一段，即使途中有不同職業或選做路線。
     if not leg.last or j > leg.last then return false end
+    if leg.from ~= map and leg.adjacent ~= map then return true end
     for k = i + 1, j do
       if QUEST[steps[k].s.t] and not na[k] and (steps[k].s.map or map) ~= map then return false end
     end

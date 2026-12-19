@@ -85,6 +85,7 @@ lua5.1 tools/tests/fp-step.lua
 lua5.1 tools/tests/fp-hide-known.lua
 lua5.1 tools/tests/duskwood-fly-prereq.lua
 lua5.1 tools/tests/ungoro-fly-return.lua
+lua5.1 tools/tests/westfall-travel.lua
 lua5.1 tools/tests/stale-travel-sweep.lua
 lua5.1 tools/tests/hearth-state.lua
 lua5.1 tools/tests/hearth-cooldown.lua
