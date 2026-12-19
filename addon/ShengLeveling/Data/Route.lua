@@ -2,7 +2,7 @@ if UnitFactionGroup("player") == "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route/*.md
 local _, MG = ...
 MG.Route = {
-  built = "8238073d",
+  built = "d0164b3d",
   stations = {
     { id="01-1", start="Orc/Troll", name="試煉谷", short=nil, visit=nil, map=1411, lv={1, 6}, video="03:16", test=nil, alt=nil, when={race={"Orc", "Troll"}}, tips={{k="交通", text="跨族起點由杜洛塔大道南行，從試煉谷東口進谷找卡爾圖克。", s={{"跨族起點由杜洛塔大道南行，從試煉谷東口進谷找卡爾圖克"}}}, {k="取捨", text="失而復得的武器（Wayward Weapons）、懶惰的苦工（Lazy Peons）和火刃洞穴兩件可以併成兩趟。", s={{"失而復得的武器（Wayward Weapons）、懶惰的苦工（Lazy Peons）和火刃洞穴兩件可以併成兩趟"}}}, {k="取捨", text="先完成邪靈劣魔的小鬼任務，再找同一位祖雷薩接燃刃勳章（Burning Blade Medallion）。", s={{"先完成邪靈劣魔的小鬼任務，再找同一位祖雷薩接燃刃勳章（Burning Blade Medallion）", {class={"WARLOCK"}}}}}, {k="提醒", text="不足 6 級就沿路打雜斑野豬、工蠍或邪靈劣魔，再前往森金村。", s={{"不足 6 級就沿路打雜斑野豬、工蠍或邪靈劣魔，再前往森金村"}}}}, dungeon=nil, grind={{mob="雜斑野豬", lv={1, 2}, map=1411, x=44.49, y=65.1, note="密集／一般怪／多為中立，可逐隻開怪／試煉谷北側空地，1-2 級接續小試身手"}, {mob="工蠍", lv={3, 3}, map=1411, x=41.37, y=63.37, note="密集／一般怪／多為中立，可逐隻開怪／大獸穴西北方，做工蠍的尾巴時順打"}, {mob="邪靈劣魔", lv={3, 4}, map=1411, x=44.24, y=55.26, note="密集／一般怪／洞口易多拉，先打外圍／火刃洞穴一帶，離谷前補到 6 級"}}, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="拉克", map=1411, x=40.48, y=67.82}, {k="食物飲料", npc="茲拉克", map=1411, x=42.64, y=67.19}, {k="彈藥", npc="多克納", map=1411, x=42.59, y=67.34, c={"WARRIOR", "HUNTER", "ROGUE"}}}, danger={{text="火刃洞穴轉角會疊到劣魔刷新點。拿鎬前先清入口，留出退路。", map=1411, x=44.24, y=55.26}},
       steps = {
@@ -2485,7 +2485,7 @@ MG.Route = {
       } },
     { id="02-99", start=nil, name="睡袋任務", short=nil, visit=nil, map=1413, lv={20, 30}, video=nil, test=nil, alt=nil, when=nil, tips={}, dungeon=nil, grind=nil, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply=nil, danger=nil,
       steps = {
-        {t="accept", q=79007, desc="到貧瘠之地 46.4,73.9，點陶拉祖營地南方燒毀哨塔下的遺骸。", npc="物件 燒焦的遺骸", map=1413, x=46.36, y=73.9, when={lvMin=20}},
+        {t="accept", q=79007, desc="到貧瘠之地 46.4,73.9，點陶拉祖營地南方燒毀哨塔下的遺骸。", npc="物件 燒焦的遺骸", map=1413, x=46.36, y=73.9, when={lvMin=14}},
         {t="turnin", q=79007, desc="從棘齒城搭船到藏寶海灣，沿路北上，低等注意敵對守衛。", npc="物件 燒焦的遺骸", map=1436, x=37.41, y=50.7},
         {t="accept", q=79192, desc="交完紙條，點旁邊的木板。", npc="物件 上釘的木板", map=1436, x=37.36, y=50.77},
         {t="travel", text="從烈日石居東北方的山路上坡，沿路往西到廢棄營地。", map=1442, x=50.9, y=52.3, via={{1442, 40.75, 52.57}}, when={onQuestAny={79192}}},

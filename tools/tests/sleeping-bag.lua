@@ -43,6 +43,18 @@ for _, main in ipairs(E.stations) do
   assert(main ~= st and E.Next(main) ~= st, "leveling diverted at " .. main.id)
 end
 assert(not E.Next(st), "manual station must not advance into leveling")
+-- The route tab alone inserts the trip between the two leveling maps.
+local rows, n = {}, 0
+ns.UI.AddRouteStations(rows)
+local previous, following = alliance and "02-15" or "02-10", alliance and "02-16" or "02-11"
+for i, row in ipairs(rows) do
+  if row.st == st then
+    n = n + 1
+    assert(rows[i-1].st.id == previous and rows[i+1].st.id == following)
+    assert(E.Next(rows[i-1].st) == rows[i+1].st, "manual trip became mandatory")
+  end
+end
+assert(n == 1, "expected a single Sleeping Bag entry")
 
 -- Each row is {quest, pickup map, hand-in map}. Only the first leg reverses.
 local chain = {
@@ -121,9 +133,11 @@ local main = assert(E.Current())
 assert(main.index)
 E.Select(st)
 assert(E.Current() == st)
-level = 19
+level = 13
 local low = E.Locate(st)
-assert(not low.cur, "quest offered before level 20")
+assert(not low.cur and low.lowLv[1] == 14, "first pickup requires level 14")
+level = 14
+expect("accept", chain[1][1])
 assert(st.lv[1] == 20 and st.lv[2] == 30, "recommended range")
 -- An existing character may have picked up the paper before the route changed.
 level, active = 14, chain[1][1]
@@ -165,14 +179,10 @@ local function inline(id, after, quest, expected)
   end
   assert(table.concat(got,",") == expected, id .. " got " .. table.concat(got,",") .. " expected " .. expected)
 end
-level = 20
-if alliance then
-  anchor = 9
-  inline("02-11","d:9",nil,"")
-end
-local origin = alliance and "02-14" or "02-10"
-anchor = alliance and 142 or 98093
-local after = alliance and "a:92747" or "d:98093"
+level = alliance and 14 or 20
+local origin = alliance and "02-11" or "02-10"
+anchor = alliance and 9 or 98093
+local after = "d:" .. anchor
 local firstKey = "a:" .. chain[1][1]
 inline(origin,after,nil,firstKey)
 local farm = E.byId[origin]
@@ -195,14 +205,16 @@ visit = E.Locate(farm)
 assert(visit.cur and not visit.steps[visit.cur].sleepingBag and not db.pin[farm.id], "did not resume after pickup")
 active = nil
 wipe(db.mark)
-level = 19
+level = 13
 inline(origin,after,nil,"")
+level = 14
+inline(origin,after,nil,firstKey)
 level = 30
 inline(origin,after,nil,firstKey)
 if alliance then
-  anchor = 92747
-  inline(origin,after,nil,firstKey)
   anchor = 142
+  inline("02-14","a:92747",nil,"")
+  anchor = 9
 end
 level = 20
 E.ToggleSkip(firstKey)
