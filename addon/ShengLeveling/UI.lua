@@ -873,6 +873,19 @@ function UI.DungeonGuide()
     missed={}, fill={}, collect=action.collect, recommendation=nx, order=order}
 end
 
+-- 睡袋整趟放在 23 級附近。只改「路線」頁順序，路過接紙條仍看任務本身的等級。
+function UI.AddRouteStations(rows)
+  local bag = E.byId["02-99"]
+  for _, st in ipairs(E.stations) do
+    rows[#rows + 1] = { kind = "station", st = st }
+    if bag and st.lv[2] >= 23 then
+      rows[#rows + 1] = { kind = "station", st = bag }
+      bag = nil
+    end
+  end
+  if E.byId["04-63"] then rows[#rows + 1] = { kind = "station", st = E.byId["04-63"] } end
+end
+
 local function buildItems()
   wipe(items)
   if not state then return end
@@ -1011,16 +1024,7 @@ local function buildItems()
   else
     local key = E.StartKey()
     for _, s in ipairs(E.Starts()) do items[#items + 1] = { kind = "start", s = s, on = s.key == key } end
-    -- 手選支線只插入清單，不改練等順序或自動接站。
-    local bag = E.byId["02-99"]
-    for _, st in ipairs(E.stations) do
-      items[#items + 1] = { kind = "station", st = st }
-      if bag and st.lv[2] >= bag.lv[1] then
-        items[#items + 1] = { kind = "station", st = bag }
-        bag = nil
-      end
-    end
-    if E.byId["04-63"] then items[#items + 1] = { kind = "station", st = E.byId["04-63"] } end
+    UI.AddRouteStations(items)
   end
 end
 
@@ -2706,9 +2710,9 @@ function UI.Render(S)
       l3, l3warn = L["建議 %d 級"]:format(state.st.lv[1]), true
     end
     if state.cur ~= state.auto then strip = DIM end
-  elseif state.st.id == "02-99" and lv < state.st.lv[1] then
+  elseif state.st.id == "02-99" and state.lowLv and state.lowLv[1] then
     title = UI.StName(state.st)
-    l3, l3warn = L["差 %d 級"]:format(state.st.lv[1] - lv), true
+    l3, l3warn = L["差 %d 級"]:format(state.lowLv[1] - lv), true
   elseif state.pendingExit then
     title = L["出本交 "] .. E.QName(state.pendingExit)
   else

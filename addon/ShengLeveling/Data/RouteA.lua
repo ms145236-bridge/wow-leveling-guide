@@ -2,7 +2,7 @@ if UnitFactionGroup("player") ~= "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route-alliance/*.md
 local _, MG = ...
 MG.Route = {
-  built = "9f70a4d3",
+  built = "e3519d51",
   stations = {
     { id="01-1", start="Human", name="北郡山谷", short=nil, visit=nil, map=1429, lv={1, 6}, video=nil, test=nil, alt=nil, when={race={"Human"}}, tips={{k="交通", text="人類出生地。別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長。", s={{"人類出生地", {race={"Human"}}}, {"別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長"}}}}, dungeon=nil, grind=nil, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="丹尼爾修士", map=1429, x=47.5, y=41.6}}, danger=nil,
       steps = {
@@ -2179,7 +2179,7 @@ MG.Route = {
       } },
     { id="02-99", start=nil, name="睡袋任務", short=nil, visit=nil, map=1436, lv={20, 30}, video=nil, test=nil, alt=nil, when=nil, tips={}, dungeon=nil, grind=nil, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply=nil, danger=nil,
       steps = {
-        {t="accept", q=79008, desc="到西部荒野 37.4,50.7，點破車旁燒焦的遺骸。", npc="物件 燒焦的遺骸", map=1436, x=37.41, y=50.7, when={lvMin=20}},
+        {t="accept", q=79008, desc="到西部荒野 37.4,50.7，點破車旁燒焦的遺骸。", npc="物件 燒焦的遺骸", map=1436, x=37.41, y=50.7, when={lvMin=14}},
         {t="turnin", q=79008, desc="過海可搭藏寶海灣往棘齒城的船，低等注意沿途敵人。", npc="物件 燒焦的遺骸", map=1413, x=46.36, y=73.9},
         {t="accept", q=79192, desc="交完紙條，點旁邊的木板。", npc="物件 上釘的木板", map=1413, x=46.39, y=73.82},
         {t="travel", text="從烈日石居東北方的山路上坡，沿路往西到廢棄營地。", map=1442, x=50.9, y=52.3, via={{1442, 40.75, 52.57}}, when={onQuestAny={79192}}},
