@@ -49,8 +49,10 @@ local function checkRoute(side, file, city, shards)
     local ridingTip
     for _, station in ipairs(ns.Route.stations) do
       if station.id == "03-25" then
-        for _, tip in ipairs(station.tips) do
-          if tip.text:find("學徒騎術", 1, true) then ridingTip = tip.text end
+        for _, step in ipairs(station.steps) do
+          if step.t == "travel" and (step.text or ""):find("已學騎術就從卡加斯", 1, true) then
+            ridingTip = step.desc
+          end
         end
       end
     end
