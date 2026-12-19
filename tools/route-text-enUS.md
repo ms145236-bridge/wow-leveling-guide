@@ -14370,3 +14370,8 @@
 04-45到60級.md:1622｜說明｜先到古野村交「西邊哨站」，再來找伊露涅絲。｜Turn in The Western Post at Elderwild before talking to Eluneth.
 04-45到60級.md:1623｜說明｜沒看到老兵就到 20, 58 附近打被遺忘的士兵，老兵現身後立刻接任務。｜If the veteran is missing, kill Forgotten Soldiers near 20, 58. Pick up the quest as soon as he appears.
 04-45到60級.md:1636｜說明｜沿山路上木橋，在橋頭靠瀑布處使用空葫蘆，不要跳下去。｜Follow the mountain trail up to the wooden bridge. Use the empty gourd by the waterfall at the start of the bridge. Don't jump down.
+03-30到45級.md:1005｜說明｜交完 40 級職業任務若還缺學徒騎術，可找班達利昂要塞的丹妮莎‧莫爾免費補學。｜Still missing Apprentice Riding after the level 40 class quest? Talk to Danitha Morr in Bandarion Keep for free training.
+03-30到45級.md:1592｜說明｜交完 40 級職業任務若還缺學徒騎術，可找奧格瑪暗影裂口的澤弗洛斯特免費補學。｜Still missing Apprentice Riding after the level 40 class quest? Talk to Zevrost in the Cleft of Shadow in Orgrimmar for free training.
+05-副本.md:1098｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Shards drop for every party member. Each player should loot them.
+05-副本.md:1816｜說明｜同隊多人可拾取同一個聖匣，記得各自拾取。｜Multiple party members can loot the same reliquary. Each player should loot it.
+03-30到45級.md:1011｜說明｜交完 40 級職業坐騎任務仍缺學徒騎術可免費補學，術士找奧格瑪的澤弗洛斯特，不死族聖騎士找班達利昂要塞的丹妮莎。其他角色滿 40 級且有金幣再找本族訓練師。｜Missing Apprentice Riding after your level 40 mount quest? Warlocks can learn it free from Zevrost in Orgrimmar and Forsaken paladins from Danitha Morr in Bandarion Keep. Other characters can pay their racial trainer at 40.

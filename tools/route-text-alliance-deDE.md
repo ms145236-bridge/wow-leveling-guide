@@ -1717,3 +1717,6 @@
 04-45到60級.md:1024｜說明｜從 24, 64 附近進洞找籠子。若族母已被護送走，等她回來或先做別的任務。｜Geh bei 24, 64 in die Höhle und suche den Käfig. Wurde die Matriarchin schon hinausbegleitet, warte auf ihre Rückkehr oder erledige andere Quests.
 04-45到60級.md:1012｜說明｜先交樹皮祝福和震懾死木。若聲望還沒到中立，可交珠串再問長者。｜Gib zuerst „Baumrindensegen“ und „Tod den Totenwaldfellen“ ab. Ist dein Ruf noch unter Neutral, gib Perlen ab und frag den Ältesten erneut.
 04-45到60級.md:1073｜說明｜需 57 級。還沒升級就先做附近任務，升級後回古野村接。｜Erfordert Stufe 57. Erledige bis dahin Quests in der Nähe und kehre dann nach Holderwild zurück, um diese Quest anzunehmen.
+03-30到45級.md:1394｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城已宰的羔羊旅店的厄蘇拉·德林免費補學。｜Fehlt dir nach der Klassenquest auf Stufe 40 noch Reiten (Lehrling)? Bei Ursula Deline im Geschlachteten Lamm in Sturmwind lernst du es kostenlos.
+03-30到45級.md:1450｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城大教堂的格雷森·沙東布瑞克公爵免費補學。｜Fehlt dir nach der Klassenquest auf Stufe 40 noch Reiten (Lehrling)? Bei Lord Grayson Shadowbreaker in der Kathedrale von Sturmwind lernst du es kostenlos.
+05-副本.md:794｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Die Fragmente fallen für alle Gruppenmitglieder. Jeder muss sie selbst plündern.

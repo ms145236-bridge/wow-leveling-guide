@@ -2,7 +2,7 @@ if UnitFactionGroup("player") ~= "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route-alliance/*.md
 local _, MG = ...
 MG.Route = {
-  built = "b6b3a423",
+  built = "d057c32a",
   stations = {
     { id="01-1", start="Human", name="北郡山谷", short=nil, visit=nil, map=1429, lv={1, 6}, video=nil, test=nil, alt=nil, when={race={"Human"}}, tips={{k="交通", text="人類出生地。別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長。", s={{"人類出生地", {race={"Human"}}}, {"別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長"}}}}, dungeon=nil, grind=nil, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="丹尼爾修士", map=1429, x=47.5, y=41.6}}, danger=nil,
       steps = {
@@ -3204,7 +3204,7 @@ MG.Route = {
         {t="accept", q=4486, opt=true, desc="導引可略過，直接找暴風城的達索瑞恩·拉爾接 高貴之書。", tag="可跳過", npc="布蘭度爾·鐵錘", tgt="布蘭度爾·鐵錘", map=1455, x=23.13, y=6.14, when={lvMin=40, class={"PALADIN"}, race={"Human", "Dwarf"}}},
         {t="turnin", q=4486, opt=true, desc="導引可略過，直接找暴風城的達索瑞恩·拉爾接 高貴之書。", tag="可跳過", npc="達索瑞恩·拉爾", tgt="達索瑞恩·拉爾", map=1453, x=50.48, y=47.49, when={lvMin=40, class={"PALADIN"}, race={"Human", "Dwarf"}}},
         {t="accept", q=1661, npc="達索瑞恩·拉爾", tgt="達索瑞恩·拉爾", map=1453, x=50.48, y=47.49, when={lvMin=40, class={"PALADIN"}, race={"Human", "Dwarf"}}},
-        {t="turnin", q=1661, npc="達索瑞恩·拉爾", tgt="達索瑞恩·拉爾", map=1453, x=50.48, y=47.49, when={lvMin=40, class={"PALADIN"}, race={"Human", "Dwarf"}}},
+        {t="turnin", q=1661, desc="交完 40 級職業任務若還缺學徒騎術，可找暴風城大教堂的格雷森·沙東布瑞克公爵免費補學。", npc="達索瑞恩·拉爾", tgt="達索瑞恩·拉爾", map=1453, x=50.48, y=47.49, when={lvMin=40, class={"PALADIN"}, race={"Human", "Dwarf"}}},
       } },
     { id="05-d9", start=nil, name="奧達曼", short=nil, visit=nil, map=1418, lv={42, 52}, video=nil, test=nil, alt=nil, when=nil, tips={}, dungeon=true, grind=nil, after="03-35", entrance="荒蕪之地 44.60, 12.10", pickup=nil, pickupS=nil, pickAt="03-35", inst={70}, dq={17, 704, 709, 721, 722, 1139, 1360, 2198, 2199, 2200, 2201, 2204, 2240, 2278, 2279, 2361, 2398, 2418, 3375}, supply=nil, danger=nil,
       steps = {
@@ -3563,7 +3563,7 @@ MG.Route = {
         {t="turnin", q=4975, opt=true, desc="選地獄火碎片的做這條。", tag="可跳過", npc="梅納拉·沃倫德", tgt="梅納拉·沃倫德", map=1413, x=62.51, y=35.45, when={lvMin=35, class={"WARLOCK"}}},
         {t="turnin", q=4487, npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={lvMin=40, class={"WARLOCK"}}},
         {t="accept", q=4490, desc="交任務學召喚地獄戰馬。", npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={lvMin=40, class={"WARLOCK"}}},
-        {t="turnin", q=4490, desc="交任務學召喚地獄戰馬。交完先騎一次職業坐騎，看技能書有沒有學徒騎術，有才買種族坐騎。", npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={lvMin=40, class={"WARLOCK"}}},
+        {t="turnin", q=4490, desc="交完 40 級職業任務若還缺學徒騎術，可找暴風城已宰的羔羊旅店的厄蘇拉·德林免費補學。", npc="斯坦哈德·法爾杉", tgt="斯坦哈德·法爾杉", map=1413, x=62.63, y=35.5, when={lvMin=40, class={"WARLOCK"}}},
         {t="fly", to="塞拉摩"},
         {t="turnin", q=623, npc="海盜格羅伊", tgt="海盜格羅伊", map=1445, x=68.84, y=53.22},
         {t="turnin", q=1953, npc="塔貝薩", tgt="塔貝薩", map=1445, x=46.06, y=57.09, when={lvMin=35, class={"MAGE"}}},
@@ -3749,7 +3749,7 @@ MG.Route = {
         {t="turnin", q=93594, ph="pre", opt=true, tag="可跳過", npc="Woodwyrd", tgt="森詭", map=2652, x=69.66, y=71.78},
         {t="accept", q=93404, ph="pre", pickLv=35, recLv=49, share=2, preText="林地之語", opt=true, desc="先交 林地之語；帶進瑪拉頓內區。", tag="可跳過", npc="Woodwyrd", tgt="森詭", map=2652, x=69.66, y=71.78},
         {t="accept", q=7044, ph="pre", pickLv=41, recLv=49, share=1, desc="凱雯德拉站在橙門外。兩邊首領各掉一件。", npc="凱雯德拉", tgt="凱雯德拉", map=1443, x=31.9, y=63.8},
-        {outsideObjective=true, t="do", q=7070, ph="pre", hint="在副本門外的紫色路線打暗影碎片巡遊者與擊碎者，拾暗影殘片 ×10。", map=1443, x=28.13, y=55.59},
+        {outsideObjective=true, t="do", q=7070, ph="pre", desc="暗影殘片會掉給每位隊友，記得各自拾取。", hint="在副本門外的紫色路線打暗影碎片巡遊者與擊碎者，拾暗影殘片 ×10。", map=1443, x=28.13, y=55.59},
         {t="travel", text="前往 瑪拉頓 入口", map=1443, x=29.1, y=62.5},
         {t="goto", ph="in", text="橙線（Foulspore Cavern，45-53）。進洞深處看橙色水晶和池塘，先裝水再穿橙色傳送門。", map=1443, x=33.22, y=65.67},
         {t="do", q=7041, ph="in", desc="位置：橙門外水池裝水，進門後沿路找藤蔓。", spot="橙門外水池裝水，進門後沿路找藤蔓。", hint="在門外橙色水晶大水池裝水，進橙線後逐株澆藤蔓並殺幼體，完成 ×8。", map=1443, x=33.22, y=65.67},

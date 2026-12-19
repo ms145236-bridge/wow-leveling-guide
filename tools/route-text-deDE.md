@@ -14526,3 +14526,8 @@
 04-45到60級.md:1622｜說明｜先到古野村交「西邊哨站」，再來找伊露涅絲。｜Gib zuerst „Der westliche Posten“ in Holderwild ab und sprich dann mit Eluneth.
 04-45到60級.md:1623｜說明｜沒看到老兵就到 20, 58 附近打被遺忘的士兵，老兵現身後立刻接任務。｜Fehlt der Veteran, töte Vergessene Soldaten bei 20, 58. Nimm die Quest an, sobald er erscheint.
 04-45到60級.md:1636｜說明｜沿山路上木橋，在橋頭靠瀑布處使用空葫蘆，不要跳下去。｜Folge dem Bergpfad zur Holzbrücke. Benutze den leeren Kürbis am Brückenanfang beim Wasserfall. Spring nicht hinunter.
+03-30到45級.md:1005｜說明｜交完 40 級職業任務若還缺學徒騎術，可找班達利昂要塞的丹妮莎‧莫爾免費補學。｜Fehlt dir nach der Klassenquest auf Stufe 40 noch Reiten (Lehrling)? Bei Danitha Morr in der Festung Bandarion lernst du es kostenlos.
+03-30到45級.md:1592｜說明｜交完 40 級職業任務若還缺學徒騎術，可找奧格瑪暗影裂口的澤弗洛斯特免費補學。｜Fehlt dir nach der Klassenquest auf Stufe 40 noch Reiten (Lehrling)? Bei Zevrost in der Kluft der Schatten in Orgrimmar lernst du es kostenlos.
+05-副本.md:1098｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Die Fragmente fallen für alle Gruppenmitglieder. Jeder muss sie selbst plündern.
+05-副本.md:1816｜說明｜同隊多人可拾取同一個聖匣，記得各自拾取。｜Mehrere Gruppenmitglieder können dasselbe Reliquiar plündern. Jeder muss es selbst anklicken.
+03-30到45級.md:1011｜說明｜交完 40 級職業坐騎任務仍缺學徒騎術可免費補學，術士找奧格瑪的澤弗洛斯特，不死族聖騎士找班達利昂要塞的丹妮莎。其他角色滿 40 級且有金幣再找本族訓練師。｜Fehlt nach der Reittierquest auf Stufe 40 noch Reiten (Lehrling)? Hexenmeister lernen es kostenlos bei Zevrost in Orgrimmar, untote Paladine bei Danitha Morr in der Festung Bandarion. Andere zahlen ab Stufe 40 beim Reitlehrer ihres Volkes.
