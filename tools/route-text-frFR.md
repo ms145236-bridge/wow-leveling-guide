@@ -14643,3 +14643,4 @@
 03-30到45級.md:1592｜說明｜交完 40 級職業任務若還缺學徒騎術，可找奧格瑪暗影裂口的澤弗洛斯特免費補學。｜Vous n’avez pas appris la monte (apprenti) après la quête de classe de niveau 40 ? Parlez à Zevrost dans la Faille de l’Ombre à Orgrimmar pour l’apprendre gratuitement.
 05-副本.md:1098｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Les fragments tombent pour chaque membre du groupe. Chacun doit les ramasser.
 05-副本.md:1816｜說明｜同隊多人可拾取同一個聖匣，記得各自拾取。｜Plusieurs membres du groupe peuvent fouiller le même reliquaire. Chacun doit le faire.
+03-30到45級.md:1011｜說明｜交完 40 級職業坐騎任務仍缺學徒騎術可免費補學，術士找奧格瑪的澤弗洛斯特，不死族聖騎士找班達利昂要塞的丹妮莎。其他角色滿 40 級且有金幣再找本族訓練師。｜Après la quête de monture de niveau 40, les démonistes peuvent apprendre gratuitement la monte manquante auprès de Zevrost à Orgrimmar et les paladins réprouvés auprès de Danitha Morr au donjon de Bandarion. Les autres peuvent payer leur instructeur racial dès le niveau 40.

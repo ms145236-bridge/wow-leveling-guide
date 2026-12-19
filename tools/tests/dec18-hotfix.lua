@@ -46,6 +46,15 @@ local function checkRoute(side, file, city, shards)
     requireWords(label, step.desc, "隊友")
   end)
   if side == "Horde" then
+    local ridingTip
+    for _, station in ipairs(ns.Route.stations) do
+      if station.id == "03-25" then
+        for _, tip in ipairs(station.tips) do
+          if tip.text:find("學徒騎術", 1, true) then ridingTip = tip.text end
+        end
+      end
+    end
+    requireWords("Kargath after turn-in", ridingTip, "免費", "澤弗洛斯特", "丹妮莎", "本族")
     each("turnin", 94971, 2, function(step, station, label)
       undeadPaladin(step, label)
       requireWords(label, step.desc, "丹妮莎", "免費", "學徒騎術")

@@ -14753,3 +14753,4 @@
 03-30到45級.md:1592｜說明｜交完 40 級職業任務若還缺學徒騎術，可找奧格瑪暗影裂口的澤弗洛斯特免費補學。｜Se ainda não aprendeu Montaria de Aprendiz após a missão de classe do nível 40, fale com Zevrost na Fenda das Sombras em Orgrimmar para aprender de graça.
 05-副本.md:1098｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Os fragmentos caem para todos os integrantes do grupo. Cada um deve saquear os seus.
 05-副本.md:1816｜說明｜同隊多人可拾取同一個聖匣，記得各自拾取。｜Vários integrantes do grupo podem saquear o mesmo relicário. Cada um deve fazer isso.
+03-30到45級.md:1011｜說明｜交完 40 級職業坐騎任務仍缺學徒騎術可免費補學，術士找奧格瑪的澤弗洛斯特，不死族聖騎士找班達利昂要塞的丹妮莎。其他角色滿 40 級且有金幣再找本族訓練師。｜Se faltar Montaria de Aprendiz após a missão de montaria do nível 40, bruxos aprendem de graça com Zevrost em Orgrimmar e paladinos renegados com Danitha Morr na Fortaleza de Bandarion. Os demais podem pagar ao instrutor de sua raça a partir do nível 40.

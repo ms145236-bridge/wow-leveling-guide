@@ -14374,3 +14374,4 @@
 03-30到45級.md:1592｜說明｜交完 40 級職業任務若還缺學徒騎術，可找奧格瑪暗影裂口的澤弗洛斯特免費補學。｜Still missing Apprentice Riding after the level 40 class quest? Talk to Zevrost in the Cleft of Shadow in Orgrimmar for free training.
 05-副本.md:1098｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Shards drop for every party member. Each player should loot them.
 05-副本.md:1816｜說明｜同隊多人可拾取同一個聖匣，記得各自拾取。｜Multiple party members can loot the same reliquary. Each player should loot it.
+03-30到45級.md:1011｜說明｜交完 40 級職業坐騎任務仍缺學徒騎術可免費補學，術士找奧格瑪的澤弗洛斯特，不死族聖騎士找班達利昂要塞的丹妮莎。其他角色滿 40 級且有金幣再找本族訓練師。｜Missing Apprentice Riding after your level 40 mount quest? Warlocks can learn it free from Zevrost in Orgrimmar and Forsaken paladins from Danitha Morr in Bandarion Keep. Other characters can pay their racial trainer at 40.

@@ -14918,3 +14918,4 @@
 03-30到45級.md:1592｜說明｜交完 40 級職業任務若還缺學徒騎術，可找奧格瑪暗影裂口的澤弗洛斯特免費補學。｜Si te falta Aprendiz jinete tras la misión de clase de nivel 40, habla con Zevrost en el Circo de las Sombras de Orgrimmar para aprenderlo gratis.
 05-副本.md:1098｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Los fragmentos caen para todos los miembros del grupo. Cada uno debe recoger los suyos.
 05-副本.md:1816｜說明｜同隊多人可拾取同一個聖匣，記得各自拾取。｜Varios miembros del grupo pueden saquear el mismo relicario. Cada uno debe hacerlo.
+03-30到45級.md:1011｜說明｜交完 40 級職業坐騎任務仍缺學徒騎術可免費補學，術士找奧格瑪的澤弗洛斯特，不死族聖騎士找班達利昂要塞的丹妮莎。其他角色滿 40 級且有金幣再找本族訓練師。｜¿Te falta Aprendiz jinete tras la misión de montura de nivel 40? Los brujos lo aprenden gratis con Zevrost en Orgrimmar y los paladines no-muertos con Danitha Morr en el Bastión de Bandarion. Los demás pueden pagar al instructor de su raza a partir del nivel 40.
