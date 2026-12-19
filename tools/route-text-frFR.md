@@ -14644,3 +14644,12 @@
 05-副本.md:1098｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Les fragments tombent pour chaque membre du groupe. Chacun doit les ramasser.
 05-副本.md:1816｜說明｜同隊多人可拾取同一個聖匣，記得各自拾取。｜Plusieurs membres du groupe peuvent fouiller le même reliquaire. Chacun doit le faire.
 03-30到45級.md:1011｜說明｜交完 40 級職業坐騎任務仍缺學徒騎術可免費補學，術士找奧格瑪的澤弗洛斯特，不死族聖騎士找班達利昂要塞的丹妮莎。其他角色滿 40 級且有金幣再找本族訓練師。｜Après la quête de monture de niveau 40, les démonistes peuvent apprendre gratuitement la monte manquante auprès de Zevrost à Orgrimmar et les paladins réprouvés auprès de Danitha Morr au donjon de Bandarion. Les autres peuvent payer leur instructeur racial dès le niveau 40.
+02-睡袋任務.md:5｜說明｜睡袋任務｜Quête du sac de couchage
+02-睡袋任務.md:9｜說明｜到貧瘠之地 46.4,73.9，點陶拉祖營地南方燒毀哨塔下的遺骸。｜Dans les Tarides (46.4,73.9), clique sur les restes au pied de la tour de guet incendiée au sud du Camp Taurajo.
+02-睡袋任務.md:10｜說明｜從棘齒城搭船到藏寶海灣，沿路北上，低等注意敵對守衛。｜Prends le bateau de Cabestan à Baie-du-Butin et suis la route vers le nord. À bas niveau, gare aux gardes hostiles.
+02-睡袋任務.md:11｜說明｜交完紙條，點旁邊的木板。｜Rends la note, puis clique sur la planche à côté.
+02-睡袋任務.md:12｜說明｜從烈日石居東北方的山路上坡，沿路往西到廢棄營地。｜Monte par le sentier au nord-est de la Retraite de Roche-Soleil et suis-le vers l’ouest jusqu’au camp abandonné.
+02-睡袋任務.md:13｜說明｜點箱頂的口袋垃圾。旁邊火坑的「死灰復燃」可選做，不影響睡袋。｜Clique sur la Litière de poche sur la caisse. La quête « Rallumer » au foyer voisin est facultative pour le sac de couchage.
+02-睡袋任務.md:15｜說明｜往北上坡，從崖邊跳到對面的土堆。｜Monte vers le nord et saute du bord de la falaise sur le Monticule de terre en face.
+02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜Au barrage de Loch Modan, saute sur la tête de la statue tournée vers les Paluns. Clique sur la Figurine sculptée.
+02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜Côté Hautebrande, monte sur le mur de Thoradin par le chariot. Traverse la pièce et tourne à droite. Clique sur le Sac de messager puis sur la besace en dessous pour obtenir le sac de couchage.

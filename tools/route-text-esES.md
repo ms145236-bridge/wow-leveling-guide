@@ -14919,3 +14919,12 @@
 05-副本.md:1098｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Los fragmentos caen para todos los miembros del grupo. Cada uno debe recoger los suyos.
 05-副本.md:1816｜說明｜同隊多人可拾取同一個聖匣，記得各自拾取。｜Varios miembros del grupo pueden saquear el mismo relicario. Cada uno debe hacerlo.
 03-30到45級.md:1011｜說明｜交完 40 級職業坐騎任務仍缺學徒騎術可免費補學，術士找奧格瑪的澤弗洛斯特，不死族聖騎士找班達利昂要塞的丹妮莎。其他角色滿 40 級且有金幣再找本族訓練師。｜¿Te falta Aprendiz jinete tras la misión de montura de nivel 40? Los brujos lo aprenden gratis con Zevrost en Orgrimmar y los paladines no-muertos con Danitha Morr en el Bastión de Bandarion. Los demás pueden pagar al instructor de su raza a partir del nivel 40.
+02-睡袋任務.md:5｜說明｜睡袋任務｜Misión del saco de dormir
+02-睡袋任務.md:9｜說明｜到貧瘠之地 46.4,73.9，點陶拉祖營地南方燒毀哨塔下的遺骸。｜En Los Baldíos (46.4,73.9), haz clic en los restos al pie de la atalaya quemada al sur del Campamento Taurajo.
+02-睡袋任務.md:10｜說明｜從棘齒城搭船到藏寶海灣，沿路北上，低等注意敵對守衛。｜Coge el barco de Trinquete a Bahía del Botín y sigue el camino al norte. Si eres de nivel bajo, cuidado con los guardias hostiles.
+02-睡袋任務.md:11｜說明｜交完紙條，點旁邊的木板。｜Entrega la nota y haz clic en el tablón de al lado.
+02-睡袋任務.md:12｜說明｜從烈日石居東北方的山路上坡，沿路往西到廢棄營地。｜Sube por el sendero al noreste del Refugio Roca del Sol y síguelo al oeste hasta el campamento abandonado.
+02-睡袋任務.md:13｜說明｜點箱頂的口袋垃圾。旁邊火坑的「死灰復燃」可選做，不影響睡袋。｜Haz clic en la Basura de bolsillo sobre la caja. «Reavivar», en la hoguera de al lado, es opcional para conseguir el saco de dormir.
+02-睡袋任務.md:15｜說明｜往北上坡，從崖邊跳到對面的土堆。｜Sube hacia el norte y salta desde el borde del precipicio al Túmulo de barro de enfrente.
+02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜En la presa de Loch Modan, salta sobre la cabeza de la estatua que mira a Los Humedales. Haz clic en la Figurilla tallada.
+02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜Desde Trabalomas, usa el carro para subir a la Muralla de Thoradin. Cruza la sala y gira a la derecha. Haz clic en la Bolsa de mensajero y luego en la cartera de debajo para recoger el saco de dormir.

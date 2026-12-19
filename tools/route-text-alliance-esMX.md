@@ -1720,3 +1720,12 @@
 03-30到45級.md:1394｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城已宰的羔羊旅店的厄蘇拉·德林免費補學。｜Si te falta Aprendiz jinete tras la misión de clase de nivel 40, habla con Ursula Deline en El Cordero Degollado de Ventormenta para aprenderlo gratis.
 03-30到45級.md:1450｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城大教堂的格雷森·沙東布瑞克公爵免費補學。｜Si te falta Aprendiz jinete tras la misión de clase de nivel 40, habla con Lord Grisillo Quiebrasombras en la catedral de Ventormenta para aprenderlo gratis.
 05-副本.md:794｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Los fragmentos caen para todos los miembros del grupo. Cada uno debe recoger los suyos.
+02-睡袋任務.md:5｜說明｜睡袋任務｜Misión de la bolsa de dormir
+02-睡袋任務.md:9｜說明｜到西部荒野 37.4,50.7，點破車旁燒焦的遺骸。｜En Páramos de Poniente (37.4,50.7), haz clic en los Restos quemados junto a la carreta rota.
+02-睡袋任務.md:10｜說明｜過海可搭藏寶海灣往棘齒城的船，低等注意沿途敵人。｜Puedes tomar el barco de Bahía del Botín a Trinquete. Si eres de nivel bajo, ten cuidado con los enemigos del camino.
+02-睡袋任務.md:11｜說明｜交完紙條，點旁邊的木板。｜Entrega la nota y haz clic en la tabla de al lado.
+02-睡袋任務.md:12｜說明｜從烈日石居東北方的山路上坡，沿路往西到廢棄營地。｜Sube por el sendero al noreste del Refugio Roca del Sol y síguelo al oeste hasta el campamento abandonado.
+02-睡袋任務.md:13｜說明｜點箱頂的口袋垃圾。旁邊火坑的「死灰復燃」可選做，不影響睡袋。｜Haz clic en la Basura de bolsillo sobre la caja. «Reavivar», en la fogata de al lado, es opcional para conseguir la bolsa de dormir.
+02-睡袋任務.md:15｜說明｜往北上坡，從崖邊跳到對面的土堆。｜Sube hacia el norte y salta desde el borde del acantilado al Túmulo de barro de enfrente.
+02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜En la presa de Loch Modan, salta sobre la cabeza de la estatua que mira a Los Humedales. Haz clic en la Figurilla tallada.
+02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜Desde Trabalomas, usa la carreta para subir a la Muralla de Thoradin. Cruza la sala y gira a la derecha. Haz clic en el Bolso de mensajero y luego en la cartera de abajo para recoger la bolsa de dormir.

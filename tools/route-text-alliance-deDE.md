@@ -1720,3 +1720,12 @@
 03-30到45級.md:1394｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城已宰的羔羊旅店的厄蘇拉·德林免費補學。｜Fehlt dir nach der Klassenquest auf Stufe 40 noch Reiten (Lehrling)? Bei Ursula Deline im Geschlachteten Lamm in Sturmwind lernst du es kostenlos.
 03-30到45級.md:1450｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城大教堂的格雷森·沙東布瑞克公爵免費補學。｜Fehlt dir nach der Klassenquest auf Stufe 40 noch Reiten (Lehrling)? Bei Lord Grayson Shadowbreaker in der Kathedrale von Sturmwind lernst du es kostenlos.
 05-副本.md:794｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Die Fragmente fallen für alle Gruppenmitglieder. Jeder muss sie selbst plündern.
+02-睡袋任務.md:5｜說明｜睡袋任務｜Schlafsackquest
+02-睡袋任務.md:9｜說明｜到西部荒野 37.4,50.7，點破車旁燒焦的遺骸。｜Klicke in Westfall (37.4,50.7) auf die ausgebrannten Überreste am kaputten Wagen.
+02-睡袋任務.md:10｜說明｜過海可搭藏寶海灣往棘齒城的船，低等注意沿途敵人。｜Du kannst das Schiff von Booty Bay nach Ratchet nehmen. Achte auf niedriger Stufe unterwegs auf Feinde.
+02-睡袋任務.md:11｜說明｜交完紙條，點旁邊的木板。｜Gib den Zettel ab und klicke auf die Planke daneben.
+02-睡袋任務.md:12｜說明｜從烈日石居東北方的山路上坡，沿路往西到廢棄營地。｜Nimm nordöstlich von Sonnenfels den Bergpfad hinauf und folge ihm nach Westen zum verlassenen Lager.
+02-睡袋任務.md:13｜說明｜點箱頂的口袋垃圾。旁邊火坑的「死灰復燃」可選做，不影響睡袋。｜Klicke auf den Taschenmüll auf der Kiste. Für den Schlafsack ist „Neu entfachen“ an der Feuerstelle daneben optional.
+02-睡袋任務.md:15｜說明｜往北上坡，從崖邊跳到對面的土堆。｜Geh nach Norden bergauf und spring vom Klippenrand auf den Erdhaufen gegenüber.
+02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜Spring am Staudamm von Loch Modan auf den Kopf der Statue, die zum Sumpfland blickt. Klicke auf die geschnitzte Figur.
+02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜Klettere auf der Seite von Hillsbrad über den Wagen auf Thoradinswall. Geh durch den Raum und dann rechts. Klicke auf die Kuriertasche und dann auf den Beutel darunter, um den Schlafsack zu erhalten.

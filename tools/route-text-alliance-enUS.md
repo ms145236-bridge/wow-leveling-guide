@@ -1720,3 +1720,12 @@
 03-30到45級.md:1394｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城已宰的羔羊旅店的厄蘇拉·德林免費補學。｜Still missing Apprentice Riding after the level 40 class quest? Talk to Ursula Deline at the Slaughtered Lamb in Stormwind for free training.
 03-30到45級.md:1450｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城大教堂的格雷森·沙東布瑞克公爵免費補學。｜Still missing Apprentice Riding after the level 40 class quest? Talk to Lord Grayson Shadowbreaker in Stormwind Cathedral for free training.
 05-副本.md:794｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Shards drop for every party member. Each player should loot them.
+02-睡袋任務.md:5｜說明｜睡袋任務｜Sleeping Bag Quest
+02-睡袋任務.md:9｜說明｜到西部荒野 37.4,50.7，點破車旁燒焦的遺骸。｜In Westfall (37.4,50.7), click the Burned-Out Remains by the broken wagon.
+02-睡袋任務.md:10｜說明｜過海可搭藏寶海灣往棘齒城的船，低等注意沿途敵人。｜You can take the boat from Booty Bay to Ratchet. At low levels, watch for enemies along the way.
+02-睡袋任務.md:11｜說明｜交完紙條，點旁邊的木板。｜Turn in the note, then click the plank beside it.
+02-睡袋任務.md:12｜說明｜從烈日石居東北方的山路上坡，沿路往西到廢棄營地。｜Take the uphill trail northeast of Sun Rock Retreat and follow it west to the abandoned camp.
+02-睡袋任務.md:13｜說明｜點箱頂的口袋垃圾。旁邊火坑的「死灰復燃」可選做，不影響睡袋。｜Click the Pocket Litter on the crate. Rekindle at the nearby fire pit is optional for the sleeping bag.
+02-睡袋任務.md:15｜說明｜往北上坡，從崖邊跳到對面的土堆。｜Head uphill to the north and jump from the cliff edge to the Mound of Dirt across the gap.
+02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜At the Loch Modan dam, jump onto the head of the statue facing the Wetlands. Click the Carved Figurine.
+02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜On the Hillsbrad side, climb the cart onto Thoradin's Wall. Go through the room and turn right. Click the Messenger Bag, then the satchel below for your sleeping bag.

@@ -379,7 +379,7 @@ for (const file of files.filter((f) => !sideFile(f))) {
     const h = line.match(/^##\s*第(\d+)站｜(.+?)[（(]\s*(\d+)\s*[–\-~－到]\s*(\d+)\s*[）)](?:｜影片\s*([\d:]+))?/);
     if (h) {
       st = { id: `${prefix}-${h[1]}`, name: h[2].trim(), lv: [+h[3], +h[4]], video: h[5], test, steps: [], tips: [], grind: [], file, where };
-      if (st.id === "04-63" && stations.some(other => other.id === st.id)) throw new Error(where + " 重複的開門站號");
+      if ((st.id === "04-63" || st.id === "02-99") && stations.some(other => other.id === st.id)) throw new Error(where + " 重複的手選站號");
       stations.push(st);
       return;
     }
@@ -1830,7 +1830,7 @@ const emitRoute = (X) => {
   let en = GUARD + `-- 由 tools/build.mjs 產生，勿手改。${LUA_PREFIX}.lua 的${X.title}名稱與說明（站 ID→步驟序號、任務 ID）\n-- 包成函式：只有介面、客戶端用到的語系才建表（Engine.lua E.Localize），其餘載入後就丟掉\nlocal _, MG = ...\nMG.RouteL = MG.RouteL or {}\nMG.RouteL.${loc} = function() return {\n  stations = {\n`;
   for (const s of stations) {
     cov.stations++;
-    const nm = s.id === "04-63" ? {name: T(s.where, s.name)} : X.station(s);
+    const nm = (s.id === "04-63" || s.id === "02-99") ? {name: T(s.where, s.name)} : X.station(s);
     const name = nm.name;
     if (name) cov.stName++;
     const steps = {};

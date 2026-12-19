@@ -14754,3 +14754,12 @@
 05-副本.md:1098｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Os fragmentos caem para todos os integrantes do grupo. Cada um deve saquear os seus.
 05-副本.md:1816｜說明｜同隊多人可拾取同一個聖匣，記得各自拾取。｜Vários integrantes do grupo podem saquear o mesmo relicário. Cada um deve fazer isso.
 03-30到45級.md:1011｜說明｜交完 40 級職業坐騎任務仍缺學徒騎術可免費補學，術士找奧格瑪的澤弗洛斯特，不死族聖騎士找班達利昂要塞的丹妮莎。其他角色滿 40 級且有金幣再找本族訓練師。｜Se faltar Montaria de Aprendiz após a missão de montaria do nível 40, bruxos aprendem de graça com Zevrost em Orgrimmar e paladinos renegados com Danitha Morr na Fortaleza de Bandarion. Os demais podem pagar ao instrutor de sua raça a partir do nível 40.
+02-睡袋任務.md:5｜說明｜睡袋任務｜Missão do saco de dormir
+02-睡袋任務.md:9｜說明｜到貧瘠之地 46.4,73.9，點陶拉祖營地南方燒毀哨塔下的遺骸。｜Nos Sertões (46.4,73.9), clique nos restos ao pé da torre de vigia queimada ao sul do Acampamento Taurajo.
+02-睡袋任務.md:10｜說明｜從棘齒城搭船到藏寶海灣，沿路北上，低等注意敵對守衛。｜Pegue o barco de Vila Catraca para Angra do Butim e siga a estrada para o norte. Em nível baixo, cuidado com os guardas hostis.
+02-睡袋任務.md:11｜說明｜交完紙條，點旁邊的木板。｜Entregue o bilhete e clique na tábua ao lado.
+02-睡袋任務.md:12｜說明｜從烈日石居東北方的山路上坡，沿路往西到廢棄營地。｜Suba pela trilha a nordeste do Retiro Rocha do Sol e siga para oeste até o acampamento abandonado.
+02-睡袋任務.md:13｜說明｜點箱頂的口袋垃圾。旁邊火坑的「死灰復燃」可選做，不影響睡袋。｜Clique no Lixo de Bolso em cima do caixote. A missão “Reavivar” na fogueira ao lado é opcional para obter o saco de dormir.
+02-睡袋任務.md:15｜說明｜往北上坡，從崖邊跳到對面的土堆。｜Suba em direção ao norte e pule da beira do penhasco até o Monturo de Terra do outro lado.
+02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜Na represa de Loch Modan, pule na cabeça da estátua voltada para o Pantanal. Clique na Estatueta Entalhada.
+02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜Do lado de Eira dos Montes, use a carroça para subir na Muralha de Thoradin. Atravesse a sala e vire à direita. Clique na Bolsa de Mensageiro e depois na algibeira logo abaixo para ganhar o saco de dormir.
