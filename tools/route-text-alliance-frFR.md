@@ -1720,3 +1720,12 @@
 03-30到45級.md:1394｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城已宰的羔羊旅店的厄蘇拉·德林免費補學。｜Vous n’avez pas appris la monte (apprenti) après la quête de classe de niveau 40 ? Parlez à Ursula Deline à l’Agneau assassiné à Hurlevent pour l’apprendre gratuitement.
 03-30到45級.md:1450｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城大教堂的格雷森·沙東布瑞克公爵免費補學。｜Vous n’avez pas appris la monte (apprenti) après la quête de classe de niveau 40 ? Parlez à Seigneur Grayson Shadowbreaker à la cathédrale de Hurlevent pour l’apprendre gratuitement.
 05-副本.md:794｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Les fragments tombent pour chaque membre du groupe. Chacun doit les ramasser.
+02-睡袋任務.md:5｜說明｜睡袋任務｜Quête du sac de couchage
+02-睡袋任務.md:9｜說明｜到西部荒野 37.4,50.7，點破車旁燒焦的遺骸。｜Dans la marche de l’Ouest (37.4,50.7), clique sur les Restes brûlés près du chariot cassé.
+02-睡袋任務.md:10｜說明｜過海可搭藏寶海灣往棘齒城的船，低等注意沿途敵人。｜Tu peux prendre le bateau de Baie-du-Butin à Cabestan. À bas niveau, méfie-toi des ennemis en chemin.
+02-睡袋任務.md:11｜說明｜交完紙條，點旁邊的木板。｜Rends la note, puis clique sur la planche à côté.
+02-睡袋任務.md:12｜說明｜從烈日石居東北方的山路上坡，沿路往西到廢棄營地。｜Monte par le sentier au nord-est de la Retraite de Roche-Soleil et suis-le vers l’ouest jusqu’au camp abandonné.
+02-睡袋任務.md:13｜說明｜點箱頂的口袋垃圾。旁邊火坑的「死灰復燃」可選做，不影響睡袋。｜Clique sur la Litière de poche sur la caisse. La quête « Rallumer » au foyer voisin est facultative pour le sac de couchage.
+02-睡袋任務.md:15｜說明｜往北上坡，從崖邊跳到對面的土堆。｜Monte vers le nord et saute du bord de la falaise sur le Monticule de terre en face.
+02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜Au barrage de Loch Modan, saute sur la tête de la statue tournée vers les Paluns. Clique sur la Figurine sculptée.
+02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜Côté Hautebrande, monte sur le mur de Thoradin par le chariot. Traverse la pièce et tourne à droite. Clique sur le Sac de messager puis sur la besace en dessous pour obtenir le sac de couchage.

@@ -14375,3 +14375,12 @@
 05-副本.md:1098｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Shards drop for every party member. Each player should loot them.
 05-副本.md:1816｜說明｜同隊多人可拾取同一個聖匣，記得各自拾取。｜Multiple party members can loot the same reliquary. Each player should loot it.
 03-30到45級.md:1011｜說明｜交完 40 級職業坐騎任務仍缺學徒騎術可免費補學，術士找奧格瑪的澤弗洛斯特，不死族聖騎士找班達利昂要塞的丹妮莎。其他角色滿 40 級且有金幣再找本族訓練師。｜Missing Apprentice Riding after your level 40 mount quest? Warlocks can learn it free from Zevrost in Orgrimmar and Forsaken paladins from Danitha Morr in Bandarion Keep. Other characters can pay their racial trainer at 40.
+02-睡袋任務.md:5｜說明｜睡袋任務｜Sleeping Bag Quest
+02-睡袋任務.md:9｜說明｜到貧瘠之地 46.4,73.9，點陶拉祖營地南方燒毀哨塔下的遺骸。｜In the Barrens (46.4,73.9), click the remains beneath the burned watchtower south of Camp Taurajo.
+02-睡袋任務.md:10｜說明｜從棘齒城搭船到藏寶海灣，沿路北上，低等注意敵對守衛。｜Take the boat from Ratchet to Booty Bay and follow the road north. At low levels, watch for hostile guards.
+02-睡袋任務.md:11｜說明｜交完紙條，點旁邊的木板。｜Turn in the note, then click the plank beside it.
+02-睡袋任務.md:12｜說明｜從烈日石居東北方的山路上坡，沿路往西到廢棄營地。｜Take the uphill trail northeast of Sun Rock Retreat and follow it west to the abandoned camp.
+02-睡袋任務.md:13｜說明｜點箱頂的口袋垃圾。旁邊火坑的「死灰復燃」可選做，不影響睡袋。｜Click the Pocket Litter on the crate. Rekindle at the nearby fire pit is optional for the sleeping bag.
+02-睡袋任務.md:15｜說明｜往北上坡，從崖邊跳到對面的土堆。｜Head uphill to the north and jump from the cliff edge to the Mound of Dirt across the gap.
+02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜At the Loch Modan dam, jump onto the head of the statue facing the Wetlands. Click the Carved Figurine.
+02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜On the Hillsbrad side, climb the cart onto Thoradin's Wall. Go through the room and turn right. Click the Messenger Bag, then the satchel below for your sleeping bag.

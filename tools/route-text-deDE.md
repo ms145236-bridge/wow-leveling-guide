@@ -14531,3 +14531,12 @@
 05-副本.md:1098｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Die Fragmente fallen für alle Gruppenmitglieder. Jeder muss sie selbst plündern.
 05-副本.md:1816｜說明｜同隊多人可拾取同一個聖匣，記得各自拾取。｜Mehrere Gruppenmitglieder können dasselbe Reliquiar plündern. Jeder muss es selbst anklicken.
 03-30到45級.md:1011｜說明｜交完 40 級職業坐騎任務仍缺學徒騎術可免費補學，術士找奧格瑪的澤弗洛斯特，不死族聖騎士找班達利昂要塞的丹妮莎。其他角色滿 40 級且有金幣再找本族訓練師。｜Fehlt nach der Reittierquest auf Stufe 40 noch Reiten (Lehrling)? Hexenmeister lernen es kostenlos bei Zevrost in Orgrimmar, untote Paladine bei Danitha Morr in der Festung Bandarion. Andere zahlen ab Stufe 40 beim Reitlehrer ihres Volkes.
+02-睡袋任務.md:5｜說明｜睡袋任務｜Schlafsackquest
+02-睡袋任務.md:9｜說明｜到貧瘠之地 46.4,73.9，點陶拉祖營地南方燒毀哨塔下的遺骸。｜Klicke im Brachland (46.4,73.9) auf die Überreste unter dem abgebrannten Wachturm südlich von Camp Taurajo.
+02-睡袋任務.md:10｜說明｜從棘齒城搭船到藏寶海灣，沿路北上，低等注意敵對守衛。｜Nimm das Schiff von Ratchet nach Booty Bay und folge der Straße nach Norden. Achte auf niedriger Stufe auf feindliche Wachen.
+02-睡袋任務.md:11｜說明｜交完紙條，點旁邊的木板。｜Gib den Zettel ab und klicke auf die Planke daneben.
+02-睡袋任務.md:12｜說明｜從烈日石居東北方的山路上坡，沿路往西到廢棄營地。｜Nimm nordöstlich von Sonnenfels den Bergpfad hinauf und folge ihm nach Westen zum verlassenen Lager.
+02-睡袋任務.md:13｜說明｜點箱頂的口袋垃圾。旁邊火坑的「死灰復燃」可選做，不影響睡袋。｜Klicke auf den Taschenmüll auf der Kiste. Für den Schlafsack ist „Neu entfachen“ an der Feuerstelle daneben optional.
+02-睡袋任務.md:15｜說明｜往北上坡，從崖邊跳到對面的土堆。｜Geh nach Norden bergauf und spring vom Klippenrand auf den Erdhaufen gegenüber.
+02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜Spring am Staudamm von Loch Modan auf den Kopf der Statue, die zum Sumpfland blickt. Klicke auf die geschnitzte Figur.
+02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜Klettere auf der Seite von Hillsbrad über den Wagen auf Thoradinswall. Geh durch den Raum und dann rechts. Klicke auf die Kuriertasche und dann auf den Beutel darunter, um den Schlafsack zu erhalten.

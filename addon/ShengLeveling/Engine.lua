@@ -696,8 +696,8 @@ function E.Build()
       end
       if st.dungeon then
         E.dungeons[#E.dungeons + 1] = st
-      elseif st.id == "04-63" then
-        -- 手選的門票任務不佔練等主線，不改副本接取錨點或自動接站。
+      elseif st.id == "04-63" or st.id == "02-99" then
+        -- 手選的開門和睡袋任務不佔練等主線，不改副本接取錨點或自動接站。
         st.index = nil
       else
         st.index = #E.stations + 1
@@ -1372,9 +1372,64 @@ end
 -- 本站要顯示的步驟（跳站時帶來的「順路補」排在最前面）
 local dungeonPreSteps
 local CITY = { [1453] = true, [1454] = true, [1455] = true, [1456] = true, [1457] = true, [1458] = true } -- 暴風城、奧格瑪、鐵爐堡、雷霆崖、達納蘇斯、幽暗城
+-- 只插入順路的一小段，沿用手選線的座標、翻譯、略過與路標進度。
+-- 起點限正在解當地農場任務的角色。之後以日誌及交件紀錄決定下一步，不要求跨海。
+local bagStops = {
+  [79008] = {
+    ["02-11"] = { after="d:9", farm=9 },
+    ["02-12"] = { after="a:250", chain={79974,79975} },
+    ["02-20"] = { after="t:1085", chain={79192,79980,79974} },
+    ["03-30"] = { after="d:681", chain={79975,79976}, finish=true },
+  },
+  [79007] = {
+    ["02-10"] = { after="d:98093", farm=98093 },
+    ["02-11"] = { after="a:6421", chain={79192,79980,79974} },
+    ["02-12"] = { after="d:1066", chain={79975,79976}, finish=true },
+    ["03-16"] = { after="d:671", chain={79975,79976}, finish=true },
+  },
+}
+local function bagSteps(st, pre)
+  local bag = E.byId["02-99"]
+  if not bag or not st.index then return pre end
+  local first = bag.list[1].s.q
+  local stop = bagStops[first] and bagStops[first][st.id]
+  if not stop or (UnitLevel("player") or 0) < bag.lv[1] or turned(79976) then return pre end
+  local q, action
+  if stop.farm then
+    if C.IsOnQuest(stop.farm) and not turned(first) and not C.IsOnQuest(first) then q, action = first, "accept" end
+  else
+    for i, id in ipairs(stop.chain) do
+      if not turned(id) then
+        if C.IsOnQuest(id) then
+          if i < #stop.chain or stop.finish then q, action = id, "turnin" end
+        elseif i > 1 then q, action = id, "accept" end
+        break
+      end
+    end
+  end
+  if not q or (action == "accept" and E.LogFull()) then return pre end
+  local key = (action == "accept" and "a:" or "t:") .. q
+  if not stop.farm and (MG.db.skip[key] or MG.db.mark[key]) then return pre end
+  for i, row in ipairs(st.list) do
+    if row.key == stop.after then
+      for _, step in ipairs(bag.list) do
+        local s = step.s
+        local approach = action == "turnin" and s.t == "travel" and s.when and s.when.onQuestAny and inList(s.when.onQuestAny, q)
+        if approach or step.key == key then
+          pre = pre or {}
+          -- 沒開選做仍列出附近的紙條，點選才切換導航，不擋農場交件。
+          local offer = stop.farm and not MG.UI.Get("optional")
+          pre[#pre+1] = { s=s, key=step.key, st=bag, sleepingBag=true, bagOffer=offer, at=i }
+        end
+      end
+      break
+    end
+  end
+  return pre
+end
 local function stepsOf(st)
   local carry = MG.db.carry[st.id]
-  local pre = not st.dungeon and dungeonPreSteps(st)
+  local pre = not st.dungeon and bagSteps(st, dungeonPreSteps(st))
   if (not carry or #carry == 0) and not pre then return st.itinerary or st.list end
   local out = {}
   carry = carry or {}
@@ -2025,6 +2080,8 @@ function E.Locate(st)
   -- 繞一圈回到出發地的站（出發、去別處、再回來交），人還在出發地也不算；i 後面這一段的任務全做完了，就不用再去，直接算過。
   local legs = {} -- 第 i 步 → { last＝後面第一段任務的最後一步, open＝這一段還有沒做完的, from＝出發地的地圖 }
   local function onSpot(i, j)
+    -- 主線有進度不能當成走過睡袋岔路的證據，尤其穿過阿拉希時還沒到車架。
+    if steps[i].sleepingBag then return false end
     if not map or st.dungeon then return true end
     local leg = legs[i]
     if not leg then
@@ -2118,7 +2175,7 @@ function E.Locate(st)
     auto, missedIdx, missedQ = nil, {}, {}
     for i = 1, n do
       local q = steps[i].s.q
-      if tails[i] or wait[i] or steps[i].s.roam or (q and steps[i].s.hold and not ready(q)) or (q and roamQ[q] and steps[i].s.t == "turnin") or (q and steps[i].s.t ~= "accept" and (accAt[q] or 0) > i and not C.IsOnQuest(q)) then
+      if tails[i] or wait[i] or steps[i].bagOffer or steps[i].s.roam or (q and steps[i].s.hold and not ready(q)) or (q and roamQ[q] and steps[i].s.t == "turnin") or (q and steps[i].s.t ~= "accept" and (accAt[q] or 0) > i and not C.IsOnQuest(q)) then
         -- 等前置的後續任務：不輪到它、也不算漏掉（前置的「交」排在它前面）
         -- 站尾交通先跳過，任務步驟都處理完才輪到
         -- 順路任務（怪散在整區）：不搶目前步驟，路上遇到就打；其他步驟都做完還沒完成才輪到

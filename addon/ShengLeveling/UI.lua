@@ -168,11 +168,13 @@ function UI.StName(st)
 end
 -- 聯盟練等與開門站共用的前置。保留任務原名、組隊和可跳過提示。
 local onyPre = { [4182]=true, [4183]=true, [4184]=true, [4185]=true, [4186]=true, [4223]=true, [4224]=true }
+local sleepingBag = { [79007]=true, [79008]=true, [79192]=true, [79980]=true, [79974]=true, [79975]=true, [79976]=true }
 local function dungeonLabel(d)
   -- 黑石深淵分兩趟，前置標副本名即可。
   return L["%s前置"]:format((d.name:gsub(" 第二趟$", "")))
 end
 local function prereqLabel(q)
+  if sleepingBag[q] then return L["睡袋任務"] end
   if onyPre[q] then return L["黑龍開門前置"] end
   local ds = E.dungeonPrereqs[q]
   if not ds then return end
@@ -727,6 +729,7 @@ function UI.StepTooltip(owner, s, prefix, side)
   end
   tipScale()
   addLine((prefix or "") .. E.VerbTitle(s), GOLD[1], GOLD[2], GOLD[3])
+  if sleepingBag[s.q] then tipLine(L["睡袋任務"], GOLD) end
   if onyPre[s.q] then tipLine(L["黑龍開門前置"], GOLD) end
   if s.q and s.t ~= "turnin" then UI.TurninTip(s.q) end
   for _, d in ipairs(E.dungeonPrereqs[s.q] or {}) do tipLine(dungeonLabel(d), GOLD, true) end
@@ -1008,7 +1011,15 @@ local function buildItems()
   else
     local key = E.StartKey()
     for _, s in ipairs(E.Starts()) do items[#items + 1] = { kind = "start", s = s, on = s.key == key } end
-    for _, st in ipairs(E.stations) do items[#items + 1] = { kind = "station", st = st } end
+    -- 手選支線只插入清單，不改練等順序或自動接站。
+    local bag = E.byId["02-99"]
+    for _, st in ipairs(E.stations) do
+      items[#items + 1] = { kind = "station", st = st }
+      if bag and st.lv[2] >= bag.lv[1] then
+        items[#items + 1] = { kind = "station", st = bag }
+        bag = nil
+      end
+    end
     if E.byId["04-63"] then items[#items + 1] = { kind = "station", st = E.byId["04-63"] } end
   end
 end
@@ -2668,6 +2679,8 @@ function UI.Render(S)
       l3 = s.desc
     elseif s.t == "turnin" and info and info.providedVisit and s.desc then
       l3 = s.desc
+    elseif step.sleepingBag and s.t == "accept" and (s.q == 79007 or s.q == 79008 or s.q == 79974 or s.q == 79975) then
+      l3 = L["續解請選「路線」→「睡袋任務」"]
     elseif step.dungeon and (onyPre[s.q] or not E.dungeonPrereqs[s.q]) then
       l3 = L["副本 "] .. step.dungeon.name
     elseif state.instance and s.spot then
@@ -2693,6 +2706,9 @@ function UI.Render(S)
       l3, l3warn = L["建議 %d 級"]:format(state.st.lv[1]), true
     end
     if state.cur ~= state.auto then strip = DIM end
+  elseif state.st.id == "02-99" and lv < state.st.lv[1] then
+    title = UI.StName(state.st)
+    l3, l3warn = L["差 %d 級"]:format(state.st.lv[1] - lv), true
   elseif state.pendingExit then
     title = L["出本交 "] .. E.QName(state.pendingExit)
   else

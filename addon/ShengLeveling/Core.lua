@@ -385,8 +385,8 @@ local function inRoute(id, forAccept)
       for k, v in pairs(a.when) do when[k] = v end
       when.lvMin = nil
     end
-    if a.at == "04-63" then
-      -- 手選門票不改動一般副本的選做或自動接取規則。
+    if a.at == "04-63" or a.at == "02-99" then
+      -- 手選支線不改動一般副本的選做或自動接取規則。
       if MG.db.station == a.at and not a.manual and E.Applies(when) and (not a.opt or optional) then return true, nextSlot end
     elseif not a.manual and (not a.d or not MG.db.dNo[a.d])
       -- 同一前置也會列在副本頁，不能從該列繞過主線的接取設定。

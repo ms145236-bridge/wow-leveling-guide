@@ -1720,3 +1720,12 @@
 03-30到45級.md:1394｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城已宰的羔羊旅店的厄蘇拉·德林免費補學。｜Se ainda não aprendeu Montaria de Aprendiz após a missão de classe do nível 40, fale com Úrsula Deline no Cordeiro Imolado em Ventobravo para aprender de graça.
 03-30到45級.md:1450｜說明｜交完 40 級職業任務若還缺學徒騎術，可找暴風城大教堂的格雷森·沙東布瑞克公爵免費補學。｜Se ainda não aprendeu Montaria de Aprendiz após a missão de classe do nível 40, fale com Lorde Grayson Quebrassombra na catedral de Ventobravo para aprender de graça.
 05-副本.md:794｜說明｜暗影殘片會掉給每位隊友，記得各自拾取。｜Os fragmentos caem para todos os integrantes do grupo. Cada um deve saquear os seus.
+02-睡袋任務.md:5｜說明｜睡袋任務｜Missão do saco de dormir
+02-睡袋任務.md:9｜說明｜到西部荒野 37.4,50.7，點破車旁燒焦的遺骸。｜Em Cerro Oeste (37.4,50.7), clique nos Restos Queimados ao lado da carroça quebrada.
+02-睡袋任務.md:10｜說明｜過海可搭藏寶海灣往棘齒城的船，低等注意沿途敵人。｜Você pode pegar o barco de Angra do Butim para Vila Catraca. Em nível baixo, cuidado com os inimigos pelo caminho.
+02-睡袋任務.md:11｜說明｜交完紙條，點旁邊的木板。｜Entregue o bilhete e clique na tábua ao lado.
+02-睡袋任務.md:12｜說明｜從烈日石居東北方的山路上坡，沿路往西到廢棄營地。｜Suba pela trilha a nordeste do Retiro Rocha do Sol e siga para oeste até o acampamento abandonado.
+02-睡袋任務.md:13｜說明｜點箱頂的口袋垃圾。旁邊火坑的「死灰復燃」可選做，不影響睡袋。｜Clique no Lixo de Bolso em cima do caixote. A missão “Reavivar” na fogueira ao lado é opcional para obter o saco de dormir.
+02-睡袋任務.md:15｜說明｜往北上坡，從崖邊跳到對面的土堆。｜Suba em direção ao norte e pule da beira do penhasco até o Monturo de Terra do outro lado.
+02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜Na represa de Loch Modan, pule na cabeça da estátua voltada para o Pantanal. Clique na Estatueta Entalhada.
+02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜Do lado de Eira dos Montes, use a carroça para subir na Muralha de Thoradin. Atravesse a sala e vire à direita. Clique na Bolsa de Mensageiro e depois na algibeira logo abaixo para ganhar o saco de dormir.
