@@ -98,6 +98,7 @@ lua5.1 tools/tests/record-timing.lua
 lua5.1 tools/tests/record-checks.lua
 lua5.1 tools/tests/audit-1119.lua
 lua5.1 tools/tests/dec18-hotfix.lua
+lua5.1 tools/tests/azshara-tome.lua
 lua5.1 tools/tests/class-pickups.lua
 lua5.1 tools/tests/hunter-taming-catchup.lua
 lua5.1 tools/tests/questiedb-guard.lua
