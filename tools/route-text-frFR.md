@@ -14653,3 +14653,48 @@
 02-睡袋任務.md:15｜說明｜往北上坡，從崖邊跳到對面的土堆。｜Monte vers le nord et saute du bord de la falaise sur le Monticule de terre en face.
 02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜Au barrage de Loch Modan, saute sur la tête de la statue tournée vers les Paluns. Clique sur la Figurine sculptée.
 02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜Côté Hautebrande, monte sur le mur de Thoradin par le chariot. Traverse la pièce et tourne à droite. Clique sur le Sac de messager puis sur la besace en dessous pour obtenir le sac de couchage.
+04-T0.5.md:1｜說明｜T0.5 套裝任務｜Quêtes du set de donjon T0.5
+04-T0.5.md:10｜說明｜58 級起可接。先備本職 T0 護腕和 20 金，換裝會收走原件。｜Dès le niveau 58, prévoyez les bracelets T0 de votre classe et 20 po. Chaque amélioration consomme la pièce d’origine.
+04-T0.5.md:11｜說明｜冬泉谷永望鎮附近打熊、霜刃豹，取血樣本 ×15。｜Tuez des ours et des sabres-de-givre près de Long-guet au Berceau-de-l’Hiver pour obtenir 15 échantillons de sang.
+04-T0.5.md:11｜說明｜希利蘇斯打蠍子、蜘蛛，取毒液樣本 ×15。｜Tuez des scorpides et des araignées en Silithus pour obtenir 15 échantillons de venin.
+04-T0.5.md:12｜說明｜交護腕後先擊退伏兵，再接下一步。｜Après avoir rendu les bracelets, repoussez les assaillants avant de prendre la suite.
+04-T0.5.md:37｜說明｜去加基森前備精密奧金轉換器 ×1、強效不滅精華 ×4、石鱗魚油 ×10 和 40 金。｜Apportez à Gadgetzan 1 convertisseur d’arcanite délicat, 4 essences éternelles supérieures, 10 huiles de pierre-écaille et 40 po.
+04-T0.5.md:40｜說明｜燃燒平原沿熔岩邊撿火山灰 ×25，帶齊材料回加基森。｜Ramassez 25 tas de cendres volcaniques au bord de la lave dans les Steppes ardentes. Rapportez le tout à Gadgetzan.
+04-T0.5.md:42｜說明｜每次放蒸餾器消耗一份哥布林火箭燃油。在裝置旁殺鬼魂。｜Chaque pose du distillateur consomme 1 carburant de fusée gobelin. Tuez les fantômes près de l’appareil.
+04-T0.5.md:43｜說明｜希利蘇斯南風村放蒸餾器，殺鬼魂收集燒焦的外膜 ×12。｜Posez le distillateur au village de Sudevent en Silithus. Tuez les fantômes pour obtenir 12 ectoplasmes brûlés.
+04-T0.5.md:44｜說明｜冬泉谷凱斯利爾湖放蒸餾器，殺精靈貴族收集冰凍的外膜 ×12。｜Posez le distillateur au lac Kel’Theril au Berceau-de-l’Hiver. Tuez les Bien-nés pour obtenir 12 ectoplasmes glacés.
+04-T0.5.md:45｜說明｜東瘟疫之地考林路口放蒸餾器，殺鬼魂收集穩定的外膜 ×12。｜Posez le distillateur à la Croisée de Corin dans les Maleterres de l’Est. Tuez les fantômes pour obtenir 12 ectoplasmes stables.
+04-T0.5.md:48｜說明｜燃燒平原黑石山南側殺麥格瑪·博克王，拾岩漿之核。｜Dans les Steppes ardentes, tuez le Seigneur-magma Bokk au sud du mont Rochenoire et ramassez le cœur de magma.
+04-T0.5.md:51｜說明｜冬泉谷暗語峽谷入口的洞內找維爾，買惡魔元素魔棒。已買就回加基森。｜Achetez le bâtonnet élémentaire de corruption à Vi’el dans la grotte à l’entrée de la gorge du Sombre murmure au Berceau-de-l’Hiver. Si vous l’avez, retournez à Gadgetzan.
+04-T0.5.md:53｜說明｜回主城前備好本職 T0 腰帶和手套。｜Avant de rentrer en capitale, prenez la ceinture et les gants T0 de votre classe.
+04-T0.5.md:55｜說明｜帶本職 T0 腰帶和手套換裝。｜Échangez la ceinture et les gants T0 de votre classe.
+04-T0.5.md:74｜說明｜保留超空間靈體顯像機。在斯坦索姆正門外使用，找安希恩。｜Gardez le révélateur de fantômes. Utilisez-le devant la porte principale de Stratholme pour trouver Anthion.
+04-T0.5.md:76｜說明｜組隊走斯坦索姆亡靈區。開門計時後 45 分內殺瑞文戴爾男爵，救出亞希達。｜Formez un groupe pour Stratholme côté morts-vivants. À l’ouverture de la porte, vous avez 45 min pour tuer le baron Rivendare et sauver Ysida.
+04-T0.5.md:77｜說明｜在男爵房內交任並接下一步，拿到墜子再出本。｜Rendez la quête et prenez la suite dans la salle du baron. Récupérez le médaillon avant de sortir.
+04-T0.5.md:78｜說明｜回正門外找安希恩。先備黑鐵錠 ×3、魔化皮 ×20、月布 ×3、熟化毛皮 ×4。｜Retrouvez Anthion devant la porte principale avec 3 barres de sombrefer, 20 cuirs enchantés, 3 étoffes lunaires et 4 peaux robustes traitées.
+04-T0.5.md:82｜說明｜從厄運之槌北區或西區進圖書館。帶黑暗符文 ×4、大塊魔光裂片 ×8。｜Rejoignez la bibliothèque par Hache-tripes Nord ou Ouest. Apportez 4 runes ténébreuses et 8 grands éclats brillants.
+04-T0.5.md:85｜說明｜在厄運之槌北區打巨魔，收集戰爭串珠 ×25，再回圖書館。｜Tuez les ogres à Hache-tripes Nord pour obtenir 25 perles de guerre, puis retournez à la bibliothèque.
+04-T0.5.md:88｜說明｜厄運之槌西區打幽靈取精華，帶黑暗符文 ×4、大塊魔光裂片 ×8 回圖書館。｜Prenez l’essence sur les fantômes à Hache-tripes Ouest. Retournez à la bibliothèque avec 4 runes ténébreuses et 8 grands éclats brillants.
+04-T0.5.md:91｜說明｜黑石深淵競技場宣判時在中央插挑釁旗，擊殺瑟爾倫一行，拾護符上半部。｜Au verdict, plantez la bannière de provocation au centre de l’arène des Profondeurs de Rochenoire. Tuez le groupe de Theldren et prenez le haut de l’amulette.
+04-T0.5.md:92｜說明｜出本帶護符回斯坦索姆正門，使用顯像機。備好本職 T0 鞋、腿、肩。｜Rapportez le fragment à la porte principale de Stratholme et utilisez le révélateur. Prévoyez vos bottes, jambières et épaulières T0.
+04-T0.5.md:93｜說明｜帶本職 T0 鞋、腿、肩回主城換裝。｜Retournez en capitale pour échanger vos bottes, jambières et épaulières T0.
+04-T0.5.md:112｜說明｜黑石山內、黑石塔入口外使用顯像機找布德利。標點在山口。｜Dans le mont Rochenoire, devant l’entrée du pic Rochenoire, utilisez le révélateur pour trouver Bodley. Le repère indique l’entrée du mont.
+04-T0.5.md:113｜說明｜銀色黎明達尊敬後找軍需官買神聖火盆。三件任務物品可任意順序收集。｜Au rang Honoré auprès de l’Aube d’argent, achetez le brasero béni à un intendant. Récupérez les trois objets de quête dans l’ordre de votre choix.
+04-T0.5.md:114｜說明｜燃燒平原從 73.6,65.6 進洞，組隊擊殺執行官阿夏瑞爾並拾取灰燼。｜Entrez dans la grotte en 73.6,65.6 dans les Steppes ardentes. En groupe, tuez l’exécuteur Asharell et prenez les cendres.
+04-T0.5.md:115｜說明｜黑石深淵殺伊森迪奧斯領主，拾取煤渣。｜Tuez le seigneur Incendius dans les Profondeurs de Rochenoire et prenez l’incendicite.
+04-T0.5.md:116｜說明｜黑石塔上層殺烈焰衛士艾博希爾，拾取煤炭。｜Tuez Pyrogarde Prophète ardent dans le haut du pic Rochenoire et prenez la braise.
+04-T0.5.md:117｜說明｜東瘟疫之地聖光之願禮拜堂找銀色黎明軍需官買神聖火盆，需尊敬。｜Achetez le brasero béni à l’intendant de l’Aube d’argent à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est. Rang Honoré requis.
+04-T0.5.md:120｜說明｜希利蘇斯南部雷戈蟲巢打蟲，取德魯伊的遺體。｜Tuez des silithides à la Ruche’Regal au sud de Silithus pour obtenir les restes druidiques.
+04-T0.5.md:123｜說明｜冬泉谷霜語峽谷打霜槌巨人，取星風村聖物。｜Tuez des géants Cognegivre dans la gorge du Blanc murmure au Berceau-de-l’Hiver pour obtenir la relique du village de Brise-stellaire.
+04-T0.5.md:126｜說明｜東瘟疫之地提爾之手打血色禁衛隊，取光亮的狂熱之劍。｜Tuez des prétoriens écarlates à la Main de Tyr dans les Maleterres de l’Est pour obtenir l’épée brillante de fanatisme.
+04-T0.5.md:129｜說明｜希爾斯布萊德丘陵南方淨化島打鬼魂，取流放者的靈魂灰燼。｜Tuez des fantômes sur l’île de la Purification au sud des Contreforts de Hautebrande pour obtenir les cendres d’âme des bannis.
+04-T0.5.md:132｜說明｜黑石塔下層清掉沃恩，在房內用召喚火盆召出莫爾·灰蹄，擊殺並拾護符。｜Tuez Voone dans le bas du pic Rochenoire. Dans sa salle, invoquez Mor Grayhoof avec le brasero. Tuez-le et prenez le fragment d’amulette.
+04-T0.5.md:135｜說明｜厄運之槌東區清掉奧茲恩，在房內用召喚火盆召出依薩利恩，擊殺並拾護符。｜Tuez Alzzin à Hache-tripes Est. Dans sa salle, invoquez Isalien avec le brasero. Tuez-la et prenez le fragment d’amulette.
+04-T0.5.md:138｜說明｜斯坦索姆血色區清掉巴納札爾，在房內用召喚火盆召出賈林和索索斯，擊殺並拾護符。｜Tuez Balnazzar à Stratholme côté écarlate. Dans sa salle, invoquez Jarien et Sothos avec le brasero. Tuez-les et prenez le fragment d’amulette.
+04-T0.5.md:141｜說明｜通靈學院清掉萊斯·霜語，在房內用召喚火盆召出科爾莫克，擊殺並拾護符。｜Tuez Ras Murmegivre à Scholomance. Dans sa salle, invoquez Kormok avec le brasero. Tuez-le et prenez le fragment d’amulette.
+04-T0.5.md:144｜說明｜組隊到塵泥沼澤東北的奧卡茲島，殺納迦、搜籃子取血巨藻 ×20。｜En groupe, rejoignez l’île d’Alcaz au nord-est du marécage d’Âprefange. Tuez les nagas et fouillez les paniers pour obtenir 20 varechs de sang.
+04-T0.5.md:158｜說明｜拾取右半塊後合成完整護符，再帶火盆回布德利。｜Une fois la partie droite récupérée, reconstituez l’amulette et rapportez le brasero à Bodley.
+04-T0.5.md:171｜說明｜黑石塔上下層打獸人取黑石護腕 ×40，另備超級能量精煉藥劑 ×1。｜Tuez des orcs dans le bas et le haut du pic Rochenoire pour obtenir 40 brassards rochenoires. Prévoyez 1 flacon de pouvoir suprême.
+04-T0.5.md:174｜說明｜黑石塔上層清掉比斯巨獸，在房內用火盆召喚瓦薩拉克領主。擊殺後對屍體用護符。｜Tuez La Bête dans le haut du pic Rochenoire. Dans sa salle, invoquez le seigneur Valthalak avec le brasero. Tuez-le et utilisez l’amulette sur son cadavre.
+04-T0.5.md:175｜說明｜先向房內的靈魂交任並接回報，再出本找布德利。｜Rendez la quête à l’esprit dans la salle et prenez la suite avant de sortir retrouver Bodley.
+04-T0.5.md:178｜說明｜帶本職 T0 頭和胸回主城，完成最後兩件換裝。｜Retournez en capitale avec votre casque et votre plastron T0 pour les deux derniers échanges.

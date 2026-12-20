@@ -163,6 +163,10 @@ end
 function UI.Rows() return UI.Get("listRows") end
 
 -- 站名（短名＋淡色的第幾次）；完整名字在滑鼠提示
+function UI.StationLevels(st)
+  if st.lv[1] == st.lv[2] then return tostring(st.lv[1]) end
+  return st.lv[1] .. "-" .. st.lv[2]
+end
 function UI.StName(st)
   return (st.short or st.name or "") .. (st.visit and (hex(DIM) .. "(" .. st.visit .. ")|r") or "")
 end
@@ -174,6 +178,7 @@ local function dungeonLabel(d)
   return L["%s前置"]:format((d.name:gsub(" 第二趟$", "")))
 end
 local function prereqLabel(q)
+  if q and MG.Route.quests[q] and MG.Route.quests[q].tier05 then return "T0.5" end
   if sleepingBag[q] then return L["睡袋任務"] end
   if onyPre[q] then return L["黑龍開門前置"] end
   local ds = E.dungeonPrereqs[q]
@@ -704,7 +709,7 @@ local function stationTip(owner, st, extra)
   tipOpen(owner, st.name or "")
   local got, total = E.Progress(st)
   local zone = st.map and C.MapName(st.map)
-  tipLine((zone and (zone .. "  ") or "") .. st.lv[1] .. "-" .. st.lv[2] .. (total > 0 and ("  " .. got .. "/" .. total) or ""), DIM)
+  tipLine((zone and (zone .. "  ") or "") .. UI.StationLevels(st) .. (total > 0 and ("  " .. got .. "/" .. total) or ""), DIM)
   for _, l in ipairs(extra or {}) do tipLine(l, AMBER, true) end
   GameTooltip:Show()
 end
@@ -883,7 +888,9 @@ function UI.AddRouteStations(rows)
       bag = nil
     end
   end
-  if E.byId["04-63"] then rows[#rows + 1] = { kind = "station", st = E.byId["04-63"] } end
+  for _, id in ipairs({"04-63", "04-64"}) do
+    if E.byId[id] then rows[#rows + 1] = { kind = "station", st = E.byId[id] } end
+  end
 end
 
 local function buildItems()
@@ -1402,7 +1409,7 @@ local function fillRow(row, it)
     local got, total = E.Progress(st)
     local lv = UnitLevel("player") or 1
     row.name:SetText(UI.StName(st) .. (st.test and L["（測試）"] or ""))
-    row.lvt:SetText(st.lv[1] .. "-" .. st.lv[2]); row.lvt:Show()
+    row.lvt:SetText(UI.StationLevels(st)); row.lvt:Show()
     paint(row.lvt, (lv >= st.lv[1] and lv <= st.lv[2]) and GOLD or FAINT)
     row.prog:SetText(got .. "/" .. total)
     if lv >= st.lv[1] and lv <= st.lv[2] then paint(row.prog, GOLD) end
@@ -1494,7 +1501,7 @@ local function drawList()
   elseif tab == "farm" then
     full = L["%d 級"]:format(UnitLevel("player") or 1)
   elseif st then
-    full, lvText = UI.StName(st), st.lv[1] .. "-" .. st.lv[2]
+    full, lvText = UI.StName(st), UI.StationLevels(st)
   end
   panel.stationLv:SetText(lvText)
   panel.stationLv:SetWidth(lvText ~= "" and math.ceil(panel.stationLv:GetStringWidth() or 0) + 2 or 1)
@@ -2287,7 +2294,7 @@ function UI.CreateMinimap()
     if UI.instHidden then tipLine(L["副本中隱藏"], AMBER) end
     local st = state and state.st
     local cur = state and state.cur and state.steps[state.cur]
-    tipLine(st and ((st.name or "") .. "  " .. st.lv[1] .. "-" .. st.lv[2]) or L["沒有路線"], TEXT)
+    tipLine(st and ((st.name or "") .. "  " .. UI.StationLevels(st)) or L["沒有路線"], TEXT)
     if st then addLine(cur and E.VerbTitle(cur.s) or L["本站完成"], DIM[1], DIM[2], DIM[3]) end
     GameTooltip:Show()
   end)
@@ -2683,6 +2690,8 @@ function UI.Render(S)
       l3 = s.desc
     elseif s.t == "turnin" and info and info.providedVisit and s.desc then
       l3 = s.desc
+    elseif step.st and step.st.id == "04-64" and (s.desc or s.hint) then
+      l3 = s.desc or (s.hint ~= l2 and s.hint or nil)
     elseif step.sleepingBag and s.t == "accept" and (s.q == 79007 or s.q == 79008 or s.q == 79974 or s.q == 79975) then
       l3 = L["續解請選「路線」→「睡袋任務」"]
     elseif step.dungeon and (onyPre[s.q] or not E.dungeonPrereqs[s.q]) then
@@ -2710,7 +2719,7 @@ function UI.Render(S)
       l3, l3warn = L["建議 %d 級"]:format(state.st.lv[1]), true
     end
     if state.cur ~= state.auto then strip = DIM end
-  elseif state.st.id == "02-99" and state.lowLv and state.lowLv[1] then
+  elseif (state.st.id == "02-99" or state.st.id == "04-64") and state.lowLv and state.lowLv[1] then
     title = UI.StName(state.st)
     l3, l3warn = L["差 %d 級"]:format(state.lowLv[1] - lv), true
   elseif state.pendingExit then

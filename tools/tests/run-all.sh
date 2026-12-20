@@ -93,6 +93,8 @@ lua5.1 tools/tests/onyxia.lua Alliance
 lua5.1 tools/tests/onyxia.lua Horde
 lua5.1 tools/tests/sleeping-bag.lua Alliance
 lua5.1 tools/tests/sleeping-bag.lua Horde
+lua5.1 tools/tests/tier05.lua Alliance
+lua5.1 tools/tests/tier05.lua Horde
 lua5.1 tools/tests/dungeon-labels.lua
 lua5.1 tools/tests/record-timing.lua
 lua5.1 tools/tests/record-checks.lua

@@ -566,6 +566,10 @@ local objectiveLocations = { __index = function(step, field)
   end
 end }
 
+function E.ManualStation(id)
+  return id == "04-63" or id == "02-99" or id == "04-64"
+end
+
 function E.Build()
   me.raceL, me.race, me.raceID = UnitRace("player")
   -- QuestieDB 把天裔精靈記成第 33（聯盟）、34（部落）位；遊戲給的種族編號不一定是這兩個，照陣營對過去
@@ -607,7 +611,9 @@ function E.Build()
           local trainers = st.ungoroTrainers[s.q] or {}
           st.ungoroTrainers[s.q], trainers[s.map] = trainers, s
         end
-        if s.t == "note" then
+        if st.id == "04-64" and s.when and s.when.class and not inList(s.when.class, me.class) then
+          -- 共用任務只串接本職的換裝與召喚分支，略過確認也不列出其他職業。
+        elseif s.t == "note" then
           if s.ungoroExit then st.ungoroHints[s.ungoroExit] = s.text else note = s end
         elseif s.sameObjective then
           local step = list[#list]
@@ -696,8 +702,8 @@ function E.Build()
       end
       if st.dungeon then
         E.dungeons[#E.dungeons + 1] = st
-      elseif st.id == "04-63" or st.id == "02-99" then
-        -- 手選的開門和睡袋任務不佔練等主線，不改副本接取錨點或自動接站。
+      elseif E.ManualStation(st.id) then
+        -- 手選任務線不佔練等主線，不改副本接取錨點或自動接站。
         st.index = nil
       else
         st.index = #E.stations + 1
@@ -1228,7 +1234,7 @@ local function stepDone(step, map, x, y)
   elseif t == "do" and s.surveyState ~= nil then return turned(q) or s.surveyComplete
   elseif t == "do" then
     local info = R.quests[q]
-    if s.strictReady or s.native then
+    if s.strictReady or s.native or (info and info.tier05) then
       local nativeReady = info and info.confirmInteraction and journalReady or C.IsReady
       return turned(q) or (C.IsOnQuest(q) and nativeReady(q))
     end
@@ -3204,8 +3210,45 @@ end
 
 -- 副本裡的步驟列：列出日誌中還沒完成的任務、可在副本內交件的任務，以及本內可接取或可撿起任物品的任務。
 
+-- 手選套裝線只帶入當前副本能做的步驟，交給室內 NPC 後仍可看見續接。
+-- 進本前的座標指向入口，室內只保留房間說明、物品及巨集。
+local tierInstances = {
+  accept = { [8946]=329, [8949]=429, [8950]=429, [9015]=429, [8996]=229 },
+  ["do"] = { [8945]=329, [8949]=429, [8950]=429, [9015]=230, [8966]=229, [8967]=429,
+    [8968]=329, [8969]=289, [8989]=229, [8990]=429, [8991]=329, [8992]=289, [8994]=229, [8995]=229 },
+  turnin = { [8945]=329, [8948]=429, [8949]=429, [8950]=429, [8995]=229 },
+}
+local tierMaterials = { [21987]=230, [21988]=229 }
+local function tierInstanceStep(st)
+  local state = E.Locate(st)
+  local row = state.cur and state.steps[state.cur]
+  if not row then return end
+  local s = row.s
+  if s.q == 8961 and s.t == "do" then
+    -- 三巨頭任意順序，進本時不用先打野外那一隻。
+    s = nil
+    for _, part in ipairs(row.locations or {}) do
+      local id = tierMaterials[part.when.missingBag.item]
+      if id and inInstance(id) and E.Applies(part.when) then s = part; break end
+    end
+    if not s then return end
+  else
+    local id = tierInstances[s.t] and tierInstances[s.t][s.q]
+    if not id or not inInstance(id) then return end
+  end
+  local inside = {}
+  for k,v in pairs(s) do inside[k] = v end
+  inside.map, inside.x, inside.y, inside.more = nil, nil, nil, nil
+  return { s = inside, key = row.key, st = st }
+end
+
 function E.InstanceState(d, all)
   local steps, seen, inTurn, inDo, outsideObjective = {}, {}, {}, {}, {}
+  local tier = MG.db and MG.db.station == "04-64" and E.byId["04-64"]
+  if tier then
+    local row = tierInstanceStep(tier)
+    if row then steps[1], seen[row.s.q] = row, true end
+  end
   local wing, otherWing = stratholmeWing(d), {}
   local namedWing
   if d.wingKey and all then
@@ -3227,6 +3270,7 @@ function E.InstanceState(d, all)
   end
   local function add(q)
     local info = q and R.quests[q]
+    if tier and info and info.tier05 then return end
     local nativeReady = inDo[q] and info and info.requiredLoot and journalReady or C.IsReady
     if q and not seen[q] and C.IsOnQuest(q) and (inTurn[q] or (inDo[q] and inDo[q].when and inDo[q].when.missingBag) or not nativeReady(q)) then
       local condition = inDo[q] and inDo[q].when

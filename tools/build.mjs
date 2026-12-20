@@ -122,6 +122,7 @@ const db = openQuestieDB();
 const boughtForQuest = new Map();
 // 通用材料的跨區掉落表會截在前八名，先選路線地圖上實際有分布的來源。
 const localDrops = new Map([
+  [8949, new Map([[21982, [11443, 11444, 11445, 11448, 11450]]])], // 法琳的仇恨：厄運北區，不列黑石塔的掉落怪
   [317, new Map([[769, [1125, 1126, 1127, 1689]]])], // 丹莫洛峭壁野豬
   [92553, new Map([[6889, [250927, 251661]], [5469, [251661]]])], // 申德高地，小蛋與肉都能打逐風者
 ]);
@@ -379,7 +380,7 @@ for (const file of files.filter((f) => !sideFile(f))) {
     const h = line.match(/^##\s*第(\d+)站｜(.+?)[（(]\s*(\d+)\s*[–\-~－到]\s*(\d+)\s*[）)](?:｜影片\s*([\d:]+))?/);
     if (h) {
       st = { id: `${prefix}-${h[1]}`, name: h[2].trim(), lv: [+h[3], +h[4]], video: h[5], test, steps: [], tips: [], grind: [], file, where };
-      if ((st.id === "04-63" || st.id === "02-99") && stations.some(other => other.id === st.id)) throw new Error(where + " 重複的手選站號");
+      if ((st.id === "04-63" || st.id === "02-99" || st.id === "04-64") && stations.some(other => other.id === st.id)) throw new Error(where + " 重複的手選站號");
       stations.push(st);
       return;
     }
@@ -1558,7 +1559,16 @@ function mobPoints(s, st) {
   });
   if (groups.filter(g => g.length).length >= 2) return groups;
 }
+// 一項任務跨區收集時，將巨集限制在這一站正在收的物品，排除裝備掉落來源。
+function componentGroup(s, st) {
+  if (st.id !== "04-64" || s.t !== "do" || !s.when?.missingBag || s.componentNpc) return;
+  const items = db.objectiveItems(s.id);
+  const i = items.indexOf(s.when.missingBag.item);
+  if (i < 0) throw new Error(s.where + " 找不到收集目標");
+  return routeMobs(s.id).length - items.length + i + 1;
+}
 const stepOut = (s, st) => ({
+  componentGroup: componentGroup(s, st),
   manualAccept: s.manualAccept, wing: s.wing,
   intake: s.intake, pickupItem: s.pickupItem, starter: s.starter, starterMobs: s.starterMobs,
   sameObjective: s.sameObjective, sameMapPreview: s.t === "travel" && s.sameMapPreview || undefined, strictReady: s.t === "do" && s.strictReady || undefined,
@@ -1656,6 +1666,16 @@ out += `  },\n  offroute = ${luaMap(offroute)},\n  feeds = ${luaMap(feeds)},\n  
 out += `  quests = {\n`;
 for (const [id, q] of [...quests.entries()].sort((a, b) => a[0] - b[0])) {
   const { st, next, en, ...rest } = q;
+  if (st === "04-64") {
+    rest.tier05 = true;
+    // 永恆版第三件改為物品 279415。部分換裝任務僅有英文說明，直接列出本職所需裝備。
+    if (id === 8961) rest.d = rest.d?.replace("辛德爾的煤渣", "執行官阿夏瑞爾的灰燼");
+    if (id === 8924) rest.d = "在蒸餾器旁擊殺鬼魂，收集燒焦、冰凍、穩定的外膜各 12 份，再帶蒸餾器回加基森。";
+    if (db.quest(id).classes && (id >= 84163 && id <= 84210 || id >= 97412 && id <= 97414 || id >= 97448 && id <= 97450)) {
+      const gear = db.objectiveItems(id).map(item => db.l10nName("Item", item, "zhTW") || db.itemEn(item));
+      if (gear.length) rest.d = "換裝時交出" + gear.join("、") + "。";
+    }
+  }
   out += `    [${id}] = ${lua({ ...rest, drops: dropLabels(id, q, item => db.l10nName("Item", item, "zhTW") || db.itemEn(item)) })},\n`;
 }
 out += `  },\n}\n`;
@@ -1830,7 +1850,7 @@ const emitRoute = (X) => {
   let en = GUARD + `-- 由 tools/build.mjs 產生，勿手改。${LUA_PREFIX}.lua 的${X.title}名稱與說明（站 ID→步驟序號、任務 ID）\n-- 包成函式：只有介面、客戶端用到的語系才建表（Engine.lua E.Localize），其餘載入後就丟掉\nlocal _, MG = ...\nMG.RouteL = MG.RouteL or {}\nMG.RouteL.${loc} = function() return {\n  stations = {\n`;
   for (const s of stations) {
     cov.stations++;
-    const nm = (s.id === "04-63" || s.id === "02-99") ? {name: T(s.where, s.name)} : X.station(s);
+    const nm = (s.id === "04-63" || s.id === "02-99" || s.id === "04-64") ? {name: T(s.where, s.name)} : X.station(s);
     const name = nm.name;
     if (name) cov.stName++;
     const steps = {};
@@ -1854,7 +1874,7 @@ const emitRoute = (X) => {
         if (step.tgt) { cov.tgtNeed++; if (e.tgt) cov.tgt++; }
       } else if (step.t === "do") {
         cov.hint++;
-        e.hint = (step.providedVisit || step.farmMaterial || step.riftTools || (step.requiredItems && step.when?.workMap)) ? T(step.where, step.hint) : X.hint(q, step.id);
+        e.hint = (s.id === "04-64" || step.providedVisit || step.farmMaterial || step.riftTools || (step.requiredItems && step.when?.workMap)) ? T(step.where, step.hint) : X.hint(q, step.id);
         if (!q?.en?.d && q?.en?.gen) cov.hintGen++;
         if (!e.hint) { cov.hint--; e.hint = F.complete; }
       } else if (step.t === "need") e.text = F.prereq + (X.qn(step.id) || F.quest + step.id);

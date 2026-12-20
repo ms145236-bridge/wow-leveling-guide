@@ -142,7 +142,7 @@ do
     for _,offset in ipairs({0,0.000002,0.000002}) do
       delta=offset
       draw()
-      assert(rows[n].visible and rows[n].it.st==st,
+      assert(rows[n].visible and rows[n].it.st==E.byId["04-64"] and rows[n-1].visible and rows[n-1].it.st==st,
         ("lost Onyxia after redraw: rows=%d height=%.6f previous=%s"):format(n,20+delta,rows[n-1].it.st.name))
     end
   end
