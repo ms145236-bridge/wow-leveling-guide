@@ -90,7 +90,7 @@ local function refresh()
     MG.wpOverride, MG.grindActive = nil, nil
     N.Forget()
     local cur = MG.db.station and E.byId[MG.db.station]
-    if not (cur and MG.db.deferredHandoffRun == cur.id and E.OutdoorHandoff(cur)) and ((cur and cur.dungeon) or (UnitLevel("player") or 0) > (enterLevel or 99)) then
+    if not (cur and cur.id == "04-64") and not (cur and MG.db.deferredHandoffRun == cur.id and E.OutdoorHandoff(cur)) and ((cur and cur.dungeon) or (UnitLevel("player") or 0) > (enterLevel or 99)) then
       MG.db.deferredHandoffRun = nil
       MG.db.station = MG.db.dungeonFrom
       MG.db.dungeonFrom = nil
@@ -363,6 +363,8 @@ function MG.PendingAccepts(used, visible)
 end
 local function inRoute(id, forAccept)
   if not (id and not (issecretvalue and issecretvalue(id)) and id > 0 and R.quests[id] ~= nil) then return false end
+  -- T0.5 會收走裝備和金幣，交件由玩家確認。未選這條線時也不自動接任。
+  if R.quests[id].tier05 and (not forAccept or MG.db.station ~= "04-64") then return false end
   if C.IsOnQuest(id) then return not forAccept end
   if MG.db.skip["a:" .. (anyG[id] or id)] then return false end
   local start = manualFrom[id] and E.byId[manualFrom[id].station]
@@ -385,7 +387,7 @@ local function inRoute(id, forAccept)
       for k, v in pairs(a.when) do when[k] = v end
       when.lvMin = nil
     end
-    if a.at == "04-63" or a.at == "02-99" then
+    if E.ManualStation(a.at) then
       -- 手選支線不改動一般副本的選做或自動接取規則。
       if MG.db.station == a.at and not a.manual and E.Applies(when) and (not a.opt or optional) then return true, nextSlot end
     elseif not a.manual and (not a.d or not MG.db.dNo[a.d])
@@ -557,7 +559,7 @@ local function onEvent(_, event, ...)
   if event == "BAG_UPDATE_DELAYED" then
     local row = lastState and lastState.cur and lastState.steps[lastState.cur]
     local override = MG.wpOverride and MG.wpOverride.step
-    if (lastState and lastState.guide) or (override and override.pickups) or (row and row.s.q and (R.quests[row.s.q] or {}).riftTools)
+    if (MG.db and MG.db.station == "04-64") or (lastState and lastState.guide) or (override and override.pickups) or (row and row.s.q and (R.quests[row.s.q] or {}).riftTools)
       or (lastState and lastState.st and visitChecks[lastState.st.id]) then dirty = true end
     -- 日誌可能比背包晚更新。玩家原地拾取時，連同預覽中的任務也要重畫。
     if not dirty and lastState and lastState.steps then

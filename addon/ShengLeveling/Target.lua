@@ -25,7 +25,9 @@ local function mobsOf(q, out, seen)
   if info.requiredLoot and MG.E.ItemCount(info.requiredLoot) >= (info.lootCount or 1) then return end
   local done = MG.E.MobDone(q)
   for k, list in ipairs(info.tgo or {}) do
-    if not done[k] then
+    -- 左半塊的共用掉落表列有四個副本，只選本職這次召喚的首領。
+    local sharedDrop = info.tier05 and q >= 8966 and q <= 8969 and info.mob[k][3] == 2
+    if not done[k] and not sharedDrop then
       for _, n in ipairs(list) do if not seen[n] then seen[n] = true; out[#out + 1] = n end end
     end
   end
@@ -36,7 +38,14 @@ local function workTargets(s, out, seen)
   local keyItem = objectKeys[s.q]
   if keyItem and MG.E.ItemCount(keyItem) > 0 then return end
   local info = MG.Route.quests[s.q]
-  if info and info.riftTools then
+  if info and info.tier05 and s.componentNpc then
+    local mob = s.componentNpcG or s.componentNpc
+    if not seen[mob] then seen[mob] = true; out[#out+1] = mob end
+  elseif info and s.componentGroup then
+    for _, mob in ipairs(info.tgo and info.tgo[s.componentGroup] or {}) do
+      if not seen[mob] then seen[mob] = true; out[#out+1] = mob end
+    end
+  elseif info and info.riftTools then
     local name = s.componentNpcG or s.componentNpc
     if MG.E.RiftPhase() == "capture" and name and not seen[name] then out[#out+1] = name; seen[name] = true end
   elseif info and info.farmMaterial then

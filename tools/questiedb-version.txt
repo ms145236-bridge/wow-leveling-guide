@@ -1,3 +1,3 @@
 # 陣營	QuestieDB 版本	Data 資料版本（built）：由 tools/build.mjs 產生，勿手改
-Horde	1.1.14 toc-sha256:9848e4bf6fa5	47c5a21e
-Alliance	1.1.14 toc-sha256:9848e4bf6fa5	e3519d51
+Horde	1.1.14 toc-sha256:9848e4bf6fa5	48acb9bc
+Alliance	1.1.14 toc-sha256:9848e4bf6fa5	fb297022

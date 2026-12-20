@@ -14540,3 +14540,48 @@
 02-睡袋任務.md:15｜說明｜往北上坡，從崖邊跳到對面的土堆。｜Geh nach Norden bergauf und spring vom Klippenrand auf den Erdhaufen gegenüber.
 02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜Spring am Staudamm von Loch Modan auf den Kopf der Statue, die zum Sumpfland blickt. Klicke auf die geschnitzte Figur.
 02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜Klettere auf der Seite von Hillsbrad über den Wagen auf Thoradinswall. Geh durch den Raum und dann rechts. Klicke auf die Kuriertasche und dann auf den Beutel darunter, um den Schlafsack zu erhalten.
+04-T0.5.md:1｜說明｜T0.5 套裝任務｜Quests für das T0.5-Dungeonset
+04-T0.5.md:10｜說明｜58 級起可接。先備本職 T0 護腕和 20 金，換裝會收走原件。｜Ab Stufe 58. Bringt die T0-Armschienen eurer Klasse und 20 Gold mit. Beim Aufwerten gebt ihr die Originalteile ab.
+04-T0.5.md:11｜說明｜冬泉谷永望鎮附近打熊、霜刃豹，取血樣本 ×15。｜Tötet Bären und Frostsäbler bei der Ewigen Warte in Winterquell für 15 Blutproben.
+04-T0.5.md:11｜說明｜希利蘇斯打蠍子、蜘蛛，取毒液樣本 ×15。｜Tötet Skorpide und Spinnen in Silithus für 15 Giftproben.
+04-T0.5.md:12｜說明｜交護腕後先擊退伏兵，再接下一步。｜Wehrt nach Abgabe der Armschienen den Hinterhalt ab und nehmt dann die Folgequest an.
+04-T0.5.md:37｜說明｜去加基森前備精密奧金轉換器 ×1、強效不滅精華 ×4、石鱗魚油 ×10 和 40 金。｜Bringt 1 empfindlichen Arkanitwandler, 4 große ewige Essenzen, 10 Flaschen Steinschuppenöl und 40 Gold nach Gadgetzan.
+04-T0.5.md:40｜說明｜燃燒平原沿熔岩邊撿火山灰 ×25，帶齊材料回加基森。｜Sammelt 25 Einheiten Vulkanasche am Lavarand in der Brennenden Steppe. Kehrt mit allen Materialien nach Gadgetzan zurück.
+04-T0.5.md:42｜說明｜每次放蒸餾器消耗一份哥布林火箭燃油。在裝置旁殺鬼魂。｜Jedes Aufstellen des Destillierapparats verbraucht 1 Goblin-Raketentreibstoff. Tötet die Geister neben dem Gerät.
+04-T0.5.md:43｜說明｜希利蘇斯南風村放蒸餾器，殺鬼魂收集燒焦的外膜 ×12。｜Stellt den Apparat im Südwindposten in Silithus auf. Tötet Geister für 12 Einheiten versengtes Ektoplasma.
+04-T0.5.md:44｜說明｜冬泉谷凱斯利爾湖放蒸餾器，殺精靈貴族收集冰凍的外膜 ×12。｜Stellt den Apparat am Kel’Therilsee in Winterquell auf. Tötet Hochgeborene für 12 Einheiten gefrorenes Ektoplasma.
+04-T0.5.md:45｜說明｜東瘟疫之地考林路口放蒸餾器，殺鬼魂收集穩定的外膜 ×12。｜Stellt den Apparat an Corins Kreuzung in den Östlichen Pestländern auf. Tötet Geister für 12 Einheiten stabiles Ektoplasma.
+04-T0.5.md:48｜說明｜燃燒平原黑石山南側殺麥格瑪·博克王，拾岩漿之核。｜Tötet Magmafürst Bokk südlich des Blackrock in der Brennenden Steppe und plündert den Magmakern.
+04-T0.5.md:51｜說明｜冬泉谷暗語峽谷入口的洞內找維爾，買惡魔元素魔棒。已買就回加基森。｜Kauft den teufelselementaren Brennstab bei Vi’el in der Höhle am Eingang zur Flüsternden Schlucht in Winterquell. Habt ihr ihn schon, kehrt nach Gadgetzan zurück.
+04-T0.5.md:53｜說明｜回主城前備好本職 T0 腰帶和手套。｜Packt vor der Rückkehr in eure Hauptstadt Gürtel und Handschuhe aus dem T0-Set eurer Klasse ein.
+04-T0.5.md:55｜說明｜帶本職 T0 腰帶和手套換裝。｜Tauscht Gürtel und Handschuhe aus dem T0-Set eurer Klasse ein.
+04-T0.5.md:74｜說明｜保留超空間靈體顯像機。在斯坦索姆正門外使用，找安希恩。｜Behaltet den Geisterdetektor. Benutzt ihn vor dem Haupttor von Stratholme, um Anthion zu finden.
+04-T0.5.md:76｜說明｜組隊走斯坦索姆亡靈區。開門計時後 45 分內殺瑞文戴爾男爵，救出亞希達。｜Bildet eine Gruppe für die Untotenseite von Stratholme. Ab dem Öffnen des Tors habt ihr 45 Minuten, um Baron Rivendare zu töten und Ysida zu retten.
+04-T0.5.md:77｜說明｜在男爵房內交任並接下一步，拿到墜子再出本。｜Gebt die Quest im Raum des Barons ab und nehmt die Folgequest an. Nehmt das Medaillon vor dem Verlassen der Instanz mit.
+04-T0.5.md:78｜說明｜回正門外找安希恩。先備黑鐵錠 ×3、魔化皮 ×20、月布 ×3、熟化毛皮 ×4。｜Kehrt mit 3 Dunkeleisenbarren, 20 verzauberten Ledern, 3 Mondstoff und 4 geschmeidigen unverwüstlichen Bälgen zu Anthion vor dem Haupttor zurück.
+04-T0.5.md:82｜說明｜從厄運之槌北區或西區進圖書館。帶黑暗符文 ×4、大塊魔光裂片 ×8。｜Geht über Düsterbruch Nord oder West in die Bibliothek. Bringt 4 Dunkelrunen und 8 große glänzende Splitter mit.
+04-T0.5.md:85｜說明｜在厄運之槌北區打巨魔，收集戰爭串珠 ×25，再回圖書館。｜Tötet Oger in Düsterbruch Nord für 25 Kriegsperlen und kehrt zur Bibliothek zurück.
+04-T0.5.md:88｜說明｜厄運之槌西區打幽靈取精華，帶黑暗符文 ×4、大塊魔光裂片 ×8 回圖書館。｜Holt euch die Essenz von Geistern in Düsterbruch West. Kehrt mit 4 Dunkelrunen und 8 großen glänzenden Splittern zur Bibliothek zurück.
+04-T0.5.md:91｜說明｜黑石深淵競技場宣判時在中央插挑釁旗，擊殺瑟爾倫一行，拾護符上半部。｜Steckt bei der Urteilsverkündung das Banner der Provokation mitten in die Arena der Blackrocktiefen. Tötet Theldrens Gruppe und nehmt das obere Amulettstück mit.
+04-T0.5.md:92｜說明｜出本帶護符回斯坦索姆正門，使用顯像機。備好本職 T0 鞋、腿、肩。｜Kehrt mit dem Amulettstück zum Haupttor von Stratholme zurück und benutzt den Detektor. Bringt eure T0-Stiefel, -Beinlinge und -Schultern mit.
+04-T0.5.md:93｜說明｜帶本職 T0 鞋、腿、肩回主城換裝。｜Kehrt in eure Hauptstadt zurück und tauscht eure T0-Stiefel, -Beinlinge und -Schultern ein.
+04-T0.5.md:112｜說明｜黑石山內、黑石塔入口外使用顯像機找布德利。標點在山口。｜Benutzt im Blackrock vor dem Eingang zur Blackrockspitze den Detektor, um Bodley zu finden. Die Markierung zeigt den Eingang zum Berg.
+04-T0.5.md:113｜說明｜銀色黎明達尊敬後找軍需官買神聖火盆。三件任務物品可任意順序收集。｜Kauft ab Rufstufe Wohlwollend bei der Argentumdämmerung das geheiligte Räuchergefäß beim Rüstmeister. Sammelt die drei Questgegenstände in beliebiger Reihenfolge.
+04-T0.5.md:114｜說明｜燃燒平原從 73.6,65.6 進洞，組隊擊殺執行官阿夏瑞爾並拾取灰燼。｜Betretet die Höhle bei 73.6,65.6 in der Brennenden Steppe. Tötet Vollstrecker Asharell in einer Gruppe und plündert die Asche.
+04-T0.5.md:115｜說明｜黑石深淵殺伊森迪奧斯領主，拾取煤渣。｜Tötet Lord Incendius in den Blackrocktiefen und plündert den Pyrophor.
+04-T0.5.md:116｜說明｜黑石塔上層殺烈焰衛士艾博希爾，拾取煤炭。｜Tötet Feuerwache Glutseher in der Oberen Blackrockspitze und plündert die Glut.
+04-T0.5.md:117｜說明｜東瘟疫之地聖光之願禮拜堂找銀色黎明軍需官買神聖火盆，需尊敬。｜Kauft das geheiligte Räuchergefäß beim Rüstmeister der Argentumdämmerung an der Kapelle des hoffnungsvollen Lichts in den Östlichen Pestländern. Erfordert Wohlwollend.
+04-T0.5.md:120｜說明｜希利蘇斯南部雷戈蟲巢打蟲，取德魯伊的遺體。｜Tötet Silithiden im Schwarmbau des Regalschwarms im Süden von Silithus für die druidischen Überreste.
+04-T0.5.md:123｜說明｜冬泉谷霜語峽谷打霜槌巨人，取星風村聖物。｜Tötet Frosthagelriesen in der Eisflüsterschlucht in Winterquell für das Relikt von Starbreeze.
+04-T0.5.md:126｜說明｜東瘟疫之地提爾之手打血色禁衛隊，取光亮的狂熱之劍。｜Tötet Scharlachrote Prätorianer in Tyrs Hand in den Östlichen Pestländern für das gleißende Schwert des Zeloten.
+04-T0.5.md:129｜說明｜希爾斯布萊德丘陵南方淨化島打鬼魂，取流放者的靈魂灰燼。｜Tötet Geister auf der Insel der Läuterung südlich des Vorgebirges von Hillsbrad für die Seelenasche der Verbannten.
+04-T0.5.md:132｜說明｜黑石塔下層清掉沃恩，在房內用召喚火盆召出莫爾·灰蹄，擊殺並拾護符。｜Tötet Voone in der Unteren Blackrockspitze. Ruft in seinem Raum mit dem Räuchergefäß Mor Grayhoof herbei. Tötet ihn und nehmt das Amulettstück mit.
+04-T0.5.md:135｜說明｜厄運之槌東區清掉奧茲恩，在房內用召喚火盆召出依薩利恩，擊殺並拾護符。｜Tötet Alzzin in Düsterbruch Ost. Ruft in seinem Raum mit dem Räuchergefäß Isalien herbei. Tötet sie und nehmt das Amulettstück mit.
+04-T0.5.md:138｜說明｜斯坦索姆血色區清掉巴納札爾，在房內用召喚火盆召出賈林和索索斯，擊殺並拾護符。｜Tötet Balnazzar auf der Scharlachroten Seite von Stratholme. Ruft in seinem Raum mit dem Räuchergefäß Jarien und Sothos herbei. Tötet beide und nehmt das Amulettstück mit.
+04-T0.5.md:141｜說明｜通靈學院清掉萊斯·霜語，在房內用召喚火盆召出科爾莫克，擊殺並拾護符。｜Tötet Ras Frostraunen in Scholomance. Ruft in seinem Raum mit dem Räuchergefäß Kormok herbei. Tötet ihn und nehmt das Amulettstück mit.
+04-T0.5.md:144｜說明｜組隊到塵泥沼澤東北的奧卡茲島，殺納迦、搜籃子取血巨藻 ×20。｜Geht in einer Gruppe zur Insel Alcaz im Nordosten der Düstermarschen. Tötet Naga und durchsucht Körbe für 20 Bluttang.
+04-T0.5.md:158｜說明｜拾取右半塊後合成完整護符，再帶火盆回布德利。｜Setzt nach Erhalt der rechten Hälfte das Amulett zusammen. Kehrt mit dem Räuchergefäß zu Bodley zurück.
+04-T0.5.md:171｜說明｜黑石塔上下層打獸人取黑石護腕 ×40，另備超級能量精煉藥劑 ×1。｜Tötet Orcs in der Unteren und Oberen Blackrockspitze für 40 Blackrockarmschienen. Bringt 1 Fläschchen mit oberster Macht mit.
+04-T0.5.md:174｜說明｜黑石塔上層清掉比斯巨獸，在房內用火盆召喚瓦薩拉克領主。擊殺後對屍體用護符。｜Tötet die Bestie in der Oberen Blackrockspitze. Ruft in ihrem Raum mit dem Räuchergefäß Lord Valthalak herbei. Tötet ihn und benutzt das Amulett an seiner Leiche.
+04-T0.5.md:175｜說明｜先向房內的靈魂交任並接回報，再出本找布德利。｜Gebt die Quest beim Geist im Raum ab und nehmt die Folgequest an. Verlasst dann die Instanz und sucht Bodley auf.
+04-T0.5.md:178｜說明｜帶本職 T0 頭和胸回主城，完成最後兩件換裝。｜Kehrt mit Helm und Brustschutz eures T0-Sets in eure Hauptstadt zurück, um die letzten beiden Teile aufzuwerten.

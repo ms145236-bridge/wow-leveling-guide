@@ -14927,3 +14927,48 @@
 02-睡袋任務.md:15｜說明｜往北上坡，從崖邊跳到對面的土堆。｜Sube hacia el norte y salta desde el borde del acantilado al Túmulo de barro de enfrente.
 02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜En la presa de Loch Modan, salta sobre la cabeza de la estatua que mira a Los Humedales. Haz clic en la Figurilla tallada.
 02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜Desde Trabalomas, usa la carreta para subir a la Muralla de Thoradin. Cruza la sala y gira a la derecha. Haz clic en el Bolso de mensajero y luego en la cartera de abajo para recoger la bolsa de dormir.
+04-T0.5.md:1｜說明｜T0.5 套裝任務｜Misiones del conjunto de mazmorra T0.5
+04-T0.5.md:10｜說明｜58 級起可接。先備本職 T0 護腕和 20 金，換裝會收走原件。｜Disponible desde el nivel 58. Lleva los brazales T0 de tu clase y 20 de oro. Al mejorar cada pieza entregas la original.
+04-T0.5.md:11｜說明｜冬泉谷永望鎮附近打熊、霜刃豹，取血樣本 ×15。｜Mata osos y sables de hielo cerca de Vista Eterna, en Cuna del Invierno, para reunir 15 muestras de sangre.
+04-T0.5.md:11｜說明｜希利蘇斯打蠍子、蜘蛛，取毒液樣本 ×15。｜Mata escórpidos y arañas en Silithus para reunir 15 muestras de veneno.
+04-T0.5.md:12｜說明｜交護腕後先擊退伏兵，再接下一步。｜Tras entregar los brazales, repele la emboscada antes de aceptar la siguiente misión.
+04-T0.5.md:37｜說明｜去加基森前備精密奧金轉換器 ×1、強效不滅精華 ×4、石鱗魚油 ×10 和 40 金。｜Lleva a Gadgetzan 1 convertidor de arcanita fino, 4 esencias eternas superiores, 10 aceites de Escama Tormentosa y 40 de oro.
+04-T0.5.md:40｜說明｜燃燒平原沿熔岩邊撿火山灰 ×25，帶齊材料回加基森。｜Recoge 25 montones de ceniza volcánica junto a la lava en las Estepas Ardientes. Vuelve a Gadgetzan con todos los materiales.
+04-T0.5.md:42｜說明｜每次放蒸餾器消耗一份哥布林火箭燃油。在裝置旁殺鬼魂。｜Cada vez que coloques el destilador gastarás 1 combustible de cohete goblin. Mata fantasmas junto al aparato.
+04-T0.5.md:43｜說明｜希利蘇斯南風村放蒸餾器，殺鬼魂收集燒焦的外膜 ×12。｜Coloca el destilador en la Aldea del Viento del Sur, en Silithus. Mata fantasmas para obtener 12 ectoplasmas abrasados.
+04-T0.5.md:44｜說明｜冬泉谷凱斯利爾湖放蒸餾器，殺精靈貴族收集冰凍的外膜 ×12。｜Coloca el destilador en el lago Kel’Theril, en Cuna del Invierno. Mata Altonatos para obtener 12 ectoplasmas congelados.
+04-T0.5.md:45｜說明｜東瘟疫之地考林路口放蒸餾器，殺鬼魂收集穩定的外膜 ×12。｜Coloca el destilador en el Cruce de Corin, en las Tierras de la Peste del Este. Mata fantasmas para obtener 12 ectoplasmas estables.
+04-T0.5.md:48｜說明｜燃燒平原黑石山南側殺麥格瑪·博克王，拾岩漿之核。｜Mata al señor del magma Bokk al sur de la Montaña Roca Negra, en las Estepas Ardientes, y recoge el núcleo de lava.
+04-T0.5.md:51｜說明｜冬泉谷暗語峽谷入口的洞內找維爾，買惡魔元素魔棒。已買就回加基森。｜Compra la biela de inferi elemental a Vi’el en la cueva a la entrada de la Garganta Negro Rumor, en Cuna del Invierno. Si ya la tienes, vuelve a Gadgetzan.
+04-T0.5.md:53｜說明｜回主城前備好本職 T0 腰帶和手套。｜Antes de volver a tu capital, prepara el cinturón y los guantes T0 de tu clase.
+04-T0.5.md:55｜說明｜帶本職 T0 腰帶和手套換裝。｜Entrega el cinturón y los guantes T0 de tu clase para mejorarlos.
+04-T0.5.md:74｜說明｜保留超空間靈體顯像機。在斯坦索姆正門外使用，找安希恩。｜Conserva el detector de fantasmas. Úsalo ante la puerta principal de Stratholme para encontrar a Anthion.
+04-T0.5.md:76｜說明｜組隊走斯坦索姆亡靈區。開門計時後 45 分內殺瑞文戴爾男爵，救出亞希達。｜Forma un grupo para el ala de los no-muertos de Stratholme. Al abrir la puerta tendrás 45 min para matar al barón Osahendido y rescatar a Ysida.
+04-T0.5.md:77｜說明｜在男爵房內交任並接下一步，拿到墜子再出本。｜Entrega la misión y acepta la siguiente en la sala del barón. Recoge el dije antes de salir.
+04-T0.5.md:78｜說明｜回正門外找安希恩。先備黑鐵錠 ×3、魔化皮 ×20、月布 ×3、熟化毛皮 ×4。｜Vuelve con Anthion ante la puerta principal con 3 barras de hierro negro, 20 cueros encantados, 3 telas lunares y 4 pellejos bastos curados.
+04-T0.5.md:82｜說明｜從厄運之槌北區或西區進圖書館。帶黑暗符文 ×4、大塊魔光裂片 ×8。｜Entra en la biblioteca por La Masacre Norte u Oeste. Lleva 4 runas oscuras y 8 fragmentos luminosos grandes.
+04-T0.5.md:85｜說明｜在厄運之槌北區打巨魔，收集戰爭串珠 ×25，再回圖書館。｜Mata ogros en La Masacre Norte para conseguir 25 abalorios de guerra. Vuelve a la biblioteca.
+04-T0.5.md:88｜說明｜厄運之槌西區打幽靈取精華，帶黑暗符文 ×4、大塊魔光裂片 ×8 回圖書館。｜Recoge la esencia de los fantasmas en La Masacre Oeste. Vuelve a la biblioteca con 4 runas oscuras y 8 fragmentos luminosos grandes.
+04-T0.5.md:91｜說明｜黑石深淵競技場宣判時在中央插挑釁旗，擊殺瑟爾倫一行，拾護符上半部。｜Durante el veredicto, planta el estandarte de provocación en el centro de la arena de las Profundidades de Roca Negra. Mata al grupo de Theldren y recoge la parte superior del amuleto.
+04-T0.5.md:92｜說明｜出本帶護符回斯坦索姆正門，使用顯像機。備好本職 T0 鞋、腿、肩。｜Vuelve con el fragmento a la puerta principal de Stratholme y usa el detector. Lleva tus botas, perneras y hombreras T0.
+04-T0.5.md:93｜說明｜帶本職 T0 鞋、腿、肩回主城換裝。｜Vuelve a tu capital para mejorar tus botas, perneras y hombreras T0.
+04-T0.5.md:112｜說明｜黑石山內、黑石塔入口外使用顯像機找布德利。標點在山口。｜Dentro de la Montaña Roca Negra, usa el detector ante la entrada de la Cumbre de Roca Negra para encontrar a Bodley. La marca señala la entrada a la montaña.
+04-T0.5.md:113｜說明｜銀色黎明達尊敬後找軍需官買神聖火盆。三件任務物品可任意順序收集。｜Cuando seas Honorable con El Alba Argenta, compra el blandón sagrado a un intendente. Consigue los tres objetos de misión en cualquier orden.
+04-T0.5.md:114｜說明｜燃燒平原從 73.6,65.6 進洞，組隊擊殺執行官阿夏瑞爾並拾取灰燼。｜Entra en la cueva de las Estepas Ardientes por 73.6,65.6. Mata en grupo al ejecutor Asharell y recoge las cenizas.
+04-T0.5.md:115｜說明｜黑石深淵殺伊森迪奧斯領主，拾取煤渣。｜Mata a Lord Incendius en las Profundidades de Roca Negra y recoge la incendicita.
+04-T0.5.md:116｜說明｜黑石塔上層殺烈焰衛士艾博希爾，拾取煤炭。｜Mata al Piroguardia Brasadivino en la Cumbre de Roca Negra Superior y recoge la brasa.
+04-T0.5.md:117｜說明｜東瘟疫之地聖光之願禮拜堂找銀色黎明軍需官買神聖火盆，需尊敬。｜Compra el blandón sagrado al intendente de El Alba Argenta en la Capilla de la Esperanza de la Luz, en las Tierras de la Peste del Este. Requiere ser Honorable.
+04-T0.5.md:120｜說明｜希利蘇斯南部雷戈蟲巢打蟲，取德魯伊的遺體。｜Mata silítidos en la Colmena’Regal, al sur de Silithus, para conseguir los restos druídicos.
+04-T0.5.md:123｜說明｜冬泉谷霜語峽谷打霜槌巨人，取星風村聖物。｜Mata gigantes Machacahielo en la Garganta Levescarcha, en Cuna del Invierno, para conseguir la reliquia de la Aldea Brisa Estelar.
+04-T0.5.md:126｜說明｜東瘟疫之地提爾之手打血色禁衛隊，取光亮的狂熱之劍。｜Mata pretorianos Escarlata en la Mano de Tyr, en las Tierras de la Peste del Este, para conseguir la espada brillante de fanatismo.
+04-T0.5.md:129｜說明｜希爾斯布萊德丘陵南方淨化島打鬼魂，取流放者的靈魂灰燼。｜Mata fantasmas en la Isla del Purgatorio, al sur de las Laderas de Trabalomas, para conseguir las cenizas de alma de los desterrados.
+04-T0.5.md:132｜說明｜黑石塔下層清掉沃恩，在房內用召喚火盆召出莫爾·灰蹄，擊殺並拾護符。｜Mata a Voone en la Cumbre de Roca Negra Inferior. Usa el blandón en su sala para invocar a Mor Ruciapezuña. Mátalo y recoge el fragmento del amuleto.
+04-T0.5.md:135｜說明｜厄運之槌東區清掉奧茲恩，在房內用召喚火盆召出依薩利恩，擊殺並拾護符。｜Mata a Alzzin en La Masacre Este. Usa el blandón en su sala para invocar a Isalien. Mátala y recoge el fragmento del amuleto.
+04-T0.5.md:138｜說明｜斯坦索姆血色區清掉巴納札爾，在房內用召喚火盆召出賈林和索索斯，擊殺並拾護符。｜Mata a Balnazzar en el ala Escarlata de Stratholme. Usa el blandón en su sala para invocar a Jarien y Sothos. Mata a ambos y recoge el fragmento del amuleto.
+04-T0.5.md:141｜說明｜通靈學院清掉萊斯·霜語，在房內用召喚火盆召出科爾莫克，擊殺並拾護符。｜Mata a Ras Levescarcha en Scholomance. Usa el blandón en su sala para invocar a Kormok. Mátalo y recoge el fragmento del amuleto.
+04-T0.5.md:144｜說明｜組隊到塵泥沼澤東北的奧卡茲島，殺納迦、搜籃子取血巨藻 ×20。｜Ve en grupo a la isla de Alcaz, al noreste del Marjal Revolcafango. Mata nagas y registra cestas para reunir 20 algas de sangre.
+04-T0.5.md:158｜說明｜拾取右半塊後合成完整護符，再帶火盆回布德利。｜Tras recoger la mitad derecha, une las piezas del amuleto y vuelve con el blandón a ver a Bodley.
+04-T0.5.md:171｜說明｜黑石塔上下層打獸人取黑石護腕 ×40，另備超級能量精煉藥劑 ×1。｜Mata orcos en la Cumbre de Roca Negra Inferior y Superior para obtener 40 brazales Roca Negra. Lleva 1 frasco de poder supremo.
+04-T0.5.md:174｜說明｜黑石塔上層清掉比斯巨獸，在房內用火盆召喚瓦薩拉克領主。擊殺後對屍體用護符。｜Mata a La Bestia en la Cumbre de Roca Negra Superior. Usa el blandón en su sala para invocar a Lord Valthalak. Mátalo y usa el amuleto sobre su cadáver.
+04-T0.5.md:175｜說明｜先向房內的靈魂交任並接回報，再出本找布德利。｜Entrega la misión al espíritu de la sala y acepta la siguiente antes de salir a buscar a Bodley.
+04-T0.5.md:178｜說明｜帶本職 T0 頭和胸回主城，完成最後兩件換裝。｜Vuelve a tu capital con el yelmo y la pechera T0 de tu clase para mejorar las dos últimas piezas.

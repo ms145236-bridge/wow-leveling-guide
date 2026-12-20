@@ -14384,3 +14384,48 @@
 02-睡袋任務.md:15｜說明｜往北上坡，從崖邊跳到對面的土堆。｜Head uphill to the north and jump from the cliff edge to the Mound of Dirt across the gap.
 02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜At the Loch Modan dam, jump onto the head of the statue facing the Wetlands. Click the Carved Figurine.
 02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜On the Hillsbrad side, climb the cart onto Thoradin's Wall. Go through the room and turn right. Click the Messenger Bag, then the satchel below for your sleeping bag.
+04-T0.5.md:1｜說明｜T0.5 套裝任務｜T0.5 Dungeon Set
+04-T0.5.md:10｜說明｜58 級起可接。先備本職 T0 護腕和 20 金，換裝會收走原件。｜Start at 58. Bring your class's T0 bracers and 20g. Upgrades consume the original pieces.
+04-T0.5.md:11｜說明｜冬泉谷永望鎮附近打熊、霜刃豹，取血樣本 ×15。｜Kill bears and sabers near Everlook in Winterspring for 15 blood samples.
+04-T0.5.md:11｜說明｜希利蘇斯打蠍子、蜘蛛，取毒液樣本 ×15。｜Kill scorpids and spiders in Silithus for 15 venom samples.
+04-T0.5.md:12｜說明｜交護腕後先擊退伏兵，再接下一步。｜After handing in your bracers, repel the ambush before continuing.
+04-T0.5.md:37｜說明｜去加基森前備精密奧金轉換器 ×1、強效不滅精華 ×4、石鱗魚油 ×10 和 40 金。｜Bring 1 Delicate Arcanite Converter, 4 Greater Eternal Essences, 10 Stonescale Oil and 40g to Gadgetzan.
+04-T0.5.md:40｜說明｜燃燒平原沿熔岩邊撿火山灰 ×25，帶齊材料回加基森。｜Loot 25 Volcanic Ash along the lava in Burning Steppes. Return to Gadgetzan with the supplies.
+04-T0.5.md:42｜說明｜每次放蒸餾器消耗一份哥布林火箭燃油。在裝置旁殺鬼魂。｜Each use costs 1 Goblin Rocket Fuel. Kill ghosts beside the distiller.
+04-T0.5.md:43｜說明｜希利蘇斯南風村放蒸餾器，殺鬼魂收集燒焦的外膜 ×12。｜Use the distiller at Southwind Village in Silithus. Kill ghosts for 12 Scorched Ectoplasm.
+04-T0.5.md:44｜說明｜冬泉谷凱斯利爾湖放蒸餾器，殺精靈貴族收集冰凍的外膜 ×12。｜Use the distiller at Lake Kel'Theril in Winterspring. Kill Highborne for 12 Frozen Ectoplasm.
+04-T0.5.md:45｜說明｜東瘟疫之地考林路口放蒸餾器，殺鬼魂收集穩定的外膜 ×12。｜Use the distiller at Corin's Crossing in Eastern Plaguelands. Kill ghosts for 12 Stable Ectoplasm.
+04-T0.5.md:48｜說明｜燃燒平原黑石山南側殺麥格瑪·博克王，拾岩漿之核。｜Kill Magma Lord Bokk south of Blackrock Mountain in Burning Steppes. Loot the Magma Core.
+04-T0.5.md:51｜說明｜冬泉谷暗語峽谷入口的洞內找維爾，買惡魔元素魔棒。已買就回加基森。｜Buy the Fel Elemental Rod from Vi'el in the cave at Darkwhisper Gorge, Winterspring. If you have it, return to Gadgetzan.
+04-T0.5.md:53｜說明｜回主城前備好本職 T0 腰帶和手套。｜Bring your class's T0 belt and gloves back to your capital.
+04-T0.5.md:55｜說明｜帶本職 T0 腰帶和手套換裝。｜Turn in your T0 belt and gloves.
+04-T0.5.md:74｜說明｜保留超空間靈體顯像機。在斯坦索姆正門外使用，找安希恩。｜Keep the Ghost Revealer. Use it outside Stratholme's main gate to find Anthion.
+04-T0.5.md:76｜說明｜組隊走斯坦索姆亡靈區。開門計時後 45 分內殺瑞文戴爾男爵，救出亞希達。｜Group up for Stratholme Undead. Kill Baron Rivendare within 45 minutes of starting the timer and rescue Ysida.
+04-T0.5.md:77｜說明｜在男爵房內交任並接下一步，拿到墜子再出本。｜Turn in and accept the follow-up in the Baron's room. Take the locket before leaving.
+04-T0.5.md:78｜說明｜回正門外找安希恩。先備黑鐵錠 ×3、魔化皮 ×20、月布 ×3、熟化毛皮 ×4。｜Return to Anthion outside the main gate with 3 Dark Iron Bars, 20 Enchanted Leather, 3 Mooncloth and 4 Cured Rugged Hides.
+04-T0.5.md:82｜說明｜從厄運之槌北區或西區進圖書館。帶黑暗符文 ×4、大塊魔光裂片 ×8。｜Enter the library via Dire Maul North or West. Bring 4 Dark Runes and 8 Large Brilliant Shards.
+04-T0.5.md:85｜說明｜在厄運之槌北區打巨魔，收集戰爭串珠 ×25，再回圖書館。｜Kill ogres in Dire Maul North for 25 Warbeads. Return to the library.
+04-T0.5.md:88｜說明｜厄運之槌西區打幽靈取精華，帶黑暗符文 ×4、大塊魔光裂片 ×8 回圖書館。｜Loot the essence from ghosts in Dire Maul West. Return to the library with 4 Dark Runes and 8 Large Brilliant Shards.
+04-T0.5.md:91｜說明｜黑石深淵競技場宣判時在中央插挑釁旗，擊殺瑟爾倫一行，拾護符上半部。｜Plant the banner in the center of the BRD arena during the verdict. Kill Theldren's group and loot the top piece.
+04-T0.5.md:92｜說明｜出本帶護符回斯坦索姆正門，使用顯像機。備好本職 T0 鞋、腿、肩。｜Return to Stratholme's main gate with the amulet piece. Use the revealer. Bring your T0 boots, legs and shoulders.
+04-T0.5.md:93｜說明｜帶本職 T0 鞋、腿、肩回主城換裝。｜Return to your capital with your T0 boots, legs and shoulders.
+04-T0.5.md:112｜說明｜黑石山內、黑石塔入口外使用顯像機找布德利。標點在山口。｜Use the revealer inside Blackrock Mountain, outside Blackrock Spire, to find Bodley. The pin marks the mountain entrance.
+04-T0.5.md:113｜說明｜銀色黎明達尊敬後找軍需官買神聖火盆。三件任務物品可任意順序收集。｜At Honored with the Argent Dawn, buy the Hallowed Brazier from a quartermaster. Collect the three quest drops in any order.
+04-T0.5.md:114｜說明｜燃燒平原從 73.6,65.6 進洞，組隊擊殺執行官阿夏瑞爾並拾取灰燼。｜Enter the cave at 73.6,65.6 in Burning Steppes. Kill Executor Asharell with a group and loot the ash.
+04-T0.5.md:115｜說明｜黑石深淵殺伊森迪奧斯領主，拾取煤渣。｜Kill Lord Incendius in Blackrock Depths and loot the Incendicite.
+04-T0.5.md:116｜說明｜黑石塔上層殺烈焰衛士艾博希爾，拾取煤炭。｜Kill Pyroguard Emberseer in Upper Blackrock Spire and loot the Ember.
+04-T0.5.md:117｜說明｜東瘟疫之地聖光之願禮拜堂找銀色黎明軍需官買神聖火盆，需尊敬。｜Buy the Hallowed Brazier at Light's Hope Chapel in Eastern Plaguelands. Requires Honored with the Argent Dawn.
+04-T0.5.md:120｜說明｜希利蘇斯南部雷戈蟲巢打蟲，取德魯伊的遺體。｜Kill silithids at Hive'Regal in southern Silithus for the Druidical Remains.
+04-T0.5.md:123｜說明｜冬泉谷霜語峽谷打霜槌巨人，取星風村聖物。｜Kill Frostmaul giants in Frostwhisper Gorge, Winterspring for the Starbreeze Village Relic.
+04-T0.5.md:126｜說明｜東瘟疫之地提爾之手打血色禁衛隊，取光亮的狂熱之劍。｜Kill Scarlet Praetorians at Tyr's Hand in Eastern Plaguelands for the Brilliant Sword of Zealotry.
+04-T0.5.md:129｜說明｜希爾斯布萊德丘陵南方淨化島打鬼魂，取流放者的靈魂灰燼。｜Kill ghosts on Purgation Isle south of Hillsbrad for the Soul Ashes of the Banished.
+04-T0.5.md:132｜說明｜黑石塔下層清掉沃恩，在房內用召喚火盆召出莫爾·灰蹄，擊殺並拾護符。｜Kill Voone in Lower Blackrock Spire. Use the brazier in his room to summon Mor Grayhoof. Kill him and loot the piece.
+04-T0.5.md:135｜說明｜厄運之槌東區清掉奧茲恩，在房內用召喚火盆召出依薩利恩，擊殺並拾護符。｜Kill Alzzin in Dire Maul East. Use the brazier in his room to summon Isalien. Kill her and loot the piece.
+04-T0.5.md:138｜說明｜斯坦索姆血色區清掉巴納札爾，在房內用召喚火盆召出賈林和索索斯，擊殺並拾護符。｜Kill Balnazzar in Stratholme Live. Use the brazier in his room to summon Jarien and Sothos. Kill both and loot the piece.
+04-T0.5.md:141｜說明｜通靈學院清掉萊斯·霜語，在房內用召喚火盆召出科爾莫克，擊殺並拾護符。｜Kill Ras Frostwhisper in Scholomance. Use the brazier in his room to summon Kormok. Kill him and loot the piece.
+04-T0.5.md:144｜說明｜組隊到塵泥沼澤東北的奧卡茲島，殺納迦、搜籃子取血巨藻 ×20。｜Group up for Alcaz Island in northeast Dustwallow Marsh. Kill naga and check baskets for 20 Bloodkelp.
+04-T0.5.md:158｜說明｜拾取右半塊後合成完整護符，再帶火盆回布德利。｜Combine the pieces after looting the right half. Return to Bodley with the brazier.
+04-T0.5.md:171｜說明｜黑石塔上下層打獸人取黑石護腕 ×40，另備超級能量精煉藥劑 ×1。｜Kill orcs in Blackrock Spire for 40 Blackrock Bracers. Bring 1 Flask of Supreme Power.
+04-T0.5.md:174｜說明｜黑石塔上層清掉比斯巨獸，在房內用火盆召喚瓦薩拉克領主。擊殺後對屍體用護符。｜Kill The Beast in Upper Blackrock Spire. Use the brazier there to summon Lord Valthalak. Kill him and use the amulet on his corpse.
+04-T0.5.md:175｜說明｜先向房內的靈魂交任並接回報，再出本找布德利。｜Turn in to the spirit and accept the follow-up before leaving to see Bodley.
+04-T0.5.md:178｜說明｜帶本職 T0 頭和胸回主城，完成最後兩件換裝。｜Return to your capital with your T0 helm and chest for the final upgrades.
