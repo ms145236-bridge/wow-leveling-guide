@@ -2,7 +2,7 @@ if UnitFactionGroup("player") == "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route/*.md
 local _, MG = ...
 MG.Route = {
-  built = "d0164b3d",
+  built = "47c5a21e",
   stations = {
     { id="01-1", start="Orc/Troll", name="試煉谷", short=nil, visit=nil, map=1411, lv={1, 6}, video="03:16", test=nil, alt=nil, when={race={"Orc", "Troll"}}, tips={{k="交通", text="跨族起點由杜洛塔大道南行，從試煉谷東口進谷找卡爾圖克。", s={{"跨族起點由杜洛塔大道南行，從試煉谷東口進谷找卡爾圖克"}}}, {k="取捨", text="失而復得的武器（Wayward Weapons）、懶惰的苦工（Lazy Peons）和火刃洞穴兩件可以併成兩趟。", s={{"失而復得的武器（Wayward Weapons）、懶惰的苦工（Lazy Peons）和火刃洞穴兩件可以併成兩趟"}}}, {k="取捨", text="先完成邪靈劣魔的小鬼任務，再找同一位祖雷薩接燃刃勳章（Burning Blade Medallion）。", s={{"先完成邪靈劣魔的小鬼任務，再找同一位祖雷薩接燃刃勳章（Burning Blade Medallion）", {class={"WARLOCK"}}}}}, {k="提醒", text="不足 6 級就沿路打雜斑野豬、工蠍或邪靈劣魔，再前往森金村。", s={{"不足 6 級就沿路打雜斑野豬、工蠍或邪靈劣魔，再前往森金村"}}}}, dungeon=nil, grind={{mob="雜斑野豬", lv={1, 2}, map=1411, x=44.49, y=65.1, note="密集／一般怪／多為中立，可逐隻開怪／試煉谷北側空地，1-2 級接續小試身手"}, {mob="工蠍", lv={3, 3}, map=1411, x=41.37, y=63.37, note="密集／一般怪／多為中立，可逐隻開怪／大獸穴西北方，做工蠍的尾巴時順打"}, {mob="邪靈劣魔", lv={3, 4}, map=1411, x=44.24, y=55.26, note="密集／一般怪／洞口易多拉，先打外圍／火刃洞穴一帶，離谷前補到 6 級"}}, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="拉克", map=1411, x=40.48, y=67.82}, {k="食物飲料", npc="茲拉克", map=1411, x=42.64, y=67.19}, {k="彈藥", npc="多克納", map=1411, x=42.59, y=67.34, c={"WARRIOR", "HUNTER", "ROGUE"}}}, danger={{text="火刃洞穴轉角會疊到劣魔刷新點。拿鎬前先清入口，留出退路。", map=1411, x=44.24, y=55.26}},
       steps = {
@@ -4512,11 +4512,11 @@ MG.Route = {
         {t="turnin", q=3601, npc="基姆加爾", tgt="基姆加爾", map=1447, x=53.45, y=21.82},
         {t="accept", q=5534, npc="基姆加爾", tgt="基姆加爾", map=1447, x=53.45, y=21.82},
         {t="do", q=3505, desc="數量以任務日誌為準。", hint="殺血精靈搜尋者 ×6、勘測員 ×6，再找雷姆托里的營地與召喚書。", mobPoints={{{1447, 57.1, 28.29}}, {{1447, 57.03, 28.31}}}, map=1447, x=57.54, y=29.4},
-        {t="turnin", q=3505, npc="物件 Kaldorei Tome of Summoning", map=1447, x=59.51, y=31.3},
-        {t="accept", q=91497, desc="永恆版背叛線。三種各一，先完成 叛徒。", npc="Sin'dorei Tome of Summoning", tgt="辛多雷召喚寶典", map=1447, x=59.52, y=31.31},
+        {t="turnin", q=3505, npc="辛多雷召喚寶典", tgt="辛多雷召喚寶典", map=1447, x=59.52, y=31.31},
+        {t="accept", q=91497, desc="永恆版背叛線。三種各一，先完成 叛徒。", npc="辛多雷召喚寶典", tgt="辛多雷召喚寶典", map=1447, x=59.52, y=31.31},
         {t="do", q=91497, desc="永恆版背叛線。三種各一，先完成 叛徒。", tag="目標：Lieutenant Suncrest／瑪濟斯‧鷹盔／Ranger Lydrea／Skyborne Test", hint="擊殺 Lieutenant Suncrest、瑪濟斯‧鷹盔、Ranger Lydrea，取得三種印記各 ×1，帶回召喚書。", mobPoints={{{1447, 66.75, 28.6}}, {{1447, 56.72, 28.06}}, {{1447, 70.1, 30.13}}}, map=1447, x=68.97, y=28.53, more={{1447, 56.82, 27.7}}},
-        {t="turnin", q=91497, desc="永恆版背叛線。三種各一，先完成 叛徒。", npc="Sin'dorei Tome of Summoning", tgt="辛多雷召喚寶典", map=1447, x=59.52, y=31.31},
-        {t="accept", q=91500, npc="Sin'dorei Tome of Summoning", tgt="辛多雷召喚寶典", map=1447, x=59.52, y=31.31},
+        {t="turnin", q=91497, desc="永恆版背叛線。三種各一，先完成 叛徒。", npc="辛多雷召喚寶典", tgt="辛多雷召喚寶典", map=1447, x=59.52, y=31.31},
+        {t="accept", q=91500, npc="辛多雷召喚寶典", tgt="辛多雷召喚寶典", map=1447, x=59.52, y=31.31},
         {t="do", q=91500, hint="使用三枚印記破除封印，再擊殺魔導師雷姆托里，取首級 ×1。", map=1447, x=59.51, y=31.37},
         {t="do", q=5534, hint="在埃達拉斯廢墟打納迦，拾基姆加爾要的符石 ×1。", map=1447, x=46.4, y=39.75, more={{1447, 47.6, 49.93}}},
         {t="do", q=3517, hint="在埃達拉斯廢墟拾貝薩瑪拉、辛耶爾、瑪科里、塞爾哈四塊石板，各 ×1。", map=1447, x=34.86, y=53.23, more={{1447, 38.22, 61.49}, {1447, 43.17, 64.43}, {1447, 39.95, 45}}},
