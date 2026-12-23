@@ -14429,3 +14429,5 @@
 04-T0.5.md:174｜說明｜黑石塔上層清掉比斯巨獸，在房內用火盆召喚瓦薩拉克領主。擊殺後對屍體用護符。｜Kill The Beast in Upper Blackrock Spire. Use the brazier there to summon Lord Valthalak. Kill him and use the amulet on his corpse.
 04-T0.5.md:175｜說明｜先向房內的靈魂交任並接回報，再出本找布德利。｜Turn in to the spirit and accept the follow-up before leaving to see Bodley.
 04-T0.5.md:178｜說明｜帶本職 T0 頭和胸回主城，完成最後兩件換裝。｜Return to your capital with your T0 helm and chest for the final upgrades.
+04-45到60級.md:1525｜說明｜先點腐化樹樁引出裂皮，擊敗後在遺骸上種下種子。｜Click the Corrupted Tree to summon Sunderbark, defeat him, then plant the seed in his remains.
+04-45到60級.md:1611｜說明｜污化丘陵東側有 57 級精英『苦痛者』瑟拉史卓斯遊走。點腐化樹樁會引出 56 級精英裂皮。｜Level 57 elite Celastrus the Bitter patrols east of the Tainted Foothills. Clicking the Corrupted Tree summons Sunderbark, a level 56 elite.

@@ -1729,3 +1729,4 @@
 02-睡袋任務.md:15｜說明｜往北上坡，從崖邊跳到對面的土堆。｜Suba em direção ao norte e pule da beira do penhasco até o Monturo de Terra do outro lado.
 02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜Na represa de Loch Modan, pule na cabeça da estátua voltada para o Pantanal. Clique na Estatueta Entalhada.
 02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜Do lado de Eira dos Montes, use a carroça para subir na Muralha de Thoradin. Atravesse a sala e vire à direita. Clique na Bolsa de Mensageiro e depois na algibeira logo abaixo para ganhar o saco de dormir.
+04-45到60級.md:943｜說明｜先點腐化樹樁引出裂皮，擊敗後在遺骸上種下種子。；往東回隱士洞的路上。｜Clique na árvore corrompida, derrote o anciente invocado e plante a semente nos restos dele. No caminho de volta para o leste, rumo à Caverna do Eremita.
