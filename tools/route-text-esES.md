@@ -14973,3 +14973,5 @@
 04-T0.5.md:174｜說明｜黑石塔上層清掉比斯巨獸，在房內用火盆召喚瓦薩拉克領主。擊殺後對屍體用護符。｜Mata a La Bestia en la Cumbre de Roca Negra Superior. Usa el blandón en su sala para invocar a Lord Valthalak. Mátalo y usa el amuleto sobre su cadáver.
 04-T0.5.md:175｜說明｜先向房內的靈魂交任並接回報，再出本找布德利。｜Entrega la misión al espíritu de la sala y acepta la siguiente antes de salir a buscar a Bodley.
 04-T0.5.md:178｜說明｜帶本職 T0 頭和胸回主城，完成最後兩件換裝。｜Vuelve a tu capital con el yelmo y la pechera T0 de tu clase para mejorar las dos últimas piezas.
+04-45到60級.md:1525｜說明｜先點腐化樹樁引出裂皮，擊敗後在遺骸上種下種子。｜Haz clic en el árbol corrupto, derrota al ancestro invocado y planta la semilla en sus restos.
+04-45到60級.md:1611｜說明｜污化丘陵東側有 57 級精英『苦痛者』瑟拉史卓斯遊走。點腐化樹樁會引出 56 級精英裂皮。｜Un élite de nivel 57 patrulla al este de las colinas. Al hacer clic en el árbol corrupto aparece un élite de nivel 56.

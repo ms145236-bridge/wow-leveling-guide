@@ -2,7 +2,7 @@ if UnitFactionGroup("player") ~= "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route-alliance/*.md
 local _, MG = ...
 MG.Route = {
-  built = "fb297022",
+  built = "5eb82ef5",
   stations = {
     { id="01-1", start="Human", name="北郡山谷", short=nil, visit=nil, map=1429, lv={1, 6}, video=nil, test=nil, alt=nil, when={race={"Human"}}, tips={{k="交通", text="人類出生地。別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長。", s={{"人類出生地", {race={"Human"}}}, {"別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長"}}}}, dungeon=nil, grind=nil, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="丹尼爾修士", map=1429, x=47.5, y=41.6}}, danger=nil,
       steps = {
@@ -5027,7 +5027,7 @@ MG.Route = {
         {t="do", q=95316, hint="用松果砸毀灰燼支配的實驗工作台。", pickups={{0, 49.6, 69.7}, {0, 46.4, 67.7}, {0, 44.4, 68.5}, {0, 42.8, 72}}, map=2482, x=49.6, y=69.7, more={{2482, 46.4, 67.7}, {2482, 44.4, 68.5}, {2482, 42.8, 72}}},
         {t="turnin", q=95316, npc="好奇的烏鴉", tgt="好奇的烏鴉", map=2482, x=48.3, y=85.7},
         {t="accept", q=91881, desc="下一站到西邊的古野村交。", npc="好奇的烏鴉", tgt="好奇的烏鴉", map=2482, x=48.3, y=85.7},
-        {t="do", q=92959, opt=true, desc="往東回隱士洞的路上。", tag="有隊伍再做 可跳過", hint="殺死腐化古樹裂皮，在殘骸種下種子。", map=2482, x=63.8, y=76.3},
+        {t="do", q=92959, opt=true, desc="先點腐化樹樁引出裂皮，擊敗後在遺骸上種下種子。往東回隱士洞的路上。", tag="有隊伍再做 可跳過", hint="殺死腐化古樹裂皮，在殘骸種下種子。", map=2482, x=63.5, y=73.9},
         {t="turnin", q=96131, npc="柯薩拉斯", tgt="柯薩拉斯", map=2482, x=73.3, y=81.9},
         {t="accept", q=92612, npc="柯薩拉斯", tgt="柯薩拉斯", map=2482, x=73.3, y=81.9},
         {t="turnin", q=92959, opt=true, tag="有隊伍再做 可跳過", npc="法拉希納斯", tgt="法拉希納斯", map=2482, x=53.4, y=84.3},

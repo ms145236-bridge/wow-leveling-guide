@@ -111,6 +111,9 @@ end
 
 for _,side in ipairs({"Alliance","Horde"}) do
   local E = setup(side)
+  local tree, stop = step(E,92959)
+  assert(tree.opt and tree.desc and tree.desc:find("點腐化樹樁",1,true),side.." missing Sunderbark summon")
+  checkPoints(E.Locate(stop).steps[1].s,{{0,63.5,73.9}},side.." Corrupted Tree")
   objectives(E,93747,{{0,66.3,79.0},{0,62.8,82.8},{0,66.2,83.3}})
   objectives(E,95316,{{0,49.6,69.7},{0,46.4,67.7},{0,44.4,68.5},{0,42.8,72.0}})
   if side=="Horde" then objectives(E,96622,{{0,12.86,53.69},{0,11.86,48.64}}) end

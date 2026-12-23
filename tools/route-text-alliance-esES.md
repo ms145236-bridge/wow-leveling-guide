@@ -1729,3 +1729,4 @@
 02-睡袋任務.md:15｜說明｜往北上坡，從崖邊跳到對面的土堆。｜Sube hacia el norte y salta desde el borde del precipicio al Túmulo de barro de enfrente.
 02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜En la presa de Loch Modan, salta sobre la cabeza de la estatua que mira a Los Humedales. Haz clic en la Figurilla tallada.
 02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜Desde Trabalomas, usa el carro para subir a la Muralla de Thoradin. Cruza la sala y gira a la derecha. Haz clic en la Bolsa de mensajero y luego en la cartera de debajo para recoger el saco de dormir.
+04-45到60級.md:943｜說明｜先點腐化樹樁引出裂皮，擊敗後在遺骸上種下種子。；往東回隱士洞的路上。｜Haz clic en el árbol corrupto, derrota al ancestro invocado y planta la semilla en sus restos. En el camino de vuelta al este, hacia la Cueva del Ermitaño.

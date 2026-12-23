@@ -14698,3 +14698,5 @@
 04-T0.5.md:174｜說明｜黑石塔上層清掉比斯巨獸，在房內用火盆召喚瓦薩拉克領主。擊殺後對屍體用護符。｜Tuez La Bête dans le haut du pic Rochenoire. Dans sa salle, invoquez le seigneur Valthalak avec le brasero. Tuez-le et utilisez l’amulette sur son cadavre.
 04-T0.5.md:175｜說明｜先向房內的靈魂交任並接回報，再出本找布德利。｜Rendez la quête à l’esprit dans la salle et prenez la suite avant de sortir retrouver Bodley.
 04-T0.5.md:178｜說明｜帶本職 T0 頭和胸回主城，完成最後兩件換裝。｜Retournez en capitale avec votre casque et votre plastron T0 pour les deux derniers échanges.
+04-45到60級.md:1525｜說明｜先點腐化樹樁引出裂皮，擊敗後在遺骸上種下種子。｜Cliquez sur l’arbre corrompu, tuez l’ancien invoqué et plantez la graine dans sa dépouille.
+04-45到60級.md:1611｜說明｜污化丘陵東側有 57 級精英『苦痛者』瑟拉史卓斯遊走。點腐化樹樁會引出 56 級精英裂皮。｜Un élite de niveau 57 patrouille à l’est des collines. Cliquer sur l’arbre corrompu invoque un élite de niveau 56.

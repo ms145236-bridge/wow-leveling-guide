@@ -14585,3 +14585,5 @@
 04-T0.5.md:174｜說明｜黑石塔上層清掉比斯巨獸，在房內用火盆召喚瓦薩拉克領主。擊殺後對屍體用護符。｜Tötet die Bestie in der Oberen Blackrockspitze. Ruft in ihrem Raum mit dem Räuchergefäß Lord Valthalak herbei. Tötet ihn und benutzt das Amulett an seiner Leiche.
 04-T0.5.md:175｜說明｜先向房內的靈魂交任並接回報，再出本找布德利。｜Gebt die Quest beim Geist im Raum ab und nehmt die Folgequest an. Verlasst dann die Instanz und sucht Bodley auf.
 04-T0.5.md:178｜說明｜帶本職 T0 頭和胸回主城，完成最後兩件換裝。｜Kehrt mit Helm und Brustschutz eures T0-Sets in eure Hauptstadt zurück, um die letzten beiden Teile aufzuwerten.
+04-45到60級.md:1525｜說明｜先點腐化樹樁引出裂皮，擊敗後在遺骸上種下種子。｜Klicke auf den verderbten Baum, besiege den herbeigerufenen Uralten und pflanze den Samen in seine Überreste.
+04-45到60級.md:1611｜說明｜污化丘陵東側有 57 級精英『苦痛者』瑟拉史卓斯遊走。點腐化樹樁會引出 56 級精英裂皮。｜Östlich der Hügel patrouilliert ein Elitegegner der Stufe 57. Ein Klick auf den verderbten Baum ruft einen Elitegegner der Stufe 56 herbei.

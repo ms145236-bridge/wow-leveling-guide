@@ -14808,3 +14808,5 @@
 04-T0.5.md:174｜說明｜黑石塔上層清掉比斯巨獸，在房內用火盆召喚瓦薩拉克領主。擊殺後對屍體用護符。｜Mate A Fera no Pico da Rocha Negra Superior. Use o braseiro na sala dela para invocar Lorde Valthalak. Mate-o e use o amuleto no cadáver dele.
 04-T0.5.md:175｜說明｜先向房內的靈魂交任並接回報，再出本找布德利。｜Entregue a missão ao espírito na sala e aceite a próxima antes de sair para falar com Bodley.
 04-T0.5.md:178｜說明｜帶本職 T0 頭和胸回主城，完成最後兩件換裝。｜Volte à sua capital com o elmo e o peitoral T0 da sua classe para trocar as duas últimas peças.
+04-45到60級.md:1525｜說明｜先點腐化樹樁引出裂皮，擊敗後在遺骸上種下種子。｜Clique na árvore corrompida, derrote o anciente invocado e plante a semente nos restos dele.
+04-45到60級.md:1611｜說明｜污化丘陵東側有 57 級精英『苦痛者』瑟拉史卓斯遊走。點腐化樹樁會引出 56 級精英裂皮。｜Um elite de nível 57 patrulha a leste das colinas. Clicar na árvore corrompida invoca um elite de nível 56.
