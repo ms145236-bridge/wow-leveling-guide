@@ -213,3 +213,19 @@ assert(UI.DungeonGuide()==nil)
 function IsInInstance() return false end
 assert(UI.DungeonGuide()==nil)
 print("dungeon tracker, navigation, buttons and macros OK")
+
+-- After leaving the dungeon guide, the outdoor tracker must still explain the summon.
+ns.db.grindSkip={}
+ns.C.Title=noop
+ns.uiZh,ns.sameLang=true,true
+ns.C.Objectives=function(q)
+  if q==92959 then return {{text="裂皮",have=0,need=1}} end
+end
+local tree
+for _,row in ipairs(E.byId["04-57"].list) do
+  if row.s.q==92959 and row.s.t=="do" then tree=row end
+end
+assert(tree)
+UI.Render({state={st=E.byId["04-57"],cur=1,auto=1,steps={tree},fill={}}})
+assert(bar.l2.text=="裂皮" and bar.l2n.text=="0/1")
+assert(bar.l3.text:find("點腐化樹樁",1,true) and bar.l3.text:find("有隊伍再做",1,true),"missing summon or group warning")

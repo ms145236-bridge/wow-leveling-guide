@@ -2686,6 +2686,10 @@ function UI.Render(S)
       l3, l3warn = L["差 %d 級"]:format(info.min - lv), true
     elseif s.t == "accept" and not state.done[state.cur] and not (state.wait and state.wait[state.cur]) and E.LogFull() then
       l3, l3warn = L["先交或放棄一件"], true
+    elseif s.t == "do" and s.q == 92959 and s.desc then
+      -- 日誌只顯示裂皮的進度。保留組隊提示，另外說明怎麼召喚。
+      local tag = MG.uiZh and s.tag or s.tagL
+      l3 = tag and (tag .. "\n" .. s.desc) or s.desc
     elseif s.t == "do" and info and (info.requiredLoot or info.killCount) and not s.farmDone and s.desc then
       l3 = s.desc
     elseif s.t == "turnin" and info and info.providedVisit and s.desc then
