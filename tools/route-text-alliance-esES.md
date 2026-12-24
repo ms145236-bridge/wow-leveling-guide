@@ -61,6 +61,7 @@
 02-12到30級.md:13｜說明｜奧伯丁｜Auberdine
 02-12到30級.md:54｜說明｜往南多打狂暴薊熊，再到 38, 60 一帶找，打到 6–10 隻先停。｜Ve al sur y mata más Osos Cardo rabiosos, también por 38, 60. Para al llegar a 6–10.
 02-12到30級.md:61｜說明｜到附近的月井把水管裝滿。｜Llena el Tubo de agua vacío en el pozo de la luna cercano.
+02-12到30級.md:62｜說明｜從特倫希斯旁上樓，到朝西的陽台找哨兵。｜Sube por las escaleras junto a Terenthis y busca a la centinela en el balcón que da al oeste.
 02-12到30級.md:89｜說明｜哨兵嶺｜Colina del Centinela
 02-12到30級.md:94｜說明｜調整視角可從外面直接拾取。｜Ajustando la cámara puedes recogerlo desde fuera.
 02-12到30級.md:110｜說明｜專程繞路，附近沒有其他目標；趕路可跳過。｜Es un desvío solo para esto; no hay otros objetivos cerca. Si tienes prisa, sáltala.

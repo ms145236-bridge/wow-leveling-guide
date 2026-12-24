@@ -13481,7 +13481,7 @@
 03-30到45級.md:779｜說明｜和禿鷲饗宴同一趟打。｜Lute no mesmo trajeto de Um banquete para os abutres.
 03-30到45級.md:784｜說明｜和毒液小撇步同一趟打。｜Lute no mesmo trajeto de Poison Tips.
 03-30到45級.md:798｜說明｜西南環線：伐木場 → 鬃丘豺狼人 → 草原溪地農場｜Circuito sudoeste: Serraria dos Turner → gnolls de Colinas Cerdosas → Fazenda Arroio dos Prados
-03-30到45級.md:805｜說明｜豺狼人打完往東南到草原溪地農場，再回羅格瑪一次交齊。｜Depois dos gnolls, vá para o sudeste até a Fazenda Arroio dos Prados e volte a Rog'mar uma única vez para entregar tudo.
+03-30到45級.md:828｜說明｜打完豺狼人，從南方守望南側繞開聯盟衛兵，到草原溪地農場，再回羅格瑪交齊。｜Depois de matar os gnolls, passe ao sul da Vigia do Sul para evitar os guardas da Aliança. Vá até a Fazenda Arroio dos Prados e depois volte a Rog'mar para entregar tudo.
 03-30到45級.md:824｜說明｜遠境堡營地，回程順打鱷魚｜Acampamento Farholde; mate crocoliscos na volta
 03-30到45級.md:827｜說明｜從遠境堡營地沿河回羅格瑪的路上打。｜Lute no caminho de volta pelo rio, do Acampamento Farholde até Rog'mar.
 03-30到45級.md:833｜說明｜陽光林地｜Solclaro

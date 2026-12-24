@@ -13645,7 +13645,7 @@
 03-30到45級.md:779｜說明｜和禿鷲饗宴同一趟打。｜Pelea en el mismo recorrido que Un festín para las águilas ratoneras.
 03-30到45級.md:784｜說明｜和毒液小撇步同一趟打。｜Pelea en el mismo recorrido que Filo venenoso.
 03-30到45級.md:798｜說明｜西南環線：伐木場 → 鬃丘豺狼人 → 草原溪地農場｜Ruta circular del suroeste: aserradero de Turner → gnolls de las Colinas Espinosas → Granja Arroyo del Prado
-03-30到45級.md:805｜說明｜豺狼人打完往東南到草原溪地農場，再回羅格瑪一次交齊。｜Cuando termines con los gnolls, ve al sureste hasta la Granja Arroyo del Prado y luego vuelve a Rog'mar una sola vez para entregarlo todo.
+03-30到45級.md:828｜說明｜打完豺狼人，從南方守望南側繞開聯盟衛兵，到草原溪地農場，再回羅格瑪交齊。｜Cuando termines con los gnolls, pasa al sur de la Avanzada del Sur para evitar a los guardias de la Alianza. Ve a la Granja Arroyo del Prado y luego vuelve a Rog'mar para entregarlo todo.
 03-30到45級.md:824｜說明｜遠境堡營地，回程順打鱷魚｜Campamento Farholde; mata crocoliscos de vuelta
 03-30到45級.md:827｜說明｜從遠境堡營地沿河回羅格瑪的路上打。｜Pelea de camino de vuelta por el río, desde el Campamento Farholde hasta Rog'mar.
 03-30到45級.md:833｜說明｜陽光林地｜Claro Soleado

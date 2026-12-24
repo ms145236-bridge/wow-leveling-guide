@@ -29,6 +29,8 @@ lua5.1 tools/tests/hyjal-objectives.lua
 lua5.1 tools/tests/hyjal-render.lua
 lua5.1 tools/tests/winter-shroud.lua
 lua5.1 tools/tests/route-handoffs.lua
+lua5.1 tools/tests/route-landmarks.lua Alliance
+lua5.1 tools/tests/route-landmarks.lua Horde
 lua5.1 tools/tests/duskwood-comb.lua
 lua5.1 tools/tests/merged-waypoints.lua
 lua5.1 tools/tests/portable-map-pin.lua
