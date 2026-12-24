@@ -13371,7 +13371,7 @@
 03-30到45級.md:779｜說明｜和禿鷲饗宴同一趟打。｜Combats-les dans le même trajet que Un festin pour les busards.
 03-30到45級.md:784｜說明｜和毒液小撇步同一趟打。｜Combats-les dans le même trajet que Flèches empoisonnées.
 03-30到45級.md:798｜說明｜西南環線：伐木場 → 鬃丘豺狼人 → 草原溪地農場｜Boucle sud-ouest : moulin de Turner → gnolls des collines Hirsutes → ferme de Ruissepré
-03-30到45級.md:805｜說明｜豺狼人打完往東南到草原溪地農場，再回羅格瑪一次交齊。｜Une fois les gnolls terminés, va vers le sud-est jusqu'à la ferme de Ruissepré, puis retourne une seule fois à Rog’mar pour tout rendre.
+03-30到45級.md:828｜說明｜打完豺狼人，從南方守望南側繞開聯盟衛兵，到草原溪地農場，再回羅格瑪交齊。｜Une fois les gnolls éliminés, contourne la garde du Sud par le sud pour éviter les gardes de l’Alliance. Va à la ferme de Ruissepré, puis retourne à Rog’mar pour tout rendre.
 03-30到45級.md:824｜說明｜遠境堡營地，回程順打鱷魚｜Camp de Fort-Lointain ; tue les crocilisques au retour
 03-30到45級.md:827｜說明｜從遠境堡營地沿河回羅格瑪的路上打。｜Combats-les sur le chemin du retour, le long de la rivière, du camp de Fort-Lointain à Rog’mar.
 03-30到45級.md:833｜說明｜陽光林地｜Clairsoleil

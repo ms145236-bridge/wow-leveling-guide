@@ -13258,7 +13258,7 @@
 03-30到45級.md:779｜說明｜和禿鷲饗宴同一趟打。｜Kämpf auf demselben Weg wie bei Ein Schmaus für die Bussarde.
 03-30到45級.md:784｜說明｜和毒液小撇步同一趟打。｜Kämpf auf demselben Weg wie bei Giftspitzen.
 03-30到45級.md:798｜說明｜西南環線：伐木場 → 鬃丘豺狼人 → 草原溪地農場｜Rundweg im Südwesten: Turners Mühle → Borstenhügel-Gnolle → Wiesenbach-Farm
-03-30到45級.md:805｜說明｜豺狼人打完往東南到草原溪地農場，再回羅格瑪一次交齊。｜Geh nach den Gnollen nach Südosten zur Wiesenbach-Farm und dann einmal zurück nach Rog'mar, um alles auf einmal abzugeben.
+03-30到45級.md:828｜說明｜打完豺狼人，從南方守望南側繞開聯盟衛兵，到草原溪地農場，再回羅格瑪交齊。｜Geh nach den Gnollen südlich an der Südwacht vorbei, um den Wachen der Allianz auszuweichen. Geh weiter zur Wiesenbach-Farm und dann zurück nach Rog'mar, um alles auf einmal abzugeben.
 03-30到45級.md:824｜說明｜遠境堡營地，回程順打鱷魚｜Lager Farholde; töte auf dem Rückweg Krokiliske
 03-30到45級.md:827｜說明｜從遠境堡營地沿河回羅格瑪的路上打。｜Kämpf unterwegs auf dem Rückweg am Fluss entlang vom Lager Farholde nach Rog'mar.
 03-30到45級.md:833｜說明｜陽光林地｜Sonnengrund

@@ -61,6 +61,7 @@
 02-12到30級.md:13｜說明｜奧伯丁｜Auberdine
 02-12到30級.md:54｜說明｜往南多打狂暴薊熊，再到 38, 60 一帶找，打到 6–10 隻先停。｜Vá para o sul e mate mais Ursocardos Raivosos, também perto de 38, 60. Pare depois de 6–10.
 02-12到30級.md:61｜說明｜到附近的月井把水管裝滿。｜Encha o Tubo de Água Vazio no poço lunar próximo.
+02-12到30級.md:62｜說明｜從特倫希斯旁上樓，到朝西的陽台找哨兵。｜Suba a escada ao lado de Terenthis e procure a sentinela na varanda voltada para o oeste.
 02-12到30級.md:89｜說明｜哨兵嶺｜Morro da Sentinela
 02-12到30級.md:94｜說明｜調整視角可從外面直接拾取。｜Ajustando a câmera, dá para pegar de fora.
 02-12到30級.md:110｜說明｜專程繞路，附近沒有其他目標；趕路可跳過。｜É um desvio só para isso; não há outros objetivos perto. Se estiver com pressa, pule.

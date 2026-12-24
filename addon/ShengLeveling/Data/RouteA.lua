@@ -2,7 +2,7 @@ if UnitFactionGroup("player") ~= "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route-alliance/*.md
 local _, MG = ...
 MG.Route = {
-  built = "5eb82ef5",
+  built = "b486c386",
   stations = {
     { id="01-1", start="Human", name="北郡山谷", short=nil, visit=nil, map=1429, lv={1, 6}, video=nil, test=nil, alt=nil, when={race={"Human"}}, tips={{k="交通", text="人類出生地。別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長。", s={{"人類出生地", {race={"Human"}}}, {"別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長"}}}}, dungeon=nil, grind=nil, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="丹尼爾修士", map=1429, x=47.5, y=41.6}}, danger=nil,
       steps = {
@@ -1103,7 +1103,7 @@ MG.Route = {
         {t="turnin", q=984, npc="特倫希斯", tgt="特倫希斯", map=1439, x=39.37, y=43.48},
         {t="accept", q=985, npc="特倫希斯", tgt="特倫希斯", map=1439, x=39.37, y=43.48},
         {t="accept", q=4761, npc="特倫希斯", tgt="特倫希斯", map=1439, x=39.37, y=43.48},
-        {t="accept", q=965, npc="哨兵艾麗莎·星風", tgt="哨兵艾麗莎·星風", map=1439, x=39.05, y=43.55},
+        {t="accept", q=965, desc="從特倫希斯旁上樓，到朝西的陽台找哨兵。", npc="哨兵艾麗莎·星風", tgt="哨兵艾麗莎·星風", map=1439, x=39.05, y=43.55},
         {t="turnin", q=958, npc="桑迪斯·織風", tgt="桑迪斯·織風", map=1439, x=37.4, y=40.13},
         {t="turnin", q=4761, npc="桑迪斯·織風", tgt="桑迪斯·織風", map=1439, x=37.4, y=40.13},
         {t="accept", q=97914, npc="桑迪斯·織風", tgt="桑迪斯·織風", map=1439, x=37.4, y=40.13},

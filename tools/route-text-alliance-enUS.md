@@ -61,6 +61,7 @@
 02-12到30級.md:13｜說明｜奧伯丁｜Auberdine
 02-12到30級.md:54｜說明｜往南多打狂暴薊熊，再到 38, 60 一帶找，打到 6–10 隻先停。｜Head south and kill more Rabid Thistle Bears, also around 38, 60. Stop after 6–10.
 02-12到30級.md:61｜說明｜到附近的月井把水管裝滿。｜Fill the Empty Water Tube at the nearby moonwell.
+02-12到30級.md:62｜說明｜從特倫希斯旁上樓，到朝西的陽台找哨兵。｜Take the stairs next to Terenthis and look for the sentinel on the west-facing balcony.
 02-12到30級.md:89｜說明｜哨兵嶺｜Sentinel Hill
 02-12到30級.md:94｜說明｜調整視角可從外面直接拾取。｜Adjust your camera to loot it from outside.
 02-12到30級.md:110｜說明｜專程繞路，附近沒有其他目標；趕路可跳過。｜This is a dedicated detour with no other objectives nearby. Skip it if you're in a hurry.

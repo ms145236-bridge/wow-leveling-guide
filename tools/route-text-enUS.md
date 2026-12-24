@@ -13103,7 +13103,7 @@
 03-30到45級.md:779｜說明｜和禿鷲饗宴同一趟打。｜Fight these on the same trip as A Feast for Buzzards.
 03-30到45級.md:784｜說明｜和毒液小撇步同一趟打。｜Fight these on the same trip as Poison Tips.
 03-30到45級.md:798｜說明｜西南環線：伐木場 → 鬃丘豺狼人 → 草原溪地農場｜Southwest loop: Turner's Mill → Bristle Hills gnolls → Meadowsbrook Farm
-03-30到45級.md:805｜說明｜豺狼人打完往東南到草原溪地農場，再回羅格瑪一次交齊。｜After the gnolls, head southeast to Meadowsbrook Farm, then return to Rog'mar once to turn everything in.
+03-30到45級.md:828｜說明｜打完豺狼人，從南方守望南側繞開聯盟衛兵，到草原溪地農場，再回羅格瑪交齊。｜After the gnolls, pass south of Southern Watch to avoid the Alliance guards. Head to Meadowsbrook Farm, then return to Rog'mar to turn everything in.
 03-30到45級.md:824｜說明｜遠境堡營地，回程順打鱷魚｜Farholde Camp; kill crocolisks on the way back
 03-30到45級.md:827｜說明｜從遠境堡營地沿河回羅格瑪的路上打。｜Fight these on the way back along the river from Farholde Camp to Rog'mar.
 03-30到45級.md:833｜說明｜陽光林地｜Sunnyglade
