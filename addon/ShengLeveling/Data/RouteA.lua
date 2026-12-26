@@ -2,7 +2,7 @@ if UnitFactionGroup("player") ~= "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route-alliance/*.md
 local _, MG = ...
 MG.Route = {
-  built = "b486c386",
+  built = "05cf2807",
   stations = {
     { id="01-1", start="Human", name="北郡山谷", short=nil, visit=nil, map=1429, lv={1, 6}, video=nil, test=nil, alt=nil, when={race={"Human"}}, tips={{k="交通", text="人類出生地。別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長。", s={{"人類出生地", {race={"Human"}}}, {"別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長"}}}}, dungeon=nil, grind=nil, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="丹尼爾修士", map=1429, x=47.5, y=41.6}}, danger=nil,
       steps = {
@@ -6776,7 +6776,7 @@ MG.Route = {
     [4722] = {xp=455, items={12289}, d="把海龜的殘骸交給奧伯丁的溫尼斯·布萊葛。", n="擱淺的海龜", lvl=13, min=11, ps={4681}, fol={87760}, chain=true},
     [4723] = {xp=455, items={12242}, d="把海洋生物的骸骨交給奧伯丁的溫尼斯·布萊葛。", n="擱淺的海洋生物", lvl=13, min=11, ps={4681}, fol={87760}},
     [4725] = {xp=540, items={12292}, d="把有奇怪標記的箱子交給奧伯丁的溫尼斯·布萊葛。", n="擱淺的海龜", lvl=15, min=12, ps={4681}, fol={87760}},
-    [4726] = {xp=5100, mob={{0, 0, 1, 0}}, objs={"雛龍精華"}, items={12284}, d="將龍靈採集器900型和8份雛龍精華交給燃燒平原烈焰峰的丁奇·斯迪波爾。", n="雛龍精華", lvl=52, min=50, fol={4808}, chain=true},
+    [4726] = {xp=5100, mob={{0, 0, 1, 0}}, tgo={{"黑色小龍", "熾熱小龍"}}, objs={"雛龍精華"}, items={12284}, d="將龍靈採集器900型和8份雛龍精華交給燃燒平原烈焰峰的丁奇·斯迪波爾。", n="雛龍精華", lvl=52, min=50, fol={4808}, chain=true},
     [4727] = {xp=540, items={12289}, d="把海龜的殘骸交給奧伯丁的溫尼斯·布萊葛。", n="擱淺的海龜", lvl=15, min=12, ps={4681}, fol={87760}},
     [4728] = {xp=490, items={12242}, d="把海洋生物的骸骨交給奧伯丁的溫尼斯·布萊葛。", n="擱淺的海洋生物", lvl=14, min=12, ps={4681}, fol={87760}},
     [4729] = {xp=6400, mob={{0, 0, 1, 0}}, items={12262}, d="到黑石塔去找到小血斧座狼。使用籠子來捕捉這些兇猛的小野獸，然後把籠中的小座狼交給基布雷爾。", n="基布雷爾的特殊寵物", lvl=59, min=55},

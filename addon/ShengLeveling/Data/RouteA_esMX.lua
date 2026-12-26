@@ -1039,7 +1039,7 @@ MG.RouteL.esMX = function() return {
     [4722] = {n="Tortuga marina varada", d="Lleva los restos de la tortuga marina a Gwennyth Bly'Leggonde a Auberdine."},
     [4723] = {n="Criatura marina varada", d="Lleva los huesos de la criatura marina a Gwennyth Bly'Leggonde a Auberdine."},
     [4725] = {n="Tortuga marina varada", d="Lleva la caja con símbolos extraños a Gwennyth Bly'Leggonde a Auberdine."},
-    [4726] = {n="Esencia de cría", d="Llévale 8 esencias de cría y el Draco-Incarcinatrix 900 a Tinkee Vaporio en el Peñasco Llamarada, en Las Estepas Ardientes.", objs={"Esencia de cría"}},
+    [4726] = {n="Esencia de cría", d="Llévale 8 esencias de cría y el Draco-Incarcinatrix 900 a Tinkee Vaporio en el Peñasco Llamarada, en Las Estepas Ardientes.", tgo={{"Estirpe negra", "Estirpe hirviente"}}, objs={"Esencia de cría"}},
     [4727] = {n="Tortuga marina varada", d="Lleva los restos de la tortuga marina a Gwennyth Bly'Leggonde a Auberdine."},
     [4728] = {n="Criatura marina varada", d="Lleva los huesos de la criatura marina a Gwennyth Bly'Leggonde a Auberdine."},
     [4729] = {n="Las mascotas exóticas de Kibler", d="Viaja hasta la Cumbre de Roca Negra y encuentra cachorros de huargo Hacha de Sangre. Usa la jaula para transportar a esas feroces fierecillas. Llévale a Kibler 1 cachorro de huargo enjaulado."},

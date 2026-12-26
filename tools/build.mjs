@@ -250,9 +250,14 @@ for (const [, id, numericArea, namedArea] of readFileSync(join(ZONES, "instanceI
 // 每個目標的怪物名稱（和 mob 同順序；選取目標／標記用）
 // #5211 只有一個對話計數。優先找已現身的居民，附近沒有時找能放出靈魂的亡靈。
 // https://www.wowhead.com/forever/quest=5211/defenders-of-darrowshire
-const darrowshireTargets = [11064, 8530, 8531, 8532];
+// #4726 計數是地上的精華。採集器 12284 有施法紀錄的目標是黑色、熾熱小龍。
+// Efficient Games (CC BY 4.0) https://github.com/JIVESCORP/eg-link-output-wowf/blob/d342e7ac/data/wowf/1.60.1.71542/item_uses.json
+const singleGoalTargets = new Map([
+  [5211, [11064, 8530, 8531, 8532]],
+  [4726, [7047, 7048]],
+]);
 const targetsOf = (q) => {
-  if (q.id === 5211) return [darrowshireTargets.map(id => gameName(db.npc(id).zhTW))];
+  if (singleGoalTargets.has(q.id)) return [singleGoalTargets.get(q.id).map(id => gameName(db.npc(id).zhTW))];
   if (ALLY && q.id === 7701) return [["工頭瑪托留斯"]]; // Forever zhTW, NPC 14621
   if (q.id === 3520) return [["山谷尖嘯者", "遊蕩的山谷尖嘯者"]]; // 任務目標是靈魂（NPC 8612），要先殺尖嘯者（NPC 5307、5308）再用樹枝召出
   const per = routeMobs(q.id).map((m) => (m && m.names ? [...new Set(m.names.filter(Boolean).map(cleanName))] : []));
@@ -1081,7 +1086,7 @@ for (const st of stations) {
       const objEn = q.objEn.map(enText).filter(Boolean);
       // 選取目標：照中文 tgo／objs 的形狀逐一換英文（查核表＞QuestieDB 同位置）
       const e = quests.get(id);
-      const tgo = id === 5211 ? [darrowshireTargets.map(n => cleanName(db.npc(n).en))]
+      const tgo = singleGoalTargets.has(id) ? [singleGoalTargets.get(id).map(n => cleanName(db.npc(n).en))]
         : e.tgo && e.tgo.map((list, g) => list.map((zh, k) => { const m = mdEnt(id, zh); if (m && tgoEn[g]?.[k] && m !== tgoEn[g][k]) enDiff.tgt++; return m || tgoEn[g]?.[k]; }).filter(Boolean));
       const objs = e.objs && e.objs.map((zh, k) => mdEnt(id, zh) || objsEn[k]).filter(Boolean);
       if (MD_QUEST.has(id) && q.en && MD_QUEST.get(id) !== q.en) enDiff.quest++;
