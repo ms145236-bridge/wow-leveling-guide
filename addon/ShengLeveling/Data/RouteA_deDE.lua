@@ -1039,7 +1039,7 @@ MG.RouteL.deDE = function() return {
     [4722] = {n="Gestrandete Meeresschildkröte", d="Bringt die Meeresschildkrötenüberreste nach Auberdine zu Gwennyth Bly'Leggonde."},
     [4723] = {n="Gestrandete Meereskreatur", d="Bringt die Meereskreaturknochen nach Auberdine zu Gwennyth Bly'Leggonde."},
     [4725] = {n="Gestrandete Meeresschildkröte", d="Bringt den seltsam markierten Kasten nach Auberdine zu Gwennyth Bly'Leggonde."},
-    [4726] = {n="Brutlingessenz", d="Bringt 8 Brutlingessenzen sowie den Draco-Incarcinatrix 900 zu Tinkee Steamboil am Flammenkamm in der brennenden Steppe.", objs={"Brutlingessenz"}},
+    [4726] = {n="Brutlingessenz", d="Bringt 8 Brutlingessenzen sowie den Draco-Incarcinatrix 900 zu Tinkee Steamboil am Flammenkamm in der brennenden Steppe.", tgo={{"Schwarzer Brutling", "Brühender Brutling"}}, objs={"Brutlingessenz"}},
     [4727] = {n="Gestrandete Meeresschildkröte", d="Bringt die Meeresschildkrötenüberreste nach Auberdine zu Gwennyth Bly'Leggonde."},
     [4728] = {n="Gestrandete Meereskreatur", d="Bringt die Meereskreaturknochen nach Auberdine zu Gwennyth Bly'Leggonde."},
     [4729] = {n="Kiblers Exotische Tiere", d="Begebt Euch zur Blackrockspitze und sucht Worgwelpen der Blutäxte. Benutzt den Käfig, um die wilden kleinen Bestien zu transportieren. Bringt einen eingesperrten Worgwelpen zu Kibler."},

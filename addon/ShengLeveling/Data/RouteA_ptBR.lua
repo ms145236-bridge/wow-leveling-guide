@@ -1039,7 +1039,7 @@ MG.RouteL.ptBR = function() return {
     [4722] = {n="Tartaruga Marinha Encalhada", d="Leve a Carcaça de Tartaruga Marinha para Gwennyth Bly'Leggonde em Auberdine."},
     [4723] = {n="Criatura Marinha Encalhada", d="Leve os Ossos de Criaturas Marinhas para Gwennyth Bly'Leggonde em Auberdine."},
     [4725] = {n="Tartaruga marinha encalhada", d="Leve a Caixa com Marcações Estranhas para Gwennyth Bly'Leggonde em Auberdine."},
-    [4726] = {n="Essência da Reprodução", d="Leve 8 Essências da Reprodução e o Draco-incarcinatrix 900 a Vera Brequim no Monte Candente, que fica nas Estepes Ardentes.", objs={"Essência da Reprodução"}},
+    [4726] = {n="Essência da Reprodução", d="Leve 8 Essências da Reprodução e o Draco-incarcinatrix 900 a Vera Brequim no Monte Candente, que fica nas Estepes Ardentes.", tgo={{"Filhote Negro", "Ninhada Escaldante"}}, objs={"Essência da Reprodução"}},
     [4727] = {n="Tartaruga Marinha Encalhada", d="Leve a Carcaça de Tartaruga Marinha para Gwennyth Bly'Leggonde em Auberdine."},
     [4728] = {n="Criatura Marinha Encalhada", d="Leve os Ossos de Criaturas Marinhas para Gwennyth Bly'Leggonde em Auberdine."},
     [4729] = {n="Mascotes exóticas do Kibler", d="Vá para o Pico da Rocha Negra e encontre Filhotes de Worg Machado Sangrento. Use a jaula para carregar essas pequenas feras. Leve um Filhote de Worg Enjaulado para Kibler."},

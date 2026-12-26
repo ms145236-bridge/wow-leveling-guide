@@ -1039,7 +1039,7 @@ MG.RouteL.frFR = function() return {
     [4722] = {n="La tortue de mer échouée", d="Apporter les Restes de tortue de mer à Gwennyth Bly'Leggonde à Auberdine."},
     [4723] = {n="La créature marine échouée", d="Apporter les Os de créature marine à Gwennyth Bly'Leggonde à Auberdine."},
     [4725] = {n="La tortue de mer échouée", d="Apporter la Boîte aux marques étranges à Gwennyth Bly'Leggonde à Auberdine."},
-    [4726] = {n="L'essence de rejeton", d="Apporter 8 Essences de Rejeton et le Draco-Incarcinatrix 900 à Tinkee Steamboil à la Corniche des flammes dans les Steppes ardentes.", objs={"Essence de rejeton"}},
+    [4726] = {n="L'essence de rejeton", d="Apporter 8 Essences de Rejeton et le Draco-Incarcinatrix 900 à Tinkee Steamboil à la Corniche des flammes dans les Steppes ardentes.", tgo={{"Rejeton noir", "Rejeton brûlant"}}, objs={"Essence de rejeton"}},
     [4727] = {n="La tortue de mer échouée", d="Apporter les Restes de tortue de mer à Gwennyth Bly'Leggonde à Auberdine."},
     [4728] = {n="La créature marine échouée", d="Apporter les Os de créature marine à Gwennyth Bly'Leggonde à Auberdine."},
     [4729] = {n="Les animaux exotiques de Kibler", d="Aller au pic Rochenoire et trouver de Jeunes worgs Bloodaxe. Utiliser la cage pour transporter ces petites bêtes féroces. Rapporter un Jeune worg en cage à Kibler."},

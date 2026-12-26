@@ -1039,7 +1039,7 @@ MG.RouteL.enUS = function() return {
     [4722] = {n="Beached Sea Turtle", d="Take the Sea Turtle Remains to Gwennyth Bly'Leggonde in Auberdine."},
     [4723] = {n="Beached Sea Creature", d="Take the Sea Creature Bones to Gwennyth Bly'Leggonde in Auberdine."},
     [4725] = {n="Beached Sea Turtle", d="Take the Strangely Marked Box to Gwennyth Bly'Leggonde in Auberdine."},
-    [4726] = {n="Broodling Essence", d="Bring 8 Broodling Essence and the Draco-Incarcinatrix 900 to Tinkee Steamboil at the Flame Crest in the Burning Steppes.", objs={"Broodling Essence"}},
+    [4726] = {n="Broodling Essence", d="Bring 8 Broodling Essence and the Draco-Incarcinatrix 900 to Tinkee Steamboil at the Flame Crest in the Burning Steppes.", tgo={{"Black Broodling", "Scalding Broodling"}}, objs={"Broodling Essence"}},
     [4727] = {n="Beached Sea Turtle", d="Take the Sea Turtle Remains to Gwennyth Bly'Leggonde in Auberdine."},
     [4728] = {n="Beached Sea Creature", d="Take the Sea Creature Bones to Gwennyth Bly'Leggonde in Auberdine."},
     [4729] = {n="Kibler's Exotic Pets", d="Travel to Blackrock Spire and find Bloodaxe Worg Pups. Use the cage to carry the ferocious little beasts. Bring back a Caged Worg Pup to Kibler."},

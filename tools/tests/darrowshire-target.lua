@@ -62,8 +62,32 @@ local function check(side, game)
   T.Update(state)
   assert(ns.E.MobDone(5211)[1] and #T.Targets(state)==0,tag)
   assert(T.MacroText()=="" and not written:find("/targetexact",1,true),tag.." stale macro")
+
+  -- #4726 counts one item picked up after using the device on a broodling.
+  local broodlings = game=="zhTW" and {"黑色小龍","熾熱小龍"} or {"Black Broodling","Scalding Broodling"}
+  ns.C.IsOnQuest = function(q) return q==4726 end
+  ns.C.Objectives = function(q) if q==4726 then return {journal} end end
+  local count = 0
+  for _,st in ipairs(ns.Route.stations) do
+    for _,s in ipairs(st.steps) do
+      if s.q==4726 and s.t=="do" then
+        count = count+1
+        local entry = {cur=1, steps={{s=s, key="d:4726:"..count}}}
+        journal = {kind="item",text="7/8",have=7,need=8,done=false}
+        T.Update(entry)
+        assert(#T.Targets(entry)==2,tag.." missing broodling targets")
+        for _,name in ipairs(broodlings) do
+          assert(written:find(name,1,true) and #written<=240,tag.." "..written)
+        end
+        journal.have,journal.done = 8,true
+        T.Update(entry)
+        assert(#T.Targets(entry)==0 and not written:find("/targetexact",1,true),tag.." stale broodling")
+      end
+    end
+  end
+  assert(count==(side=="Alliance" and 2 or 1),tag.." check leveling and dungeon steps")
 end
 for _,side in ipairs({"Alliance","Horde"}) do
   for _,game in ipairs({"zhTW","enUS"}) do check(side,game) end
 end
-print("Darrowshire spirit credit and macro rotation passed for both factions in zhTW and enUS")
+print("Darrowshire spirit rotation and broodling item progress passed for both factions in zhTW and enUS")
