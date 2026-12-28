@@ -70,6 +70,9 @@ local SPEC = {
     hint = "剩餘時間超過設定值就暫停提醒。0 表示有龍頭就不提醒，120 表示不看剩餘時間。" },
   { key = "buffWords", label = "龍頭關鍵字", edit = true, def = "龍頭、義父、掛頭、奈法頭、公主頭、屠龍者的咆哮",
     hint = "用逗號或頓號分隔，片語可含空格。按 Enter 儲存，留空停用，重設恢復預設詞。" },
+  { button = "測試龍頭提醒", run = function() MG.TestBuffAlert() end,
+    hint = "按住左鍵拖曳測試提醒，放開就會記住位置。點一下關閉。" },
+  { button = "重設提醒位置", run = function() UI.ResetBuffPosition() end },
   { button = "重新對齊", run = function() E.Realign() end, hint = "依目前的等級和任務重新找所在的站，並清掉這站的手動勾選。" },
   { section = "進階", fold = true },
   { sub = "步驟列" },
@@ -302,9 +305,39 @@ end
 
 -- 聊天原文只在這張卡片短暫顯示。每次命中都換成最新一句，關閉後清掉原文。
 do
-  local card
+  local card, dragging
+  local function place()
+    local pos = MetroGuideDB.set and MetroGuideDB.set.buffPos
+    card:ClearAllPoints()
+    if type(pos) == "table" and type(pos.x) == "number" and type(pos.y) == "number"
+        and pos.x >= 0 and pos.x <= 1 and pos.y >= 0 and pos.y <= 1 then
+      card:SetPoint("TOP", UIParent, "BOTTOMLEFT", pos.x * UIParent:GetWidth(), pos.y * UIParent:GetHeight())
+    else
+      card:SetPoint("TOP", UIParent, "TOP", 0, -108)
+    end
+  end
+  local function stopDrag()
+    if not dragging then return end
+    dragging = false
+    card:StopMovingOrSizing()
+    -- 以頂邊中點定位，訊息換行時往下延伸。存相對位置以適應不同解析度。
+    local x, y = card:GetCenter(), card:GetTop()
+    local w, h = UIParent:GetWidth(), UIParent:GetHeight()
+    if x and y and w > 0 and h > 0 then
+      MetroGuideDB.set = MetroGuideDB.set or {}
+      MetroGuideDB.set.buffPos = { x = x / w, y = y / h }
+    end
+    place()
+    card.expires = GetTime() + 15
+  end
+  function UI.ResetBuffPosition()
+    stopDrag()
+    if MetroGuideDB.set then MetroGuideDB.set.buffPos = nil end
+    if card then place() end
+  end
   local function dismiss()
     if not card then return end
+    stopDrag()
     card:Hide()
     card.body:SetText("")
   end
@@ -315,8 +348,16 @@ do
   function UI.ShowBuffAlert(notice, plain, preview)
     if not card then
       card = CreateFrame("Button", nil, UIParent)
-      card:SetPoint("TOP", UIParent, "TOP", 0, -108)
-      card:SetFrameStrata("HIGH")
+      card:SetMovable(true)
+      card:SetClampedToScreen(true)
+      card:RegisterForDrag("LeftButton")
+      card:SetScript("OnDragStart", function(self)
+        if not self.preview then return end
+        self:StartMoving()
+        dragging = true
+      end)
+      card:SetScript("OnDragStop", stopDrag)
+      card:SetScript("OnHide", stopDrag)
       box(card, BRONZE)
       card.title = text(card, 15, GOLD)
       card.title:SetPoint("TOPLEFT", 14, -10)
@@ -334,9 +375,11 @@ do
       card:RegisterForClicks("LeftButtonUp", "RightButtonUp")
       card:SetScript("OnClick", dismiss)
       card:SetScript("OnUpdate", function(self)
-        if GetTime() >= self.expires then dismiss() end
+        if not dragging and GetTime() >= self.expires then dismiss() end
       end)
     end
+    stopDrag()
+    card:SetFrameStrata(preview and "FULLSCREEN_DIALOG" or "HIGH")
     local width = math.min(440, UIParent:GetWidth() - 32)
     card:SetWidth(width)
     card.title:SetWidth(width - 46)
@@ -344,6 +387,7 @@ do
     card.title:SetText(notice)
     card.body:SetText(plain)
     card:SetHeight(26 + math.ceil(card.title:GetStringHeight()) + math.ceil(card.body:GetStringHeight()))
+    place()
     card.preview = preview == true
     card.expires = GetTime() + 15
     card:Show()
@@ -2461,6 +2505,7 @@ function UI.CreateOptions()
             confirmPrompt(L[sp.button], L["重設"], function()
               for _, other in ipairs(SPEC) do if other.key then UI.Reset(other.key) end end
               MetroGuideDB.set.pos = nil
+              UI.ResetBuffPosition()
               changed(); UI.RefreshOptions()
             end)
             return
