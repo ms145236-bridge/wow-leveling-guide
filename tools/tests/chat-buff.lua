@@ -116,7 +116,7 @@ for _, locale in ipairs(locales) do
   chat(2, "Nef 20/40")
   chat(3, "黑龍徵補")
   for _, word in ipairs({"龍頭","義父","掛頭","龙头","义父","挂头","Dropping Ony","Onybuff",
-                        "tête Ony","cabeza de Onyxia","cabeça da Onyxia","오닉버프","голову Они"}) do
+                        "tête Ony","cabeza de Onyxia","cabeça da Onyxia","cabeça de Onyxia","Rallying Cry","오닉버프","голову Они"}) do
     chat(1, word, word)
     now = now + 60
   end
@@ -138,6 +138,11 @@ slash("bufftest 義父五分鐘後交頭")
 assert(#alerts == count+2 and messages[#messages]:find("[義父]", 1, true) and not messages[#messages]:find("五分鐘"))
 slash("bufftest Ony LFM")
 assert(#alerts == count+2 and miss == "沒有符合的龍頭關鍵字。")
+miss = nil
+slash("  BUFFTEST   |Hplayer:龍頭:1|h[玩家]|h   ")
+assert(#alerts == count+2 and miss == "沒有符合的龍頭關鍵字。", "hidden link matched")
+slash("bufftest |Hitem:123|h[龍頭]|h")
+assert(#alerts == count+3 and messages[#messages]:find("[龍頭]", 1, true))
 chat(2, "龍頭") -- preview does not clear a real cooldown
 now = now+60
 slash("BUFFTEST DROPPING ONY")

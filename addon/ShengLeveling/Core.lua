@@ -999,12 +999,13 @@ SLASH_METROGUIDE1 = "/slv"
 SLASH_METROGUIDE2 = "/lv" -- 舊指令保留
 SLASH_METROGUIDE3 = "/metro"
 SlashCmdList.METROGUIDE = function(msg)
-  msg = (msg or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
+  local original = (msg or ""):gsub("^%s+", ""):gsub("%s+$", "")
+  msg = original:lower()
   if not MG.db then return end
   if msg == "probe" then MG.try("probe", probe)
   elseif msg == "realign" or msg == "reset" then E.Realign(); MG.Refresh(true) -- reset 是舊名
   elseif msg == "config" then UI.OpenOptions()
-  elseif msg == "bufftest" or msg:match("^bufftest%s") then MG.TestBuffAlert(msg:match("^bufftest%s+(.+)$"))
+  elseif msg == "bufftest" or msg:match("^bufftest%s") then MG.TestBuffAlert(original:match("^%S+%s+(.+)$"))
   elseif msg == "macro" then MG.try("目標巨集", MG.T.MakeMacro)
   elseif msg == "minimap" then UI.Set("minimap", true); UI.ApplySettings()
   elseif msg:match("^lang") then
