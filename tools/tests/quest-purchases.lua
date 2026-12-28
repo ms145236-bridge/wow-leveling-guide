@@ -49,6 +49,10 @@ local function expect(action, id, reason)
 end
 
 expect("buy", 2594, "已接第三艦隊，空袋需先買蜜酒")
+local goals = C.Objectives
+C.Objectives = function(q) if q == 288 then return {} end return goals(q) end
+expect("buy", 2594, "日誌暫無目標，空袋仍須買蜜酒")
+C.Objectives = goals
 bags[2594] = 1
 expect("turnin", 942, "買到一壺就完成購買，先交化石")
 ready[288] = true
@@ -83,15 +87,25 @@ function UnitRace() return "Dwarf", "Dwarf", 3 end
 E = loadEngine()
 active[310], ready[310] = true, true
 assert(needsBuy("01-4", 2686), "針鋒相對可交時仍可先買酒引開守衛")
-active[310], ready[310], turned[310] = nil, nil, true
+turned[310] = true
+assert(not needsBuy("01-4", 2686), "針鋒相對已交，日誌尚未刷新也不重買")
+active[310], ready[310] = nil, nil
 assert(not needsBuy("01-4", 2686), "交完針鋒相對不回頭買酒")
 assert(needsBuy("02-14", 4371), "觀星仍可先買青銅管")
-turned[174] = true
+active[174] = true
+C.Objectives = function() return {} end
+assert(needsBuy("02-14", 4371), "觀星空目標不等於已有青銅管")
+ready[174] = true
+assert(not needsBuy("02-14", 4371), "觀星原生已可交不催買")
+active[174], ready[174], turned[174] = nil, nil, true
 assert(not needsBuy("02-14", 4371), "已交觀星不補買青銅管")
 assert(not needsBuy("03-35", 2842), "未走破碎的項鏈不催買銀錠")
 active[2198], bags[2842] = true, 4
 assert(needsBuy("03-35", 2842), "持有項鏈任務可提早補銀錠")
-active[2198], turned[2198], active[2199], bags[2842] = nil, true, true, 5
+active[2198], turned[2198], active[2199] = nil, true, true
+assert(needsBuy("03-35", 2842), "昂貴的知識空目標時仍缺一塊銀錠")
+C.Objectives = goals
+bags[2842] = 5
 assert(not needsBuy("03-35", 2842), "銀錠已足")
 active[2199], turned[2199], bags[2842] = nil, true, nil
 assert(not needsBuy("03-35", 2842), "交完昂貴的知識不再買銀錠")

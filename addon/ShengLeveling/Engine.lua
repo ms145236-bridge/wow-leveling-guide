@@ -744,14 +744,14 @@ local function isCleanedRingReturn(q)
 end
 
 -- 目標全部完成；日誌查不到目標（對話型任務）視為完成
-local function ready(q)
+local function ready(q, requireObjectives)
   if isCleanedRingReturn(q) then return C.IsOnQuest(q) and E.ItemCount(9362) > 0 and journalReady(q) end
   if R.quests[q] and (R.quests[q].supply or R.quests[q].confirmInteraction or R.quests[q].requiredLoot or R.quests[q].requiredItems) then return journalReady(q) end
   if C.IsReady(q) then return true end
   if C.IsFailed and C.IsFailed(q) then return false end -- 護送失敗：目標清單可能是空的，不能當成做完
   local obj = C.Objectives(q)
   if not obj then return false end
-  if #obj == 0 then return true end
+  if #obj == 0 then return not requireObjectives end -- 缺購買材料時，空清單不能代替原生可交狀態
   for _, o in ipairs(obj) do if not o.done then return false end end
   return true
 end
@@ -1254,7 +1254,7 @@ local function stepDone(step, map, x, y)
     end
     return turned(q) or (C.IsOnQuest(q) and ready(q))
   elseif t == "turnin" then return turned(q)
-  elseif t == "buy" then return E.ItemCount(s.item) >= (s.n or 1) or (s.fq ~= nil and (turned(s.fq) or (C.IsOnQuest(s.fq) and ready(s.fq))))
+  elseif t == "buy" then return E.ItemCount(s.item) >= (s.n or 1) or (s.fq ~= nil and (turned(s.fq) or (C.IsOnQuest(s.fq) and ready(s.fq, not s.pick))))
   elseif t == "level" then return (UnitLevel("player") or 0) >= (s.lv or 0)
   elseif t == "hearth" or t == "bind" then
     local k = s.bindK or s.bind -- 中文地點

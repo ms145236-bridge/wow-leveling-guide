@@ -2,7 +2,7 @@ if UnitFactionGroup("player") ~= "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route-alliance/*.md
 local _, MG = ...
 MG.Route = {
-  built = "9697fc10",
+  built = "f66fd8b2",
   stations = {
     { id="01-1", start="Human", name="北郡山谷", short=nil, visit=nil, map=1429, lv={1, 6}, video=nil, test=nil, alt=nil, when={race={"Human"}}, tips={{k="交通", text="人類出生地。別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長。", s={{"人類出生地", {race={"Human"}}}, {"別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長"}}}}, dungeon=nil, grind=nil, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="丹尼爾修士", map=1429, x=47.5, y=41.6}}, danger=nil,
       steps = {
@@ -345,7 +345,7 @@ MG.Route = {
         {t="accept", q=320, npc="雷傑德·麥酒", tgt="雷傑德·麥酒", map=1426, x=30.19, y=45.73},
         {t="turnin", q=96050, opt=true, tag="可跳過", npc="帕克斯頓·岡特爾", tgt="帕克斯頓·岡特爾", map=1426, x=35.5, y=40.2},
         {t="hearth", alts={{text="沿大路走回卡拉諾斯。", map=1426, x=47.4, y=52.5}}, bind="卡拉諾斯", hm=1426},
-        {t="buy", npc="旅店老闆", text="雷霆麥酒", item=2686, n=1, when={onQuestAny={310}}},
+        {t="buy", npc="旅店老闆", text="雷霆麥酒", item=2686, n=1, when={detourQuest=310}},
         {t="turnin", q=96629, npc="格雷姆羅克·匹斯諾爾", tgt="格雷姆羅克·匹斯諾爾", map=1426, x=47.67, y=52.31},
         {t="turnin", q=96044, opt=true, tag="可跳過", npc="托格努斯·燧火", tgt="托格努斯·燧火", map=1426, x=45.3, y=51.9},
         {t="turnin", q=96046, opt=true, tag="可跳過", npc="亞爾·錘石", tgt="亞爾·錘石", map=1426, x=50, y=50.3},
@@ -1825,7 +1825,7 @@ MG.Route = {
         {t="fp", node="米奈希爾港", map=1437, x=9.5, y=59.7},
         {t="accept", q=463, npc="大副菲茲莫斯", tgt="大副菲茲莫斯", map=1437, x=10.9, y=59.64},
         {t="accept", q=288, npc="大副菲茲莫斯", tgt="大副菲茲莫斯", map=1437, x=10.9, y=59.64},
-        {t="buy", npc="旅店老闆赫布瑞克", text="壺裝矮人蜜酒", item=2594, n=1, fq=288, map=1437, x=10.7, y=60.95, when={onQuestAny={288}}},
+        {t="buy", npc="旅店老闆赫布瑞克", text="壺裝矮人蜜酒", item=2594, n=1, fq=288, map=1437, x=10.7, y=60.95, when={detourQuest=288}},
         {t="turnin", q=942, npc="考古學家弗拉岡特", tgt="考古學家弗拉岡特", map=1437, x=10.84, y=60.43},
         {t="accept", q=943, npc="考古學家弗拉岡特", tgt="考古學家弗拉岡特", map=1437, x=10.84, y=60.43},
         {t="turnin", q=288, npc="大副菲茲莫斯", tgt="大副菲茲莫斯", map=1437, x=10.9, y=59.64},
