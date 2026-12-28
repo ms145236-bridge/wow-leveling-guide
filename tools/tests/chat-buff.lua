@@ -46,7 +46,7 @@ local function chat(channel, text, expected, guid)
   local count = #messages + (expected and 1 or 0)
   -- The GUID is argument 12 including the message itself. Argument 11 is the line ID.
   handler(frame, channels[channel], text, "Speaker", "", "", "", "", 0, 1, "", 0, 123, guid or "Player-other")
-  assert(#messages == count and #alerts == count, channels[channel].." / "..text)
+  assert(#messages == count and #alerts == count, (MG.uiLoc or "custom").." / "..channels[channel].." / "..text)
   if expected then
     assert(messages[count]:lower():find("["..expected:lower().."]", 1, true), "missing keyword: "..expected)
   end
@@ -94,4 +94,64 @@ settings.buffWords = ""
 chat(3, "A.B 龍頭")
 settings.buffWords = "  , ；\n、 "
 chat(3, "anything")
-print("chat-buff: multilingual keywords, clean text, shared cooldown and privacy passed")
+
+-- Feed the listener the real defaults, including after switching the UI language.
+MetroGuideDB = {}
+local function noop() end
+function CreateFrame() return {RegisterEvent=noop, SetScript=noop} end
+local function loadAddon(name)
+  assert(loadfile("addon/ShengLeveling/"..name..".lua"))("ShengLeveling", MG)
+end
+local locales = {"zhTW","zhCN","enUS","esES","esMX","deDE","frFR","koKR","ruRU","ptBR"}
+for _, locale in ipairs(locales) do
+  if locale ~= "zhTW" then loadAddon("Locales/"..locale) end
+end
+loadAddon("Compat")
+loadAddon("UI")
+env.UI, env.L = MG.UI, MG.L
+for _, locale in ipairs(locales) do
+  MG.SetLang(locale)
+  now = now + 60
+  chat(1, "Ony LFM")
+  chat(2, "Nef 20/40")
+  chat(3, "黑龍徵補")
+  for _, word in ipairs({"龍頭","義父","掛頭","龙头","义父","挂头","Dropping Ony","Onybuff",
+                        "tête Ony","cabeza de Onyxia","cabeça da Onyxia","cabeça de Onyxia","Rallying Cry","오닉버프","голову Они"}) do
+    chat(1, word, word)
+    now = now + 60
+  end
+  chat(4, "ГОЛОВУ ОНИ", "голову Они")
+  now = now + 60
+  chat(2, "TÊTE ONY", "tête Ony")
+end
+-- Run the registered /slv entry point with the same UI settings and matcher.
+MG.SetLang("zhTW")
+env.SlashCmdList = {}
+setfenv(assert(loadstring(source:match("(SlashCmdList%.METROGUIDE = function.*)") or error("missing slash command"))), env)()
+local slash = env.SlashCmdList.METROGUIDE
+local miss
+MG.msg = function(text) miss = text end
+local count = #alerts
+slash("bufftest")
+assert(#alerts == count+1 and alerts[#alerts]:find("[測試]", 1, true) and messages[#messages]:find("[龍頭]", 1, true))
+slash("bufftest 義父五分鐘後交頭")
+assert(#alerts == count+2 and messages[#messages]:find("[義父]", 1, true) and not messages[#messages]:find("五分鐘"))
+slash("bufftest Ony LFM")
+assert(#alerts == count+2 and miss == "沒有符合的龍頭關鍵字。")
+miss = nil
+slash("  BUFFTEST   |Hplayer:龍頭:1|h[玩家]|h   ")
+assert(#alerts == count+2 and miss == "沒有符合的龍頭關鍵字。", "hidden link matched")
+slash("bufftest |Hitem:123|h[龍頭]|h")
+assert(#alerts == count+3 and messages[#messages]:find("[龍頭]", 1, true))
+chat(2, "龍頭") -- preview does not clear a real cooldown
+now = now+60
+slash("BUFFTEST DROPPING ONY")
+assert(messages[#messages]:find("[Dropping Ony]", 1, true))
+chat(1, "義父", "義父") -- preview does not consume a real cooldown
+assert(not alerts[#alerts]:find("[測試]", 1, true))
+MG.UI.Set("buffWords", "")
+MG.UI.Set("buffAlert", false)
+slash("bufftest")
+assert(alerts[#alerts]:find("[測試]", 1, true) and not next(db) and sent == 0)
+assert(not MG.UI.Get("buffAlert") and MG.UI.Get("buffWords") == "")
+print("chat-buff: cross-language defaults, recruitment exclusions, clean text, shared cooldown and privacy passed")

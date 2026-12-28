@@ -65,8 +65,8 @@ local SPEC = {
   { start = true, hint = "選擇從哪個新手區開始的路線，預設是你種族的那條。" },
   { lang = true, label = "介面語言" },
   { key = "minimap", label = "顯示小地圖按鈕", def = true },
-  { key = "buffAlert", label = "龍頭回城提醒", def = true, hint = "頻道、公會、說話或大喊出現關鍵字時提醒，每分鐘最多一次。" },
-  { key = "buffWords", label = "龍頭關鍵字", edit = true, def = "龍頭、義父、龙头、义父、Ony buff、Ony head、Nef head",
+  { key = "buffAlert", label = "龍頭回城提醒", def = true, hint = "頻道、公會、說話或大喊出現關鍵字時提醒，每分鐘最多一次。輸入 /slv bufftest 預覽，也可在指令後加一句話測試。" },
+  { key = "buffWords", label = "龍頭關鍵字", edit = true, def = "龍頭、義父、掛頭、奈法頭、公主頭、屠龍者的咆哮",
     hint = "用逗號或頓號分隔，片語可含空格。按 Enter 儲存，留空停用，重設恢復預設詞。" },
   { button = "重新對齊", run = function() E.Realign() end, hint = "依目前的等級和任務重新找所在的站，並清掉這站的手動勾選。" },
   { section = "進階", fold = true },
@@ -125,10 +125,27 @@ local LOCALE_DEF = {
   ruRU = { barWidth = 350, listWidth = 450 },
   ptBR = { barWidth = 310, listWidth = 380 },
 }
+-- 各語系都能聽到其他語言的喊話。自己的語言排在最前面，西語兩區共用同一組。
+local buffLocale, buffList
+local function buffDefaults(key)
+  if buffList and buffLocale == MG.uiLoc then return buffList end
+  local groups, seen = {}, {}
+  local function add(locale)
+    local words = locale == "zhTW" and key or (MG.Locales and MG.Locales[locale] and MG.Locales[locale][key])
+    if words and not seen[words] then
+      seen[words] = true
+      groups[#groups + 1] = words
+    end
+  end
+  add(MG.uiLoc)
+  for _, locale in ipairs({ "zhTW", "zhCN", "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "koKR", "ruRU" }) do add(locale) end
+  buffLocale, buffList = MG.uiLoc, table.concat(groups, ", ")
+  return buffList
+end
 function UI.Get(key)
   local sp = SPEC_BY[key]
   local v = store(sp)[key]
-  if sp.edit and type(v) ~= "string" then return L[sp.def] end
+  if key == "buffWords" and type(v) ~= "string" then return buffDefaults(sp.def) end
   if v == nil then return LOCALE_DEF[MG.uiLoc] and LOCALE_DEF[MG.uiLoc][key] or sp.def end
   if sp.choices and type(v) ~= "number" then return sp.def end -- 舊版設定頁把選項畫成勾選框，可能存了 true/false
   return v
@@ -2450,7 +2467,7 @@ function UI.CreateOptions()
       eb:SetPoint("TOPLEFT")
       eb:SetPoint("BOTTOMRIGHT", reset, "BOTTOMLEFT", -6, 0)
       eb:SetAutoFocus(false)
-      eb:SetMaxLetters(256)
+      eb:SetMaxLetters(1024)
       eb:SetFont(FONT, 13, "")
       eb:SetTextColor(TEXT[1], TEXT[2], TEXT[3])
       eb:SetTextInsets(6, 6, 0, 0)

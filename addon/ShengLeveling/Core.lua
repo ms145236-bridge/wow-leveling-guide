@@ -10,42 +10,70 @@ local DEFAULTS = { notNow = {}, fpSeen = {}, fpSkip = {}, grindSkip = {}, dNo = 
 do
   local chat = CreateFrame("Frame")
   local previous, words, nextAlert = nil, {}, 0
-  local lower = strlower or string.lower
+  -- Lua 5.1 的 lower 不一定處理重音字母與俄文，補上預設詞會用到的大小寫。
+  local caseMap = {}
+  local upper = "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"
+  local lower = "àáâãäåæçèéêëìíîïðñòóôõöøùúûüýþабвгдеёжзийклмнопрстуфхцчшщъыьэюя"
+  for i = 1, #upper, 2 do caseMap[upper:sub(i, i+1)] = lower:sub(i, i+1) end
+  local function fold(s)
+    return (s:lower():gsub("[\195\208][\128-\191]", caseMap))
+  end
   local function restricted(v)
     return (issecretvalue and issecretvalue(v)) or (canaccessvalue and not canaccessvalue(v))
   end
+  local function updateWords()
+    local raw = UI.Get("buffWords")
+    if raw == previous then return end
+    previous, words = raw, {}
+    local list = raw:gsub("，", ","):gsub("、", ","):gsub("；", ";")
+    for part in list:gmatch("[^,;\r\n]+") do
+      local word = part:match("^%s*(.-)%s*$")
+      if word ~= "" then words[#words + 1] = { text = word, match = fold(word) } end
+    end
+  end
+  local function matchWord(msg)
+    -- 連結只看可見文字，避免隱藏資料和貼圖路徑命中。
+    local plain = msg:gsub("|H.-|h(.-)|h", "%1"):gsub("|T.-|t", ""):gsub("|A.-|a", "")
+      :gsub("|K.-|k", ""):gsub("|cn[%w_]+:", ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("[|%c]", " ")
+    local folded = fold(plain)
+    for _, word in ipairs(words) do
+      if folded:find(word.match, 1, true) then return word.text end
+    end
+  end
+  local function display(word, preview)
+    local notice = L["可能有人要放龍頭，留意時間回主城吃 Buff！"]
+    if preview then notice = "[" .. L["測試"] .. "] " .. notice end
+    if UIErrorsFrame then UIErrorsFrame:AddMessage(notice, 1, 0.82, 0) end
+    -- 只顯示自己設定的關鍵字，公會或自訂頻道的原文留在原分頁。
+    local label = word and ("|cffd9b25f[" .. word .. "]|r ") or ""
+    DEFAULT_CHAT_FRAME:AddMessage(label .. notice)
+  end
+  -- 本機預覽共用比對和顯示，不送聊天訊息，也不占用實際提醒的冷卻。
+  function MG.TestBuffAlert(sample)
+    updateWords()
+    if not sample or sample == "" then
+      display(words[1] and words[1].text, true)
+      return
+    end
+    local word = matchWord(sample)
+    if word then display(word, true) else MG.msg(L["沒有符合的龍頭關鍵字。"]) end
+  end
   local function onChat(_, _, msg, ...)
     if not MG.db or not UI.Get("buffAlert") or restricted(msg) or type(msg) ~= "string" then return end
-    local raw = UI.Get("buffWords")
-    if raw ~= previous then
-      previous, words = raw, {}
-      local list = raw:gsub("，", ","):gsub("、", ","):gsub("；", ";")
-      for part in list:gmatch("[^,;\r\n]+") do
-        local word = part:match("^%s*(.-)%s*$")
-        if word ~= "" then words[#words + 1] = { text = word, match = lower(word) } end
-      end
-    end
     local now = GetTime()
-    if #words == 0 or now < nextAlert then return end
+    if now < nextAlert then return end
+    updateWords()
+    if #words == 0 then return end
     local guid = select(11, ...)
     if restricted(guid) then return end
     if guid and guid ~= "" and UnitGUID then
       local me = UnitGUID("player")
       if restricted(me) or guid == me then return end
     end
-    -- 連結只看可見文字，避免隱藏資料和貼圖路徑命中。
-    local plain = msg:gsub("|H.-|h(.-)|h", "%1"):gsub("|T.-|t", ""):gsub("|A.-|a", "")
-      :gsub("|K.-|k", ""):gsub("|cn[%w_]+:", ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("[|%c]", " ")
-    local folded = lower(plain)
-    for _, word in ipairs(words) do
-      if folded:find(word.match, 1, true) then
-        nextAlert = now + 60
-        local notice = L["可能有人要放龍頭，留意時間回主城吃 Buff！"]
-        if UIErrorsFrame then UIErrorsFrame:AddMessage(notice, 1, 0.82, 0) end
-        -- 只顯示自己設定的關鍵字，公會或自訂頻道的原文留在原分頁。
-        DEFAULT_CHAT_FRAME:AddMessage("|cffd9b25f[" .. word.text .. "]|r " .. notice)
-        return
-      end
+    local word = matchWord(msg)
+    if word then
+      nextAlert = now + 60
+      display(word)
     end
   end
   for _, event in ipairs({ "CHAT_MSG_CHANNEL", "CHAT_MSG_GUILD", "CHAT_MSG_SAY", "CHAT_MSG_YELL" }) do
@@ -971,11 +999,13 @@ SLASH_METROGUIDE1 = "/slv"
 SLASH_METROGUIDE2 = "/lv" -- 舊指令保留
 SLASH_METROGUIDE3 = "/metro"
 SlashCmdList.METROGUIDE = function(msg)
-  msg = (msg or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
+  local original = (msg or ""):gsub("^%s+", ""):gsub("%s+$", "")
+  msg = original:lower()
   if not MG.db then return end
   if msg == "probe" then MG.try("probe", probe)
   elseif msg == "realign" or msg == "reset" then E.Realign(); MG.Refresh(true) -- reset 是舊名
   elseif msg == "config" then UI.OpenOptions()
+  elseif msg == "bufftest" or msg:match("^bufftest%s") then MG.TestBuffAlert(original:match("^%S+%s+(.+)$"))
   elseif msg == "macro" then MG.try("目標巨集", MG.T.MakeMacro)
   elseif msg == "minimap" then UI.Set("minimap", true); UI.ApplySettings()
   elseif msg:match("^lang") then

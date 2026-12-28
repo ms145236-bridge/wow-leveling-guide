@@ -479,9 +479,11 @@ MG.Locales.enUS = {
   ["灰色雜物賣店：每小時約 %s"] = "Gray junk to vendor: about %s per hour",
   ["裝綁綠藍裝：每小時約 %s（價格浮動大）"] = "BoE greens/blues: about %s per hour (prices vary)",
   ["龍頭回城提醒"] = "Dragon head alert",
-  ["頻道、公會、說話或大喊出現關鍵字時提醒，每分鐘最多一次。"] = "Watch channels, guild chat, say and yell for keywords. At most one alert per minute.",
+  ["頻道、公會、說話或大喊出現關鍵字時提醒，每分鐘最多一次。輸入 /slv bufftest 預覽，也可在指令後加一句話測試。"] = "Watch channels, guild chat, say and yell for keywords. At most one alert per minute. Use /slv bufftest for a preview or add a sample message to test it.",
   ["龍頭關鍵字"] = "Dragon head keywords",
   ["用逗號或頓號分隔，片語可含空格。按 Enter 儲存，留空停用，重設恢復預設詞。"] = "Separate words or phrases with commas. Press Enter to save. Leave blank to disable or reset to restore defaults.",
-  ["龍頭、義父、龙头、义父、Ony buff、Ony head、Nef head"] = "Ony buff, Ony head, Nef head, Onyxia head, Nefarian head, Rallying Cry",
+  ["龍頭、義父、掛頭、奈法頭、公主頭、屠龍者的咆哮"] = "Dropping Ony, Dropping Nef, Ony buff, Ony head, Nef head, Nef buff, Onyxia head, Onyxia buff, Nefarian head, Rallying Cry",
+  ["測試"] = "Test",
+  ["沒有符合的龍頭關鍵字。"] = "No dragon head keywords matched.",
   ["可能有人要放龍頭，留意時間回主城吃 Buff！"] = "Possible dragon head turn-in! Check the time and head to the capital for the buff.",
 }
