@@ -478,4 +478,10 @@ MG.Locales.enUS = {
   ["掉錢：每小時約 %s"] = "Coin: about %s per hour",
   ["灰色雜物賣店：每小時約 %s"] = "Gray junk to vendor: about %s per hour",
   ["裝綁綠藍裝：每小時約 %s（價格浮動大）"] = "BoE greens/blues: about %s per hour (prices vary)",
+  ["龍頭回城提醒"] = "Dragon head alert",
+  ["頻道、公會、說話或大喊出現關鍵字時提醒，每分鐘最多一次。"] = "Watch channels, guild chat, say and yell for keywords. At most one alert per minute.",
+  ["龍頭關鍵字"] = "Dragon head keywords",
+  ["用逗號或頓號分隔，片語可含空格。按 Enter 儲存，留空停用，重設恢復預設詞。"] = "Separate words or phrases with commas. Press Enter to save. Leave blank to disable or reset to restore defaults.",
+  ["龍頭、義父、龙头、义父、Ony buff、Ony head、Nef head"] = "Ony buff, Ony head, Nef head, Onyxia head, Nefarian head, Rallying Cry",
+  ["可能有人要放龍頭，留意時間回主城吃 Buff！"] = "Possible dragon head turn-in! Check the time and head to the capital for the buff.",
 }

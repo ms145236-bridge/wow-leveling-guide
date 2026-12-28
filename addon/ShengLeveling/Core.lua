@@ -5,6 +5,56 @@ local L = MG.L
 local R = MG.Route or { stations = {}, quests = {} }
 
 local DEFAULTS = { notNow = {}, fpSeen = {}, fpSkip = {}, grindSkip = {}, dNo = {}, dDismiss = {}, mark = {}, pin = {}, skip = {}, skipNote = {}, optNote = {}, latch = {}, drop = {}, carry = {}, shown = true } -- 其餘設定的預設在 UI.lua 的設定表
+-- CHAT_BUFF_BEGIN
+-- 獨立收聊天事件，避免把聊天內容放入 probe 或觸發任務重算。
+do
+  local chat = CreateFrame("Frame")
+  local previous, words, nextAlert = nil, {}, 0
+  local lower = strlower or string.lower
+  local function restricted(v)
+    return (issecretvalue and issecretvalue(v)) or (canaccessvalue and not canaccessvalue(v))
+  end
+  local function onChat(_, _, msg, ...)
+    if not MG.db or not UI.Get("buffAlert") or restricted(msg) or type(msg) ~= "string" then return end
+    local raw = UI.Get("buffWords")
+    if raw ~= previous then
+      previous, words = raw, {}
+      local list = raw:gsub("，", ","):gsub("、", ","):gsub("；", ";")
+      for part in list:gmatch("[^,;\r\n]+") do
+        local word = part:match("^%s*(.-)%s*$")
+        if word ~= "" then words[#words + 1] = { text = word, match = lower(word) } end
+      end
+    end
+    local now = GetTime()
+    if #words == 0 or now < nextAlert then return end
+    local guid = select(11, ...)
+    if restricted(guid) then return end
+    if guid and guid ~= "" and UnitGUID then
+      local me = UnitGUID("player")
+      if restricted(me) or guid == me then return end
+    end
+    -- 連結只看可見文字，避免隱藏資料和貼圖路徑命中。
+    local plain = msg:gsub("|H.-|h(.-)|h", "%1"):gsub("|T.-|t", ""):gsub("|A.-|a", "")
+      :gsub("|K.-|k", ""):gsub("|cn[%w_]+:", ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("[|%c]", " ")
+    local folded = lower(plain)
+    for _, word in ipairs(words) do
+      if folded:find(word.match, 1, true) then
+        nextAlert = now + 60
+        local notice = L["可能有人要放龍頭，留意時間回主城吃 Buff！"]
+        if UIErrorsFrame then UIErrorsFrame:AddMessage(notice, 1, 0.82, 0) end
+        -- 只顯示自己設定的關鍵字，公會或自訂頻道的原文留在原分頁。
+        DEFAULT_CHAT_FRAME:AddMessage("|cffd9b25f[" .. word.text .. "]|r " .. notice)
+        return
+      end
+    end
+  end
+  for _, event in ipairs({ "CHAT_MSG_CHANNEL", "CHAT_MSG_GUILD", "CHAT_MSG_SAY", "CHAT_MSG_YELL" }) do
+    chat:RegisterEvent(event)
+  end
+  chat:SetScript("OnEvent", onChat)
+end
+-- CHAT_BUFF_END
+
 local f = CreateFrame("Frame")
 local registered = {} -- 事件 → 是否註冊成功（probe 用）
 local trace = {} -- 事件參數紀錄（probe 用）
