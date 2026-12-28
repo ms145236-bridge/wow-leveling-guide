@@ -21,6 +21,26 @@ do
   local function restricted(v)
     return (issecretvalue and issecretvalue(v)) or (canaccessvalue and not canaccessvalue(v))
   end
+  -- 屠龍者的咆哮（永恆及經典版）。只在關鍵字命中或提示顯示中查詢，讀不到時照常提醒。
+  local dragonBuffs = { 22888, 1304452, 355363 }
+  local function longBuff(get, id, cutoff)
+    local aura = get(id)
+    if restricted(aura) or not aura then return false end
+    local expires = aura.expirationTime
+    return not restricted(expires) and type(expires) == "number" and expires > cutoff
+  end
+  local function hasLongDragonBuff()
+    local get = C_UnitAuras and C_UnitAuras.GetPlayerAuraBySpellID
+    if not get then return false end
+    local minutes = UI.Get("buffMinutes")
+    if minutes >= 120 then return false end
+    local cutoff = GetTime() + minutes * 60
+    for _, id in ipairs(dragonBuffs) do
+      local ok, active = pcall(longBuff, get, id, cutoff)
+      if ok and active then return true end
+    end
+    return false
+  end
   local function updateWords()
     local raw = UI.Get("buffWords")
     if raw == previous then return end
@@ -47,7 +67,7 @@ do
   local function display(plain, preview)
     local notice = L["可能有人要放龍頭，留意時間回主城吃 Buff！"]
     if preview then notice = "[" .. L["測試"] .. "] " .. notice end
-    UI.ShowBuffAlert(notice, plain)
+    UI.ShowBuffAlert(notice, plain, preview)
   end
   -- 本機預覽共用比對和顯示，不送聊天訊息。
   function MG.TestBuffAlert(sample)
@@ -59,7 +79,11 @@ do
     local plain = matchingText(sample)
     if plain then display(plain, true) else MG.msg(L["沒有符合的龍頭關鍵字。"]) end
   end
-  local function onChat(_, _, msg, ...)
+  local function onChat(_, event, msg, ...)
+    if event == "UNIT_AURA" then
+      if UI.IsLiveBuffAlertShown() and hasLongDragonBuff() then UI.HideBuffAlert() end
+      return
+    end
     if not MG.db or not UI.Get("buffAlert") or restricted(msg) or type(msg) ~= "string" then return end
     updateWords()
     if #words == 0 then return end
@@ -70,11 +94,12 @@ do
       if restricted(me) or guid == me then return end
     end
     local plain = matchingText(msg)
-    if plain then display(plain) end
+    if plain and not hasLongDragonBuff() then display(plain) end
   end
   for _, event in ipairs({ "CHAT_MSG_CHANNEL", "CHAT_MSG_GUILD", "CHAT_MSG_SAY", "CHAT_MSG_YELL" }) do
     chat:RegisterEvent(event)
   end
+  if chat.RegisterUnitEvent then chat:RegisterUnitEvent("UNIT_AURA", "player") end
   chat:SetScript("OnEvent", onChat)
 end
 -- CHAT_BUFF_END

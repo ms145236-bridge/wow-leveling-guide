@@ -6,26 +6,35 @@ local listener = assert(source:match("%-%- CHAT_BUFF_BEGIN(.-)%-%- CHAT_BUFF_END
                         "Cannot locate Core.lua chat buff listener")
 
 local alerts, sent = {}, 0
-local settings = {buffAlert=true, buffWords=" 龍頭 , 龙头 ， OnY 、 Nef ; 屠龍 ； 交頭 \n Rallying Cry "}
+local settings = {buffAlert=true, buffMinutes=60, buffWords=" 龍頭 , 龙头 ， OnY 、 Nef ; 屠龍 ； 交頭 \n Rallying Cry "}
 local db = {}
 local MG = {db=db}
 local channels = {"CHAT_MSG_CHANNEL", "CHAT_MSG_GUILD", "CHAT_MSG_SAY", "CHAT_MSG_YELL"}
-local registered, frame, handler = {}
+local registered, frame, handler, auraUnit = {}
+local shown
 local function outgoing() sent = sent + 1 end
-local function card(notice, plain)
+local function card(notice, plain, preview)
   assert(type(notice) == "string" and notice ~= "", "missing alert title")
   assert(type(plain) == "string" and not plain:find("[|%c]"), "unsafe quoted text")
-  alerts[#alerts+1] = {notice=notice, plain=plain}
+  shown = {notice=notice, plain=plain, preview=preview}
+  alerts[#alerts+1] = shown
 end
+local function live() return shown and not shown.preview end
+local function dismiss() shown = nil end
 local env = {
   DEFAULT_CHAT_FRAME={AddMessage=function() error("chat copied across tabs") end},
   UIErrorsFrame={AddMessage=function() error("duplicate alert outside the card") end},
-  MG=MG, UI={Get=function(key) return settings[key] end, ShowBuffAlert=card},
+  MG=MG, UI={Get=function(key) return settings[key] end, ShowBuffAlert=card,
+             IsLiveBuffAlertShown=live, HideBuffAlert=dismiss},
   L=setmetatable({}, {__index=function(_, key) return key end}),
   CreateFrame=function(kind)
     assert(kind == "Frame" and not frame, "expected one independent chat listener")
     frame = {
       RegisterEvent=function(_, event) registered[event] = true end,
+      RegisterUnitEvent=function(_, event, unit)
+        assert(event == "UNIT_AURA" and unit == "player")
+        auraUnit = unit
+      end,
       SetScript=function(_, script, fn) assert(script == "OnEvent"); handler = fn end,
     }
     return frame
@@ -38,6 +47,7 @@ local env = {
 env._G = env
 setfenv(assert(loadstring(listener)), setmetatable(env, {__index=_G}))()
 assert(handler, "missing OnEvent")
+assert(auraUnit == "player", "missing player aura listener")
 for _, event in ipairs(channels) do assert(registered[event], event) end
 for event in pairs(registered) do
   assert(event == channels[1] or event == channels[2] or event == channels[3] or event == channels[4],
@@ -50,6 +60,7 @@ local function chat(channel, text, expected, guid)
   handler(frame, channels[channel], text, "Speaker", "", "", "", "", 0, 1, "", 0, 123, guid or "Player-other")
   assert(#alerts == count, (MG.uiLoc or "custom").." / "..channels[channel].." / "..text)
   if expected then
+    assert(live(), "expected a live card")
     assert(alerts[count].notice == env.L["可能有人要放龍頭，留意時間回主城吃 Buff！"])
     assert(alerts[count].plain == expected, "expected quote: "..expected..", got: "..alerts[count].plain)
   end
@@ -86,6 +97,61 @@ chat(4, "[100%] now", "[100%] now")
 settings.buffWords = "義父"
 chat(1, "義父五分鐘後交", "義父五分鐘後交")
 chat(2, "義父五分鐘後交", "義父五分鐘後交")
+
+-- At GetTime() == 100, expiry 3700 is exactly 60 minutes away.
+local auras = {[16609]={spellId=16609, expirationTime=7300}}
+local function auraChanged() handler(frame, "UNIT_AURA", "player", {}) end
+local function byID(id) return auras[id] end
+env.C_UnitAuras = {GetPlayerAuraBySpellID=byID}
+for _, id in ipairs({22888, 1304452, 355363}) do
+  chat(1, "義父要交了", "義父要交了")
+  auraChanged()
+  assert(live(), "unrelated buff hid the alert")
+  auras[id] = {spellId=id, expirationTime=7300, duration=7200}
+  auraChanged()
+  assert(not shown, "new dragon buff must dismiss the live alert: "..id)
+  for channel=1,4 do chat(channel, "謝謝義父") end
+  auras[id].expirationTime = 3701
+  chat(1, "謝謝義父")
+  for _, expiry in ipairs({3700, 3699, 100, 99}) do
+    auras[id].expirationTime = expiry
+    chat(2, "義父", "義父")
+  end
+  settings.buffMinutes = 30
+  auras[id].expirationTime = 1901
+  chat(1, "謝謝義父")
+  auras[id].expirationTime = 1900
+  chat(1, "義父", "義父")
+  settings.buffMinutes = 0
+  auras[id].expirationTime = 101
+  chat(1, "謝謝義父")
+  auras[id].expirationTime = 100
+  chat(1, "義父", "義父")
+  settings.buffMinutes = 120
+  auras[id].expirationTime = 7300
+  chat(1, "義父", "義父")
+  auraChanged()
+  assert(live(), "a full two-hour buff should be allowed at 120 minutes")
+  settings.buffMinutes = 60
+  chat(1, "謝謝義父")
+  auras[id] = nil
+  auraChanged()
+  chat(1, "義父", "義父")
+end
+-- Unreadable aura data cannot establish a long remaining duration.
+auras[22888] = {spellId=22888, duration=7200}
+chat(1, "義父", "義父")
+auras[22888].expirationTime = 7300
+env.issecretvalue = function(value) return value == 7300 end
+chat(1, "義父", "義父")
+env.issecretvalue = nil
+env.canaccessvalue = function(value) return value ~= auras[22888] end
+chat(1, "義父", "義父")
+env.canaccessvalue = nil
+env.C_UnitAuras.GetPlayerAuraBySpellID = function() error("restricted aura API") end
+chat(1, "義父", "義父")
+env.C_UnitAuras = nil
+chat(1, "義父", "義父")
 settings.buffWords = ""
 chat(3, "A.B 龍頭")
 settings.buffWords = "  , ；\n、 "
@@ -106,6 +172,7 @@ loadAddon("Compat")
 loadAddon("UI")
 env.UI, env.L = MG.UI, MG.L
 env.UI.ShowBuffAlert = card
+env.UI.IsLiveBuffAlertShown, env.UI.HideBuffAlert = live, dismiss
 for _, locale in ipairs(locales) do
   MG.SetLang(locale)
   chat(1, "Ony LFM")
@@ -141,6 +208,14 @@ chat(2, "龍頭", "龍頭")
 slash("BUFFTEST DROPPING ONY in 5")
 assert(alerts[#alerts].plain == "DROPPING ONY in 5")
 chat(1, "義父", "義父")
+env.C_UnitAuras = {GetPlayerAuraBySpellID=byID}
+chat(1, "謝謝義父")
+slash("bufftest 謝謝義父")
+assert(shown and shown.preview == true and shown.plain == "謝謝義父")
+auraChanged()
+assert(shown and shown.preview, "player aura updates must not dismiss previews")
+chat(2, "謝謝義父")
+assert(shown and shown.preview, "a suppressed chat match dismissed a preview")
 MG.UI.Set("buffWords", "")
 MG.UI.Set("buffAlert", false)
 slash("bufftest")
