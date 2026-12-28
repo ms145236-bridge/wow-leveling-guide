@@ -742,7 +742,7 @@ function UI.StepTooltip(owner, s, prefix, side)
   if (s.t == "travel" or s.t == "bind" or type(s.way) == "number") and s.text then addLine(s.text, TEXT[1], TEXT[2], TEXT[3], true) end
   if s.q then
     local same = MG.sameLang -- 任務日誌的文字是客戶端語言：和介面同語言才用
-    local objText = same and questBody[s.q]
+    local objText = (s.t == "do" and s.q == 92679 and s.hint) or (same and questBody[s.q])
     if same and not objText then
       objText = select(2, C.QuestText(s.q))
       if objText and objText ~= "" then questBody[s.q] = objText end
@@ -2568,10 +2568,12 @@ end
 local VERBS = { "殺死", "殺掉", "擊殺", "擊敗", "收集", "取得", "拿到", "找到", "摧毀", "消滅" }
 
 -- 目標：只有一項時回傳一行文字與數字；多項時回傳 header 與每項 { text, num, done }（未完成在前）。數字（3/8）另外放，排版時獨立一欄
-local function objectiveLines(q)
-  local obj = C.Objectives(q)
+local function objectiveLines(s)
+  local obj = C.Objectives(s.q)
   if not obj or #obj == 0 then return nil end
   local function count(o) return o.need and ((o.have or 0) .. "/" .. o.need) or nil end
+  -- 鮮血之稅：步驟列只計找人的進度，兩項日誌進度都保留在滑鼠提示。
+  if s.q == 92679 and s.hint then return s.hint, nil, nil, count(obj[1]) end
   local same = MG.sameLang -- 目標文字是客戶端語言：和介面不同語言（預覽）時只顯示「目標 n/m」
   if #obj == 1 then
     local o = obj[1]
@@ -2668,7 +2670,7 @@ function UI.Render(S)
     elseif s.t == "do" and s.providedVisit then l2 = s.hint
     elseif s.t == "do" and info and (info.farmMaterial or (info.requiredItems and s.when and s.when.workMap)) then l2 = s.hint
     elseif s.t == "do" then
-      local one, header, lines, num = objectiveLines(s.q)
+      local one, header, lines, num = objectiveLines(s)
       if lines then l2, objList = header, lines else l2, l2num = one or s.hint, one and num end
     elseif s.t == "note" then l2 = s.text
     elseif s.t == "level" then l2 = L["目前 %d 級"]:format(lv)
@@ -2856,7 +2858,7 @@ function UI.Render(S)
     local title = UI.StepTitle(s)
     line(v ~= "" and (hex(GOLD) .. v .. "|r " .. title) or title, TEXT) -- 動詞金色（和清單、主標題一致）；順路任務寫「順路」
     if s.t == "do" and s.q then
-      local one, _, lines, num = objectiveLines(s.q)
+      local one, _, lines, num = objectiveLines(s)
       if lines then
         -- 多目標：每項一行「名稱 數字」（未完成在前），最多 3 行，多的收成「…還有 n 項」
         for j, o in ipairs(lines) do

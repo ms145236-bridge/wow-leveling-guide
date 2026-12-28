@@ -14810,3 +14810,14 @@
 04-T0.5.md:178｜說明｜帶本職 T0 頭和胸回主城，完成最後兩件換裝。｜Volte à sua capital com o elmo e o peitoral T0 da sua classe para trocar as duas últimas peças.
 04-45到60級.md:1525｜說明｜先點腐化樹樁引出裂皮，擊敗後在遺骸上種下種子。｜Clique na árvore corrompida, derrote o anciente invocado e plante a semente nos restos dele.
 04-45到60級.md:1611｜說明｜污化丘陵東側有 57 級精英『苦痛者』瑟拉史卓斯遊走。點腐化樹樁會引出 56 級精英裂皮。｜Um elite de nível 57 patrulha a leste das colinas. Clicar na árvore corrompida invoca um elite de nível 56.
+01-第一段-1到12級.md:873｜說明｜到荒原果園找阿梅莉雅‧荒原。聽亞瓦里安說故事是選做。｜Encontre Aamelia Campo de Vento no Pomar dos Campo de Vento. Ouvir a história de Alvarion é opcional.
+06-路線外任務.md:650｜路線外理由｜滿級支線，想解這條任務線再留。｜Missão secundária de nível 60. Guarde se quiser seguir esta sequência.
+06-路線外任務.md:921｜路線外理由｜青銅龍軍團的戒指任務，想換戒指再留。｜Guarde esta missão da Revoada Bronze para obter ou trocar um anel.
+06-路線外任務.md:938｜路線外理由｜限牧師／法師／術士／德魯伊，滿級支線，想解這條任務線再留。｜Somente Sacerdote, Mago, Bruxo ou Druida. Missão secundária de nível 60. Guarde se quiser seguir esta sequência.
+06-路線外任務.md:1056｜路線外理由｜海達克西斯公爵的任務，準備跑熔火之心就留著。｜Guarde esta missão do Duque Hidráxis se pretende ir ao Núcleo Derretido.
+06-路線外任務.md:1130｜路線外理由｜限術士，滿級支線，想解這條任務線再留。｜Somente Bruxo. Missão secundária de nível 60. Guarde se quiser seguir esta sequência.
+06-路線外任務.md:1294｜路線外理由｜銀色黎明任務，備齊所需物品再去聖光之願禮拜堂。｜Aurora Argêntea: reúna os itens antes de ir à Capela Esperança da Luz.
+06-路線外任務.md:1455｜路線外理由｜限獵人，滿級支線，想解這條任務線再留。｜Somente Caçador. Missão secundária de nível 60. Guarde se quiser seguir esta sequência.
+06-路線外任務.md:1648｜路線外理由｜黑石塔上層的龍蛋任務，準備去孵化間就留著。｜Guarde esta missão dos ovos para o Viveiro no Pico da Rocha Negra Superior.
+06-路線外任務.md:1655｜路線外理由｜黑石塔上層的鍛造任務，進本前記得帶上任務物品。｜Ferraria no Pico da Rocha Negra Superior. Leve os itens de missão para a masmorra.
+06-路線外任務.md:1677｜路線外理由｜限戰士／聖騎士，滿級支線，想解這條任務線再留。｜Somente Guerreiro ou Paladino. Missão secundária de nível 60. Guarde se quiser seguir esta sequência.

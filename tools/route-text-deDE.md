@@ -14587,3 +14587,14 @@
 04-T0.5.md:178｜說明｜帶本職 T0 頭和胸回主城，完成最後兩件換裝。｜Kehrt mit Helm und Brustschutz eures T0-Sets in eure Hauptstadt zurück, um die letzten beiden Teile aufzuwerten.
 04-45到60級.md:1525｜說明｜先點腐化樹樁引出裂皮，擊敗後在遺骸上種下種子。｜Klicke auf den verderbten Baum, besiege den herbeigerufenen Uralten und pflanze den Samen in seine Überreste.
 04-45到60級.md:1611｜說明｜污化丘陵東側有 57 級精英『苦痛者』瑟拉史卓斯遊走。點腐化樹樁會引出 56 級精英裂皮。｜Östlich der Hügel patrouilliert ein Elitegegner der Stufe 57. Ein Klick auf den verderbten Baum ruft einen Elitegegner der Stufe 56 herbei.
+01-第一段-1到12級.md:873｜說明｜到荒原果園找阿梅莉雅‧荒原。聽亞瓦里安說故事是選做。｜Sucht Aamelia Windfield im Obsthain der Windfields. Alvarions Geschichte ist optional.
+06-路線外任務.md:650｜路線外理由｜滿級支線，想解這條任務線再留。｜Nebenquest für Stufe 60. Behalte sie, wenn du die Questreihe spielen willst.
+06-路線外任務.md:921｜路線外理由｜青銅龍軍團的戒指任務，想換戒指再留。｜Behalte diese Quest des bronzenen Drachenschwarms, wenn du einen Ring erhalten oder tauschen möchtest.
+06-路線外任務.md:938｜路線外理由｜限牧師／法師／術士／德魯伊，滿級支線，想解這條任務線再留。｜Nur Priester, Magier, Hexenmeister oder Druiden. Nebenquest für Stufe 60. Behalte sie, wenn du die Questreihe spielen willst.
+06-路線外任務.md:1056｜路線外理由｜海達克西斯公爵的任務，準備跑熔火之心就留著。｜Behalte diese Quest von Fürst Hydraxis für den Geschmolzenen Kern.
+06-路線外任務.md:1130｜路線外理由｜限術士，滿級支線，想解這條任務線再留。｜Nur Hexenmeister. Nebenquest für Stufe 60. Behalte sie, wenn du die Questreihe spielen willst.
+06-路線外任務.md:1294｜路線外理由｜銀色黎明任務，備齊所需物品再去聖光之願禮拜堂。｜Argentumdämmerung: Sammle die benötigten Gegenstände, bevor du zur Kapelle des Hoffnungsvollen Lichts reist.
+06-路線外任務.md:1455｜路線外理由｜限獵人，滿級支線，想解這條任務線再留。｜Nur Jäger. Nebenquest für Stufe 60. Behalte sie, wenn du die Questreihe spielen willst.
+06-路線外任務.md:1648｜路線外理由｜黑石塔上層的龍蛋任務，準備去孵化間就留著。｜Behalte diese Eierquest für den Brutraum in der Oberen Schwarzfelsspitze.
+06-路線外任務.md:1655｜路線外理由｜黑石塔上層的鍛造任務，進本前記得帶上任務物品。｜Schmiedekunst in der Oberen Schwarzfelsspitze. Nimm die Questgegenstände mit.
+06-路線外任務.md:1677｜路線外理由｜限戰士／聖騎士，滿級支線，想解這條任務線再留。｜Nur Krieger oder Paladin. Nebenquest für Stufe 60. Behalte sie, wenn du die Questreihe spielen willst.

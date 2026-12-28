@@ -55,6 +55,30 @@ for name, id in pairs({Human=1, Dwarf=3, Gnome=7, NightElf=4, Skyborne=33}) do
     end
   end
 end
+-- Skyborne already know Stormwind before the first taxi map visit.
+do
+  local function afterPortal(name, id, known)
+    race, raceID, db.start, level = name, id, "Skyborne", 12
+    position, db.fpNodes = {1453,80.2,38.4}, known
+    E.Build()
+    local st = assert(E.byId["01-8"])
+    for i, step in ipairs(st.list) do
+      if step.s.t == "turnin" and step.s.q == 94947 then
+        local fp, bind = st.list[i+1], st.list[i+2]
+        assert(fp.s.t == "fp" and fp.s.map == 1453 and bind.s.t == "bind")
+        local visit = {id=st.id, lv=st.lv, index=st.index, list={fp, bind}}
+        local state = E.Locate(visit)
+        return state.steps[assert(state.cur)].s.t
+      end
+    end
+    error("missing Stormwind handoff")
+  end
+  assert(afterPortal("Skyborne", 33, nil) == "bind", "Skyborne sent to the Stormwind flight master")
+  assert(afterPortal("Skyborne", 33, {}) == "bind" and next(db.fpNodes) == nil)
+  assert(afterPortal("Human", 1, {}) == "fp", "route choice alone must not grant the node")
+  assert(afterPortal("Human", 1, {["暴風城"]=true}) == "bind")
+  db.fpNodes, position = {}, {}
+end
 race, raceID, db.start, level = "Human", 1, nil, 43
 E.Build()
 -- Check the actual navigation cursor with the item absent, present, accepted,
