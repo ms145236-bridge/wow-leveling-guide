@@ -478,4 +478,10 @@ MG.Locales.frFR = {
   ["掉錢：每小時約 %s"] = "Argent : environ %s par heure",
   ["灰色雜物賣店：每小時約 %s"] = "Objets gris au marchand : environ %s par heure",
   ["裝綁綠藍裝：每小時約 %s（價格浮動大）"] = "Verts/bleus LqE : environ %s par heure (prix variables)",
+  ["龍頭回城提醒"] = "Alerte tête de dragon",
+  ["頻道、公會、說話或大喊出現關鍵字時提醒，每分鐘最多一次。"] = "Surveille les canaux, la guilde, les paroles et les cris. Une alerte par minute au maximum.",
+  ["龍頭關鍵字"] = "Mots-clés",
+  ["用逗號或頓號分隔，片語可含空格。按 Enter 儲存，留空停用，重設恢復預設詞。"] = "Séparez les mots ou expressions par des virgules. Entrée pour enregistrer. Laissez vide pour désactiver ou réinitialisez la liste.",
+  ["龍頭、義父、龙头、义父、Ony buff、Ony head、Nef head"] = "tête d’Onyxia, tête d'Onyxia, tête de Nefarian, buff Ony, Ony head, Nef head",
+  ["可能有人要放龍頭，留意時間回主城吃 Buff！"] = "Remise de tête de dragon possible ! Vérifiez l’heure pour profiter du bonus en capitale.",
 }

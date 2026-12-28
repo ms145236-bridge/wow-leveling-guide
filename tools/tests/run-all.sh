@@ -7,6 +7,8 @@ lua5.1 tools/tests/map-order.lua
 lua5.1 tools/tests/waterskins.lua
 lua5.1 tools/tests/blood-tithe.lua
 lua5.1 tools/tests/offroute-pve.lua
+lua5.1 tools/tests/chat-buff.lua
+lua5.1 tools/tests/chat-buff-options.lua
 lua5.1 tools/tests/darrowshire-target.lua
 lua5.1 tools/tests/stv-bloodscalp.lua
 lua5.1 tools/tests/keep-quest.lua

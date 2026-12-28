@@ -65,6 +65,9 @@ local SPEC = {
   { start = true, hint = "選擇從哪個新手區開始的路線，預設是你種族的那條。" },
   { lang = true, label = "介面語言" },
   { key = "minimap", label = "顯示小地圖按鈕", def = true },
+  { key = "buffAlert", label = "龍頭回城提醒", def = true, hint = "頻道、公會、說話或大喊出現關鍵字時提醒，每分鐘最多一次。" },
+  { key = "buffWords", label = "龍頭關鍵字", edit = true, def = "龍頭、義父、龙头、义父、Ony buff、Ony head、Nef head",
+    hint = "用逗號或頓號分隔，片語可含空格。按 Enter 儲存，留空停用，重設恢復預設詞。" },
   { button = "重新對齊", run = function() E.Realign() end, hint = "依目前的等級和任務重新找所在的站，並清掉這站的手動勾選。" },
   { section = "進階", fold = true },
   { sub = "步驟列" },
@@ -125,6 +128,7 @@ local LOCALE_DEF = {
 function UI.Get(key)
   local sp = SPEC_BY[key]
   local v = store(sp)[key]
+  if sp.edit and type(v) ~= "string" then return L[sp.def] end
   if v == nil then return LOCALE_DEF[MG.uiLoc] and LOCALE_DEF[MG.uiLoc][key] or sp.def end
   if sp.choices and type(v) ~= "number" then return sp.def end -- 舊版設定頁把選項畫成勾選框，可能存了 true/false
   return v
@@ -2437,6 +2441,37 @@ function UI.CreateOptions()
         v:SetText(UI.Get(sp.key) .. (sp.unit or ""))
       end }
       lines[#lines + 1] = { kind = "slider", label = label(sp.label, sp.hint), ctrl = slider, value = v, dy = 4, pin = sp.pin }
+    elseif sp.edit then
+      local row = CreateFrame("Frame", nil, content)
+      row:SetHeight(22)
+      local reset = goldButton(row, L["重設"], textWidth(L["重設"], 13) + 18)
+      reset:SetPoint("RIGHT")
+      local eb = CreateFrame("EditBox", nil, row)
+      eb:SetPoint("TOPLEFT")
+      eb:SetPoint("BOTTOMRIGHT", reset, "BOTTOMLEFT", -6, 0)
+      eb:SetAutoFocus(false)
+      eb:SetMaxLetters(256)
+      eb:SetFont(FONT, 13, "")
+      eb:SetTextColor(TEXT[1], TEXT[2], TEXT[3])
+      eb:SetTextInsets(6, 6, 0, 0)
+      box(eb, BRONZE)
+      local function refresh()
+        if eb:HasFocus() then return end
+        eb:SetText(UI.Get(sp.key))
+        eb:SetCursorPosition(0)
+      end
+      eb:SetScript("OnEditFocusLost", function(self)
+        local value = self:GetText()
+        if value ~= UI.Get(sp.key) then UI.Set(sp.key, value) end
+        self:SetCursorPosition(0)
+      end)
+      eb:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
+      eb:SetScript("OnEscapePressed", function(self) self:SetText(UI.Get(sp.key)); self:ClearFocus() end)
+      eb:SetScript("OnHide", function(self) self:ClearFocus() end)
+      reset:SetScript("OnClick", function() eb:ClearFocus(); UI.Reset(sp.key); refresh() end)
+      explain(L[sp.label], sp.hint, eb)
+      options.widgets[#options.widgets + 1] = { refresh = refresh }
+      lines[#lines + 1] = { kind = "edit", label = label(sp.label, sp.hint), ctrl = row, dy = 1 }
     elseif sp.key and not sp.choices then
       local cb = UI.Checkbox(content, 16)
       cb:SetScript("OnClick", function() toggleSetting(sp); changed(sp); UI.RefreshOptions() end)
@@ -2535,6 +2570,8 @@ function UI.CreateOptions()
         if e.kind == "slider" then
           e.ctrl:SetWidth(math.max(60, valueX - 8 - ctrlX))
           e.value:ClearAllPoints(); e.value:SetPoint("TOPLEFT", valueX, y - 5); e.value:SetWidth(valueW)
+        elseif e.kind == "edit" then
+          e.ctrl:SetWidth(R - ctrlX)
         elseif e.want then
           local bw = math.min(e.want, R - ctrlX)
           e.ctrl:SetWidth(bw); e.ctrl.label:SetWidth(bw - 8)
