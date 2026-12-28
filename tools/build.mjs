@@ -261,6 +261,7 @@ const targetsOf = (q) => {
   if (ALLY && q.id === 7701) return [["工頭瑪托留斯"]]; // Forever zhTW, NPC 14621
   if (q.id === 3520) return [["山谷尖嘯者", "遊蕩的山谷尖嘯者"]]; // 任務目標是靈魂（NPC 8612），要先殺尖嘯者（NPC 5307、5308）再用樹枝召出
   const per = routeMobs(q.id).map((m) => (m && m.names ? [...new Set(m.names.filter(Boolean).map(cleanName))] : []));
+  if (q.id === 92679) per[1] = []; // 鮮血之稅：故事是選做，保留目標序號，巨集只找阿梅莉雅。
   for (const m of routeMobs(q.id)) if (m && m.names && m.zhMissing) nameIssues.push(`- 任務 ${q.id}：目標怪 QuestieDB 沒有繁中名（${m.names.join("、")}）`);
   return per.some((n) => n.length) ? per : undefined;
 };
@@ -1879,7 +1880,7 @@ const emitRoute = (X) => {
         if (step.tgt) { cov.tgtNeed++; if (e.tgt) cov.tgt++; }
       } else if (step.t === "do") {
         cov.hint++;
-        e.hint = (s.id === "04-64" || step.providedVisit || step.farmMaterial || step.riftTools || (step.requiredItems && step.when?.workMap)) ? T(step.where, step.hint) : X.hint(q, step.id);
+        e.hint = (step.id === 92679 || s.id === "04-64" || step.providedVisit || step.farmMaterial || step.riftTools || (step.requiredItems && step.when?.workMap)) ? T(step.where, step.hint) : X.hint(q, step.id);
         if (!q?.en?.d && q?.en?.gen) cov.hintGen++;
         if (!e.hint) { cov.hint--; e.hint = F.complete; }
       } else if (step.t === "need") e.text = F.prereq + (X.qn(step.id) || F.quest + step.id);

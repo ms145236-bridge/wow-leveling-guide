@@ -14700,3 +14700,14 @@
 04-T0.5.md:178｜說明｜帶本職 T0 頭和胸回主城，完成最後兩件換裝。｜Retournez en capitale avec votre casque et votre plastron T0 pour les deux derniers échanges.
 04-45到60級.md:1525｜說明｜先點腐化樹樁引出裂皮，擊敗後在遺骸上種下種子。｜Cliquez sur l’arbre corrompu, tuez l’ancien invoqué et plantez la graine dans sa dépouille.
 04-45到60級.md:1611｜說明｜污化丘陵東側有 57 級精英『苦痛者』瑟拉史卓斯遊走。點腐化樹樁會引出 56 級精英裂皮。｜Un élite de niveau 57 patrouille à l’est des collines. Cliquer sur l’arbre corrompu invoque un élite de niveau 56.
+01-第一段-1到12級.md:873｜說明｜到荒原果園找阿梅莉雅‧荒原。聽亞瓦里安說故事是選做。｜Trouvez Aamelia Champ-des-Vents au verger Champ-des-Vents. Écouter le récit d’Alvarion est facultatif.
+06-路線外任務.md:650｜路線外理由｜滿級支線，想解這條任務線再留。｜Quête secondaire de niveau 60. Gardez-la si vous souhaitez suivre cette suite de quêtes.
+06-路線外任務.md:921｜路線外理由｜青銅龍軍團的戒指任務，想換戒指再留。｜Gardez cette quête du Vol de bronze pour obtenir ou échanger un anneau.
+06-路線外任務.md:938｜路線外理由｜限牧師／法師／術士／德魯伊，滿級支線，想解這條任務線再留。｜Prêtre, mage, démoniste ou druide uniquement. Quête secondaire de niveau 60. Gardez-la si vous souhaitez suivre cette suite de quêtes.
+06-路線外任務.md:1056｜路線外理由｜海達克西斯公爵的任務，準備跑熔火之心就留著。｜Gardez cette quête du duc Hydraxis si vous comptez aller au Cœur du Magma.
+06-路線外任務.md:1130｜路線外理由｜限術士，滿級支線，想解這條任務線再留。｜Démoniste uniquement. Quête secondaire de niveau 60. Gardez-la si vous souhaitez suivre cette suite de quêtes.
+06-路線外任務.md:1294｜路線外理由｜銀色黎明任務，備齊所需物品再去聖光之願禮拜堂。｜Aube d’argent : réunissez les objets avant de vous rendre à la chapelle de l’Espoir de Lumière.
+06-路線外任務.md:1455｜路線外理由｜限獵人，滿級支線，想解這條任務線再留。｜Chasseur uniquement. Quête secondaire de niveau 60. Gardez-la si vous souhaitez suivre cette suite de quêtes.
+06-路線外任務.md:1648｜路線外理由｜黑石塔上層的龍蛋任務，準備去孵化間就留著。｜Gardez cette quête des œufs pour la colonie au sommet du pic Rochenoire.
+06-路線外任務.md:1655｜路線外理由｜黑石塔上層的鍛造任務，進本前記得帶上任務物品。｜Forge au sommet du pic Rochenoire. Emportez les objets de quête dans le donjon.
+06-路線外任務.md:1677｜路線外理由｜限戰士／聖騎士，滿級支線，想解這條任務線再留。｜Guerrier ou Paladin uniquement. Quête secondaire de niveau 60. Gardez-la si vous souhaitez suivre cette suite de quêtes.

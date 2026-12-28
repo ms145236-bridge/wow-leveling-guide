@@ -1286,7 +1286,10 @@ local function stepDone(step, map, x, y)
       return true
     end
     return false
-  elseif t == "fp" then return MG.db.fpNodes ~= nil and (MG.db.fpNodes[s.nodeK or s.node] == true or MG.db.fpNodes[s.node] == true) -- 飛行地圖上已經有這個鳥點
+  elseif t == "fp" then
+    -- 聯盟天裔精靈預設已開暴風城鳥點，首次查看飛行地圖前也算完成。
+    if me.sky and me.bit == 33 and s.map == 1453 and (s.nodeK or s.node) == "暴風城" then return true end
+    return MG.db.fpNodes ~= nil and (MG.db.fpNodes[s.nodeK or s.node] == true or MG.db.fpNodes[s.node] == true) -- 飛行地圖上已經有這個鳥點
   elseif t == "goto" or (t == "travel" and s.x) then
     if not (map and x and y) then return false end
     -- 好幾個座標（via）：依序走，走到最後一個才算到；路過第 k 點就記「@k」（箭頭改指下一點，見 E.ViaTarget）。

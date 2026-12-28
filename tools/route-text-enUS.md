@@ -14431,3 +14431,14 @@
 04-T0.5.md:178｜說明｜帶本職 T0 頭和胸回主城，完成最後兩件換裝。｜Return to your capital with your T0 helm and chest for the final upgrades.
 04-45到60級.md:1525｜說明｜先點腐化樹樁引出裂皮，擊敗後在遺骸上種下種子。｜Click the Corrupted Tree to summon Sunderbark, defeat him, then plant the seed in his remains.
 04-45到60級.md:1611｜說明｜污化丘陵東側有 57 級精英『苦痛者』瑟拉史卓斯遊走。點腐化樹樁會引出 56 級精英裂皮。｜Level 57 elite Celastrus the Bitter patrols east of the Tainted Foothills. Clicking the Corrupted Tree summons Sunderbark, a level 56 elite.
+01-第一段-1到12級.md:873｜說明｜到荒原果園找阿梅莉雅‧荒原。聽亞瓦里安說故事是選做。｜Find Aamelia Windfield at the Windfield Orchard. Listening to Alvarion's story is optional.
+06-路線外任務.md:650｜路線外理由｜滿級支線，想解這條任務線再留。｜Level 60 side quest. Keep it if you plan to follow this questline.
+06-路線外任務.md:921｜路線外理由｜青銅龍軍團的戒指任務，想換戒指再留。｜Keep this Bronze Dragonflight quest if you want to get or exchange a ring.
+06-路線外任務.md:938｜路線外理由｜限牧師／法師／術士／德魯伊，滿級支線，想解這條任務線再留。｜Priest, Mage, Warlock, or Druid only. Level 60 side quest. Keep it if you plan to follow this questline.
+06-路線外任務.md:1056｜路線外理由｜海達克西斯公爵的任務，準備跑熔火之心就留著。｜Keep this Duke Hydraxis quest if you plan to run Molten Core.
+06-路線外任務.md:1130｜路線外理由｜限術士，滿級支線，想解這條任務線再留。｜Warlock only. Level 60 side quest. Keep it if you plan to follow this questline.
+06-路線外任務.md:1294｜路線外理由｜銀色黎明任務，備齊所需物品再去聖光之願禮拜堂。｜Argent Dawn quest. Gather the required items before heading to Light’s Hope Chapel.
+06-路線外任務.md:1455｜路線外理由｜限獵人，滿級支線，想解這條任務線再留。｜Hunter only. Level 60 side quest. Keep it if you plan to follow this questline.
+06-路線外任務.md:1648｜路線外理由｜黑石塔上層的龍蛋任務，準備去孵化間就留著。｜Keep this Upper Blackrock Spire egg quest for the Rookery.
+06-路線外任務.md:1655｜路線外理由｜黑石塔上層的鍛造任務，進本前記得帶上任務物品。｜Upper Blackrock Spire blacksmithing quest. Bring the quest items into the dungeon.
+06-路線外任務.md:1677｜路線外理由｜限戰士／聖騎士，滿級支線，想解這條任務線再留。｜Warrior or Paladin only. Level 60 side quest. Keep it if you plan to follow this questline.

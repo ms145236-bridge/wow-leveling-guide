@@ -14974,3 +14974,14 @@
 04-T0.5.md:178｜說明｜帶本職 T0 頭和胸回主城，完成最後兩件換裝。｜Vuelve a tu capital con el yelmo y la pechera T0 de tu clase para mejorar las dos últimas piezas.
 04-45到60級.md:1525｜說明｜先點腐化樹樁引出裂皮，擊敗後在遺骸上種下種子。｜Haz clic en el árbol corrupto, derrota al ancestro invocado y planta la semilla en sus restos.
 04-45到60級.md:1611｜說明｜污化丘陵東側有 57 級精英『苦痛者』瑟拉史卓斯遊走。點腐化樹樁會引出 56 級精英裂皮。｜Un élite de nivel 57 patrulla al este de las colinas. Al hacer clic en el árbol corrupto aparece un élite de nivel 56.
+01-第一段-1到12級.md:873｜說明｜到荒原果園找阿梅莉雅‧荒原。聽亞瓦里安說故事是選做。｜Busca a Aamelia Campo de Viento en el Huerto de Campo de Viento. Escuchar la historia de Alvarion es opcional.
+06-路線外任務.md:650｜路線外理由｜滿級支線，想解這條任務線再留。｜Misión secundaria de nivel 60. Consérvala si quieres seguir esta cadena.
+06-路線外任務.md:921｜路線外理由｜青銅龍軍團的戒指任務，想換戒指再留。｜Guarda esta misión del Vuelo Bronce si quieres conseguir o cambiar un anillo.
+06-路線外任務.md:938｜路線外理由｜限牧師／法師／術士／德魯伊，滿級支線，想解這條任務線再留。｜Solo sacerdotes, magos, brujos o druidas. Misión secundaria de nivel 60. Consérvala si quieres seguir esta cadena.
+06-路線外任務.md:1056｜路線外理由｜海達克西斯公爵的任務，準備跑熔火之心就留著。｜Guarda esta misión del duque Hydraxis si vas al Núcleo de Magma.
+06-路線外任務.md:1130｜路線外理由｜限術士，滿級支線，想解這條任務線再留。｜Solo brujos. Misión secundaria de nivel 60. Consérvala si quieres seguir esta cadena.
+06-路線外任務.md:1294｜路線外理由｜銀色黎明任務，備齊所需物品再去聖光之願禮拜堂。｜Alba Argenta: reúne los objetos antes de ir a la Capilla de la Esperanza de la Luz.
+06-路線外任務.md:1455｜路線外理由｜限獵人，滿級支線，想解這條任務線再留。｜Solo cazadores. Misión secundaria de nivel 60. Consérvala si quieres seguir esta cadena.
+06-路線外任務.md:1648｜路線外理由｜黑石塔上層的龍蛋任務，準備去孵化間就留著。｜Guarda esta misión de huevos para la Sala de la Colonia en la Cumbre de Roca Negra Superior.
+06-路線外任務.md:1655｜路線外理由｜黑石塔上層的鍛造任務，進本前記得帶上任務物品。｜Herrería en la Cumbre de Roca Negra Superior. Lleva los objetos de misión.
+06-路線外任務.md:1677｜路線外理由｜限戰士／聖騎士，滿級支線，想解這條任務線再留。｜Solo guerreros o paladines. Misión secundaria de nivel 60. Consérvala si quieres seguir esta cadena.
