@@ -24,6 +24,7 @@ function methods:GetStringWidth() return 80 end
 function methods:GetStringHeight() return self.value:len() > 50 and 60 or 16 end
 function methods:SetHeight(h) self.height = h end
 function methods:Show() self.shown = true end
+function methods:IsShown() return self.shown end
 function methods:Hide() self.shown = false end
 function methods:RegisterForClicks(...) self.clicks = {...} end
 
@@ -40,15 +41,34 @@ end
 load("Compat")
 load("UI")
 local UI = MG.UI
-MG.C.RegisterOptions, MG.C.Slider, MG.C.SliderSet = noop, widget, noop
+local onMinutes
+MG.C.RegisterOptions, MG.C.SliderSet = noop, noop
+function MG.C.Slider(parent, min, max, step, value, onChange)
+  if min == 0 and max == 120 then
+    assert(step == 1 and value == 60)
+    onMinutes = onChange
+  end
+  return widget("Slider", nil, parent)
+end
 UI.InitDefaults()
 UI.CreateOptions()
 UI.RefreshOptions()
 assert(UI.Get("buffAlert") and editor.value:find("義父") and editor.value:find("龙头"))
+assert(onMinutes and UI.Get("buffMinutes") == 60)
+local apply, refresh = UI.ApplySettings, MG.Refresh
+UI.ApplySettings, MG.Refresh = noop, noop
+for _, value in ipairs({0, 17, 60, 120}) do
+  onMinutes(value)
+  assert(UI.Get("buffMinutes") == value and MetroGuideDB.set.buffMinutes == value)
+end
+UI.ApplySettings, MG.Refresh = apply, refresh
+UI.Reset("buffMinutes")
+assert(UI.Get("buffMinutes") == 60 and MetroGuideDB.set.buffMinutes == nil)
 local default = editor.value
 local key = "龍頭、義父、掛頭、奈法頭、公主頭、屠龍者的咆哮"
 local groups = {zhTW=key}
 for locale, strings in pairs(MG.Locales) do
+  assert(strings["龍頭剩餘時間（分鐘）"], locale)
   groups[locale] = assert(strings[key], "missing keyword group: "..locale)
 end
 assert(groups.esMX == groups.esES, "esMX should share the Spanish keywords")
@@ -101,7 +121,11 @@ local now = 0
 function GetTime() return now end
 local before = #widgets
 MG.SetLang("enUS")
+assert(not UI.IsLiveBuffAlertShown())
+UI.ShowBuffAlert("Preview", "龍頭", true)
+assert(not UI.IsLiveBuffAlertShown())
 UI.ShowBuffAlert("Turn-in", "21:30 龍頭")
+assert(UI.IsLiveBuffAlertShown())
 local card = widgets[before+1]
 assert(card.kind == "Button" and card.shown and card.parent == UIParent)
 assert(card.body.value == "21:30 龍頭" and card.title.value == "Turn-in")
@@ -115,6 +139,7 @@ card.scripts.OnUpdate(card)
 assert(#widgets == count and card.shown and card.title.value == "Update")
 assert(card.body.value == long and card.height > height)
 card.scripts.OnClick(card, "LeftButton")
+assert(not UI.IsLiveBuffAlertShown())
 assert(not card.shown and card.body.value == "")
 UI.ShowBuffAlert("Again", "龍頭")
 assert(card.shown and card.height == height)

@@ -66,6 +66,8 @@ local SPEC = {
   { lang = true, label = "介面語言" },
   { key = "minimap", label = "顯示小地圖按鈕", def = true },
   { key = "buffAlert", label = "龍頭回城提醒", def = true, hint = "頻道、公會、說話或大喊命中關鍵字時顯示原文。點一下關閉，新訊息立即更新。輸入 /slv bufftest 預覽，也可加一句話測試。" },
+  { key = "buffMinutes", label = "龍頭剩餘時間（分鐘）", min = 0, max = 120, step = 1, def = 60,
+    hint = "剩餘時間超過設定值就暫停提醒。0 表示有龍頭就不提醒，120 表示不看剩餘時間。" },
   { key = "buffWords", label = "龍頭關鍵字", edit = true, def = "龍頭、義父、掛頭、奈法頭、公主頭、屠龍者的咆哮",
     hint = "用逗號或頓號分隔，片語可含空格。按 Enter 儲存，留空停用，重設恢復預設詞。" },
   { button = "重新對齊", run = function() E.Realign() end, hint = "依目前的等級和任務重新找所在的站，並清掉這站的手動勾選。" },
@@ -145,6 +147,7 @@ end
 function UI.Get(key)
   local sp = SPEC_BY[key]
   local v = store(sp)[key]
+  if key == "buffMinutes" and (type(v) ~= "number" or v < sp.min or v > sp.max) then return sp.def end
   if key == "buffWords" and type(v) ~= "string" then return buffDefaults(sp.def) end
   if v == nil then return LOCALE_DEF[MG.uiLoc] and LOCALE_DEF[MG.uiLoc][key] or sp.def end
   if sp.choices and type(v) ~= "number" then return sp.def end -- 舊版設定頁把選項畫成勾選框，可能存了 true/false
@@ -306,7 +309,10 @@ do
     card.body:SetText("")
   end
   UI.HideBuffAlert = dismiss
-  function UI.ShowBuffAlert(notice, plain)
+  function UI.IsLiveBuffAlertShown()
+    return card and card:IsShown() and not card.preview
+  end
+  function UI.ShowBuffAlert(notice, plain, preview)
     if not card then
       card = CreateFrame("Button", nil, UIParent)
       card:SetPoint("TOP", UIParent, "TOP", 0, -108)
@@ -338,6 +344,7 @@ do
     card.title:SetText(notice)
     card.body:SetText(plain)
     card:SetHeight(26 + math.ceil(card.title:GetStringHeight()) + math.ceil(card.body:GetStringHeight()))
+    card.preview = preview == true
     card.expires = GetTime() + 15
     card:Show()
   end
