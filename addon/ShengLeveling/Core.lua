@@ -9,7 +9,7 @@ local DEFAULTS = { notNow = {}, fpSeen = {}, fpSkip = {}, grindSkip = {}, dNo = 
 -- 獨立收聊天事件，避免把聊天內容放入 probe 或觸發任務重算。
 do
   local chat = CreateFrame("Frame")
-  local previous, words, nextAlert = nil, {}, 0
+  local previous, words = nil, {}
   -- Lua 5.1 的 lower 不一定處理重音字母與俄文，補上預設詞會用到的大小寫。
   local caseMap = {}
   local upper = "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"
@@ -31,37 +31,36 @@ do
       if word ~= "" then words[#words + 1] = { text = word, match = fold(word) } end
     end
   end
-  local function matchWord(msg)
+  local function visibleText(msg)
     -- 連結只看可見文字，避免隱藏資料和貼圖路徑命中。
     local plain = msg:gsub("|H.-|h(.-)|h", "%1"):gsub("|T.-|t", ""):gsub("|A.-|a", "")
       :gsub("|K.-|k", ""):gsub("|cn[%w_]+:", ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("[|%c]", " ")
+    return plain
+  end
+  local function matchingText(msg)
+    local plain = visibleText(msg)
     local folded = fold(plain)
     for _, word in ipairs(words) do
-      if folded:find(word.match, 1, true) then return word.text end
+      if folded:find(word.match, 1, true) then return plain end
     end
   end
-  local function display(word, preview)
+  local function display(plain, preview)
     local notice = L["可能有人要放龍頭，留意時間回主城吃 Buff！"]
     if preview then notice = "[" .. L["測試"] .. "] " .. notice end
-    if UIErrorsFrame then UIErrorsFrame:AddMessage(notice, 1, 0.82, 0) end
-    -- 只顯示自己設定的關鍵字，公會或自訂頻道的原文留在原分頁。
-    local label = word and ("|cffd9b25f[" .. word .. "]|r ") or ""
-    DEFAULT_CHAT_FRAME:AddMessage(label .. notice)
+    UI.ShowBuffAlert(notice, plain)
   end
-  -- 本機預覽共用比對和顯示，不送聊天訊息，也不占用實際提醒的冷卻。
+  -- 本機預覽共用比對和顯示，不送聊天訊息。
   function MG.TestBuffAlert(sample)
     updateWords()
     if not sample or sample == "" then
-      display(words[1] and words[1].text, true)
+      display(visibleText(words[1] and words[1].text or ""), true)
       return
     end
-    local word = matchWord(sample)
-    if word then display(word, true) else MG.msg(L["沒有符合的龍頭關鍵字。"]) end
+    local plain = matchingText(sample)
+    if plain then display(plain, true) else MG.msg(L["沒有符合的龍頭關鍵字。"]) end
   end
   local function onChat(_, _, msg, ...)
     if not MG.db or not UI.Get("buffAlert") or restricted(msg) or type(msg) ~= "string" then return end
-    local now = GetTime()
-    if now < nextAlert then return end
     updateWords()
     if #words == 0 then return end
     local guid = select(11, ...)
@@ -70,11 +69,8 @@ do
       local me = UnitGUID("player")
       if restricted(me) or guid == me then return end
     end
-    local word = matchWord(msg)
-    if word then
-      nextAlert = now + 60
-      display(word)
-    end
+    local plain = matchingText(msg)
+    if plain then display(plain) end
   end
   for _, event in ipairs({ "CHAT_MSG_CHANNEL", "CHAT_MSG_GUILD", "CHAT_MSG_SAY", "CHAT_MSG_YELL" }) do
     chat:RegisterEvent(event)

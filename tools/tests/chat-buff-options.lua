@@ -21,6 +21,11 @@ function methods:ClearFocus()
 end
 function methods:GetWidth() return 600 end
 function methods:GetStringWidth() return 80 end
+function methods:GetStringHeight() return self.value:len() > 50 and 60 or 16 end
+function methods:SetHeight(h) self.height = h end
+function methods:Show() self.shown = true end
+function methods:Hide() self.shown = false end
+function methods:RegisterForClicks(...) self.clicks = {...} end
 
 local MG = {db={}, E={Starts=function() return {} end, StartKey=noop}, P={Available=noop}}
 MetroGuideDB, UIParent, CreateFrame = {}, widget("UIParent"), widget
@@ -91,4 +96,33 @@ assert(editor.value:find(groups.zhCN, 1, true) == 1 and MetroGuideDB.set.buffWor
 MG.SetLang("zhTW")
 UI.RefreshOptions()
 assert(editor.value == default and MetroGuideDB.set.buffWords == nil)
+-- Use real UI code. A new match refreshes the one card, even after a click.
+local now = 0
+function GetTime() return now end
+local before = #widgets
+MG.SetLang("enUS")
+UI.ShowBuffAlert("Turn-in", "21:30 龍頭")
+local card = widgets[before+1]
+assert(card.kind == "Button" and card.shown and card.parent == UIParent)
+assert(card.body.value == "21:30 龍頭" and card.title.value == "Turn-in")
+assert(card.clicks[1] == "LeftButtonUp" and card.clicks[2] == "RightButtonUp")
+local count, height = #widgets, card.height
+now = 14
+local long = ("義父 "):rep(30) .. "21:45"
+UI.ShowBuffAlert("Update", long)
+now = 16
+card.scripts.OnUpdate(card)
+assert(#widgets == count and card.shown and card.title.value == "Update")
+assert(card.body.value == long and card.height > height)
+card.scripts.OnClick(card, "LeftButton")
+assert(not card.shown and card.body.value == "")
+UI.ShowBuffAlert("Again", "龍頭")
+assert(card.shown and card.height == height)
+now = 31
+card.scripts.OnUpdate(card)
+assert(not card.shown and card.body.value == "")
+UI.ShowBuffAlert("Again", "Ony buff")
+UI.Set("buffAlert", false)
+assert(not card.shown and card.body.value == "")
+print("chat-buff card: one card, original text, resize, click, refresh, expiry and disable passed")
 print("chat-buff options: localized defaults, edit, cancel, hide, empty and reset passed")
