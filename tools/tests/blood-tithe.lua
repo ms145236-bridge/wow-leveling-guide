@@ -26,6 +26,16 @@ local function checkUI(ns, step)
     ns.sameLang = same
     local text, _, _, count = lines(step)
     assert(text == step.hint and count == "0/1")
+    local rowCode = assert(ui:match('if i == state.cur then%s+row.cur:Show%(%)%; row.strip:Show%(%)%s+(if s.t == "do" and s.q then.-)\n    elseif skipped then'))
+    local progress
+    env.s, env.paint = step, function() end
+    env.row = {prog={SetText=function(_, value) progress = value end}}
+    local render = setfenv(assert(loadstring(rowCode)), env)
+    render()
+    assert(progress == "0/1", "optional story counted in step list: "..tostring(progress))
+    env.s = {t="do",q=12345}
+    render()
+    assert(progress == "1/2", "ordinary multi-objective quest lost its second objective")
     local shown = {}
     env.addLine = function(t) shown[#shown+1] = t end
     env.UI.StepTooltip({},step)

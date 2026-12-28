@@ -28,6 +28,12 @@ for _, loc in ipairs({"zhTW", "enUS"}) do
   ns.E.Build()
 
   local function check(q, pvp)
+    local restrictions = {
+      [9250]={"限牧師／法師／術士／德魯伊", "Priest, Mage, Warlock, or Druid only"},
+      [9251]={"限牧師／法師／術士／德魯伊", "Priest, Mage, Warlock, or Druid only"},
+      [7583]={"限術士", "Warlock only"}, [7634]={"限獵人", "Hunter only"},
+      [7509]={"限戰士／聖騎士", "Warrior or Paladin only"},
+    }
     local where, verdict, why = ns.E.QuestNote(q)
     local text = (why or ""):lower()
     local battle = text:find("戰場") or text:find("battleground") or text:find("pvp")
@@ -36,6 +42,7 @@ for _, loc in ipairs({"zhTW", "enUS"}) do
       ok = ok and verdict == "可放掉" and battle
     else
       ok = ok and verdict == "之後順路" and not battle
+      if restrictions[q] then ok = ok and why:find(restrictions[q][ns.uiZh and 1 or 2], 1, true) end
       if q == 4734 or q == 4735 then
         if ns.uiZh then ok = ok and (text:find("黑石塔") or text:find("孵化間"))
         else ok = ok and (text:find("blackrock spire") or text:find("rookery")) end
@@ -45,7 +52,7 @@ for _, loc in ipairs({"zhTW", "enUS"}) do
       failures[#failures+1] = ("%s #%d %s / %s / %s"):format(loc, q, tostring(where), tostring(verdict), tostring(why))
     end
   end
-  for _, q in ipairs({4734,4735,4907,5127,7509,7583,7634,5721,6821,9178,8748,8868}) do check(q, false) end
+  for _, q in ipairs({4734,4735,4907,9250,9251,5127,7509,7583,7634,5721,6821,9178,8748,8868}) do check(q, false) end
   for _, q in ipairs({9422,9665,8368,8171,98887}) do check(q, true) end
 end
 assert(#failures == 0, table.concat(failures, "\n"))

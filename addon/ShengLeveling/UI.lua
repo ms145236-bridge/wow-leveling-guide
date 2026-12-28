@@ -1145,6 +1145,7 @@ local function fillRow(row, it)
       row.cur:Show(); row.strip:Show()
       if s.t == "do" and s.q then
         local obj = C.Objectives(s.q) or {}
+        if s.q == 92679 and s.hint then obj = {obj[1]} end -- 聽故事選做，步驟列只計找人
         if #obj > 1 then
           local d = 0
           for _, o in ipairs(obj) do if o.done then d = d + 1 end end
