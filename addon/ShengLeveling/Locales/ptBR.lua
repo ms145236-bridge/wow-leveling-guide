@@ -479,9 +479,11 @@ MG.Locales.ptBR = {
   ["灰色雜物賣店：每小時約 %s"] = "Itens cinza no vendedor: cerca de %s por hora",
   ["裝綁綠藍裝：每小時約 %s（價格浮動大）"] = "Verdes/azuis VaE: cerca de %s por hora (preços variam)",
   ["龍頭回城提醒"] = "Alerta de cabeça de dragão",
-  ["頻道、公會、說話或大喊出現關鍵字時提醒，每分鐘最多一次。"] = "Verifica canais, guilda, dizer e gritar. No máximo um alerta por minuto.",
+  ["頻道、公會、說話或大喊出現關鍵字時提醒，每分鐘最多一次。輸入 /slv bufftest 預覽，也可在指令後加一句話測試。"] = "Verifica canais, guilda, dizer e gritar. No máximo um alerta por minuto. Use /slv bufftest para visualizar ou adicione uma mensagem de teste.",
   ["龍頭關鍵字"] = "Palavras-chave",
   ["用逗號或頓號分隔，片語可含空格。按 Enter 儲存，留空停用，重設恢復預設詞。"] = "Separe palavras ou frases com vírgulas. Pressione Enter para salvar. Deixe em branco para desativar ou restaure os padrões.",
-  ["龍頭、義父、龙头、义父、Ony buff、Ony head、Nef head"] = "cabeça de Onyxia, cabeça de Nefarian, buff da Ony, Ony head, Nef head",
+  ["龍頭、義父、掛頭、奈法頭、公主頭、屠龍者的咆哮"] = "cabeça da Onyxia, cabeça de Nefarian, buff da Ony",
+  ["測試"] = "Teste",
+  ["沒有符合的龍頭關鍵字。"] = "Nenhuma palavra-chave de cabeça de dragão encontrada.",
   ["可能有人要放龍頭，留意時間回主城吃 Buff！"] = "Possível entrega de cabeça de dragão! Confira o horário para pegar o bônus na capital.",
 }
