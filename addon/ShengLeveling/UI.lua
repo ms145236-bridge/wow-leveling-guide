@@ -65,7 +65,7 @@ local SPEC = {
   { start = true, hint = "選擇從哪個新手區開始的路線，預設是你種族的那條。" },
   { lang = true, label = "介面語言" },
   { key = "minimap", label = "顯示小地圖按鈕", def = true },
-  { key = "buffAlert", label = "龍頭回城提醒", def = true, hint = "頻道、公會、說話或大喊出現關鍵字時提醒，每分鐘最多一次。輸入 /slv bufftest 預覽，也可在指令後加一句話測試。" },
+  { key = "buffAlert", label = "龍頭回城提醒", def = true, hint = "頻道、公會、說話或大喊命中關鍵字時顯示原文。點一下關閉，新訊息立即更新。輸入 /slv bufftest 預覽，也可加一句話測試。" },
   { key = "buffWords", label = "龍頭關鍵字", edit = true, def = "龍頭、義父、掛頭、奈法頭、公主頭、屠龍者的咆哮",
     hint = "用逗號或頓號分隔，片語可含空格。按 Enter 儲存，留空停用，重設恢復預設詞。" },
   { button = "重新對齊", run = function() E.Realign() end, hint = "依目前的等級和任務重新找所在的站，並清掉這站的手動勾選。" },
@@ -152,6 +152,7 @@ function UI.Get(key)
 end
 function UI.Set(key, v)
   store(SPEC_BY[key])[key] = v
+  if key == "buffAlert" and v == false then UI.HideBuffAlert() end
   if key == "rec" and not v and MG.Rec then MG.Rec.ResetTimings() end
 end
 function UI.Reset(key) UI.Set(key, nil) end
@@ -294,6 +295,52 @@ local function box(f, edge)
   line("TOPLEFT", "TOPRIGHT", nil, 1); line("BOTTOMLEFT", "BOTTOMRIGHT", nil, 1)
   line("TOPLEFT", "BOTTOMLEFT", 1); line("TOPRIGHT", "BOTTOMRIGHT", 1)
   return bg
+end
+
+-- 聊天原文只在這張卡片短暫顯示。每次命中都換成最新一句，關閉後清掉原文。
+do
+  local card
+  local function dismiss()
+    if not card then return end
+    card:Hide()
+    card.body:SetText("")
+  end
+  UI.HideBuffAlert = dismiss
+  function UI.ShowBuffAlert(notice, plain)
+    if not card then
+      card = CreateFrame("Button", nil, UIParent)
+      card:SetPoint("TOP", UIParent, "TOP", 0, -108)
+      card:SetFrameStrata("HIGH")
+      box(card, BRONZE)
+      card.title = text(card, 15, GOLD)
+      card.title:SetPoint("TOPLEFT", 14, -10)
+      wrapLines(card.title, 0)
+      local close = text(card, 18, GOLD)
+      close:SetPoint("TOPRIGHT", -10, -7)
+      close:SetText("×")
+      -- 玩家原話已在 Core 移除標記，不能再用 MG.Clean 過濾其他語系。
+      card.body = card:CreateFontString(nil, "OVERLAY")
+      card.body:SetFont(FONT, 14, "")
+      card.body:SetTextColor(TEXT[1], TEXT[2], TEXT[3])
+      card.body:SetJustifyH("LEFT")
+      card.body:SetPoint("TOPLEFT", card.title, "BOTTOMLEFT", 0, -6)
+      wrapLines(card.body, 0)
+      card:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+      card:SetScript("OnClick", dismiss)
+      card:SetScript("OnUpdate", function(self)
+        if GetTime() >= self.expires then dismiss() end
+      end)
+    end
+    local width = math.min(440, UIParent:GetWidth() - 32)
+    card:SetWidth(width)
+    card.title:SetWidth(width - 46)
+    card.body:SetWidth(width - 28)
+    card.title:SetText(notice)
+    card.body:SetText(plain)
+    card:SetHeight(26 + math.ceil(card.title:GetStringHeight()) + math.ceil(card.body:GetStringHeight()))
+    card.expires = GetTime() + 15
+    card:Show()
+  end
 end
 
 local root, bar, panel, menu, report, more
