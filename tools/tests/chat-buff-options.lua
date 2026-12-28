@@ -20,6 +20,18 @@ function methods:ClearFocus()
   self.scripts.OnEditFocusLost(self)
 end
 function methods:GetWidth() return 600 end
+function methods:GetHeight() return 400 end
+function methods:SetPoint(...) self.point = {...} end
+function methods:ClearAllPoints() self.point = nil end
+function methods:SetFrameStrata(strata) self.strata = strata end
+function methods:SetClampedToScreen(v) self.clamped = v end
+function methods:SetMovable(v) self.movable = v end
+function methods:RegisterForDrag(...) self.dragButtons = {...} end
+function methods:StartMoving()
+  assert(self.movable == true, "StartMoving requires a movable frame")
+  self.isMoving = true
+end
+function methods:StopMovingOrSizing() self.isMoving = false end
 function methods:GetStringWidth() return 80 end
 function methods:GetStringHeight() return self.value:len() > 50 and 60 or 16 end
 function methods:SetHeight(h) self.height = h end
@@ -149,5 +161,69 @@ assert(not card.shown and card.body.value == "")
 UI.ShowBuffAlert("Again", "Ony buff")
 UI.Set("buffAlert", false)
 assert(not card.shown and card.body.value == "")
+-- Click the actual settings buttons, even when live alerts are disabled.
+MG.SetLang("zhTW")
+UI.ApplySettings, MG.Refresh = noop, noop
+local previews = 0
+function MG.TestBuffAlert()
+  previews = previews + 1
+  UI.ShowBuffAlert("test", "龍頭", true)
+end
+local function clickOption(label)
+  for _, w in ipairs(widgets) do
+    if w.kind == "Button" and rawget(w, "label") and w.label.value == label then
+      return w.scripts.OnClick(w, "LeftButton")
+    end
+  end
+  error("missing settings button: "..label)
+end
+local function checkPoint(anchor, x, y)
+  local p = card.point
+  assert(p[1] == "TOP" and p[2] == UIParent and p[3] == anchor, "wrong alert anchor")
+  assert(math.abs(p[4]-x) < 0.001 and math.abs(p[5]-y) < 0.001, "wrong alert position")
+end
+UI.Set("buffMinutes", 17)
+UI.Set("buffWords", custom)
+clickOption("測試龍頭提醒")
+assert(previews == 1 and card.shown and not UI.IsLiveBuffAlertShown() and not UI.Get("buffAlert"))
+assert(card.clamped == true and card.dragButtons[1] == "LeftButton")
+assert(card.strata == "FULLSCREEN_DIALOG" or card.strata == "TOOLTIP", "preview behind settings")
+checkPoint("TOP", 0, -108)
+function card:GetCenter() return 240, 220 end
+function card:GetTop() return 300 end
+card.scripts.OnDragStart(card, "LeftButton")
+now = now + 16
+card.scripts.OnUpdate(card)
+assert(card.shown, "preview expired during drag")
+assert(card.isMoving == true)
+card.scripts.OnDragStop(card)
+assert(card.isMoving == false)
+local pos = assert(MetroGuideDB.set.buffPos)
+assert(pos.x == 0.4 and pos.y == 0.75, "expected relative top-center position")
+card.scripts.OnClick(card, "LeftButton")
+assert(not card.shown)
+
+-- A resolution change must preserve the relative position. Live cards are locked.
+function UIParent:GetWidth() return 1200 end
+function UIParent:GetHeight() return 800 end
+UI.Set("buffAlert", true)
+UI.ShowBuffAlert("Real", "義父")
+assert(UI.IsLiveBuffAlertShown())
+checkPoint("BOTTOMLEFT", 480, 600)
+if card.scripts.OnDragStart then card.scripts.OnDragStart(card, "LeftButton") end
+assert(card.isMoving == false, "live alert started moving")
+if card.scripts.OnDragStop then card.scripts.OnDragStop(card) end
+pos = assert(MetroGuideDB.set.buffPos)
+assert(pos.x == 0.4 and pos.y == 0.75, "live drag changed saved position")
+UI.Set("buffAlert", false)
+clickOption("測試龍頭提醒")
+assert(previews == 2 and card.shown and not UI.IsLiveBuffAlertShown())
+checkPoint("BOTTOMLEFT", 480, 600)
+clickOption("重設提醒位置")
+assert(MetroGuideDB.set.buffPos == nil)
+assert(not UI.Get("buffAlert") and UI.Get("buffMinutes") == 17 and UI.Get("buffWords") == custom)
+checkPoint("TOP", 0, -108)
+UI.ApplySettings, MG.Refresh = apply, refresh
+print("chat-buff position: preview while disabled, drag, resize, live lock and reset passed")
 print("chat-buff card: one card, original text, resize, click, refresh, expiry and disable passed")
 print("chat-buff options: localized defaults, edit, cancel, hide, empty and reset passed")
