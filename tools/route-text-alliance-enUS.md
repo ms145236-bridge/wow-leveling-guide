@@ -1731,3 +1731,4 @@
 02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜At the Loch Modan dam, jump onto the head of the statue facing the Wetlands. Click the Carved Figurine.
 02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜On the Hillsbrad side, climb the cart onto Thoradin's Wall. Go through the room and turn right. Click the Messenger Bag, then the satchel below for your sleeping bag.
 04-45到60級.md:943｜說明｜先點腐化樹樁引出裂皮，擊敗後在遺骸上種下種子。；往東回隱士洞的路上。｜Click the Corrupted Tree to summon Sunderbark, defeat him, then plant the seed in his remains. On the way back east to the Hermit's Cave.
+02-12到30級.md:704｜說明｜先殺腐爛的泥漿怪。地上出現生鏽的箱子後，開箱拿鐵質柄頭。｜Kill Rotting Slimes until a Rusty Chest appears on the ground. Open it for the Iron Pommel.

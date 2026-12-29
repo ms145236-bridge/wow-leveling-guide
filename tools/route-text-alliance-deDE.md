@@ -1731,3 +1731,4 @@
 02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜Spring am Staudamm von Loch Modan auf den Kopf der Statue, die zum Sumpfland blickt. Klicke auf die geschnitzte Figur.
 02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜Klettere auf der Seite von Hillsbrad über den Wagen auf Thoradinswall. Geh durch den Raum und dann rechts. Klicke auf die Kuriertasche und dann auf den Beutel darunter, um den Schlafsack zu erhalten.
 04-45到60級.md:943｜說明｜先點腐化樹樁引出裂皮，擊敗後在遺骸上種下種子。；往東回隱士洞的路上。｜Klicke auf den verderbten Baum, besiege den herbeigerufenen Uralten und pflanze den Samen in seine Überreste. Auf dem Rückweg nach Osten zur Einsiedlerhöhle.
+02-12到30級.md:704｜說明｜先殺腐爛的泥漿怪。地上出現生鏽的箱子後，開箱拿鐵質柄頭。｜Töte Faulende Brühschleimer, bis eine Rostige Truhe am Boden erscheint. Öffne sie für den Eisenschwertknauf.

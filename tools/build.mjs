@@ -255,6 +255,8 @@ for (const [, id, numericArea, namedArea] of readFileSync(join(ZONES, "instanceI
 const singleGoalTargets = new Map([
   [5211, [11064, 8530, 8531, 8532]],
   [4726, [7047, 7048]],
+  // #1027 殺腐爛的泥漿怪才可能出現箱子，仍只計箱內物品。https://github.com/Polestar-Guides/polestar/issues/7479
+  [1027, [3928]],
 ]);
 const targetsOf = (q) => {
   if (singleGoalTargets.has(q.id)) return [singleGoalTargets.get(q.id).map(id => gameName(db.npc(id).zhTW))];

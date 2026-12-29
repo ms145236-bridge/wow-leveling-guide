@@ -86,8 +86,31 @@ local function check(side, game)
     end
   end
   assert(count==(side=="Alliance" and 2 or 1),tag.." check leveling and dungeon steps")
+
+  -- #1027: the slime leaves a chest. Only the item inside counts toward the quest.
+  if side=="Alliance" then
+    local slime = game=="zhTW" and "腐爛的泥漿怪" or "Rotting Slime"
+    local chest = game=="zhTW" and "生鏽的箱子" or "Rusty Chest"
+    local info = ns.Route.quests[1027]
+    assert(#info.mob==1 and #info.objs==1 and info.objs[1]==chest,tag.." lost #1027 chest objective")
+    local step
+    for _,st in ipairs(ns.Route.stations) do
+      for _,s in ipairs(st.steps) do if s.q==1027 and s.t=="do" then step=s end end
+    end
+    local entry = {cur=1,steps={{s=assert(step,tag.." missing #1027"),key="d:1027"}}}
+    ns.C.IsOnQuest = function(q) return q==1027 end
+    ns.C.Objectives = function(q) if q==1027 then return {journal} end end
+    journal = {kind="item",text="0/1",have=0,need=1,done=false}
+    T.Update(entry)
+    local targets = T.Targets(entry)
+    assert(#targets==1 and targets[1]==slime,tag.." missing #1027 slime")
+    assert(#info.tgo==1 and written:find("/targetexact [^\n]*"..slime) and not written:find(chest,1,true),tag.." "..written)
+    journal.text,journal.have,journal.done = "1/1",1,true
+    T.Update(entry)
+    assert(#T.Targets(entry)==0 and not written:find("/targetexact",1,true),tag.." stale #1027 slime")
+  end
 end
 for _,side in ipairs({"Alliance","Horde"}) do
   for _,game in ipairs({"zhTW","enUS"}) do check(side,game) end
 end
-print("Darrowshire spirit rotation and broodling item progress passed for both factions in zhTW and enUS")
+print("Darrowshire and broodlings (both factions), Raene's Cleansing (Alliance) passed in zhTW and enUS")

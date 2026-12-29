@@ -1731,3 +1731,4 @@
 02-睡袋任務.md:17｜說明｜到洛克莫丹水壩，跳上朝濕地的石像頭頂，點雕紋刻像。｜Au barrage de Loch Modan, saute sur la tête de la statue tournée vers les Paluns. Clique sur la Figurine sculptée.
 02-睡袋任務.md:19｜說明｜從希爾斯布萊德側的車爬上索拉丁之牆，穿過房間右轉點信差包，再點下方背袋領睡袋。｜Côté Hautebrande, monte sur le mur de Thoradin par le chariot. Traverse la pièce et tourne à droite. Clique sur le Sac de messager puis sur la besace en dessous pour obtenir le sac de couchage.
 04-45到60級.md:943｜說明｜先點腐化樹樁引出裂皮，擊敗後在遺骸上種下種子。；往東回隱士洞的路上。｜Cliquez sur l’arbre corrompu, tuez l’ancien invoqué et plantez la graine dans sa dépouille. Sur le chemin du retour vers l'est, vers la Grotte de l'ermite.
+02-12到30級.md:704｜說明｜先殺腐爛的泥漿怪。地上出現生鏽的箱子後，開箱拿鐵質柄頭。｜Tuez des gelées pourrissantes jusqu’à ce qu’un coffre rouillé apparaisse au sol. Ouvrez-le pour récupérer le pommeau en fer.

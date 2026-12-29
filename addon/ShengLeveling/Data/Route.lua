@@ -2,7 +2,7 @@ if UnitFactionGroup("player") == "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route/*.md
 local _, MG = ...
 MG.Route = {
-  built = "25cc940b",
+  built = "381c107d",
   stations = {
     { id="01-1", start="Orc/Troll", name="試煉谷", short=nil, visit=nil, map=1411, lv={1, 6}, video="03:16", test=nil, alt=nil, when={race={"Orc", "Troll"}}, tips={{k="交通", text="跨族起點由杜洛塔大道南行，從試煉谷東口進谷找卡爾圖克。", s={{"跨族起點由杜洛塔大道南行，從試煉谷東口進谷找卡爾圖克"}}}, {k="取捨", text="失而復得的武器（Wayward Weapons）、懶惰的苦工（Lazy Peons）和火刃洞穴兩件可以併成兩趟。", s={{"失而復得的武器（Wayward Weapons）、懶惰的苦工（Lazy Peons）和火刃洞穴兩件可以併成兩趟"}}}, {k="取捨", text="先完成邪靈劣魔的小鬼任務，再找同一位祖雷薩接燃刃勳章（Burning Blade Medallion）。", s={{"先完成邪靈劣魔的小鬼任務，再找同一位祖雷薩接燃刃勳章（Burning Blade Medallion）", {class={"WARLOCK"}}}}}, {k="提醒", text="不足 6 級就沿路打雜斑野豬、工蠍或邪靈劣魔，再前往森金村。", s={{"不足 6 級就沿路打雜斑野豬、工蠍或邪靈劣魔，再前往森金村"}}}}, dungeon=nil, grind={{mob="雜斑野豬", lv={1, 2}, map=1411, x=44.49, y=65.1, note="密集／一般怪／多為中立，可逐隻開怪／試煉谷北側空地，1-2 級接續小試身手"}, {mob="工蠍", lv={3, 3}, map=1411, x=41.37, y=63.37, note="密集／一般怪／多為中立，可逐隻開怪／大獸穴西北方，做工蠍的尾巴時順打"}, {mob="邪靈劣魔", lv={3, 4}, map=1411, x=44.24, y=55.26, note="密集／一般怪／洞口易多拉，先打外圍／火刃洞穴一帶，離谷前補到 6 級"}}, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="拉克", map=1411, x=40.48, y=67.82}, {k="食物飲料", npc="茲拉克", map=1411, x=42.64, y=67.19}, {k="彈藥", npc="多克納", map=1411, x=42.59, y=67.34, c={"WARRIOR", "HUNTER", "ROGUE"}}}, danger={{text="火刃洞穴轉角會疊到劣魔刷新點。拿鎬前先清入口，留出退路。", map=1411, x=44.24, y=55.26}},
       steps = {
@@ -3863,9 +3863,9 @@ MG.Route = {
         {t="do", q=94972, opt=true, desc="書由副本首領納古克掉落。", tag="有隊伍再做 可跳過", hint="在克羅多克要塞取得暮光典籍 ×1。", map=2548, x=48.6, y=26.3},
         {t="turnin", q=94968, opt=true, tag="有隊伍再做 可跳過", npc="克隆羅許", tgt="克隆羅許", map=2548, x=59.37, y=45.6},
         {t="turnin", q=94972, opt=true, tag="有隊伍再做 可跳過", npc="特朗古爾", tgt="特朗古爾", map=2548, x=59.51, y=43.96},
-        {t="accept", q=80526, opt=true, desc="45 級起；交完 澤索司號角 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。", tag="可跳過", npc="法拉德", tgt="法拉德", map=1416, x=84.45, y=80.32, when={lvMin=45, class={"ROGUE"}}},
-        {t="do", q=80526, opt=true, desc="45 級起；交完 澤索司號角 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。", tag="可跳過", hint="和法拉德交談，聽他說明後續。", map=1416, x=84.45, y=80.32, when={lvMin=45, class={"ROGUE"}}},
-        {t="turnin", q=80526, opt=true, desc="45 級起；交完 澤索司號角 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。", tag="可跳過", npc="法拉德", tgt="法拉德", map=1416, x=84.45, y=80.32, when={lvMin=45, class={"ROGUE"}}},
+        {t="accept", q=80526, opt=true, desc="45 級起，收到法拉德的信再去莊園。沒收到信，先確認是否已交 拉文霍德莊園 和 伯絲卡之眼。", tag="可跳過", npc="法拉德", tgt="法拉德", map=1416, x=84.45, y=80.32, when={lvMin=45, class={"ROGUE"}}},
+        {t="do", q=80526, opt=true, desc="45 級起，收到法拉德的信再去莊園。沒收到信，先確認是否已交 拉文霍德莊園 和 伯絲卡之眼。", tag="可跳過", hint="和法拉德交談，聽他說明後續。", map=1416, x=84.45, y=80.32, when={lvMin=45, class={"ROGUE"}}},
+        {t="turnin", q=80526, opt=true, desc="45 級起，收到法拉德的信再去莊園。沒收到信，先確認是否已交 拉文霍德莊園 和 伯絲卡之眼。", tag="可跳過", npc="法拉德", tgt="法拉德", map=1416, x=84.45, y=80.32, when={lvMin=45, class={"ROGUE"}}},
         {t="accept", q=80411, opt=true, desc="45 級可接，任務等級 50；建議到塔納利斯後再進本。", tag="可跳過", npc="法拉德", tgt="法拉德", map=1416, x=84.45, y=80.32, when={lvMin=45, class={"ROGUE"}}},
         {t="do", q=80411, opt=true, desc="45 級可接，任務等級 50；建議到塔納利斯後再進本。", tag="可跳過", hint="單人潛入祖爾法拉克，取卡茲多的護符，交回拉文霍德莊園。", map=1446, x=39.2, y=21.3, when={lvMin=45, class={"ROGUE"}}},
         {t="turnin", q=80411, opt=true, desc="45 級可接，任務等級 50；建議到塔納利斯後再進本。", tag="可跳過", npc="法拉德", tgt="法拉德", map=1416, x=84.45, y=80.32, when={lvMin=45, class={"ROGUE"}}},
@@ -4423,9 +4423,9 @@ MG.Route = {
         {t="do", q=8233, opt=true, desc="幽暗城盜賊區先接；可在第一次去辛特蘭時順路。", tag="可跳過", hint="從塔倫米爾沿山路去拉文霍德莊園，找喬拉齊·拉文霍德領主。", map=1416, x=86.02, y=78.88, when={lvMin=50, class={"ROGUE"}}},
         {t="turnin", q=8233, opt=true, desc="幽暗城盜賊區先接；可在第一次去辛特蘭時順路。", tag="可跳過", npc="喬拉齊·拉文霍德領主", tgt="喬拉齊·拉文霍德公爵", map=1416, x=86.02, y=78.88, when={lvMin=50, class={"ROGUE"}}},
         {t="accept", q=8234, opt=true, desc="從拉文霍德莊園接，留艾薩拉。", tag="可跳過", npc="喬拉齊·拉文霍德領主", tgt="喬拉齊·拉文霍德公爵", map=1416, x=86.02, y=78.88, when={lvMin=50, class={"ROGUE"}}},
-        {t="accept", q=80526, opt=true, desc="45 級起；交完 澤索司號角 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。", tag="可跳過", npc="法拉德", tgt="法拉德", map=1416, x=84.45, y=80.32, when={lvMin=50, class={"ROGUE"}}},
-        {t="do", q=80526, opt=true, desc="45 級起；交完 澤索司號角 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。", tag="可跳過", hint="和法拉德交談，聽他說明後續。", map=1416, x=84.45, y=80.32, when={lvMin=50, class={"ROGUE"}}},
-        {t="turnin", q=80526, opt=true, desc="45 級起；交完 澤索司號角 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。", tag="可跳過", npc="法拉德", tgt="法拉德", map=1416, x=84.45, y=80.32, when={lvMin=50, class={"ROGUE"}}},
+        {t="accept", q=80526, opt=true, desc="45 級起，收到法拉德的信再去莊園。沒收到信，先確認是否已交 拉文霍德莊園 和 伯絲卡之眼。", tag="可跳過", npc="法拉德", tgt="法拉德", map=1416, x=84.45, y=80.32, when={lvMin=50, class={"ROGUE"}}},
+        {t="do", q=80526, opt=true, desc="45 級起，收到法拉德的信再去莊園。沒收到信，先確認是否已交 拉文霍德莊園 和 伯絲卡之眼。", tag="可跳過", hint="和法拉德交談，聽他說明後續。", map=1416, x=84.45, y=80.32, when={lvMin=50, class={"ROGUE"}}},
+        {t="turnin", q=80526, opt=true, desc="45 級起，收到法拉德的信再去莊園。沒收到信，先確認是否已交 拉文霍德莊園 和 伯絲卡之眼。", tag="可跳過", npc="法拉德", tgt="法拉德", map=1416, x=84.45, y=80.32, when={lvMin=50, class={"ROGUE"}}},
         {t="accept", q=80411, opt=true, desc="45 級可接，任務等級 50；建議到塔納利斯後再進本。", tag="可跳過", npc="法拉德", tgt="法拉德", map=1416, x=84.45, y=80.32, when={lvMin=50, class={"ROGUE"}}},
       } },
     { id="04-36", start=nil, name="詛咒之地 血法師營地", short=nil, visit=nil, map=1419, lv={50, 52}, video="32:05", test=nil, alt=nil, when=nil, tips={{k="取捨", text="五個採集一起打。全交共需顎骨 ×5、野豬肺 ×6、蠍螯 ×6、蜥蜴腦 ×11、禿鷲砂囊 ×14。每次交任務會扣材料。", s={{"五個採集一起打"}, {"全交共需顎骨 ×5、野豬肺 ×6、蠍螯 ×6、蜥蜴腦 ×11、禿鷲砂囊 ×14"}, {"每次交任務會扣材料"}}}, {k="取捨", text="先交掉落較快的任務。禿鷲或蜥蜴競爭激烈時，留下未完成的 石化蜥蜴的大腦 或 禿鷲的活力，繼續荊棘谷 藏寶海灣。", s={{"先交掉落較快的任務"}, {"禿鷲或蜥蜴競爭激烈時，留下未完成的 石化蜥蜴的大腦 或 禿鷲的活力，繼續荊棘谷 藏寶海灣"}}}, {k="提醒", text="想補經驗可留在北部 46-53, 15-27 沿山坡打野獸。南面有較高等敵人。", s={{"想補經驗可留在北部 46-53, 15-27 沿山坡打野獸"}, {"南面有較高等敵人"}}}}, dungeon=nil, grind={{mob="厚甲毒刺蠍", lv={50, 51}, map=1419, x=48.6, y=19.6, note="血法師營地東側有一整片普通蠍，順收蠍鉗並可剝皮。怪多時由路邊往外打，避開精英巡邏。"}}, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="飛行管理員", npc="布雷依克", map=1435, x=46.07, y=54.83}, {k="旅店", npc="旅店老闆卡拉庫爾", map=1435, x=45.16, y=56.66}, {k="修理", npc="卡爾拉什", map=1435, x=45.46, y=51.41}, {k="食物飲料", npc="索爾塔什", map=1435, x=46.53, y=54.29}, {k="職業材料", npc="蘇塔佐爾", map=1435, x=45.78, y=52.82, c={"SHAMAN", "MAGE", "WARLOCK", "DRUID", "PRIEST", "PALADIN"}}}, danger={{text="血法師營地以南的怪群等級比北坡高。只做北部收集時留在山坡外圈。", map=1419, x=48.6, y=19.6}},
