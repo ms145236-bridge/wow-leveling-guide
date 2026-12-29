@@ -14424,7 +14424,7 @@
 03-30到45級.md:439｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜Schattentatzenpanther sind getarnt; geh nah an ihre Spawnpunkte heran, damit sie auftauchen.
 05-副本.md:509｜說明｜接任務會拿到達拉然下水道鑰匙；污穢鑰匙只是前置。到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜Beim Annehmen erhältst du den Kanalisationsschlüssel von Dalaran; der schmutzige Schlüssel ist nur eine Voraussetzung. Am Kanalisationseingang zieht die Person mit dem Schlüssel den Hebel neben dem Gitter, um es zu öffnen.
 05-副本.md:509｜說明｜污穢鑰匙只是前置。到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜Der schmutzige Schlüssel ist nur eine Voraussetzung. Am Kanalisationseingang zieht die Person mit dem Schlüssel den Hebel neben dem Gitter, um es zu öffnen.
-03-30到45級.md:1408｜說明｜45 級起；交完 78307 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。｜Ab Stufe 45; nachdem du 78307 und die vorherigen Quests abgegeben hast, prüfe den Briefkasten in einer Hauptstadt und hol sie dann im Anwesen bei Fahrad ab; du musst nicht auf Stufe 50 warten.
+03-30到45級.md:1413｜說明｜45 級起，收到法拉德的信再去莊園。沒收到信，先確認是否已交 6681 和 78699。｜Ab Stufe 45 warte auf Fahrads Brief, bevor du zum Anwesen gehst. Keine Post? Prüfe, ob du 6681 und 78699 abgegeben hast.
 03-30到45級.md:1408｜說明｜45 級起｜Ab Stufe 45
 03-30到45級.md:1408｜說明｜交完 78307 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。｜Nachdem du 78307 und die vorherigen Quests abgegeben hast, prüfe den Briefkasten in einer Hauptstadt und hol sie dann im Anwesen bei Fahrad ab; du musst nicht auf Stufe 50 warten.
 04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮；外圈被清空就往 54,31 一帶的洞裡找。｜Folge der Hauptstraße nach Westen und geh zur Wutschrammfeste bei 55.73,33.05 für zehn Felle; ist der äußere Ring leer, such in der Höhle um 54,31.

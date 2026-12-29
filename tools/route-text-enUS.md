@@ -14268,7 +14268,7 @@
 03-30到45級.md:439｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜Shadowmaw Panthers are stealthed; walk close to their spawn points to make them appear.
 05-副本.md:509｜說明｜接任務會拿到達拉然下水道鑰匙；污穢鑰匙只是前置。到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜Accepting it gives you the Dalaran Sewer Key; the Filthy Key is only a prerequisite. At the sewer entrance, whoever holds the key pulls the lever beside the grate to open it.
 05-副本.md:509｜說明｜污穢鑰匙只是前置。到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜The Filthy Key is only a prerequisite. At the sewer entrance, whoever holds the key pulls the lever beside the grate to open it.
-03-30到45級.md:1408｜說明｜45 級起；交完 78307 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。｜From level 45; after turning in 78307 and the earlier quests, check your mailbox in a capital city, then go to the manor and get it from Fahrad; no need to wait for level 50.
+03-30到45級.md:1413｜說明｜45 級起，收到法拉德的信再去莊園。沒收到信，先確認是否已交 6681 和 78699。｜From level 45, wait for Fahrad's letter before visiting the manor. No mail? Check that you turned in 6681 and 78699.
 03-30到45級.md:1408｜說明｜45 級起｜From level 45
 03-30到45級.md:1408｜說明｜交完 78307 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。｜After turning in 78307 and the earlier quests, check your mailbox in a capital city, then go to the manor and get it from Fahrad; no need to wait for level 50.
 04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮；外圈被清空就往 54,31 一帶的洞裡找。｜Follow the main road west and circle to Rage Scar Hold at 55.73,33.05 for ten hides; if the outer ring is cleared, search the cave around 54,31.

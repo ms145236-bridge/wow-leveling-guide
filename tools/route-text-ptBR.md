@@ -14647,7 +14647,7 @@
 03-30到45級.md:439｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜As Panteras Umbragorja ficam furtivas; ande perto dos pontos de surgimento para que apareçam.
 05-副本.md:509｜說明｜接任務會拿到達拉然下水道鑰匙；污穢鑰匙只是前置。到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜Ao aceitar, você recebe a Chave do Esgoto de Dalaran; a chave imunda é só um pré-requisito. Na entrada do esgoto, quem tem a chave puxa a alavanca ao lado da grade para abri-la.
 05-副本.md:509｜說明｜污穢鑰匙只是前置。到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜A chave imunda é só um pré-requisito. Na entrada do esgoto, quem tem a chave puxa a alavanca ao lado da grade para abri-la.
-03-30到45級.md:1408｜說明｜45 級起；交完 78307 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。｜A partir do nível 45; depois de entregar 78307 e as missões anteriores, confira a caixa de correio numa capital e então vá à mansão pegá-la com Fahrad; não precisa esperar o nível 50.
+03-30到45級.md:1413｜說明｜45 級起，收到法拉德的信再去莊園。沒收到信，先確認是否已交 6681 和 78699。｜A partir do nível 45, espere a carta de Fahrad antes de ir à mansão. Se não chegar, confira se entregou 6681 e 78699.
 03-30到45級.md:1408｜說明｜45 級起｜A partir do nível 45
 03-30到45級.md:1408｜說明｜交完 78307 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。｜Depois de entregar 78307 e as missões anteriores, confira a caixa de correio numa capital e então vá à mansão pegá-la com Fahrad; não precisa esperar o nível 50.
 04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮；外圈被清空就往 54,31 一帶的洞裡找。｜Siga a estrada principal para oeste e contorne até o Bastilha Cortifúria em 55.73,33.05 para dez peles; se o anel externo estiver limpo, procure na caverna perto de 54,31.

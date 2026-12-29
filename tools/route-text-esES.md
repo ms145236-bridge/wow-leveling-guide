@@ -14812,7 +14812,7 @@
 03-30到45級.md:439｜說明｜深喉獵豹會潛行，要貼近牠們的重生點走才會現身。｜Las Panteras Faucesombría van en sigilo; camina cerca de sus puntos de aparición para que se dejen ver.
 05-副本.md:509｜說明｜接任務會拿到達拉然下水道鑰匙；污穢鑰匙只是前置。到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜Al aceptarla recibes la llave de las cloacas de Dalaran; la llave mugrienta solo es un requisito previo. En la entrada de las cloacas, quien lleve la llave tira de la palanca junto a la reja para abrirla.
 05-副本.md:509｜說明｜污穢鑰匙只是前置。到下水道入口由持鑰匙的人拉格柵旁的拉桿開門。｜La llave mugrienta solo es un requisito previo. En la entrada de las cloacas, quien lleve la llave tira de la palanca junto a la reja para abrirla.
-03-30到45級.md:1408｜說明｜45 級起；交完 78307 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。｜Desde el nivel 45; tras entregar 78307 y las misiones anteriores, revisa el buzón en una capital y luego ve a la mansión a recogerla de Fahrad; no hace falta esperar al nivel 50.
+03-30到45級.md:1413｜說明｜45 級起，收到法拉德的信再去莊園。沒收到信，先確認是否已交 6681 和 78699。｜A partir del nivel 45, espera la carta de Fahrad antes de ir a la mansión. Si no llega, comprueba si entregaste 6681 y 78699.
 03-30到45級.md:1408｜說明｜45 級起｜Desde el nivel 45
 03-30到45級.md:1408｜說明｜交完 78307 等前面的任務後回主城信箱收信，再到莊園找法拉德接，不用等 50 級。｜Tras entregar 78307 y las misiones anteriores, revisa el buzón en una capital y luego ve a la mansión a recogerla de Fahrad; no hace falta esperar al nivel 50.
 04-45到60級.md:209｜說明｜沿主路往西，繞到怒痕堡 55.73,33.05 取十張毛皮；外圈被清空就往 54,31 一帶的洞裡找。｜Sigue el camino principal hacia el oeste y rodea hasta el Dominios de los Cicatriz de Rabia en 55.73,33.05 a por diez pieles; si el anillo exterior está despejado, busca en la cueva alrededor de 54,31.
