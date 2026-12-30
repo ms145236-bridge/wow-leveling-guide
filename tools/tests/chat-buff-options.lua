@@ -36,6 +36,7 @@ function methods:GetStringWidth() return 80 end
 function methods:GetStringHeight() return self.value:len() > 50 and 60 or 16 end
 function methods:SetHeight(h) self.height = h end
 function methods:Show() self.shown = true end
+function methods:SetShown(v) self.shown = v end
 function methods:IsShown() return self.shown end
 function methods:Hide() self.shown = false end
 function methods:RegisterForClicks(...) self.clicks = {...} end
@@ -62,6 +63,15 @@ function MG.C.Slider(parent, min, max, step, value, onChange)
   end
   return widget("Slider", nil, parent)
 end
+-- A pre-filter profile keeps its custom rules and the two new defaults.
+MetroGuideDB = {settingsV=2, setFrom="legacy", set={buffAlert=false, buffWords="自訂", buffMinutes=37}}
+UI.InitDefaults()
+assert(UI.Get("buffMuteMax") and UI.Get("buffMuteInstance"))
+UI.Set("buffMuteMax", false)
+UI.InitDefaults()
+assert(not UI.Get("buffMuteMax") and UI.Get("buffMuteInstance"))
+assert(not UI.Get("buffAlert") and UI.Get("buffWords") == "自訂" and UI.Get("buffMinutes") == 37)
+MetroGuideDB, MG.db = {}, {}
 UI.InitDefaults()
 UI.CreateOptions()
 UI.RefreshOptions()
@@ -69,6 +79,29 @@ assert(UI.Get("buffAlert") and editor.value:find("義父") and editor.value:find
 assert(onMinutes and UI.Get("buffMinutes") == 60)
 local apply, refresh = UI.ApplySettings, MG.Refresh
 UI.ApplySettings, MG.Refresh = noop, noop
+-- The settings page builds each checkbox immediately before its row label.
+local function checkbox(label)
+  local button
+  for _, w in ipairs(widgets) do
+    if w.kind == "Button" and rawget(w, "check") then button = w end
+    if w.value == label and button then return button end
+  end
+  error("missing checkbox: "..label)
+end
+local filters = {buffMuteMax="滿等時不提醒", buffMuteInstance="副本內不提醒"}
+for key, label in pairs(filters) do
+  local button = checkbox(label)
+  assert(UI.Get(key) == true and button.check:IsShown() == true, key.." default")
+  button.scripts.OnClick(button, "LeftButton")
+  assert(UI.Get(key) == false and MetroGuideDB.set[key] == false and button.check:IsShown() == false, key.." off")
+  for other in pairs(filters) do
+    if other ~= key then assert(UI.Get(other) == true, "toggling "..key.." changed "..other) end
+  end
+  button.scripts.OnClick(button, "LeftButton")
+  assert(UI.Get(key) == true and button.check:IsShown() == true, key.." on")
+  UI.Reset(key)
+  assert(UI.Get(key) == true and MetroGuideDB.set[key] == nil, key.." reset")
+end
 for _, value in ipairs({0, 17, 60, 120}) do
   onMinutes(value)
   assert(UI.Get("buffMinutes") == value and MetroGuideDB.set.buffMinutes == value)
@@ -88,6 +121,13 @@ assert(groups.zhCN:find("龙头、义父、挂头", 1, true) == 1, "expected sim
 for _, locale in ipairs(locales) do
   MG.SetLang(locale)
   UI.RefreshOptions()
+  if locale ~= "zhTW" then
+    for _, label in pairs(filters) do
+      local translated = MG.Locales[locale][label]
+      assert(type(translated) == "string" and translated:find("%S") and translated ~= label
+             and MG.L[label] == translated, locale.." / "..label)
+    end
+  end
   local words = UI.Get("buffWords")
   assert(editor.value == words and #words < 1024, locale.." / "..#words.." bytes")
   local letters = #words:gsub("[\128-\191]", "") -- exclude UTF-8 continuation bytes
@@ -227,3 +267,4 @@ UI.ApplySettings, MG.Refresh = apply, refresh
 print("chat-buff position: preview while disabled, drag, resize, live lock and reset passed")
 print("chat-buff card: one card, original text, resize, click, refresh, expiry and disable passed")
 print("chat-buff options: localized defaults, edit, cancel, hide, empty and reset passed")
+print("chat-buff options: level and instance checkboxes, defaults and nine translations passed")

@@ -66,6 +66,8 @@ local SPEC = {
   { lang = true, label = "介面語言" },
   { key = "minimap", label = "顯示小地圖按鈕", def = true },
   { key = "buffAlert", label = "龍頭回城提醒", def = true, hint = "頻道、公會、說話或大喊命中關鍵字時顯示原文。點一下關閉，新訊息立即更新。輸入 /slv bufftest 預覽，也可加一句話測試。" },
+  { key = "buffMuteMax", label = "滿等時不提醒", def = true },
+  { key = "buffMuteInstance", label = "副本內不提醒", def = true },
   { key = "buffMinutes", label = "龍頭剩餘時間（分鐘）", min = 0, max = 120, step = 1, def = 60,
     hint = "剩餘時間超過設定值就暫停提醒。0 表示有龍頭就不提醒，120 表示不看剩餘時間。" },
   { key = "buffWords", label = "龍頭關鍵字", edit = true, def = "龍頭、義父、掛頭、奈法頭、公主頭、屠龍者的咆哮",
@@ -159,6 +161,7 @@ end
 function UI.Set(key, v)
   store(SPEC_BY[key])[key] = v
   if key == "buffAlert" and v == false then UI.HideBuffAlert() end
+  if (key == "buffMuteMax" or key == "buffMuteInstance") and MG.RefreshBuffAlert then MG.RefreshBuffAlert() end
   if key == "rec" and not v and MG.Rec then MG.Rec.ResetTimings() end
 end
 function UI.Reset(key) UI.Set(key, nil) end
