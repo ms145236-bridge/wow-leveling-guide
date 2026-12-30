@@ -41,6 +41,24 @@ do
     end
     return false
   end
+  -- PLAYER_LEVEL_UP 可能早於 UnitLevel 更新，先保留事件回報的等級。
+  local gainedLevel
+  local function muted()
+    if UI.Get("buffMuteInstance") and IsInInstance then
+      local inside, kind = IsInInstance()
+      if inside and (kind == "party" or kind == "raid") then return true end
+    end
+    if UI.Get("buffMuteMax") then
+      local level = gainedLevel or (UnitLevel and UnitLevel("player"))
+      local cap = GetMaxPlayerLevel and GetMaxPlayerLevel()
+      if not cap or cap <= 0 then cap = 60 end -- 永恆
+      if level and level >= cap then return true end
+    end
+    return hasLongDragonBuff()
+  end
+  function MG.RefreshBuffAlert()
+    if MG.db and UI.IsLiveBuffAlertShown() and muted() then UI.HideBuffAlert() end
+  end
   local function updateWords()
     local raw = UI.Get("buffWords")
     if raw == previous then return end
@@ -80,8 +98,11 @@ do
     if plain then display(plain, true) else MG.msg(L["沒有符合的龍頭關鍵字。"]) end
   end
   local function onChat(_, event, msg, ...)
-    if event == "UNIT_AURA" then
-      if UI.IsLiveBuffAlertShown() and hasLongDragonBuff() then UI.HideBuffAlert() end
+    if event == "UNIT_AURA" or event == "PLAYER_LEVEL_UP" or event == "PLAYER_ENTERING_WORLD"
+       or event == "ZONE_CHANGED_NEW_AREA" then
+      if event == "PLAYER_LEVEL_UP" then gainedLevel = tonumber(msg)
+      elseif event == "PLAYER_ENTERING_WORLD" then gainedLevel = nil end
+      MG.RefreshBuffAlert()
       return
     end
     if not MG.db or not UI.Get("buffAlert") or restricted(msg) or type(msg) ~= "string" then return end
@@ -94,11 +115,14 @@ do
       if restricted(me) or guid == me then return end
     end
     local plain = matchingText(msg)
-    if plain and not hasLongDragonBuff() then display(plain) end
+    if plain and not muted() then display(plain) end
   end
   for _, event in ipairs({ "CHAT_MSG_CHANNEL", "CHAT_MSG_GUILD", "CHAT_MSG_SAY", "CHAT_MSG_YELL" }) do
     chat:RegisterEvent(event)
   end
+  chat:RegisterEvent("PLAYER_LEVEL_UP")
+  chat:RegisterEvent("PLAYER_ENTERING_WORLD")
+  chat:RegisterEvent("ZONE_CHANGED_NEW_AREA")
   if chat.RegisterUnitEvent then chat:RegisterUnitEvent("UNIT_AURA", "player") end
   chat:SetScript("OnEvent", onChat)
 end

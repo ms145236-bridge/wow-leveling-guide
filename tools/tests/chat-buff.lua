@@ -10,6 +10,8 @@ local settings = {buffAlert=true, buffMinutes=60, buffWords=" 龍頭 , 龙头 �
 local db = {}
 local MG = {db=db}
 local channels = {"CHAT_MSG_CHANNEL", "CHAT_MSG_GUILD", "CHAT_MSG_SAY", "CHAT_MSG_YELL"}
+local zoneEvents = {"PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA"}
+local level, instance, grouped = 59, "none", false
 local registered, frame, handler, auraUnit = {}
 local shown
 local function outgoing() sent = sent + 1 end
@@ -40,6 +42,9 @@ local env = {
     return frame
   end,
   GetTime=function() return 100 end, -- all messages arrive in the same second
+  UnitLevel=function(unit) assert(unit == "player"); return level end,
+  IsInInstance=function() return instance ~= "none", instance end,
+  IsInGroup=function() return grouped end,
   UnitGUID=function(unit) assert(unit == "player"); return "Player-self" end,
   SendChatMessage=outgoing, SendAddonMessage=outgoing,
   C_ChatInfo={SendChatMessage=outgoing, SendAddonMessage=outgoing},
@@ -48,10 +53,12 @@ env._G = env
 setfenv(assert(loadstring(listener)), setmetatable(env, {__index=_G}))()
 assert(handler, "missing OnEvent")
 assert(auraUnit == "player", "missing player aura listener")
-for _, event in ipairs(channels) do assert(registered[event], event) end
+local expectedEvents = {PLAYER_LEVEL_UP=true}
+for _, event in ipairs(channels) do expectedEvents[event] = true end
+for _, event in ipairs(zoneEvents) do expectedEvents[event] = true end
+for event in pairs(expectedEvents) do assert(registered[event], "missing listener: "..event) end
 for event in pairs(registered) do
-  assert(event == channels[1] or event == channels[2] or event == channels[3] or event == channels[4],
-         "unexpected chat subscription: "..event)
+  assert(expectedEvents[event], "unexpected chat subscription: "..event)
 end
 
 local function chat(channel, text, expected, guid)
@@ -185,8 +192,51 @@ for _, locale in ipairs(locales) do
   chat(4, "ГОЛОВУ ОНИ", "ГОЛОВУ ОНИ")
   chat(2, "TÊTE ONY", "TÊTE ONY")
 end
--- Run the registered /slv entry point with the same UI settings and matcher.
 MG.SetLang("zhTW")
+-- Use real defaults and no aura. Group membership alone must not mute outdoor chat.
+assert(MG.UI.Get("buffMuteMax") == true and MG.UI.Get("buffMuteInstance") == true)
+grouped = true
+chat(1, "野外龍頭", "野外龍頭")
+handler(frame, "PLAYER_LEVEL_UP", 59)
+assert(live(), "a level below 60 dismissed the alert")
+for i, event in ipairs(zoneEvents) do
+  handler(frame, event)
+  assert(live(), event.." muted an outdoor group")
+  instance = i == 1 and "party" or "raid"
+  handler(frame, event)
+  assert(not shown, event.." did not dismiss an alert in "..instance)
+  chat(2, "副本龍頭")
+  MG.UI.Set("buffMuteInstance", false)
+  chat(2, "副本龍頭", "副本龍頭")
+  handler(frame, event)
+  assert(live(), event.." ignored the instance opt-out")
+  MG.UI.Reset("buffMuteInstance")
+  assert(not shown, "restoring the instance filter left the live alert open")
+  instance = "none"
+  handler(frame, event)
+  chat(1, "野外龍頭", "野外龍頭")
+end
+grouped, level = false, 60
+env.GetMaxPlayerLevel = function() return 70 end
+chat(1, "未滿等龍頭", "未滿等龍頭")
+env.GetMaxPlayerLevel = function() return 0 end
+dismiss()
+chat(1, "等級上限暫缺龍頭")
+env.GetMaxPlayerLevel = function() return 60 end
+chat(3, "滿等龍頭")
+MG.UI.Set("buffMuteMax", false)
+chat(3, "滿等龍頭", "滿等龍頭")
+instance = "party"
+chat(3, "仍在副本龍頭")
+MG.UI.Set("buffMuteInstance", false)
+chat(3, "兩項取消龍頭", "兩項取消龍頭")
+MG.UI.Reset("buffMuteMax")
+assert(not shown, "restoring the level filter left the live alert open")
+chat(3, "仍然滿等龍頭")
+MG.UI.Reset("buffMuteInstance")
+instance, level = "none", 59
+
+-- Run the registered /slv entry point with the same UI settings and matcher.
 env.SlashCmdList = {}
 setfenv(assert(loadstring(source:match("(SlashCmdList%.METROGUIDE = function.*)") or error("missing slash command"))), env)()
 local slash = env.SlashCmdList.METROGUIDE
@@ -216,6 +266,20 @@ auraChanged()
 assert(shown and shown.preview, "player aura updates must not dismiss previews")
 chat(2, "謝謝義父")
 assert(shown and shown.preview, "a suppressed chat match dismissed a preview")
+env.C_UnitAuras = nil
+chat(1, "升級前龍頭", "升級前龍頭")
+-- UnitLevel still reports 59 when the level-up event arrives.
+handler(frame, "PLAYER_LEVEL_UP", 60)
+assert(not shown, "level-up event did not dismiss the live alert before UnitLevel updated")
+chat(1, "剛升滿等龍頭")
+level, instance = 60, "raid"
+slash("bufftest 滿等副本龍頭")
+assert(shown and shown.preview and shown.plain == "滿等副本龍頭")
+local preview = shown
+handler(frame, "PLAYER_LEVEL_UP", 60)
+for _, event in ipairs(zoneEvents) do handler(frame, event) end
+chat(1, "滿等副本龍頭")
+assert(shown == preview, "level or instance filtering dismissed a manual preview")
 MG.UI.Set("buffWords", "")
 MG.UI.Set("buffAlert", false)
 slash("bufftest")
@@ -223,3 +287,4 @@ assert(alerts[#alerts].notice:find("[測試]", 1, true) and alerts[#alerts].plai
 assert(not next(db) and sent == 0)
 assert(not MG.UI.Get("buffAlert") and MG.UI.Get("buffWords") == "")
 print("chat-buff: cross-language defaults, recruitment exclusions, clean quotes, no cooldown and privacy passed")
+print("chat-buff: level, instance, independent opt-outs, live dismissal and preview passed")
