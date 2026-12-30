@@ -332,7 +332,7 @@
 02-12到30級.md:850｜說明｜在黑海岸奧伯丁南方的海底遺跡取得月光精華。｜Hol die Anhängerhälfte aus den Unterwasserruinen südlich von Auberdine an der Dunkelküste.
 02-12到30級.md:853｜說明｜交任務學水棲形態。｜Gib die Quest ab, um Wassergestalt zu lernen.
 02-12到30級.md:862｜說明｜在奧瑟爾伐木場附近的箱子使用開鎖。｜Wende Schlossknacken auf die Kiste bei Althers Mühle an.
-02-12到30級.md:875｜說明｜在西部荒野克拉文之塔偷出密封信件，完成後學毒藥。｜Stiehl den versiegelten Brief aus dem Turm der Defias in Westfall. Lerne danach Gifte.
+02-12到30級.md:919｜說明｜先偷塔樓鑰匙，再上樓開箱拿克拉文的日記。點不到箱子就拉遠鏡頭。｜Stiehl den Turmschlüssel und hol Klavens Tagebuch oben aus der Truhe. Zoom ggf. heraus.
 02-12到30級.md:888｜說明｜學回饋。｜Lerne Rückkopplung.
 02-12到30級.md:893｜說明｜暴風城接，到鐵爐堡交，學防護恐懼結界。｜Nimm sie in Sturmwind an, gib sie in Ironforge ab und lerne Furchtzauberschutz.
 02-12到30級.md:898｜說明｜暴風城接，到丹莫洛交。｜Nimm sie in Sturmwind an und gib sie in Dun Morogh ab.

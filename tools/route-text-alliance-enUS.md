@@ -332,7 +332,7 @@
 02-12到30級.md:850｜說明｜在黑海岸奧伯丁南方的海底遺跡取得月光精華。｜Get the pendant half from the underwater ruins south of Auberdine in Darkshore.
 02-12到30級.md:853｜說明｜交任務學水棲形態。｜Turn in to learn Aquatic Form.
 02-12到30級.md:862｜說明｜在奧瑟爾伐木場附近的箱子使用開鎖。｜Use Pick Lock on the chest near Alther's Mill.
-02-12到30級.md:875｜說明｜在西部荒野克拉文之塔偷出密封信件，完成後學毒藥。｜Steal the sealed letter from Klaven's Tower in Westfall. Afterwards, learn Poisons.
+02-12到30級.md:919｜說明｜先偷塔樓鑰匙，再上樓開箱拿克拉文的日記。點不到箱子就拉遠鏡頭。｜Steal the tower key, then loot Klaven's journal upstairs. Zoom out if needed.
 02-12到30級.md:888｜說明｜學回饋。｜Learn Feedback.
 02-12到30級.md:893｜說明｜暴風城接，到鐵爐堡交，學防護恐懼結界。｜Accept it in Stormwind, turn it in at Ironforge and learn Fear Ward.
 02-12到30級.md:898｜說明｜暴風城接，到丹莫洛交。｜Accept it in Stormwind and turn it in at Dun Morogh.
