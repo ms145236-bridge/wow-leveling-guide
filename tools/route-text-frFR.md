@@ -14711,4 +14711,4 @@
 06-路線外任務.md:1648｜路線外理由｜黑石塔上層的龍蛋任務，準備去孵化間就留著。｜Gardez cette quête des œufs pour la colonie au sommet du pic Rochenoire.
 06-路線外任務.md:1655｜路線外理由｜黑石塔上層的鍛造任務，進本前記得帶上任務物品。｜Forge au sommet du pic Rochenoire. Emportez les objets de quête dans le donjon.
 06-路線外任務.md:1677｜路線外理由｜限戰士／聖騎士，滿級支線，想解這條任務線再留。｜Guerrier ou Paladin uniquement. Quête secondaire de niveau 60. Gardez-la si vous souhaitez suivre cette suite de quêtes.
-01-第一段-1到12級.md:1305｜說明｜到坦德爾林地打奧拉凱斯皈依者，拾取徽記。｜Récupère le sceau sur les convertis al’aketh du bosquet de Thendal.
+01-第一段-1到12級.md:1305｜說明｜到坦德爾林地打奧拉凱斯皈依者，拾取徽記。｜Récupère la chevalière d'Akir sur les convertis al’aketh du bosquet de Thendal.

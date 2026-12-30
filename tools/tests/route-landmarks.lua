@@ -6,7 +6,7 @@ local alliance = faction == "Alliance"
 local path = "addon/ShengLeveling/Data/" .. (alliance and "RouteA" or "Route")
 local ns = {}
 assert(loadfile(path .. ".lua"))("ShengLeveling", ns)
-local id, index
+local id, index, classId, classIndex
 local classQuest, classSteps = alliance and 2359 or 92466, {}
 for _, station in ipairs(ns.Route.stations) do
   for i, step in ipairs(station.steps) do
@@ -14,6 +14,7 @@ for _, station in ipairs(ns.Route.stations) do
       local classes = step.when and step.when.class
       assert(classes and #classes == 1 and classes[1] == (alliance and "ROGUE" or "SHAMAN"),
              classQuest .. " class restriction")
+      if step.t == "do" then classId, classIndex = station.id, i end
       classSteps[step.t] = step
       if alliance then
         local text = (step.desc or "") .. " " .. (step.hint or "")
@@ -56,7 +57,17 @@ if not alliance then
 end
 for _, locale in ipairs({"enUS","esES","esMX","zhCN","koKR","frFR","ptBR","deDE","ruRU"}) do
   assert(loadfile(path .. "_" .. locale .. ".lua"))("ShengLeveling", ns)
-  local desc = ns.RouteL[locale]().stations[id].steps[index].desc
+  local route = ns.RouteL[locale]()
+  local desc = route.stations[id].steps[index].desc
+  local tip = route.stations[classId].steps[classIndex].desc
+  assert(tip and tip ~= "" and tip ~= classSteps["do"].desc, classQuest .. " missing tip in " .. locale)
+  if alliance then
+    if locale == "ptBR" then assert(tip:find(route.quests[2359].drops[1], 1, true), "2359 journal name") end
+  else
+    local names = route.quests[92466].tgo[1]
+    assert(#names == 1 and names[1] ~= "", "92466 localized target in " .. locale)
+    if locale == "frFR" then assert(tip:find("chevalière d'Akir", 1, true), "92466 signet name") end
+  end
   assert(desc and desc ~= "", "missing landmark in " .. locale)
 end
 print(faction .. " route landmark OK (10 locales)")
