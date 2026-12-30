@@ -319,7 +319,10 @@ export function openQuestieDB() {
       const sources = localDrops?.get(get(it, 1)) || list(field("Item", get(it, 1), 2));
       const drops = [...sources].filter((n) => !placeholder(n)).map(mobLevel).filter(Boolean);
       if (drops.length) {
-        out.push({ lvl: drops.reduce((a, d) => a + d.lvl, 0) / drops.length, hi: Math.min(...drops.map((d) => d.hi)), elite: drops.every((d) => d.elite), kind: "drop", npcIds: drops.slice(0, 8).map(d => d.id), names: drops.slice(0, 8).map((d) => d.name), namesEn: drops.slice(0, 8).map((d) => d.en), zhMissing: drops.slice(0, 8).some((d) => d.zhMissing) });
+        // 永恆的同名副本變體有 9999 級佔位值（如 #8422）。保留目標名，但不納入經驗估算。
+        const known = drops.filter(d => d.lvl !== 9999);
+        const lvl = known.length ? known.reduce((a, d) => a + d.lvl, 0) / known.length : 0;
+        out.push({ lvl, hi: Math.min(...drops.map((d) => d.hi)), elite: drops.every((d) => d.elite), kind: "drop", npcIds: drops.slice(0, 8).map(d => d.id), names: drops.slice(0, 8).map((d) => d.name), namesEn: drops.slice(0, 8).map((d) => d.en), zhMissing: drops.slice(0, 8).some((d) => d.zhMissing) });
       } else {
         // 不是怪物掉的：看是不是地上的物件（箱子、植物…）
         const oids = list(field("Item", get(it, 1), 3));

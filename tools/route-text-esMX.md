@@ -14985,3 +14985,4 @@
 06-路線外任務.md:1648｜路線外理由｜黑石塔上層的龍蛋任務，準備去孵化間就留著。｜Guarda esta misión de huevos para la Sala de la Colonia en la Cumbre de Roca Negra Superior.
 06-路線外任務.md:1655｜路線外理由｜黑石塔上層的鍛造任務，進本前記得帶上任務物品。｜Herrería en la Cumbre de Roca Negra Superior. Lleva los objetos de misión.
 06-路線外任務.md:1677｜路線外理由｜限戰士／聖騎士，滿級支線，想解這條任務線再留。｜Solo guerreros o paladines. Misión secundaria de nivel 60. Consérvala si quieres seguir esta cadena.
+01-第一段-1到12級.md:1305｜說明｜到坦德爾林地打奧拉凱斯皈依者，拾取徽記。｜Consigue el sello de los conversos Al'Aketh en Arboleda Thendal.

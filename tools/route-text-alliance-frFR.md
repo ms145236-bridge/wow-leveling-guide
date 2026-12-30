@@ -332,7 +332,7 @@
 02-12到30級.md:850｜說明｜在黑海岸奧伯丁南方的海底遺跡取得月光精華。｜Récupère le demi-pendentif dans les ruines sous-marines au sud d'Auberdine, à Sombrivage.
 02-12到30級.md:853｜說明｜交任務學水棲形態。｜Rends la quête pour apprendre Forme aquatique.
 02-12到30級.md:862｜說明｜在奧瑟爾伐木場附近的箱子使用開鎖。｜Utilise Crochetage sur le coffre près de la scierie d'Alther.
-02-12到30級.md:875｜說明｜在西部荒野克拉文之塔偷出密封信件，完成後學毒藥。｜Vole la lettre scellée dans la tour défias de la Marche de l'Ouest. Ensuite, apprends Poisons.
+02-12到30級.md:919｜說明｜先偷塔樓鑰匙，再上樓開箱拿克拉文的日記。點不到箱子就拉遠鏡頭。｜Vole la clé, puis prends le journal de Klaven dans le coffre en haut. Dézoome au besoin.
 02-12到30級.md:888｜說明｜學回饋。｜Apprends Réaction.
 02-12到30級.md:893｜說明｜暴風城接，到鐵爐堡交，學防護恐懼結界。｜Accepte-la à Hurlevent, rends-la à Forgefer et apprends Gardien de peur.
 02-12到30級.md:898｜說明｜暴風城接，到丹莫洛交。｜Accepte-la à Hurlevent et rends-la à Dun Morogh.

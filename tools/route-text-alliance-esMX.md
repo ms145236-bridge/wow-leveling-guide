@@ -332,7 +332,7 @@
 02-12到30級.md:850｜說明｜在黑海岸奧伯丁南方的海底遺跡取得月光精華。｜Consigue la mitad del colgante en las ruinas submarinas al sur de Auberdine, en Costa Oscura.
 02-12到30級.md:853｜說明｜交任務學水棲形態。｜Entrega la misión para aprender Forma acuática.
 02-12到30級.md:862｜說明｜在奧瑟爾伐木場附近的箱子使用開鎖。｜Usa Forzar cerradura en el cofre cerca del Molino de Alther.
-02-12到30級.md:875｜說明｜在西部荒野克拉文之塔偷出密封信件，完成後學毒藥。｜Roba la carta sellada de la Torre Defias en los Páramos de Poniente. Después, aprende Venenos.
+02-12到30級.md:919｜說明｜先偷塔樓鑰匙，再上樓開箱拿克拉文的日記。點不到箱子就拉遠鏡頭。｜Roba la llave y saca el diario de Klaven del cofre de arriba. Aleja la cámara si hace falta.
 02-12到30級.md:888｜說明｜學回饋。｜Aprende Retroalimentación.
 02-12到30級.md:893｜說明｜暴風城接，到鐵爐堡交，學防護恐懼結界。｜Acéptala en Ventormenta, entrégala en Forjaz y aprende Resguardo de miedo.
 02-12到30級.md:898｜說明｜暴風城接，到丹莫洛交。｜Acéptala en Ventormenta y entrégala en Dun Morogh.

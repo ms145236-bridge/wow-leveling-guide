@@ -14598,3 +14598,4 @@
 06-路線外任務.md:1648｜路線外理由｜黑石塔上層的龍蛋任務，準備去孵化間就留著。｜Behalte diese Eierquest für den Brutraum in der Oberen Schwarzfelsspitze.
 06-路線外任務.md:1655｜路線外理由｜黑石塔上層的鍛造任務，進本前記得帶上任務物品。｜Schmiedekunst in der Oberen Schwarzfelsspitze. Nimm die Questgegenstände mit.
 06-路線外任務.md:1677｜路線外理由｜限戰士／聖騎士，滿級支線，想解這條任務線再留。｜Nur Krieger oder Paladin. Nebenquest für Stufe 60. Behalte sie, wenn du die Questreihe spielen willst.
+01-第一段-1到12級.md:1305｜說明｜到坦德爾林地打奧拉凱斯皈依者，拾取徽記。｜Erbeute das Siegel von Konvertiten der Al'Aketh im Thendalhain.
