@@ -7873,7 +7873,7 @@
 05-副本.md:1707｜標籤｜可共享｜Compartible
 05-副本.md:1708｜標籤｜接取等級 50｜Nivel mínimo: 50
 05-副本.md:1708｜標籤｜建議等級 58｜Nivel recomendado: 58
-05-副本.md:1708｜步驟說明｜只在需自己製作通靈學院鑰匙時跑；西瘟疫之地 亡靈壁壘已做可略。｜Hazla solo si necesitas fabricar tu propia llave de Scholomance. Omítela si ya la hiciste en el Baluarte, en Tierras de la Peste del Oeste.
+05-副本.md:1708｜步驟說明｜只在自製通靈學院鑰匙時做，已在亡靈壁壘做過可略。接完從德靈頓旁的箱子拿瓶中火，帶上天譴軍旗再出發。｜Solo para tu propia llave de Scholomance. Si ya la hiciste en El Baluarte, omítela. Al aceptarla, saca la llama embotellada de la caja junto a Derrington y lleva el estandarte de la Plaga.
 05-副本.md:1708｜標籤｜不可共享｜No compartible
 05-副本.md:1711｜標籤｜接取等級 50｜Nivel mínimo: 50
 05-副本.md:1711｜標籤｜建議等級 58｜Nivel recomendado: 58

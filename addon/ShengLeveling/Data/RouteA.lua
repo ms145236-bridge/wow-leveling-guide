@@ -2,7 +2,7 @@ if UnitFactionGroup("player") ~= "Alliance" then return end
 -- 由 tools/build.mjs 產生，勿手改。來源：route-alliance/*.md
 local _, MG = ...
 MG.Route = {
-  built = "50c153c9",
+  built = "90b244f4",
   stations = {
     { id="01-1", start="Human", name="北郡山谷", short=nil, visit=nil, map=1429, lv={1, 6}, video=nil, test=nil, alt=nil, when={race={"Human"}}, tips={{k="交通", text="人類出生地。別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長。", s={{"人類出生地", {race={"Human"}}}, {"別族要來，從閃金鎮沿大路往北進北郡山谷，找修道院前的維里副隊長"}}}}, dungeon=nil, grind=nil, after=nil, entrance=nil, pickup=nil, pickupS=nil, pickAt=nil, inst=nil, dq=nil, supply={{k="修理", npc="丹尼爾修士", map=1429, x=47.5, y=41.6}}, danger=nil,
       steps = {
@@ -1357,7 +1357,7 @@ MG.Route = {
         {t="turnin", q=966, npc="巴蘇爾·影擊", tgt="巴蘇爾·影擊", map=1439, x=54.97, y=24.89},
         {t="accept", q=967, npc="巴蘇爾·影擊", tgt="巴蘇爾·影擊", map=1439, x=54.97, y=24.89},
         {t="do", q=2138, hint="到森林裡去殺掉20隻狂暴薊熊。", map=1439, x=48.6, y=31.4},
-        {t="do", q=1002, hint="收集6顆月夜猛虎的牙齒，把它們放進傳聲盒323號。", map=1439, x=47.2, y=34.75},
+        {t="do", q=1002, hint="收集6顆月夜猛虎的牙齒，把它們放進傳聲盒323號。", map=1439, x=45.49, y=33.28, more={{1439, 51.74, 25.63}}},
         {t="do", q=947, hint="收集5個粗柄蘑菇和1個毒帽蘑菇，把它們交給奧伯丁的巴瑞薩斯·月影。", map=1439, x=55.75, y=35.35},
         {t="turnin", q=1002, npc="物件 傳聲盒323號", map=1439, x=51.29, y=24.57},
         {t="accept", q=1003, npc="物件 傳聲盒323號", map=1439, x=51.29, y=24.57},
