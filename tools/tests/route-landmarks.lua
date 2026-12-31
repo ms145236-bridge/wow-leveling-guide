@@ -1,4 +1,4 @@
--- Check the actual main-route steps, not the separate dungeon prerequisites.
+-- Distinguish the main route from dungeon prerequisites when checking directions.
 local faction = arg[1]
 assert(faction == "Alliance" or faction == "Horde")
 function UnitFactionGroup() return faction end
@@ -7,9 +7,14 @@ local path = "addon/ShengLeveling/Data/" .. (alliance and "RouteA" or "Route")
 local ns = {}
 assert(loadfile(path .. ".lua"))("ShengLeveling", ns)
 local id, index, classId, classIndex
+local landmarkId, landmarkIndex, landmark
 local classQuest, classSteps = alliance and 2359 or 92466, {}
 for _, station in ipairs(ns.Route.stations) do
   for i, step in ipairs(station.steps) do
+    if (alliance and step.q == 1002 and step.t == "do" and not step.ph)
+       or (not alliance and step.q == 5096 and step.t == "accept" and step.ph == "pre") then
+      landmarkId, landmarkIndex, landmark = station.id, i, step
+    end
     if not step.ph and step.q == classQuest then
       local classes = step.when and step.when.class
       assert(classes and #classes == 1 and classes[1] == (alliance and "ROGUE" or "SHAMAN"),
@@ -41,6 +46,16 @@ for _, station in ipairs(ns.Route.stations) do
   end
 end
 assert(id, "missing landmark")
+assert(landmark, "missing Moonstalker hunt or Scholomance prerequisite")
+if alliance then
+  local alt = landmark.more and landmark.more[1]
+  assert(landmark.map == 1439 and landmark.x == 45.49 and landmark.y == 33.28
+         and alt and alt[1] == 1439 and alt[2] == 51.74 and alt[3] == 25.63,
+         "1002 keep two alternative Moonstalker spawns, not a midpoint")
+else
+  assert(landmark.desc:find("鑰匙") and landmark.desc:find("箱") and landmark.desc:find("瓶中火")
+         and landmark.desc:find("軍旗"), "5096 collect both supplies before leaving the Bulwark")
+end
 -- Mixed drop tables contain level 9999 variants. Keep the names, average known levels only.
 local temple = ns.Route.quests[8422]
 assert(temple.mob[1][1] == 51.5 and temple.mob[2][1] == 52 and temple.mob[3][1] == 51,
@@ -64,6 +79,9 @@ for _, locale in ipairs({"enUS","esES","esMX","zhCN","koKR","frFR","ptBR","deDE"
   if alliance then
     if locale == "ptBR" then assert(tip:find(route.quests[2359].drops[1], 1, true), "2359 journal name") end
   else
+    local supply = route.stations[landmarkId].steps[landmarkIndex].desc
+    assert(supply and supply ~= "" and supply ~= landmark.desc, "5096 missing tip in " .. locale)
+    if locale == "enUS" then assert(supply:find("Flame in a Bottle") and supply:find("Scourge Banner")) end
     local names = route.quests[92466].tgo[1]
     assert(#names == 1 and names[1] ~= "", "92466 localized target in " .. locale)
     if locale == "frFR" then assert(tip:find("chevalière d'Akir", 1, true), "92466 signet name") end

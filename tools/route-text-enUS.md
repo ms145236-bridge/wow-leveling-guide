@@ -7876,7 +7876,7 @@
 05-副本.md:1707｜標籤｜可共享｜Shareable
 05-副本.md:1708｜標籤｜接取等級 50｜Min. Level 50
 05-副本.md:1708｜標籤｜建議等級 58｜Suggested level 58
-05-副本.md:1708｜步驟說明｜只在需自己製作通靈學院鑰匙時跑；西瘟疫之地 亡靈壁壘已做可略。｜Only do if you need your own Scholomance key. Skip if done at the Bulwark.
+05-副本.md:1708｜步驟說明｜只在自製通靈學院鑰匙時做，已在亡靈壁壘做過可略。接完從德靈頓旁的箱子拿瓶中火，帶上天譴軍旗再出發。｜Only for your own Scholomance key. Skip if done at the Bulwark. After accepting, take a Flame in a Bottle from the box by Derrington and bring the Scourge Banner.
 05-副本.md:1708｜標籤｜不可共享｜Not shareable
 05-副本.md:1711｜標籤｜接取等級 50｜Min. Level 50
 05-副本.md:1711｜標籤｜建議等級 58｜Suggested level 58

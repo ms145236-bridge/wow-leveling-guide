@@ -7873,7 +7873,7 @@
 05-副本.md:1707｜標籤｜可共享｜Partageable
 05-副本.md:1708｜標籤｜接取等級 50｜Niveau requis : 50
 05-副本.md:1708｜標籤｜建議等級 58｜Niveau conseillé : 58
-05-副本.md:1708｜步驟說明｜只在需自己製作通靈學院鑰匙時跑；西瘟疫之地 亡靈壁壘已做可略。｜Ne la fais que si tu dois fabriquer ta propre clé de Scholomance. Ignore-la si tu l'as déjà terminée à la Barricade, dans les Maleterres de l'ouest.
+05-副本.md:1708｜步驟說明｜只在自製通靈學院鑰匙時做，已在亡靈壁壘做過可略。接完從德靈頓旁的箱子拿瓶中火，帶上天譴軍旗再出發。｜Seulement pour ta propre clé de Scholomance. Passe si déjà fait à la Barricade. Après avoir accepté, prends la flamme en bouteille dans la caisse près de Derrington et emporte la bannière du Fléau.
 05-副本.md:1708｜標籤｜不可共享｜Non partageable
 05-副本.md:1711｜標籤｜接取等級 50｜Niveau requis : 50
 05-副本.md:1711｜標籤｜建議等級 58｜Niveau conseillé : 58

@@ -7873,7 +7873,7 @@
 05-副本.md:1707｜標籤｜可共享｜Teilbar
 05-副本.md:1708｜標籤｜接取等級 50｜Mindeststufe 50
 05-副本.md:1708｜標籤｜建議等級 58｜Empfohlen ab Stufe 58
-05-副本.md:1708｜步驟說明｜只在需自己製作通靈學院鑰匙時跑；西瘟疫之地 亡靈壁壘已做可略。｜Mach das nur, wenn du einen eigenen Scholomance-Schlüssel brauchst. Überspringe es, wenn du am Bollwerk in den Westlichen Pestländern schon fertig bist.
+05-副本.md:1708｜步驟說明｜只在自製通靈學院鑰匙時做，已在亡靈壁壘做過可略。接完從德靈頓旁的箱子拿瓶中火，帶上天譴軍旗再出發。｜Nur für deinen eigenen Scholomance-Schlüssel. Am Bollwerk schon erledigt? Dann überspringen. Nimm nach der Annahme die Flamme aus der Kiste neben Derrington und das Banner der Geißel mit.
 05-副本.md:1708｜標籤｜不可共享｜Nicht teilbar
 05-副本.md:1711｜標籤｜接取等級 50｜Mindeststufe 50
 05-副本.md:1711｜標籤｜建議等級 58｜Empfohlen ab Stufe 58

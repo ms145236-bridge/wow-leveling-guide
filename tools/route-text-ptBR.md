@@ -7873,7 +7873,7 @@
 05-副本.md:1707｜標籤｜可共享｜Compartilhável
 05-副本.md:1708｜標籤｜接取等級 50｜Nível mínimo: 50
 05-副本.md:1708｜標籤｜建議等級 58｜Nível recomendado: 58
-05-副本.md:1708｜步驟說明｜只在需自己製作通靈學院鑰匙時跑；西瘟疫之地 亡靈壁壘已做可略。｜Só faça se precisar fazer a chave de Scolomântia você mesmo. Pule se já fez no Baluarte, nas Terras Pestilentas Ocidentais.
+05-副本.md:1708｜步驟說明｜只在自製通靈學院鑰匙時做，已在亡靈壁壘做過可略。接完從德靈頓旁的箱子拿瓶中火，帶上天譴軍旗再出發。｜Só para fazer sua própria chave de Scolomântia. Pule se já fez no Baluarte. Após aceitar, pegue a chama engarrafada na caixa ao lado de Derrington e leve o estandarte do Flagelo.
 05-副本.md:1708｜標籤｜不可共享｜Não compartilhável
 05-副本.md:1711｜標籤｜接取等級 50｜Nível mínimo: 50
 05-副本.md:1711｜標籤｜建議等級 58｜Nível recomendado: 58
