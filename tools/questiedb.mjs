@@ -155,6 +155,8 @@ export function openQuestieDB() {
   // QuestieDB 1.1.3（11/19）退步、用永恆客戶端資料核對過的欄位（證據見 ROUTE-AUDIT.md「QuestieDB 1.1.3 資料變動」）：
   // 前置任一：客戶端 nextQuestId 兩條導引都指向該任務；種族：客戶端 raceMask 0x10（只有不死族）
   const QUEST_FIX = {
+    // QuestieDB Forever 1.1.20：交阿拉基的聖甲蟲後向迪瑟斯領鑰匙，補建置用 1.1.14 的接交點。
+    5511: { startNpcs: [11057], endNpcs: [11057] },
     // Forever #3505 與 #91497 共用 NPC，QuestieDB 1.1.15 仍指向經典版物件 151286。https://github.com/Questie/Questie/issues/8825
     3505: { endNpcs: [247449], endObjects: [] },
     // 部落天裔日誌有 30、6126–6128（Polestar #1328/#3380/#2395）。兩條鏈保留原前置及職業。

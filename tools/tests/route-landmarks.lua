@@ -8,12 +8,23 @@ local ns = {}
 assert(loadfile(path .. ".lua"))("ShengLeveling", ns)
 local id, index, classId, classIndex
 local landmarkId, landmarkIndex, landmark
+local keyStation, keyIndex
 local classQuest, classSteps = alliance and 2359 or 92466, {}
 for _, station in ipairs(ns.Route.stations) do
   for i, step in ipairs(station.steps) do
     if (alliance and step.q == 1002 and step.t == "do" and not step.ph)
        or (not alliance and step.q == 5096 and step.t == "accept" and step.ph == "pre") then
       landmarkId, landmarkIndex, landmark = station.id, i, step
+    end
+    if not alliance and step.q == 5511 and step.t == "accept" and step.ph == "pre" then
+      keyStation, keyIndex = station.id, i
+      assert(station.steps[i-1].q == 5804 and station.steps[i-1].t == "turnin", "5511 after Araj's Scarab")
+      for offset, kind in ipairs({"accept", "turnin"}) do
+        local key = station.steps[i+offset-1]
+        assert(key.q == 5511 and key.t == kind and key.ph == "pre"
+               and key.map == 1420 and key.x == 83.28 and key.y == 69.23, "5511 Dithers location " .. kind)
+        assert(key.npc == "藥劑師迪瑟斯" and key.tgt == key.npc, "5511 Dithers target " .. kind)
+      end
     end
     if not step.ph and step.q == classQuest then
       local classes = step.when and step.when.class
@@ -79,6 +90,13 @@ for _, locale in ipairs({"enUS","esES","esMX","zhCN","koKR","frFR","ptBR","deDE"
   if alliance then
     if locale == "ptBR" then assert(tip:find(route.quests[2359].drops[1], 1, true), "2359 journal name") end
   else
+    assert(keyStation, "missing 5511")
+    local steps = route.stations[keyStation].steps
+    local dithers = steps[keyIndex-1].npc
+    for _, j in ipairs({keyIndex, keyIndex+1}) do
+      assert(dithers and dithers ~= "" and steps[j].npc == dithers and steps[j].tgt == dithers,
+             "5511 must stay with Dithers in " .. locale)
+    end
     local supply = route.stations[landmarkId].steps[landmarkIndex].desc
     assert(supply and supply ~= "" and supply ~= landmark.desc, "5096 missing tip in " .. locale)
     if locale == "enUS" then assert(supply:find("Flame in a Bottle") and supply:find("Scourge Banner")) end
