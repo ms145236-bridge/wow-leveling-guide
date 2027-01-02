@@ -1817,7 +1817,7 @@ function E.PickupAction(s)
     local o = objectives and #objectives == #s.pickups and objectives[i]
     local need = point[4] or (o and o.need and o.need > 0 and o.need) or 1
     -- 數量不同時，日誌的顯示順序可能與物品資料順序相反。
-    if point[4] and o and o.need ~= need then
+    if point[1] ~= 0 and point[4] and o and o.need ~= need then
       o = nil
       for _, other in ipairs(objectives) do
         if other.need == need then
@@ -1830,12 +1830,12 @@ function E.PickupAction(s)
     if not done and (point[1] == 0 or E.ItemCount(point[1]) < need) then
       remaining[#remaining + 1] = point[1] == 0 and -i or point[1]
       if not view.x then
-        view.x, view.y = point[2], point[3]
+        view.map, view.x, view.y = point[5] or s.map, point[2], point[3]
         -- 原本只有一個標記就依日誌順序顯示；多點與順路任務仍讓導航挑附近的點。
         if not s.more and not s.roam then break end
       else
         view.more = view.more or {}
-        view.more[#view.more + 1] = {s.map, point[2], point[3]}
+        view.more[#view.more + 1] = {point[5] or s.map, point[2], point[3]}
       end
     end
   end

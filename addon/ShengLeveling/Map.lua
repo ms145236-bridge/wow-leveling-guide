@@ -251,8 +251,10 @@ function P.Update(st, force)
           if p[1] == nav[1] and p[2] == nav[2] and p[3] == nav[3] then p0 = p end
         end
         local rest = {}
-        for _, p in ipairs(pts) do if p ~= p0 and p[1] == p0[1] then rest[#rest + 1] = p end end
-        table.sort(rest, function(a, b) return d2(a, p0) < d2(b, p0) end)
+        for _, p in ipairs(pts) do
+          if p ~= p0 and (step.s.pickups or p[1] == p0[1]) then rest[#rest + 1] = p end
+        end
+        if not step.s.pickups then table.sort(rest, function(a, b) return d2(a, p0) < d2(b, p0) end) end
         other = { step = step, i = i, n = n, at = step.s.pickups and rest or { rest[1], rest[2] }, faint = true }
         pts = { p0 }
       elseif not cur and step.s.roam then
