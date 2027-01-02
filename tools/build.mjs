@@ -582,13 +582,17 @@ for (const file of files.filter((f) => !sideFile(f))) {
           const points = [step.coord, ...step.more];
           const spec = parts.slice("分項座標：".length);
           const items = db.objectiveItems(step.id);
-          const targets = spec === "互動" ? points.map(() => [0]) : spec.split("、").map(v => v.split("×").map(Number));
-          if (points.length < 2 || points.length !== targets.length || points.some(p => !p || (p.map && p.map !== st.map)) ||
-              (spec !== "互動" && (items.length !== targets.length || targets.some(([id, n], i) => id !== items[i] || !Number.isInteger(n) || n < 1))))
+          const crossMap = spec === "跨圖互動";
+            const interaction = crossMap || spec === "互動";
+            const targets = interaction ? points.map(() => [0]) : spec.split("、").map(v => v.split("×").map(Number));
+          if (points.length < 2 || points.length !== targets.length || points.some(p => !p || (crossMap ? !p.map : p.map && p.map !== st.map)) ||
+              (!interaction && (items.length !== targets.length || targets.some(([id, n], i) => id !== items[i] || !Number.isInteger(n) || n < 1))))
             throw new Error(`${where} 分項座標與日誌目標不一致`);
           step.authoredPoints = true;
           step.confirmInteraction = true;
-          step.pickups = points.map(({x, y}, i) => {
+          step.pickups = points.map(({map, x, y}, i) => {
+              // 跨圖互動每點一次，第五欄記錄該項所在的地圖。
+              if (crossMap) return [0, x, y, 1, map];
             const [id, need] = targets[i];
             return id ? [id, x, y, need] : [0, x, y];
           });

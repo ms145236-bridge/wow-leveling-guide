@@ -158,6 +158,7 @@ for _, faction in ipairs({"Horde","Alliance"}) do
   local sim = {C=ns.C, db=ns.db, L=ns.L, UI=ns.UI}
   assert(loadfile("addon/ShengLeveling/Data/"..route..".lua"))("",sim)
   assert(loadfile("addon/ShengLeveling/Engine.lua"))("",sim)
+  assert(loadfile("addon/ShengLeveling/Map.lua"))("",sim)
   wipe(sim.db.skip)
   wipe(sim.db.mark)
   sim.E.Build()
@@ -180,10 +181,30 @@ for _, faction in ipairs({"Horde","Alliance"}) do
           end
           local v=sim.E.Locate(solo).steps[1].s
           assert(v.q==s.q and v.x==(pending[1] and pending[1][2]) and v.y==(pending[1] and pending[1][3]),s.q.." mask "..mask)
+          if pending[1] then assert(v.map==(pending[1][5] or s.map),s.q.." primary map "..mask) end
           local extra=(s.more or s.roam) and math.max(0,#pending-1) or 0
           assert(#(v.more or {})==extra)
           for j,p in ipairs(v.more or {}) do
-            assert(p[1]==s.map and p[2]==pending[j+1][2] and p[3]==pending[j+1][3])
+            assert(p[1]==(pending[j+1][5] or s.map) and p[2]==pending[j+1][2] and p[3]==pending[j+1][3])
+          end
+          if s.q==98095 then
+            for _,obj in ipairs(objectives) do obj.need,obj.have=nil,nil end
+            local state=sim.E.Locate(solo)
+            local view=state.steps[1].s
+            assert(view.pickupState==v.pickupState, "98095 completion flags without counts "..mask)
+            local position=sim.C.Position
+            for i,nav in ipairs(pending) do
+              sim.C.Position=function() return nav[5],nav[2],nav[3] end
+              sim.navPick={s=view,p={nav[5],nav[2],nav[3]}}
+              sim.P.Update(state)
+              local expected={}
+              for _,pt in ipairs(pending) do expected[#expected+1]=point(pt[5],pt[2]/100,pt[3]/100) end
+              assert(#mini==1 and mini[1]==expected[i],"98095 minimap must match the selected peak")
+              table.sort(world)
+              table.sort(expected)
+              assert(table.concat(world," ")==table.concat(expected," "),"98095 missing world pin "..mask)
+            end
+            sim.C.Position,sim.navPick=position,nil
           end
           checks=checks+1
         end

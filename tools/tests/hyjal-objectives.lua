@@ -39,7 +39,7 @@ local function step(E,q)
   for _,st in ipairs(E.stations) do
     for _,row in ipairs(st.list) do
       if row.key=="d:"..q then
-        assert(row.s.t=="do" and row.s.q==q and row.s.map==2482)
+        assert(row.s.t=="do" and row.s.q==q and row.s.map==(q==98095 and 1416 or 2482))
         return row.s, {id=st.id, map=st.map, lv=st.lv, list={row}}
       end
     end
@@ -55,7 +55,7 @@ local function checkPoints(view, expected, tag)
   end
   for i,p in ipairs(expected) do
     local actual = i==1 and {view.map,view.x,view.y} or view.more[i-1]
-    assert(actual[1]==2482 and actual[2]==p[2] and actual[3]==p[3],tag.." point "..i)
+    assert(actual[1]==(p[5] or 2482) and actual[2]==p[2] and actual[3]==p[3],tag.." point "..i)
   end
 end
 
@@ -111,6 +111,12 @@ end
 
 for _,side in ipairs({"Alliance","Horde"}) do
   local E = setup(side)
+  if side=="Horde" then
+    -- Valuable Vantages: western vial in Alterac, northern and southern in Hillsbrad.
+    local vials = step(E,98095)
+    assert(vials.opt and not vials.roam and #vials.more==2, "98095 three guided peaks")
+    objectives(E,98095,{{0,38.58,95.09,1,1416},{0,71.52,30.38,1,1424},{0,74.24,73.36,1,1424}})
+  end
   local tree, stop = step(E,92959)
   assert(tree.opt and tree.desc and tree.desc:find("點腐化樹樁",1,true),side.." missing Sunderbark summon")
   checkPoints(E.Locate(stop).steps[1].s,{{0,63.5,73.9}},side.." Corrupted Tree")
